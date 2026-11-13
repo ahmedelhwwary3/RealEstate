@@ -1,5 +1,13 @@
-﻿namespace BusinessLayer.Items;
+﻿using RepositoryLayer.Repositories.Items;
 
-public interface ItemService
+namespace BusinessLayer.Items;
+
+public class ItemService : IItemService
 {
+    private readonly ItemRepository _repo;
+
+    public ItemService(ItemRepository repo)
+    {
+        _repo = repo;
+    }
 }

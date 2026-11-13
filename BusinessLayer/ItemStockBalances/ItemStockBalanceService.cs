@@ -1,5 +1,13 @@
-﻿namespace BusinessLayer.ItemStockBalances;
+﻿using RepositoryLayer.Repositories.ItemStockBalances;
 
-public interface ItemStockBalanceService
+namespace BusinessLayer.ItemStockBalances;
+
+public class ItemStockBalanceService : IItemStockBalanceService
 {
+    private readonly ItemStockBalanceRepository _repo;
+
+    public ItemStockBalanceService(ItemStockBalanceRepository repo)
+    {
+        _repo = repo;
+    }
 }

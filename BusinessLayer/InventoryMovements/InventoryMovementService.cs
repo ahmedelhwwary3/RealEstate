@@ -1,5 +1,13 @@
-﻿namespace BusinessLayer.InventoryMovements;
+﻿using RepositoryLayer.Repositories.InventoryMovements;
 
-public interface InventoryMovementService
+namespace BusinessLayer.InventoryMovements;
+
+public class InventoryMovementService : IInventoryMovementService
 {
+    private readonly InventoryMovementRepository _repo;
+
+    public InventoryMovementService(InventoryMovementRepository repo)
+    {
+        _repo = repo;
+    }
 }
