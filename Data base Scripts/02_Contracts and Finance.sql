@@ -1121,18 +1121,4 @@ CREATE INDEX IX_FinancialReversals_Date
 ON dbo.FinancialReversals(ReversalDate DESC);
 GO
 
-
-/* =========================================================
-   19. VERIFICATION
-   ========================================================= */
-
-SELECT
-    t.name AS TableName,
-    SUM(p.rows) AS RowCount
-FROM sys.tables t
-INNER JOIN sys.partitions p
-    ON p.object_id = t.object_id
-WHERE p.index_id IN (0,1)
-GROUP BY t.name
-ORDER BY t.name;
-GO
+ 

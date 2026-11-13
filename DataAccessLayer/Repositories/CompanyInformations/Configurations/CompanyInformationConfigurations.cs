@@ -1,0 +1,28 @@
+﻿using DataAccessLayer.Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace DataAccessLayer.Repositories.CompanyInformations.Configurations
+{
+    internal class CompanyInformationConfigurations : IEntityTypeConfiguration<CompanyInformation>
+    {
+        public void Configure(EntityTypeBuilder<CompanyInformation> builder)
+        {
+            builder.HasKey(e => e.CompanyInformationId);
+            builder.ToTable("CompanyInformation");
+
+            builder.Property(e => e.CompanyInformationId).HasDefaultValue(1);
+            builder.Property(e => e.Address).HasMaxLength(500);
+            builder.Property(e => e.CompanyName).HasMaxLength(200);
+            builder.Property(e => e.LogoPath).HasMaxLength(500);
+            builder.Property(e => e.ModifiedAt)
+                .HasPrecision(0)
+                .HasDefaultValueSql("(sysdatetime())");
+            builder.Property(e => e.Phone).HasMaxLength(30);
+            builder.Property(e => e.RowVersion)
+                .IsRowVersion()
+                .IsConcurrencyToken();
+        }
+    }
+}
+

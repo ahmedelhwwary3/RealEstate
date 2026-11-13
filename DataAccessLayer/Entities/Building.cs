@@ -1,0 +1,35 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace DataAccessLayer.Entities;
+
+public partial class Building
+{
+    public long BuildingId { get; set; }
+
+    public string BuildingName { get; set; } = null!;
+
+    public string? Address { get; set; }
+
+    public byte ConstructionStatus { get; set; }
+
+    public string? Notes { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public bool IsDeleted { get; set; }
+
+    public DateTime CreatedAt { get; set; }
+
+    public byte[] RowVersion { get; set; } = null!;
+
+    public virtual ICollection<Apartment> Apartments { get; set; } = new List<Apartment>();
+
+    public virtual ICollection<Expense> Expenses { get; set; } = new List<Expense>();
+
+    public virtual ICollection<Floor> Floors { get; set; } = new List<Floor>();
+
+    public virtual ICollection<MaterialIssue> MaterialIssues { get; set; } = new List<MaterialIssue>();
+
+    public virtual ICollection<OtherIncome> OtherIncomes { get; set; } = new List<OtherIncome>();
+}

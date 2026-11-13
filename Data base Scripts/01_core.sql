@@ -492,19 +492,4 @@ VALUES
     N'C:\RealEstateManagement\Backups'
 );
 GO
-
-
-/* =========================================================
-   10. VERIFY
-   ========================================================= */
-
-SELECT
-    t.name AS TableName,
-    SUM(p.rows) AS RowCount
-FROM sys.tables t
-INNER JOIN sys.partitions p
-    ON p.object_id = t.object_id
-WHERE p.index_id IN (0,1)
-GROUP BY t.name
-ORDER BY t.name;
-GO
+ 
