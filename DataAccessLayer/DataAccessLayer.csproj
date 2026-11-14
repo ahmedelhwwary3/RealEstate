@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.0">
       <PrivateAssets>all</PrivateAssets>
@@ -24,6 +25,8 @@
     <Folder Include="Repositories\CompanyInformation\" />
     <Folder Include="Repositories\Floors\" />
     <Folder Include="Repositories\SystemSettings\" />
+    <Folder Include="Repositories\Users\Enums\" />
+    <Folder Include="Repositories\Users\Results\" />
   </ItemGroup>
 
 </Project>

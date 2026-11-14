@@ -2,6 +2,7 @@ using BusinessLayer.ActivityLogs;
 using BusinessLayer.ApartmentHandovers;
 using BusinessLayer.Apartments;
 using BusinessLayer.Attachments;
+using BusinessLayer.Authentication;
 using BusinessLayer.BackupHistories;
 using BusinessLayer.Buildings;
 using BusinessLayer.CashTransactions;
@@ -47,6 +48,8 @@ using DataAccessLayer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using PresentationLayer.AddLogin;
+using RealEstate.Dashboard;
 using RepositoryLayer.Repositories.ActivityLogs;
 using RepositoryLayer.Repositories.ApartmentHandovers;
 using RepositoryLayer.Repositories.Apartments;
@@ -118,7 +121,7 @@ namespace RealEstate
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form());
+            Application.Run(new frmLogin());
         }
         private static void ConfigureServices()
         {
@@ -185,7 +188,7 @@ namespace RealEstate
             services.AddScoped<IVwInventoryStockRepository, VwInventoryStockRepository>();
             services.AddScoped<IVwSupplierBalanceRepository, VwSupplierBalanceRepository>();
             services.AddScoped<ICompanyInformationRepository, CompanyInformationRepository>();
-
+            services.AddScoped<IAuthenticationService, AuthenticationService>();
 
 
             // Business Services
@@ -242,6 +245,9 @@ namespace RealEstate
             services.AddScoped<IVwSupplierBalanceService, VwSupplierBalanceService>();
             services.AddScoped<ICompanyInformationService, CompanyInformationService>();
 
+            //Forms
+            services.AddTransient<frmLogin>();
+            services.AddTransient<frmMain>();
             ServiceProvider = services.BuildServiceProvider();
         }
     }

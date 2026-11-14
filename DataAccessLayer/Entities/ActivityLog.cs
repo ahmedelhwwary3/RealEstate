@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DataAccessLayer.Enums;
+using System;
 using System.Collections.Generic;
 
 namespace DataAccessLayer.Entities;
@@ -9,7 +10,7 @@ public partial class ActivityLog
 
     public long UserId { get; set; }
 
-    public byte ActionType { get; set; }
+    public enActivityLogActionType ActionType { get; set; }
 
     public string? EntityType { get; set; }
 

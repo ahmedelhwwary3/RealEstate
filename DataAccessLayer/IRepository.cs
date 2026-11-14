@@ -18,5 +18,6 @@ namespace DataAccessLayer
         Task<int> SaveChangesAsync(); 
         EntityState GetEntityState(T entity);
         void ChangeAutoDetectChangesStatus(bool enabled = false);
+        Task<bool> CanConnectAsync();
     }
 }

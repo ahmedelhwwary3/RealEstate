@@ -16,6 +16,18 @@ namespace DataAccessLayer
             await Context.AddAsync(entity);
         }
 
+        public async Task<bool> CanConnectAsync()
+        {
+            try
+            {
+                return await Context.Database.CanConnectAsync();
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
         public void ChangeAutoDetectChangesStatus(bool enabled = false)
         {
             Context.ChangeTracker.AutoDetectChangesEnabled = enabled;

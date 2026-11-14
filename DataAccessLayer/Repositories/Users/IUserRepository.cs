@@ -1,9 +1,12 @@
 ﻿using DataAccessLayer;
 using DataAccessLayer.Entities;
+using DataAccessLayer.Repositories.Users.DTOs;
 
 namespace RepositoryLayer.Repositories.Users
 {
     public interface IUserRepository : IRepository<User>
     {
+        Task<User?> GetByUserNameAsync(string userName );
+        Task<LoginSessionResponse?> GetLoginSessionAsync(long userId);
     }
 }
