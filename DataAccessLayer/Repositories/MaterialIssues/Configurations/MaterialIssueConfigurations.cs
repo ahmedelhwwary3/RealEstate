@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.MaterialIssues.Configurations
     {
         public void Configure(EntityTypeBuilder<MaterialIssue> builder)
         {
-            builder.HasKey(e => e.MaterialIssueId);
             builder.HasIndex(e => new { e.BuildingId, e.IssueDate }, "IX_MaterialIssues_Building_Date").IsDescending(false, true);
 
             builder.HasIndex(e => e.IssueNumber, "UQ_MaterialIssues_Number").IsUnique();

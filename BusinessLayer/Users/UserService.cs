@@ -16,5 +16,8 @@ public class UserService : IUserService
         _activityLogService = activityLogService;
     }
 
-    
+    public async Task<List<SearchUsersResponse>> SearchUsersAsync(SearchUsersRequest request)
+    {
+        return await _repo.SearchUsersAsync(request);
+    }
 }

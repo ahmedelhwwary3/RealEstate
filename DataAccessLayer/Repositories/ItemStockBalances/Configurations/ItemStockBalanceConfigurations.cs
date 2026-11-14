@@ -23,7 +23,7 @@ namespace DataAccessLayer.Repositories.ItemStockBalances.Configurations
             builder.HasOne(d => d.Item).WithOne(p => p.ItemStockBalance)
                 .HasForeignKey<ItemStockBalance>(d => d.ItemId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_ItemStockBalances_Items");
+                .HasConstraintName("FK_ItemStockBalances_Items");
         }
     }
 }

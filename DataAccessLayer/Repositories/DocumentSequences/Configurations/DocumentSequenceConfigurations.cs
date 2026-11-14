@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.DocumentSequences.Configurations
     {
         public void Configure(EntityTypeBuilder<DocumentSequence> builder)
         {
-            builder.HasKey(e => e.DocumentSequenceId);
             builder.HasIndex(e => new { e.DocumentType, e.SequenceYear }, "UQ_DocumentSequences_Type_Year").IsUnique();
 
             builder.Property(e => e.DocumentType).HasMaxLength(30);

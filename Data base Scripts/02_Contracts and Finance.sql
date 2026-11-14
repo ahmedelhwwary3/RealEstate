@@ -798,15 +798,27 @@ CREATE TABLE dbo.ExpenseCategories
     ExpenseCategoryId INT IDENTITY(1,1) NOT NULL,
     CategoryName NVARCHAR(100) NOT NULL,
     Description NVARCHAR(300) NULL,
-    IsActive BIT NOT NULL DEFAULT (1),
+
+    Status TINYINT NOT NULL,
+    -- 1 Active
+    -- 2 Inactive
+    -- 3 Deleted
 
     CONSTRAINT PK_ExpenseCategories
-        PRIMARY KEY CLUSTERED (ExpenseCategoryId)
+        PRIMARY KEY CLUSTERED (ExpenseCategoryId),
+
+    CONSTRAINT CK_ExpenseCategories_Status
+        CHECK (Status IN (1,2,3))
 );
 GO
 
 CREATE UNIQUE INDEX UX_ExpenseCategories_Name
-ON dbo.ExpenseCategories(CategoryName);
+ON dbo.ExpenseCategories(CategoryName)
+WHERE Status <> 3;
+GO
+
+CREATE INDEX IX_ExpenseCategories_Status
+ON dbo.ExpenseCategories(Status);
 GO
 
 
@@ -872,15 +884,27 @@ CREATE TABLE dbo.OtherIncomeCategories
     OtherIncomeCategoryId INT IDENTITY(1,1) NOT NULL,
     CategoryName NVARCHAR(100) NOT NULL,
     Description NVARCHAR(300) NULL,
-    IsActive BIT NOT NULL DEFAULT (1),
+
+    Status TINYINT NOT NULL,
+    -- 1 Active
+    -- 2 Inactive
+    -- 3 Deleted
 
     CONSTRAINT PK_OtherIncomeCategories
-        PRIMARY KEY CLUSTERED (OtherIncomeCategoryId)
+        PRIMARY KEY CLUSTERED (OtherIncomeCategoryId),
+
+    CONSTRAINT CK_OtherIncomeCategories_Status
+        CHECK (Status IN (1,2,3))
 );
 GO
 
 CREATE UNIQUE INDEX UX_OtherIncomeCategories_Name
-ON dbo.OtherIncomeCategories(CategoryName);
+ON dbo.OtherIncomeCategories(CategoryName)
+WHERE Status <> 3;
+GO
+
+CREATE INDEX IX_OtherIncomeCategories_Status
+ON dbo.OtherIncomeCategories(Status);
 GO
 
 
@@ -1120,5 +1144,3 @@ GO
 CREATE INDEX IX_FinancialReversals_Date
 ON dbo.FinancialReversals(ReversalDate DESC);
 GO
-
- 

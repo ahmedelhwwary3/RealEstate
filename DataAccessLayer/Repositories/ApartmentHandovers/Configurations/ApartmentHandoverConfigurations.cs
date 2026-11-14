@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.ApartmentHandovers.Configurations
     {
         public void Configure(EntityTypeBuilder<ApartmentHandover> builder)
         {
-            builder.HasKey(e => e.ApartmentHandoverId);
             builder.HasIndex(e => new { e.ApartmentId, e.HandoverDate }, "IX_ApartmentHandovers_Apartment_Date").IsDescending(false, true);
 
             builder.HasIndex(e => new { e.RentalContractId, e.HandoverType }, "UQ_ApartmentHandovers_Contract_Type").IsUnique();

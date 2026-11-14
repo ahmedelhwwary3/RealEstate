@@ -1,4 +1,5 @@
-﻿using System;
+﻿using RepositoryLayer.Enums;
+using System;
 using System.Collections.Generic;
 
 namespace DataAccessLayer.Entities;
@@ -26,8 +27,7 @@ public partial class Attachment
     public DateTime UploadedAt { get; set; }
 
     public long UploadedBy { get; set; }
-
-    public bool IsDeleted { get; set; }
+    public enRecordStatus Status { get; set; }
 
     public virtual User UploadedByNavigation { get; set; } = null!;
 }

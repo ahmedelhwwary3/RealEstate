@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.CustomerRefunds.Configurations
     {
         public void Configure(EntityTypeBuilder<CustomerRefund> builder)
         {
-            builder.HasKey(e => e.CustomerRefundId);
             builder.HasIndex(e => e.RentalContractId, "IX_CustomerRefunds_RentalContract").HasFilter("([RentalContractId] IS NOT NULL)");
 
             builder.HasIndex(e => e.SalesContractId, "IX_CustomerRefunds_SalesContract").HasFilter("([SalesContractId] IS NOT NULL)");

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using RepositoryLayer.Enums;
+using System;
 using System.Collections.Generic;
 
 namespace DataAccessLayer.Entities;
@@ -19,9 +20,7 @@ public partial class Person
 
     public string? Notes { get; set; }
 
-    public bool IsActive { get; set; }
-
-    public bool IsDeleted { get; set; }
+    public enRecordStatus Status { get; set; }
 
     public DateTime CreatedAt { get; set; }
 

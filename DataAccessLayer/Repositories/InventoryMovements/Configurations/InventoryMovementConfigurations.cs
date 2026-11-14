@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.InventoryMovements.Configurations
     {
         public void Configure(EntityTypeBuilder<InventoryMovement> builder)
         {
-            builder.HasKey(e => e.InventoryMovementId);
             builder.HasIndex(e => new { e.ItemId, e.MovementDate }, "IX_InventoryMovements_Item_Date").IsDescending(false, true);
 
             builder.HasIndex(e => new { e.ReferenceType, e.ReferenceId }, "UX_InventoryMovements_Source").IsUnique();

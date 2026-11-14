@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.FinancialReversals.Configurations
     {
         public void Configure(EntityTypeBuilder<FinancialReversal> builder)
         {
-            builder.HasKey(e => e.FinancialReversalId);
             builder.HasIndex(e => e.ReversalDate, "IX_FinancialReversals_Date").IsDescending();
 
             builder.HasIndex(e => e.ReversalNumber, "UQ_FinancialReversals_Number").IsUnique();

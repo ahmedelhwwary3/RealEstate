@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.OtherIncomes.Configurations
     {
         public void Configure(EntityTypeBuilder<OtherIncome> builder)
         {
-            builder.HasKey(e => e.OtherIncomeId);
             builder.HasIndex(e => new { e.BuildingId, e.IncomeDate }, "IX_OtherIncomes_Building_Date")
                 .IsDescending(false, true)
                 .HasFilter("([BuildingId] IS NOT NULL)");

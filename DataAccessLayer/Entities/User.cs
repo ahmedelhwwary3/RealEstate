@@ -1,4 +1,5 @@
 ﻿using DataAccessLayer.Enums;
+using RepositoryLayer.Enums;
 using System;
 using System.Collections.Generic;
 
@@ -16,9 +17,7 @@ public partial class User
 
     public enUserType UserType { get; set; }
 
-    public bool IsActive { get; set; }
-
-    public bool IsDeleted { get; set; }
+    public enRecordStatus Status { get; set; }
 
     public DateTime CreatedAt { get; set; }
 

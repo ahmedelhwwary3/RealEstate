@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.PurchaseInvoices.Configurations
     {
         public void Configure(EntityTypeBuilder<PurchaseInvoice> builder)
         {
-            builder.HasKey(e => e.PurchaseInvoiceId);
             builder.HasIndex(e => new { e.SupplierId, e.InvoiceDate }, "IX_PurchaseInvoices_Supplier_Date").IsDescending(false, true);
 
             builder.HasIndex(e => e.InvoiceNumber, "UQ_PurchaseInvoices_Number").IsUnique();
@@ -40,7 +39,7 @@ namespace DataAccessLayer.Repositories.PurchaseInvoices.Configurations
             builder.HasOne(d => d.Supplier).WithMany(p => p.PurchaseInvoices)
                 .HasForeignKey(d => d.SupplierId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_PurchaseInvoices_Suppliers");
+                .HasConstraintName("FK_PurchaseInvoices_Suppliers");
         }
     }
 }

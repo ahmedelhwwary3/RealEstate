@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.SalesContracts.Configurations
     {
         public void Configure(EntityTypeBuilder<SalesContract> builder)
         {
-            builder.HasKey(e => e.SalesContractId);
             builder.HasIndex(e => new { e.PersonId, e.ContractDate }, "IX_SalesContracts_Person_Date").IsDescending(false, true);
 
             builder.HasIndex(e => new { e.ContractStatus, e.ContractDate }, "IX_SalesContracts_Status_Date").IsDescending(false, true);

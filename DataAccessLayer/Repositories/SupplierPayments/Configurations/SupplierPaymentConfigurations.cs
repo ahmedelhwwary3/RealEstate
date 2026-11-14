@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.SupplierPayments.Configurations
     {
         public void Configure(EntityTypeBuilder<SupplierPayment> builder)
         {
-            builder.HasKey(e => e.SupplierPaymentId);
             builder.HasIndex(e => new { e.SupplierId, e.PaymentDate }, "IX_SupplierPayments_Supplier_Date").IsDescending(false, true);
 
             builder.HasIndex(e => e.PaymentNumber, "UQ_SupplierPayments_Number").IsUnique();

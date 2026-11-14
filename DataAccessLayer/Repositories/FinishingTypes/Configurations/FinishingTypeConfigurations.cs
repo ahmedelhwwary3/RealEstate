@@ -8,14 +8,14 @@ namespace DataAccessLayer.Repositories.FinishingTypes.Configurations
     {
         public void Configure(EntityTypeBuilder<FinishingType> builder)
         {
-            builder.HasKey(e => e.FinishingTypeId);
-            builder.HasIndex(e => e.Name, "UX_FinishingTypes_Name").IsUnique();
+            builder.HasIndex(e => e.Name, "UX_FinishingTypes_Name")
+                  .IsUnique()
+                  .HasFilter("([Status]<>(3))");
 
             builder.Property(e => e.CreatedAt)
                 .HasPrecision(0)
                 .HasDefaultValueSql("(sysdatetime())");
             builder.Property(e => e.Description).HasMaxLength(300);
-            builder.Property(e => e.IsActive).HasDefaultValue(true);
             builder.Property(e => e.Name).HasMaxLength(100);
         }
     }

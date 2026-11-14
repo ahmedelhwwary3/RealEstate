@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.RentalDepositSettlements.Configurations
     {
         public void Configure(EntityTypeBuilder<RentalDepositSettlement> builder)
         {
-            builder.HasKey(e => e.RentalDepositSettlementId);
             builder.HasIndex(e => e.RentalContractId, "UQ_RentalDepositSettlements_Contract").IsUnique();
 
             builder.Property(e => e.CreatedAt)

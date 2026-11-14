@@ -4,6 +4,11 @@
    Database V3 - Script 01
    Core & Real Estate
    SQL Server Express
+
+   Status:
+   1 = Active
+   2 = Inactive
+   3 = Deleted (Soft Delete)
    ========================================================= */
 
 USE master;
@@ -36,11 +41,7 @@ CREATE TABLE dbo.Users
     -- 1 Administrator
     -- 2 Employee
 
-    IsActive BIT NOT NULL
-        CONSTRAINT DF_Users_IsActive DEFAULT (1),
-
-    IsDeleted BIT NOT NULL
-        CONSTRAINT DF_Users_IsDeleted DEFAULT (0),
+    Status TINYINT NOT NULL,
 
     CreatedAt DATETIME2(0) NOT NULL
         CONSTRAINT DF_Users_CreatedAt DEFAULT (SYSDATETIME()),
@@ -52,6 +53,9 @@ CREATE TABLE dbo.Users
 
     CONSTRAINT CK_Users_UserType
         CHECK (UserType IN (1,2)),
+
+    CONSTRAINT CK_Users_Status
+        CHECK (Status IN (1,2,3)),
 
     CONSTRAINT CK_Users_Username
         CHECK (LEN(LTRIM(RTRIM(Username))) > 0),
@@ -66,12 +70,11 @@ GO
 
 CREATE UNIQUE INDEX UX_Users_Username
 ON dbo.Users(Username)
-WHERE IsDeleted = 0;
+WHERE Status <> 3;
 GO
 
-CREATE INDEX IX_Users_UserType_IsActive
-ON dbo.Users(UserType, IsActive)
-WHERE IsDeleted = 0;
+CREATE INDEX IX_Users_UserType_Status
+ON dbo.Users(UserType, Status);
 GO
 
 
@@ -174,11 +177,7 @@ CREATE TABLE dbo.Buildings
 
     Notes NVARCHAR(1000) NULL,
 
-    IsActive BIT NOT NULL
-        CONSTRAINT DF_Buildings_IsActive DEFAULT (1),
-
-    IsDeleted BIT NOT NULL
-        CONSTRAINT DF_Buildings_IsDeleted DEFAULT (0),
+    Status TINYINT NOT NULL,
 
     CreatedAt DATETIME2(0) NOT NULL
         CONSTRAINT DF_Buildings_CreatedAt DEFAULT (SYSDATETIME()),
@@ -188,8 +187,11 @@ CREATE TABLE dbo.Buildings
     CONSTRAINT PK_Buildings
         PRIMARY KEY CLUSTERED (BuildingId),
 
-    CONSTRAINT CK_Buildings_Status
+    CONSTRAINT CK_Buildings_ConstructionStatus
         CHECK (ConstructionStatus IN (1,2,3)),
+
+    CONSTRAINT CK_Buildings_Status
+        CHECK (Status IN (1,2,3)),
 
     CONSTRAINT CK_Buildings_Name
         CHECK (LEN(LTRIM(RTRIM(BuildingName))) > 0)
@@ -198,12 +200,11 @@ GO
 
 CREATE INDEX IX_Buildings_Name
 ON dbo.Buildings(BuildingName)
-WHERE IsDeleted = 0;
+WHERE Status <> 3;
 GO
 
-CREATE INDEX IX_Buildings_Status
-ON dbo.Buildings(ConstructionStatus, IsActive)
-WHERE IsDeleted = 0;
+CREATE INDEX IX_Buildings_ConstructionStatus_Status
+ON dbo.Buildings(ConstructionStatus, Status);
 GO
 
 
@@ -221,8 +222,7 @@ CREATE TABLE dbo.Floors
 
     Notes NVARCHAR(500) NULL,
 
-    IsDeleted BIT NOT NULL
-        CONSTRAINT DF_Floors_IsDeleted DEFAULT (0),
+    Status TINYINT NOT NULL,
 
     CreatedAt DATETIME2(0) NOT NULL
         CONSTRAINT DF_Floors_CreatedAt DEFAULT (SYSDATETIME()),
@@ -239,6 +239,9 @@ CREATE TABLE dbo.Floors
     CONSTRAINT UQ_Floors_Building_FloorId
         UNIQUE (BuildingId, FloorId),
 
+    CONSTRAINT CK_Floors_Status
+        CHECK (Status IN (1,2,3)),
+
     CONSTRAINT CK_Floors_Name
         CHECK (LEN(LTRIM(RTRIM(FloorName))) > 0)
 );
@@ -246,12 +249,16 @@ GO
 
 CREATE UNIQUE INDEX UX_Floors_Building_Number
 ON dbo.Floors(BuildingId, FloorNumber)
-WHERE IsDeleted = 0;
+WHERE Status <> 3;
 GO
 
 CREATE UNIQUE INDEX UX_Floors_Building_Name
 ON dbo.Floors(BuildingId, FloorName)
-WHERE IsDeleted = 0;
+WHERE Status <> 3;
+GO
+
+CREATE INDEX IX_Floors_Building_Status
+ON dbo.Floors(BuildingId, Status);
 GO
 
 
@@ -266,8 +273,7 @@ CREATE TABLE dbo.FinishingTypes
     Name NVARCHAR(100) NOT NULL,
     Description NVARCHAR(300) NULL,
 
-    IsActive BIT NOT NULL
-        CONSTRAINT DF_FinishingTypes_IsActive DEFAULT (1),
+    Status TINYINT NOT NULL,
 
     CreatedAt DATETIME2(0) NOT NULL
         CONSTRAINT DF_FinishingTypes_CreatedAt
@@ -276,13 +282,17 @@ CREATE TABLE dbo.FinishingTypes
     CONSTRAINT PK_FinishingTypes
         PRIMARY KEY CLUSTERED (FinishingTypeId),
 
+    CONSTRAINT CK_FinishingTypes_Status
+        CHECK (Status IN (1,2,3)),
+
     CONSTRAINT CK_FinishingTypes_Name
         CHECK (LEN(LTRIM(RTRIM(Name))) > 0)
 );
 GO
 
 CREATE UNIQUE INDEX UX_FinishingTypes_Name
-ON dbo.FinishingTypes(Name);
+ON dbo.FinishingTypes(Name)
+WHERE Status <> 3;
 GO
 
 
@@ -323,8 +333,7 @@ CREATE TABLE dbo.Apartments
 
     BlockReason NVARCHAR(500) NULL,
 
-    IsDeleted BIT NOT NULL
-        CONSTRAINT DF_Apartments_IsDeleted DEFAULT (0),
+    Status TINYINT NOT NULL,
 
     CreatedAt DATETIME2(0) NOT NULL
         CONSTRAINT DF_Apartments_CreatedAt DEFAULT (SYSDATETIME()),
@@ -352,8 +361,11 @@ CREATE TABLE dbo.Apartments
     CONSTRAINT CK_Apartments_Rooms
         CHECK (RoomsCount >= 0 AND BathroomsCount >= 0),
 
-    CONSTRAINT CK_Apartments_Status
+    CONSTRAINT CK_Apartments_ConstructionStatus
         CHECK (ConstructionStatus IN (1,2,3)),
+
+    CONSTRAINT CK_Apartments_Status
+        CHECK (Status IN (1,2,3)),
 
     CONSTRAINT CK_Apartments_SalePrice
         CHECK (SuggestedSalePrice IS NULL OR SuggestedSalePrice >= 0),
@@ -368,23 +380,27 @@ GO
 
 CREATE UNIQUE INDEX UX_Apartments_Building_Number
 ON dbo.Apartments(BuildingId, ApartmentNumber)
-WHERE IsDeleted = 0;
+WHERE Status <> 3;
 GO
 
 CREATE INDEX IX_Apartments_Building_Floor
 ON dbo.Apartments(BuildingId, FloorId)
-WHERE IsDeleted = 0;
+WHERE Status <> 3;
 GO
 
 CREATE INDEX IX_Apartments_ConstructionStatus
 ON dbo.Apartments(ConstructionStatus)
-WHERE IsDeleted = 0;
+WHERE Status <> 3;
 GO
 
 CREATE INDEX IX_Apartments_FinishingType
 ON dbo.Apartments(FinishingTypeId)
-WHERE IsDeleted = 0
+WHERE Status <> 3
 AND FinishingTypeId IS NOT NULL;
+GO
+
+CREATE INDEX IX_Apartments_Status
+ON dbo.Apartments(Status);
 GO
 
 
@@ -404,11 +420,7 @@ CREATE TABLE dbo.People
     Address NVARCHAR(500) NULL,
     Notes NVARCHAR(1000) NULL,
 
-    IsActive BIT NOT NULL
-        CONSTRAINT DF_People_IsActive DEFAULT (1),
-
-    IsDeleted BIT NOT NULL
-        CONSTRAINT DF_People_IsDeleted DEFAULT (0),
+    Status TINYINT NOT NULL,
 
     CreatedAt DATETIME2(0) NOT NULL
         CONSTRAINT DF_People_CreatedAt DEFAULT (SYSDATETIME()),
@@ -430,6 +442,9 @@ CREATE TABLE dbo.People
         FOREIGN KEY (ModifiedBy)
         REFERENCES dbo.Users(UserId),
 
+    CONSTRAINT CK_People_Status
+        CHECK (Status IN (1,2,3)),
+
     CONSTRAINT CK_People_FullName
         CHECK (LEN(LTRIM(RTRIM(FullName))) > 0),
 
@@ -440,18 +455,22 @@ GO
 
 CREATE INDEX IX_People_FullName
 ON dbo.People(FullName)
-WHERE IsDeleted = 0;
+WHERE Status <> 3;
 GO
 
 CREATE INDEX IX_People_Phone
 ON dbo.People(Phone)
-WHERE IsDeleted = 0;
+WHERE Status <> 3;
 GO
 
 CREATE INDEX IX_People_NationalId
 ON dbo.People(NationalId)
-WHERE IsDeleted = 0
+WHERE Status <> 3
 AND NationalId IS NOT NULL;
+GO
+
+CREATE INDEX IX_People_Status
+ON dbo.People(Status);
 GO
 
 
@@ -492,4 +511,3 @@ VALUES
     N'C:\RealEstateManagement\Backups'
 );
 GO
- 

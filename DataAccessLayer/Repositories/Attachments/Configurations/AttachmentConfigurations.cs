@@ -8,13 +8,13 @@ namespace DataAccessLayer.Repositories.Attachments.Configurations
     {
         public void Configure(EntityTypeBuilder<Attachment> builder)
         {
-            builder.HasKey(e => e.AttachmentId);
-            builder.HasIndex(e => new { e.EntityType, e.EntityId }, "IX_Attachments_Entity").HasFilter("([IsDeleted]=(0))");
+            builder.HasIndex(e => new { e.EntityType, e.EntityId }, "IX_Attachments_builder").HasFilter("([Status]<>(3))");
 
             builder.Property(e => e.Description).HasMaxLength(500);
             builder.Property(e => e.FileExtension).HasMaxLength(20);
             builder.Property(e => e.FileName).HasMaxLength(260);
             builder.Property(e => e.FilePath).HasMaxLength(1000);
+            builder.Property(e => e.Status).HasDefaultValue((byte)1);
             builder.Property(e => e.StoredFileName).HasMaxLength(260);
             builder.Property(e => e.UploadedAt)
                 .HasPrecision(0)

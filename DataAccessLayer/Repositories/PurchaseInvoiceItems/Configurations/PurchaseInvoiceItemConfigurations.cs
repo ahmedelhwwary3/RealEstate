@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.PurchaseInvoiceItems.Configurations
     {
         public void Configure(EntityTypeBuilder<PurchaseInvoiceItem> builder)
         {
-            builder.HasKey(e => e.PurchaseInvoiceItemId);
             builder.HasIndex(e => e.ItemId, "IX_PurchaseInvoiceItems_Item");
 
             builder.HasIndex(e => new { e.PurchaseInvoiceId, e.ItemId }, "UQ_PurchaseInvoiceItems_Invoice_Item").IsUnique();

@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.CashTransactions.Configurations
     {
         public void Configure(EntityTypeBuilder<CashTransaction> builder)
         {
-            builder.HasKey(e => e.CashTransactionId);
             builder.HasIndex(e => new { e.TransactionDate, e.Direction }, "IX_CashTransactions_Date_Direction");
 
             builder.HasIndex(e => new { e.SourceType, e.SourceDocumentId }, "UX_CashTransactions_Source").IsUnique();

@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.SaleAdditionalPayments.Configurations
     {
         public void Configure(EntityTypeBuilder<SaleAdditionalPayment> builder)
         {
-            builder.HasKey(e => e.SaleAdditionalPaymentId);
             builder.HasIndex(e => e.ReceiptId, "UQ_SaleAdditionalPayments_Receipt").IsUnique();
 
             builder.Property(e => e.Amount).HasColumnType("decimal(18, 2)");

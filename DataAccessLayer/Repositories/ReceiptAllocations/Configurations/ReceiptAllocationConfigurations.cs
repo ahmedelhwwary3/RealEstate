@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.ReceiptAllocations.Configurations
     {
         public void Configure(EntityTypeBuilder<ReceiptAllocation> builder)
         {
-            builder.HasKey(e => e.ReceiptAllocationId);
             builder.HasIndex(e => e.ReceiptId, "IX_ReceiptAllocations_Receipt");
 
             builder.HasIndex(e => e.RentalInstallmentId, "IX_ReceiptAllocations_RentalInstallment").HasFilter("([RentalInstallmentId] IS NOT NULL)");

@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.Receipts.Configurations
     {
         public void Configure(EntityTypeBuilder<Receipt> builder)
         {
-            builder.HasKey(e => e.ReceiptId);
             builder.HasIndex(e => new { e.ReceiptDate, e.ReceiptType }, "IX_Receipts_Date_Type");
 
             builder.HasIndex(e => new { e.PersonId, e.ReceiptDate }, "IX_Receipts_Person_Date").IsDescending(false, true);

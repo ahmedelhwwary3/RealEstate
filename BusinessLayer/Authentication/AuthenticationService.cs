@@ -1,6 +1,7 @@
 ﻿using BusinessLayer.ActivityLogs;
 using DataAccessLayer.Repositories.Users.DTOs;
 using Microsoft.EntityFrameworkCore;
+using RepositoryLayer.Enums;
 using RepositoryLayer.Repositories.Buildings;
 using RepositoryLayer.Repositories.Users;
 using System;
@@ -43,7 +44,8 @@ namespace BusinessLayer.Authentication
             if (!isPasswordValid)
                 return new LoginUserResponse { IsSuccess = false, Message = "اسم المستخدم أو كلمة المرور غير صحيحة" };
 
-            if (!user.IsActive) // deleted user will be not found, so we only need to check if the user is active or not
+            // deleted user will be not found, so we only need to check if the user is active or not
+            if (user.Status==enRecordStatus.Inactive) 
                 return new LoginUserResponse { IsSuccess = false, Message = "الحساب غير مفعل" };
 
             bool canConnect = await _repo.CanConnectAsync();

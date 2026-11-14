@@ -8,10 +8,9 @@ namespace DataAccessLayer.Repositories.Expenses.Configurations
     {
         public void Configure(EntityTypeBuilder<Expense> builder)
         {
-            builder.HasKey(e => e.ExpenseId);
             builder.HasIndex(e => new { e.BuildingId, e.ExpenseDate }, "IX_Expenses_Building_Date")
-                .IsDescending(false, true)
-                .HasFilter("([BuildingId] IS NOT NULL)");
+                 .IsDescending(false, true)
+                 .HasFilter("([BuildingId] IS NOT NULL)");
 
             builder.HasIndex(e => e.ExpenseDate, "IX_Expenses_Date").IsDescending();
 

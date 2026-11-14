@@ -8,8 +8,7 @@ namespace DataAccessLayer.Repositories.ActivityLogs.Configurations
     {
         public void Configure(EntityTypeBuilder<ActivityLog> builder)
         {
-            builder.HasKey(e => e.ActivityLogId);
-            builder.HasIndex(e => new { e.EntityType, e.EntityId, e.CreatedAt }, "IX_ActivityLogs_Entity").IsDescending(false, false, true);
+            builder.HasIndex(e => new { e.EntityType, e.EntityId, e.CreatedAt }, "IX_ActivityLogs_builder").IsDescending(false, false, true);
 
             builder.HasIndex(e => new { e.UserId, e.CreatedAt }, "IX_ActivityLogs_User_Date").IsDescending(false, true);
 

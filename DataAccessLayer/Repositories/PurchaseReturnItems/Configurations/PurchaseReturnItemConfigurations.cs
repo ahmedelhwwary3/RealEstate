@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.PurchaseReturnItems.Configurations
     {
         public void Configure(EntityTypeBuilder<PurchaseReturnItem> builder)
         {
-            builder.HasKey(e => e.PurchaseReturnItemId);
             builder.HasIndex(e => e.ItemId, "IX_PurchaseReturnItems_Item");
 
             builder.HasIndex(e => new { e.PurchaseReturnId, e.PurchaseInvoiceItemId }, "UQ_PurchaseReturnItems_Return_InvoiceItem").IsUnique();

@@ -3,6 +3,8 @@ using DataAccessLayer.Entities;
 using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Users.DTOs;
 using Microsoft.EntityFrameworkCore;
+using DataAccessLayer.Enums.Filters;
+using RepositoryLayer.Enums;
 
 namespace RepositoryLayer.Repositories.Users
 {
@@ -51,6 +53,51 @@ namespace RepositoryLayer.Repositories.Users
                     UserType = u.UserType
                 }).SingleOrDefaultAsync(),
             };
+        }
+
+        public async Task<List<SearchUsersResponse>> SearchUsersAsync(SearchUsersRequest request)
+        {
+            enUserType? type = request.UserType switch
+            {
+                enUserTypeFIlter.Administrator => enUserType.Administrator,
+                enUserTypeFIlter.Employee => enUserType.Employee,
+                _ => null
+            };
+
+            enRecordStatus? status = request.Status switch
+            {
+                enRecordStatusFilter.Active => enRecordStatus.Active,
+                enRecordStatusFilter.Inactive => enRecordStatus.Inactive,
+                enRecordStatusFilter.Deleted=>enRecordStatus.Deleted,
+                _ => null 
+            };
+
+            var query = Context.Users.Where(
+                u => u.FullName.Contains(request.SearchText)
+                || u.Username.Contains(request.SearchText));
+
+            query = query
+                .Where(u => status == null ||u.Status==status)
+                .Where(u => type == null ||u.Status==status);
+
+            var result = await query
+                .Select(u => new SearchUsersResponse
+                {
+                    CreatedDate = u.CreatedAt,
+                    FullName = u.FullName,
+                    Status = u.Status,
+                    UserId = u.UserId,
+                    Username = u.Username,
+                    UserType = u.UserType,
+                    LastLogin =
+                    u.ActivityLogs
+                     .Where(l => l.ActionType == enActivityLogActionType.Login)
+                     .OrderByDescending(l => l.ActivityLogId)
+                     .Select(l => l.CreatedAt)
+                     .First() })
+                .ToListAsync();
+
+            return result;
         }
     }
 }

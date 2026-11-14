@@ -8,16 +8,17 @@ namespace DataAccessLayer.Repositories.Floors.Configurations
     {
         public void Configure(EntityTypeBuilder<Floor> builder)
         {
-            builder.HasKey(e => e.FloorId);
+            builder.HasIndex(e => new { e.BuildingId, e.Status }, "IX_Floors_Building_Status");
+
             builder.HasIndex(e => new { e.BuildingId, e.FloorId }, "UQ_Floors_Building_FloorId").IsUnique();
 
             builder.HasIndex(e => new { e.BuildingId, e.FloorName }, "UX_Floors_Building_Name")
                 .IsUnique()
-                .HasFilter("([IsDeleted]=(0))");
+                .HasFilter("([Status]<>(3))");
 
             builder.HasIndex(e => new { e.BuildingId, e.FloorNumber }, "UX_Floors_Building_Number")
                 .IsUnique()
-                .HasFilter("([IsDeleted]=(0))");
+                .HasFilter("([Status]<>(3))");
 
             builder.Property(e => e.CreatedAt)
                 .HasPrecision(0)

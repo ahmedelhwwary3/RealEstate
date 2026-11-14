@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.SupplierPaymentAllocations.Configurations
     {
         public void Configure(EntityTypeBuilder<SupplierPaymentAllocation> builder)
         {
-            builder.HasKey(e => e.SupplierPaymentAllocationId);
             builder.HasIndex(e => e.PurchaseInvoiceId, "IX_SupplierPaymentAllocations_Invoice");
 
             builder.HasIndex(e => new { e.SupplierPaymentId, e.PurchaseInvoiceId }, "UQ_SupplierPaymentAllocations_Payment_Invoice").IsUnique();

@@ -15,7 +15,7 @@ namespace DataAccessLayer.Repositories.UnitsOfMeasure.Configurations
             builder.HasIndex(e => e.UnitName, "UX_UnitsOfMeasure_Name").IsUnique();
 
             builder.Property(e => e.UnitName).HasMaxLength(50);
-            builder.Property(e => e.UnitSymbol).HasMaxLength(20);
+            builder.Property(e => e.UnitSymbol).HasMaxLength(20);
         }
     }
 }

@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.RentalContracts.Configurations
     {
         public void Configure(EntityTypeBuilder<RentalContract> builder)
         {
-            builder.HasKey(e => e.RentalContractId);
             builder.HasIndex(e => new { e.ApartmentId, e.ContractStatus }, "IX_RentalContracts_Apartment_Status");
 
             builder.HasIndex(e => new { e.PersonId, e.ContractDate }, "IX_RentalContracts_Person_Date").IsDescending(false, true);
@@ -59,7 +58,7 @@ namespace DataAccessLayer.Repositories.RentalContracts.Configurations
 
             builder.HasOne(d => d.TerminatedByNavigation).WithMany(p => p.RentalContractTerminatedByNavigations)
                 .HasForeignKey(d => d.TerminatedBy)
-                .HasConstraintName("FK_RentalContracts_TerminatedBy");
+                .HasConstraintName("FK_RentalContracts_TerminatedBy");
         }
     }
 }

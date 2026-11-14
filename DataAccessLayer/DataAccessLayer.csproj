@@ -22,7 +22,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Repositories\CompanyInformation\" />
     <Folder Include="Repositories\Floors\" />
     <Folder Include="Repositories\SystemSettings\" />
     <Folder Include="Repositories\Users\Enums\" />

@@ -8,7 +8,6 @@ namespace DataAccessLayer.Repositories.SaleInstallments.Configurations
     {
         public void Configure(EntityTypeBuilder<SaleInstallment> builder)
         {
-            builder.HasKey(e => e.SaleInstallmentId);
             builder.HasIndex(e => new { e.DueDate, e.SalesContractId }, "IX_SaleInstallments_DueDate");
 
             builder.HasIndex(e => new { e.SalesContractId, e.InstallmentNumber }, "UQ_SaleInstallments_Contract_Number").IsUnique();

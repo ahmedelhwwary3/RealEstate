@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace RepositoryLayer.Enums
+namespace DataAccessLayer.Enums.Filters
 {
     public enum enRecordStatusFilter
     {

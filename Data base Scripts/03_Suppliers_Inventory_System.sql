@@ -4,6 +4,11 @@
    Database V3 - Script 03
    Suppliers, Inventory & System
    Requires: Script 01 and Script 02
+
+   Status:
+   1 = Active
+   2 = Inactive
+   3 = Deleted
    ========================================================= */
 
 USE RealEstateManagementDb;
@@ -24,8 +29,11 @@ CREATE TABLE dbo.Suppliers
     TaxNumber NVARCHAR(50) NULL,
     Notes NVARCHAR(1000) NULL,
 
-    IsActive BIT NOT NULL DEFAULT (1),
-    IsDeleted BIT NOT NULL DEFAULT (0),
+    Status TINYINT NOT NULL
+        CONSTRAINT DF_Suppliers_Status DEFAULT (1),
+    -- 1 Active
+    -- 2 Inactive
+    -- 3 Deleted
 
     CreatedAt DATETIME2(0) NOT NULL DEFAULT (SYSDATETIME()),
     CreatedBy BIGINT NOT NULL,
@@ -45,18 +53,21 @@ CREATE TABLE dbo.Suppliers
         FOREIGN KEY (ModifiedBy) REFERENCES dbo.Users(UserId),
 
     CONSTRAINT CK_Suppliers_Name
-        CHECK (LEN(LTRIM(RTRIM(SupplierName))) > 0)
+        CHECK (LEN(LTRIM(RTRIM(SupplierName))) > 0),
+
+    CONSTRAINT CK_Suppliers_Status
+        CHECK (Status IN (1,2,3))
 );
 GO
 
 CREATE INDEX IX_Suppliers_Name
 ON dbo.Suppliers(SupplierName)
-WHERE IsDeleted = 0;
+WHERE Status <> 3;
 GO
 
 CREATE INDEX IX_Suppliers_Phone
 ON dbo.Suppliers(Phone)
-WHERE IsDeleted = 0 AND Phone IS NOT NULL;
+WHERE Status <> 3 AND Phone IS NOT NULL;
 GO
 
 
@@ -69,15 +80,28 @@ CREATE TABLE dbo.ItemCategories
     ItemCategoryId INT IDENTITY(1,1) NOT NULL,
     CategoryName NVARCHAR(100) NOT NULL,
     Description NVARCHAR(300) NULL,
-    IsActive BIT NOT NULL DEFAULT (1),
+
+    Status TINYINT NOT NULL
+        CONSTRAINT DF_ItemCategories_Status DEFAULT (1),
+    -- 1 Active
+    -- 2 Inactive
+    -- 3 Deleted
 
     CONSTRAINT PK_ItemCategories
-        PRIMARY KEY CLUSTERED (ItemCategoryId)
+        PRIMARY KEY CLUSTERED (ItemCategoryId),
+
+    CONSTRAINT CK_ItemCategories_Status
+        CHECK (Status IN (1,2,3))
 );
 GO
 
 CREATE UNIQUE INDEX UX_ItemCategories_Name
-ON dbo.ItemCategories(CategoryName);
+ON dbo.ItemCategories(CategoryName)
+WHERE Status <> 3;
+GO
+
+CREATE INDEX IX_ItemCategories_Status
+ON dbo.ItemCategories(Status);
 GO
 
 
@@ -118,8 +142,11 @@ CREATE TABLE dbo.Items
 
     MinimumStock DECIMAL(18,3) NOT NULL DEFAULT (0),
 
-    IsActive BIT NOT NULL DEFAULT (1),
-    IsDeleted BIT NOT NULL DEFAULT (0),
+    Status TINYINT NOT NULL
+        CONSTRAINT DF_Items_Status DEFAULT (1),
+    -- 1 Active
+    -- 2 Inactive
+    -- 3 Deleted
 
     CreatedAt DATETIME2(0) NOT NULL DEFAULT (SYSDATETIME()),
     CreatedBy BIGINT NOT NULL,
@@ -152,23 +179,30 @@ CREATE TABLE dbo.Items
         CHECK (MinimumStock >= 0),
 
     CONSTRAINT CK_Items_Name
-        CHECK (LEN(LTRIM(RTRIM(ItemName))) > 0)
+        CHECK (LEN(LTRIM(RTRIM(ItemName))) > 0),
+
+    CONSTRAINT CK_Items_Status
+        CHECK (Status IN (1,2,3))
 );
 GO
 
 CREATE UNIQUE INDEX UX_Items_Barcode
 ON dbo.Items(Barcode)
-WHERE Barcode IS NOT NULL AND IsDeleted = 0;
+WHERE Barcode IS NOT NULL AND Status <> 3;
 GO
 
 CREATE INDEX IX_Items_Name
 ON dbo.Items(ItemName)
-WHERE IsDeleted = 0;
+WHERE Status <> 3;
 GO
 
 CREATE INDEX IX_Items_Category
 ON dbo.Items(ItemCategoryId)
-WHERE IsDeleted = 0;
+WHERE Status <> 3;
+GO
+
+CREATE INDEX IX_Items_Status
+ON dbo.Items(Status);
 GO
 
 
@@ -696,7 +730,11 @@ CREATE TABLE dbo.Attachments
     UploadedAt DATETIME2(0) NOT NULL DEFAULT (SYSDATETIME()),
     UploadedBy BIGINT NOT NULL,
 
-    IsDeleted BIT NOT NULL DEFAULT (0),
+    Status TINYINT NOT NULL
+        CONSTRAINT DF_Attachments_Status DEFAULT (1),
+    -- 1 Active
+    -- 2 Inactive
+    -- 3 Deleted
 
     CONSTRAINT PK_Attachments
         PRIMARY KEY CLUSTERED (AttachmentId),
@@ -709,13 +747,16 @@ CREATE TABLE dbo.Attachments
         CHECK (EntityType BETWEEN 1 AND 10),
 
     CONSTRAINT CK_Attachments_FileSize
-        CHECK (FileSizeBytes > 0)
+        CHECK (FileSizeBytes > 0),
+
+    CONSTRAINT CK_Attachments_Status
+        CHECK (Status IN (1,2,3))
 );
 GO
 
 CREATE INDEX IX_Attachments_Entity
 ON dbo.Attachments(EntityType, EntityId)
-WHERE IsDeleted = 0;
+WHERE Status <> 3;
 GO
 
 
@@ -822,172 +863,4 @@ GO
 CREATE INDEX IX_BackupHistory_StartedAt
 ON dbo.BackupHistory(StartedAt DESC);
 GO
-
-
-/* =========================================================
-   18. INITIAL DATA
-   ========================================================= */
-
-INSERT INTO dbo.ItemCategories(CategoryName, Description)
-VALUES
-(N'أسمنت', N'الأسمنت بأنواعه'),
-(N'حديد', N'حديد التسليح والمنتجات الحديدية'),
-(N'طوب ومباني', N'الطوب ومستلزمات البناء'),
-(N'جبس ومحارة', N'الجبس ومواد المحارة'),
-(N'سباكة', N'مستلزمات السباكة'),
-(N'كهرباء', N'مستلزمات الكهرباء'),
-(N'دهانات', N'الدهانات ومستلزماتها'),
-(N'أدوات ومعدات', N'الأدوات والمعدات'),
-(N'أخرى', N'أصناف متنوعة');
-GO
-
-INSERT INTO dbo.UnitsOfMeasure(UnitName, UnitSymbol)
-VALUES
-(N'قطعة', N'قطعة'),
-(N'شيكارة', N'شيكارة'),
-(N'طن', N'طن'),
-(N'كيلوجرام', N'كجم'),
-(N'متر', N'م'),
-(N'متر مربع', N'م²'),
-(N'متر مكعب', N'م³'),
-(N'لتر', N'لتر'),
-(N'كرتونة', N'كرتونة');
-GO
-
-INSERT INTO dbo.ExpenseCategories(CategoryName, Description)
-VALUES
-(N'أجور وعمالة', N'أجور العمال والمقاولين'),
-(N'نقل ومواصلات', N'تكاليف النقل والمواصلات'),
-(N'معدات وصيانة', N'شراء وصيانة المعدات'),
-(N'كهرباء ومياه', N'فواتير الكهرباء والمياه'),
-(N'رسوم وتراخيص', N'الرسوم الحكومية والتراخيص'),
-(N'مصروفات إدارية', N'المصروفات الإدارية والتشغيلية'),
-(N'أخرى', N'مصروفات متنوعة');
-GO
-
-INSERT INTO dbo.OtherIncomeCategories(CategoryName, Description)
-VALUES
-(N'إيرادات متنوعة', N'إيرادات أخرى'),
-(N'تعويضات', N'مبالغ التعويضات'),
-(N'أخرى', N'إيرادات متنوعة أخرى');
-GO
-
-INSERT INTO dbo.FinishingTypes(Name, Description)
-VALUES
-(N'بدون تشطيب', N'الوحدة بدون أعمال تشطيب'),
-(N'نصف تشطيب', N'الوحدة نصف تشطيب'),
-(N'تشطيب كامل', N'الوحدة كاملة التشطيب'),
-(N'سوبر لوكس', N'تشطيب سوبر لوكس');
-GO
-
-
-/* =========================================================
-   19. DOCUMENT SEQUENCE INITIALIZATION
-   ========================================================= */
-
-DECLARE @CurrentYear SMALLINT = YEAR(GETDATE());
-
-INSERT INTO dbo.DocumentSequences
-(
-    DocumentType,
-    SequenceYear,
-    LastNumber
-)
-VALUES
-(N'SALE', @CurrentYear, 0),
-(N'RENT', @CurrentYear, 0),
-(N'RCS', @CurrentYear, 0),
-(N'RCP', @CurrentYear, 0),
-(N'RRE', @CurrentYear, 0),
-(N'RSD', @CurrentYear, 0),
-(N'REFUND', @CurrentYear, 0),
-(N'EXP', @CurrentYear, 0),
-(N'OINC', @CurrentYear, 0),
-(N'PUR', @CurrentYear, 0),
-(N'PRET', @CurrentYear, 0),
-(N'SPAY', @CurrentYear, 0),
-(N'MISS', @CurrentYear, 0);
-GO
-
-
-/* =========================================================
-   20. STOCK SUMMARY VIEW
-   ========================================================= */
-
-CREATE OR ALTER VIEW dbo.vw_InventoryStock
-AS
-SELECT
-    i.ItemId,
-    i.ItemName,
-    c.CategoryName,
-    u.UnitName,
-    i.MinimumStock,
-
-    ISNULL(s.QuantityOnHand, 0) AS QuantityOnHand,
-    ISNULL(s.AverageUnitCost, 0) AS AverageUnitCost,
-
-    ISNULL(s.QuantityOnHand, 0)
-        * ISNULL(s.AverageUnitCost, 0) AS StockValue,
-
-    CASE
-        WHEN ISNULL(s.QuantityOnHand, 0) <= 0 THEN 3
-        WHEN ISNULL(s.QuantityOnHand, 0) <= i.MinimumStock THEN 2
-        ELSE 1
-    END AS StockStatus
-
-FROM dbo.Items i
-INNER JOIN dbo.ItemCategories c
-    ON c.ItemCategoryId = i.ItemCategoryId
-INNER JOIN dbo.UnitsOfMeasure u
-    ON u.UnitId = i.UnitId
-LEFT JOIN dbo.ItemStockBalances s
-    ON s.ItemId = i.ItemId
-WHERE i.IsDeleted = 0;
-GO
-
-
-/* =========================================================
-   21. SUPPLIER BALANCES VIEW
-   ========================================================= */
-
-CREATE OR ALTER VIEW dbo.vw_SupplierBalances
-AS
-SELECT
-    s.SupplierId,
-    s.SupplierName,
-
-    ISNULL(p.TotalPurchases, 0) AS TotalPurchases,
-    ISNULL(r.TotalReturns, 0) AS TotalReturns,
-    ISNULL(a.TotalPayments, 0) AS TotalPayments,
-
-    ISNULL(p.TotalPurchases, 0)
-    - ISNULL(r.TotalReturns, 0)
-    - ISNULL(a.TotalPayments, 0) AS OutstandingBalance
-
-FROM dbo.Suppliers s
-
-OUTER APPLY
-(
-    SELECT SUM(TotalAmount) AS TotalPurchases
-    FROM dbo.PurchaseInvoices
-    WHERE SupplierId = s.SupplierId
-) p
-
-OUTER APPLY
-(
-    SELECT SUM(TotalAmount) AS TotalReturns
-    FROM dbo.PurchaseReturns
-    WHERE SupplierId = s.SupplierId
-) r
-
-OUTER APPLY
-(
-    SELECT SUM(AllocatedAmount) AS TotalPayments
-    FROM dbo.SupplierPaymentAllocations
-    WHERE SupplierId = s.SupplierId
-) a
-
-WHERE s.IsDeleted = 0;
-GO
-
  

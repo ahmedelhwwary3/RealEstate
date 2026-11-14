@@ -8,16 +8,17 @@ namespace DataAccessLayer.Repositories.Apartments.Configurations
     {
         public void Configure(EntityTypeBuilder<Apartment> builder)
         {
-            builder.HasKey(e => e.ApartmentId);
-            builder.HasIndex(e => new { e.BuildingId, e.FloorId }, "IX_Apartments_Building_Floor").HasFilter("([IsDeleted]=(0))");
+            builder.HasIndex(e => new { e.BuildingId, e.FloorId }, "IX_Apartments_Building_Floor").HasFilter("([Status]<>(3))");
 
-            builder.HasIndex(e => e.ConstructionStatus, "IX_Apartments_ConstructionStatus").HasFilter("([IsDeleted]=(0))");
+            builder.HasIndex(e => e.ConstructionStatus, "IX_Apartments_ConstructionStatus").HasFilter("([Status]<>(3))");
 
-            builder.HasIndex(e => e.FinishingTypeId, "IX_Apartments_FinishingType").HasFilter("([IsDeleted]=(0) AND [FinishingTypeId] IS NOT NULL)");
+            builder.HasIndex(e => e.FinishingTypeId, "IX_Apartments_FinishingType").HasFilter("([Status]<>(3) AND [FinishingTypeId] IS NOT NULL)");
+
+            builder.HasIndex(e => e.Status, "IX_Apartments_Status");
 
             builder.HasIndex(e => new { e.BuildingId, e.ApartmentNumber }, "UX_Apartments_Building_Number")
                 .IsUnique()
-                .HasFilter("([IsDeleted]=(0))");
+                .HasFilter("([Status]<>(3))");
 
             builder.Property(e => e.ApartmentNumber).HasMaxLength(30);
             builder.Property(e => e.Area).HasColumnType("decimal(10, 2)");
