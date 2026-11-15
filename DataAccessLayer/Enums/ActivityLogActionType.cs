@@ -8,6 +8,6 @@ namespace DataAccessLayer.Enums
 {
     public  enum enActivityLogActionType
     {
-        Login=1
+        Login=1, CreateUser=2,UpdateUser=3
     }
 }

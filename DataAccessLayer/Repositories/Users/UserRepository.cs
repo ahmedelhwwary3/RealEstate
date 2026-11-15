@@ -55,6 +55,19 @@ namespace RepositoryLayer.Repositories.Users
             };
         }
 
+        public async Task<GetUserById?> GetByIdAsync(long userId)
+        {
+            return await Context.Users
+                .Where(u => u.UserId == userId)
+                .Select(u => new GetUserById
+                {
+                    IsActive = u.Status == enRecordStatus.Active,
+                    FullName = u.FullName,
+                    UserName = u.Username,
+                    UserType = u.UserType
+                }).SingleOrDefaultAsync();
+        }
+
         public async Task<bool> IsTheOnlySystemAdminAsync(long userId)
         { 
             return await Context.Users
@@ -108,6 +121,11 @@ namespace RepositoryLayer.Repositories.Users
                 .ToListAsync();
 
             return result;
+        }
+
+        public async Task<bool> IsUniqueUserNameAsync(string userName)
+        {
+            return await Context.Users.AllAsync(u => u.Username != userName);
         }
     }
 }

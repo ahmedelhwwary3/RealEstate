@@ -17,7 +17,7 @@ public partial class User
 
     public enUserType UserType { get; set; }
 
-    public enRecordStatus Status { get; set; }
+    public enRecordStatus Status { get; set; } = enRecordStatus.Active;
 
     public DateTime CreatedAt { get; set; }
 
