@@ -7,4 +7,6 @@ public interface IUserService
 {
     Task<List<SearchUsersResponse>> SearchUsersAsync(SearchUsersRequest request);
     Task<IsSuccessResponse> DeleteIfNotLoggedAdminAsync(long userId,long adminId);
+    Task<IsSuccessResponse> ChangeActivityStatusAsync(long userId);
+    Task<bool> IsTheOnlySystemAdminAsync(long userId);
 }

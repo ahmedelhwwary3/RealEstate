@@ -8,6 +8,7 @@ namespace RepositoryLayer.Repositories.Users
     {
         Task<User?> GetByUserNameAsync(string userName );
         Task<LoginSessionResponse?> GetLoginSessionAsync(long userId);
-        Task<List<SearchUsersResponse>> SearchUsersAsync(SearchUsersRequest request); 
+        Task<List<SearchUsersResponse>> SearchUsersAsync(SearchUsersRequest request);
+        Task<bool> IsTheOnlySystemAdminAsync(long userId);
     }
 }

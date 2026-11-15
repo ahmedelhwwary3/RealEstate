@@ -18,6 +18,30 @@ public class UserService : IUserService
         _activityLogService = activityLogService;
     }
 
+    public async Task<IsSuccessResponse> ChangeActivityStatusAsync(long userId)
+    {
+        var user = await _repo.FindAsync(userId);
+        if (user == null)
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "المستخدم غير موجود أو ربما تم حذفه بالفعل."
+            };
+
+        if (user .Status==enRecordStatus.Deleted)
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "المستخدم غير موجود أو ربما تم حذفه بالفعل."
+            };
+
+        bool isActive = user.Status == enRecordStatus.Active;
+        string newStatus = isActive ? "تعطيل" : "تنشيط";
+        user.Status = isActive ? enRecordStatus.Inactive : enRecordStatus.Active;
+       int rowsAffected= await _repo.SaveChangesAsync();
+        return new IsSuccessResponse { IsSuccess = true, Message = $"تم {newStatus} المستخدم بنجاح." };
+    }
+
     public async Task<IsSuccessResponse> DeleteIfNotLoggedAdminAsync(long userToDeleteId,long adminId)
     {
         var user = await _repo.FindAsync(userToDeleteId);
@@ -44,6 +68,11 @@ public class UserService : IUserService
             IsSuccess = true,
             Message = "تم حذف المستخدم بنجاح."
         };
+    }
+
+    public async Task<bool> IsTheOnlySystemAdminAsync(long userId)
+    {
+        return await _repo.IsTheOnlySystemAdminAsync(userId);
     }
 
     public async Task<List<SearchUsersResponse>> SearchUsersAsync(SearchUsersRequest request)

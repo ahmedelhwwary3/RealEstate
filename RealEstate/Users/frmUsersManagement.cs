@@ -7,6 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 using RealEstate;
 using RealEstate.Global.Controls;
 using RealEstate.Users;
+using RepositoryLayer.Enums;
 using SmartPOS_UILayer.Global;
 using System.ComponentModel;
 using System.Data;
@@ -98,7 +99,7 @@ namespace PresentationLayer.Users
             };
         }
 
-        private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
+        private async void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
         {
             if (dgvUsers.CurrentRow == null || dgvUsers.Rows.Count == 0)
             {
@@ -107,10 +108,14 @@ namespace PresentationLayer.Users
             }
 
             e.Cancel = false;
-            long userId = (long)dgvUsers.CurrentRow.Cells[nameof(SearchUsersResponse.UserId)].Value;
-            bool isEmployee = userId != Session.User.UserId;
-            DeactivateToolStripMenuItem.Enabled = isEmployee;
-            DeleteUserToolStripMenuItem.Enabled = isEmployee;
+            var cells = dgvUsers.CurrentRow.Cells;
+            long userId = (long)cells[nameof(SearchUsersResponse.UserId)].Value;
+            var status = (enRecordStatus)cells[nameof(SearchUsersResponse.Status)].Value; 
+            bool isLoggedAdmin = Session.User.UserId == userId;
+            bool isTheOnlySystemAdmin = await _userService.IsTheOnlySystemAdminAsync(userId);
+            ActivateOrDeactivateToolStripMenuItem.Enabled = !isLoggedAdmin && !isTheOnlySystemAdmin;
+            DeleteUserToolStripMenuItem.Enabled = !isLoggedAdmin && !isTheOnlySystemAdmin && status!=enRecordStatus.Deleted;
+            ActivateOrDeactivateToolStripMenuItem.Text = status==enRecordStatus.Active ? "تعطيل" : "تنشيط";
 
         }
 
@@ -206,10 +211,32 @@ namespace PresentationLayer.Users
             await SearchUsersAsync();
 
         }
+         
+        private async void ActivateOrDeactivateUserToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            long userId = (long)dgvUsers.CurrentRow.Cells[nameof(SearchUsersResponse.UserId)].Value;
+            var response = await _userService.ChangeActivityStatusAsync(userId);
 
+            if (!response.IsSuccess)
+            {
+                MessageBox.Show(response.Message,
+              "فشل",
+              MessageBoxButtons.OK,
+              MessageBoxIcon.Error);
+                return;
+            }
+
+            MessageBox.Show(response.Message,
+                    "نجح",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+            await SearchUsersAsync();
+        }
+         
         private void btnRefresh_Click(object sender, EventArgs e)
         {
-            frmUsersManagement_Load(null,null);
+            frmUsersManagement_Load(null, null);
         }
     }
 }
