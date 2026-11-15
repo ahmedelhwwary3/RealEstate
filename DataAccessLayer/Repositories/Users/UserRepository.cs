@@ -54,7 +54,7 @@ namespace RepositoryLayer.Repositories.Users
                 }).SingleOrDefaultAsync(),
             };
         }
-
+          
         public async Task<List<SearchUsersResponse>> SearchUsersAsync(SearchUsersRequest request)
         {
             enUserType? type = request.UserType switch

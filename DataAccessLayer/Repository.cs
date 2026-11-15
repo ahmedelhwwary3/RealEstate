@@ -47,6 +47,12 @@ namespace DataAccessLayer
                 Context.Remove(entity);
         }
 
+        public void DeleteAsync(T entity)
+        {
+            if (entity != null)
+                Context.Remove(entity);
+        }
+
         public async Task<bool> ExistsAsync(int Id)
         {
             return await Context.Set<T>()

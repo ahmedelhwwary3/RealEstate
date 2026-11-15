@@ -12,6 +12,7 @@ namespace DataAccessLayer
         Task<T?> FindAsync(int Id);
         Task<T?> FindAsync(long Id);
         Task DeleteAsync(int Id);
+        void DeleteAsync(T entity);
         Task DeleteAsync(long Id);
         Task AddAsync(T entity);
         Task<Boolean> ExistsAsync(int Id);

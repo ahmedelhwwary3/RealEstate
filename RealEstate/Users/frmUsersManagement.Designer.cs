@@ -31,13 +31,14 @@
             components = new System.ComponentModel.Container();
             label2 = new Label();
             dgvUsers = new DataGridView();
-            contextMenuStrip1 = new ContextMenuStrip(components);
+            cmsModifyUser = new ContextMenuStrip(components);
             AddUserToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem3 = new ToolStripSeparator();
             EditUserToolStripMenuItem = new ToolStripMenuItem();
             تغييرالباسووردToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem2 = new ToolStripSeparator();
             DeactivateToolStripMenuItem = new ToolStripMenuItem();
+            DeleteUserToolStripMenuItem = new ToolStripMenuItem();
             addNewUserToolStripMenuItem = new ToolStripSeparator();
             toolStripMenuItem1 = new ToolStripSeparator();
             sendEmailToolStripMenuItem = new ToolStripMenuItem();
@@ -51,8 +52,9 @@
             txtFilterValue = new TextBox();
             pictureBox1 = new PictureBox();
             btnAddNewUser = new Button();
+            btnRefresh = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvUsers).BeginInit();
-            contextMenuStrip1.SuspendLayout();
+            cmsModifyUser.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -77,7 +79,7 @@
             dgvUsers.AllowUserToDeleteRows = false;
             dgvUsers.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvUsers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvUsers.ContextMenuStrip = contextMenuStrip1;
+            dgvUsers.ContextMenuStrip = cmsModifyUser;
             dgvUsers.Location = new Point(12, 342);
             dgvUsers.Margin = new Padding(4, 3, 4, 3);
             dgvUsers.Name = "dgvUsers";
@@ -86,32 +88,32 @@
             dgvUsers.TabIndex = 21;
             dgvUsers.DataBindingComplete += dgvUsers_DataBindingComplete;
             // 
-            // contextMenuStrip1
+            // cmsModifyUser
             // 
-            contextMenuStrip1.Items.AddRange(new ToolStripItem[] { AddUserToolStripMenuItem, toolStripMenuItem3, EditUserToolStripMenuItem, تغييرالباسووردToolStripMenuItem, toolStripMenuItem2, DeactivateToolStripMenuItem });
-            contextMenuStrip1.Name = "contextMenuStrip1";
-            contextMenuStrip1.Size = new Size(197, 190);
-            contextMenuStrip1.Opening += contextMenuStrip1_Opening;
+            cmsModifyUser.Items.AddRange(new ToolStripItem[] { AddUserToolStripMenuItem, toolStripMenuItem3, EditUserToolStripMenuItem, تغييرالباسووردToolStripMenuItem, toolStripMenuItem2, DeactivateToolStripMenuItem, DeleteUserToolStripMenuItem });
+            cmsModifyUser.Name = "cmsModifyUser";
+            cmsModifyUser.Size = new Size(219, 206);
+            cmsModifyUser.Opening += contextMenuStrip1_Opening;
             // 
             // AddUserToolStripMenuItem
             // 
             AddUserToolStripMenuItem.Image = RealEstate.Properties.Resources.Add_New_User_321;
             AddUserToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             AddUserToolStripMenuItem.Name = "AddUserToolStripMenuItem";
-            AddUserToolStripMenuItem.Size = new Size(196, 38);
+            AddUserToolStripMenuItem.Size = new Size(218, 38);
             AddUserToolStripMenuItem.Text = "انشاء مستخدم جديد";
             // 
             // toolStripMenuItem3
             // 
             toolStripMenuItem3.Name = "toolStripMenuItem3";
-            toolStripMenuItem3.Size = new Size(193, 6);
+            toolStripMenuItem3.Size = new Size(215, 6);
             // 
             // EditUserToolStripMenuItem
             // 
             EditUserToolStripMenuItem.Image = RealEstate.Properties.Resources.edit_32;
             EditUserToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             EditUserToolStripMenuItem.Name = "EditUserToolStripMenuItem";
-            EditUserToolStripMenuItem.Size = new Size(196, 38);
+            EditUserToolStripMenuItem.Size = new Size(218, 38);
             EditUserToolStripMenuItem.Text = "تعديل المستخدم";
             EditUserToolStripMenuItem.Click += EditUserToolStripMenuItem_Click;
             // 
@@ -120,22 +122,31 @@
             تغييرالباسووردToolStripMenuItem.Image = RealEstate.Properties.Resources.change_password;
             تغييرالباسووردToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             تغييرالباسووردToolStripMenuItem.Name = "تغييرالباسووردToolStripMenuItem";
-            تغييرالباسووردToolStripMenuItem.Size = new Size(196, 38);
+            تغييرالباسووردToolStripMenuItem.Size = new Size(218, 38);
             تغييرالباسووردToolStripMenuItem.Text = "تغيير كلمة السر";
             تغييرالباسووردToolStripMenuItem.Click += ChangePasswordToolStripMenuItem_Click;
             // 
             // toolStripMenuItem2
             // 
             toolStripMenuItem2.Name = "toolStripMenuItem2";
-            toolStripMenuItem2.Size = new Size(193, 6);
+            toolStripMenuItem2.Size = new Size(215, 6);
             // 
             // DeactivateToolStripMenuItem
             // 
             DeactivateToolStripMenuItem.Image = RealEstate.Properties.Resources.deactivate;
             DeactivateToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             DeactivateToolStripMenuItem.Name = "DeactivateToolStripMenuItem";
-            DeactivateToolStripMenuItem.Size = new Size(196, 38);
+            DeactivateToolStripMenuItem.Size = new Size(218, 38);
             DeactivateToolStripMenuItem.Text = "تعطيل المستخدم";
+            // 
+            // DeleteUserToolStripMenuItem
+            // 
+            DeleteUserToolStripMenuItem.Image = RealEstate.Properties.Resources.delete;
+            DeleteUserToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            DeleteUserToolStripMenuItem.Name = "DeleteUserToolStripMenuItem";
+            DeleteUserToolStripMenuItem.Size = new Size(218, 38);
+            DeleteUserToolStripMenuItem.Text = "حذف المستخدم من النظام";
+            DeleteUserToolStripMenuItem.Click += DeleteUserToolStripMenuItem_Click;
             // 
             // addNewUserToolStripMenuItem
             // 
@@ -257,12 +268,23 @@
             // 
             btnAddNewUser.Anchor = AnchorStyles.Right;
             btnAddNewUser.Image = RealEstate.Properties.Resources.Add_New_User_321;
-            btnAddNewUser.Location = new Point(1293, 271);
+            btnAddNewUser.Location = new Point(1286, 261);
             btnAddNewUser.Name = "btnAddNewUser";
-            btnAddNewUser.Size = new Size(71, 63);
+            btnAddNewUser.Size = new Size(78, 75);
             btnAddNewUser.TabIndex = 23;
             btnAddNewUser.UseVisualStyleBackColor = true;
             btnAddNewUser.Click += btnAddUser_Click;
+            // 
+            // btnRefresh
+            // 
+            btnRefresh.Anchor = AnchorStyles.Right;
+            btnRefresh.Image = RealEstate.Properties.Resources.refresh;
+            btnRefresh.Location = new Point(1186, 262);
+            btnRefresh.Name = "btnRefresh";
+            btnRefresh.Size = new Size(78, 74);
+            btnRefresh.TabIndex = 24;
+            btnRefresh.UseVisualStyleBackColor = true;
+            btnRefresh.Click += btnRefresh_Click;
             // 
             // frmUsersManagement
             // 
@@ -271,6 +293,7 @@
             BackColor = Color.White;
             CancelButton = btnClose;
             ClientSize = new Size(1378, 787);
+            Controls.Add(btnRefresh);
             Controls.Add(btnAddNewUser);
             Controls.Add(label2);
             Controls.Add(dgvUsers);
@@ -288,7 +311,7 @@
             Text = "frmUsersManagement";
             Load += frmUsersManagement_Load;
             ((System.ComponentModel.ISupportInitialize)dgvUsers).EndInit();
-            contextMenuStrip1.ResumeLayout(false);
+            cmsModifyUser.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -306,12 +329,11 @@
         private System.Windows.Forms.ComboBox cbStatus;
         private System.Windows.Forms.TextBox txtFilterValue;
         private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
+        private System.Windows.Forms.ContextMenuStrip cmsModifyUser;
         private System.Windows.Forms.ToolStripMenuItem showDetailsToolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator addNewUserToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem addNewUserToolStripMenuItem1;
-        private System.Windows.Forms.ToolStripMenuItem editToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem deleteToolStripMenuItem; 
+        private System.Windows.Forms.ToolStripMenuItem editToolStripMenuItem; 
         private System.Windows.Forms.ToolStripSeparator toolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem sendEmailToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem sendSMSToolStripMenuItem;
@@ -322,5 +344,7 @@
         private ToolStripSeparator toolStripMenuItem2;
         private ToolStripSeparator toolStripMenuItem3;
         private ToolStripMenuItem تغييرالباسووردToolStripMenuItem;
+        private ToolStripMenuItem DeleteUserToolStripMenuItem;
+        private Button btnRefresh;
     }
 }

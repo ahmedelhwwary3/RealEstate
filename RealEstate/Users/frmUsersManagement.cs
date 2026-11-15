@@ -101,7 +101,17 @@ namespace PresentationLayer.Users
         private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
         {
             if (dgvUsers.CurrentRow == null || dgvUsers.Rows.Count == 0)
+            {
                 e.Cancel = true;
+                return;
+            }
+
+            e.Cancel = false;
+            long userId = (long)dgvUsers.CurrentRow.Cells[nameof(SearchUsersResponse.UserId)].Value;
+            bool isEmployee = userId != Session.User.UserId;
+            DeactivateToolStripMenuItem.Enabled = isEmployee;
+            DeleteUserToolStripMenuItem.Enabled = isEmployee;
+
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -146,7 +156,7 @@ namespace PresentationLayer.Users
         private void AddUserToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             btnAddUser_Click(sender, e);
-        } 
+        }
 
         private void EditUserToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -164,6 +174,42 @@ namespace PresentationLayer.Users
             var frm = new frmChangePassword(userId);
             frm.ShowDialogIfAdmin();
             frmUsersManagement_Load(null, null);
+        }
+
+        private async void DeleteUserToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            long userId = (long)dgvUsers.CurrentRow.Cells[nameof(SearchUsersResponse.UserId)].Value;
+
+            if (MessageBox.Show(
+                 "هل أنت متأكد من حذف هذا المستخدم من النظام؟",
+                 "تأكيد حذف المستخدم",
+                 MessageBoxButtons.YesNo,
+                 MessageBoxIcon.Warning) == DialogResult.No)
+                return;
+
+            var response = await _userService.DeleteIfNotLoggedAdminAsync(userId, Session.User.UserId);
+
+            if (!response.IsSuccess)
+            {
+                MessageBox.Show(response.Message,
+              "فشل",
+              MessageBoxButtons.OK,
+              MessageBoxIcon.Error);
+                return;
+            }
+
+            MessageBox.Show(response.Message,
+                    "نجح",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+            await SearchUsersAsync();
+
+        }
+
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            frmUsersManagement_Load(null,null);
         }
     }
 }
