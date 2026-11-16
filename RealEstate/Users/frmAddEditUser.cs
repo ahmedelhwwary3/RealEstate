@@ -3,6 +3,7 @@ using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Users.DTOs;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Controls;
+using RealEstate.Global.Helpers;
 using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
@@ -21,7 +22,7 @@ namespace RealEstate.Users
     {
         private long _userId;
         private enFormMode _mode;
-        protected IUserService _userService;
+        protected readonly IUserService _userService;
         public frmAddEditUser()
         {
             InitializeComponent();
@@ -55,14 +56,14 @@ namespace RealEstate.Users
                 if (!editResponse.IsSuccess)
                 {
                     MessageBox.Show(editResponse.Message,
-                  "فشل",
+                Messages.FailCaption,
                   MessageBoxButtons.OK,
                   MessageBoxIcon.Error);
                     return;
                 }
 
                 MessageBox.Show(editResponse.Message,
-                        "نجح",
+                  Messages.SuccessCaption,
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
                 _mode = enFormMode.Edit;
@@ -85,14 +86,14 @@ namespace RealEstate.Users
             if (!response.IsSuccess)
             {
                 MessageBox.Show(response.Message,
-              "فشل",
+              Messages.FailCaption,
               MessageBoxButtons.OK,
               MessageBoxIcon.Error);
                 return;
             }
 
             MessageBox.Show(response.Message,
-                    "نجح",
+               Messages.SuccessCaption,
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             _mode = enFormMode.Edit;

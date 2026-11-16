@@ -10,7 +10,7 @@ namespace DataAccessLayer.Repositories.Suppliers.Configurations
         {
             builder.HasIndex(e => e.SupplierName, "IX_Suppliers_Name").HasFilter("([Status]<>(3))");
 
-            builder.HasIndex(e => e.Phone, "IX_Suppliers_Phone").HasFilter("([Status]<>(3) AND [Phone] IS NOT NULL)");
+            builder.HasIndex(e => e.Phone, "IX_Suppliers_Phone").HasFilter("([Status]<>(3) AND [MainPhone] IS NOT NULL)");
 
             builder.Property(e => e.Address).HasMaxLength(500);
             builder.Property(e => e.AlternatePhone).HasMaxLength(30);

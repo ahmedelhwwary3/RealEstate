@@ -6,6 +6,7 @@ using DataAccessLayer.Repositories.Users.DTOs;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate;
 using RealEstate.Global.Controls;
+using RealEstate.Global.Helpers;
 using RealEstate.Users;
 using RepositoryLayer.Enums;
 using SmartPOS_UILayer.Global;
@@ -16,7 +17,7 @@ namespace PresentationLayer.Users
 {
     public partial class frmUsersManagement : frmBase
     {
-        private readonly IUserService _userService;
+        protected readonly IUserService _userService;
         private SearchUsersRequest _searchRequest;
 
         public frmUsersManagement()
@@ -187,7 +188,7 @@ namespace PresentationLayer.Users
 
             if (MessageBox.Show(
                  "هل أنت متأكد من حذف هذا المستخدم من النظام؟",
-                 "تأكيد حذف المستخدم",
+                 Messages.ConfirmDeleteCaption,
                  MessageBoxButtons.YesNo,
                  MessageBoxIcon.Warning) == DialogResult.No)
                 return;
@@ -197,14 +198,14 @@ namespace PresentationLayer.Users
             if (!response.IsSuccess)
             {
                 MessageBox.Show(response.Message,
-              "فشل",
+                Messages.FailCaption,
               MessageBoxButtons.OK,
               MessageBoxIcon.Error);
                 return;
             }
 
             MessageBox.Show(response.Message,
-                    "نجح",
+                    Messages.SuccessCaption,
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 
@@ -220,14 +221,14 @@ namespace PresentationLayer.Users
             if (!response.IsSuccess)
             {
                 MessageBox.Show(response.Message,
-              "فشل",
+                  Messages.FailCaption,
               MessageBoxButtons.OK,
               MessageBoxIcon.Error);
                 return;
             }
 
             MessageBox.Show(response.Message,
-                    "نجح",
+                    Messages.SuccessCaption,
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 

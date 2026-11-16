@@ -18,7 +18,7 @@ namespace DataAccessLayer.Repositories.CompanyInformation.Configurations
             builder.Property(e => e.ModifiedAt)
                 .HasPrecision(0)
                 .HasDefaultValueSql("(sysdatetime())");
-            builder.Property(e => e.Phone).HasMaxLength(30);
+            builder.Property(e => e.MainPhone).HasMaxLength(30);
             builder.Property(e => e.RowVersion)
                 .IsRowVersion()
                 .IsConcurrencyToken();

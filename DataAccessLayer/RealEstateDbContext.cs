@@ -30,7 +30,7 @@ public partial class RealEstateDbContext : DbContext
 
     public virtual DbSet<CashTransaction> CashTransactions { get; set; }
 
-    public virtual DbSet<CompanyInformation> CompanyInformations { get; set; }
+    public virtual DbSet<CompanyInformation> CompanyInformation { get; set; }
 
     public virtual DbSet<CustomerRefund> CustomerRefunds { get; set; }
 

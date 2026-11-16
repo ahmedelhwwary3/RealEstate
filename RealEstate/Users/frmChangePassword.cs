@@ -2,6 +2,7 @@
 using DataAccessLayer.Repositories.Users.DTOs;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Controls;
+using RealEstate.Global.Helpers;
 using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
@@ -19,7 +20,7 @@ namespace RealEstate.Users
     public partial class frmChangePassword : frmBase
     {
         private long _userId;
-        protected IUserService _userService;
+        protected readonly IUserService _userService;
         public frmChangePassword(long userId)
         {
             InitializeComponent();
@@ -47,7 +48,7 @@ namespace RealEstate.Users
             {
                 MessageBox.Show(
                     response.Message,
-                    "فشل",
+                      Messages.FailCaption,
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 return;
@@ -55,7 +56,7 @@ namespace RealEstate.Users
 
             MessageBox.Show(
                   response.Message,
-                  "نجاح",
+                     Messages.SuccessCaption,
                   MessageBoxButtons.OK,
                   MessageBoxIcon.Information); 
 
@@ -73,7 +74,7 @@ namespace RealEstate.Users
             {
                 if (MessageBox.Show(
                    "هذا المستخدم غير موجود",
-                   "غير موجود",
+                  Messages.NotFoundCaption,
                    MessageBoxButtons.OK,
                    MessageBoxIcon.Error) == DialogResult.OK)
                     this.Close();
@@ -97,7 +98,7 @@ namespace RealEstate.Users
             else
             {
                 e.Cancel = false;
-                errorProvider1.SetError(txtCurrentPassword, "يجب إدخال كلمة السر الحالية");
+                errorProvider1.SetError(txtCurrentPassword, Messages.RequiredField );
             }
         }
 

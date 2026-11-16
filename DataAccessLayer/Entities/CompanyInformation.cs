@@ -11,7 +11,9 @@ public partial class CompanyInformation
 
     public string? Address { get; set; }
 
-    public string? Phone { get; set; }
+    public string? MainPhone { get; set; }
+
+    public string? SecondaryPhone { get; set; }
 
     public string? LogoPath { get; set; }
 

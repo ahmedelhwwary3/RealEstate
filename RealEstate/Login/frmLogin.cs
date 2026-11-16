@@ -14,7 +14,7 @@ namespace PresentationLayer.AddLogin
 {
     public partial class frmLogin : Form
     { 
-        private IAuthenticationService _authService;
+        protected readonly IAuthenticationService _authService;
         private (string username, string password) creds;
         public frmLogin()
         { 
