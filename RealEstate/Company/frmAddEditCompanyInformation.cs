@@ -1,4 +1,5 @@
 ﻿using BusinessLayer.CompanyInformation;
+using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.CompanyInformation.DTOs;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Helpers;
@@ -59,18 +60,33 @@ namespace RealEstate.Company
 
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
+        private async void btnSave_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren()||!HandlePersonImage())
                 return;
 
-            var request = new UpdateCompanyInformationRequest
+            var request = new SaveCompanyInformationRequest
             {
                 Address=txtAddress.Text.Trim(),
                 CompanyName=txtCompanyName.Text.Trim(),
-                LogoPath=pbLogo.ImageLocation,
-                a
+                LogoPath=_logoPath, 
             };
+            var response = await _companyService.SaveCompanyInformationAsync(request);
+            if (!response.IsSuccess)
+            {
+                MessageBox.Show(response.Message,
+                  Messages.FailCaption,
+                  MessageBoxButtons.OK,
+                  MessageBoxIcon.Error);
+
+                return;
+            }
+
+            MessageBox.Show(response.Message,
+                       Messages.SuccessCaption,
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+            frmCompanyInformation_Load(null, null);
         }
 
         private bool HandlePersonImage()
@@ -82,26 +98,26 @@ namespace RealEstate.Company
             //1.Person has Image and Location does not have (Remove)
             //2.Person has Image and Location has another one(Changed)
             //3.Person does not have image and Location has (Added)
-            if (_CurrentPerson.ImagePath != pbPersonImage.ImageLocation)
+            if (_logoPath != pbLogo.ImageLocation)
             {
                 //Delete the old image from disk if changed or removed
-                if (!string.IsNullOrEmpty(_CurrentPerson.ImagePath))
+                if (!string.IsNullOrEmpty(_logoPath))
                     DeleteImageFile();
                 ///Handle 1.removed
                 //If Image was "removed" , so the Image is already handeled => "" ::return true;
                 //Here we ensure for safety that Compiler will understand that :
                 //If ImageLocation==null <-- is the same as --> ImageLocation==""
-                if (string.IsNullOrEmpty(pbPersonImage.ImageLocation))
+                if (string.IsNullOrEmpty(pbLogo.ImageLocation))
                 {
-                    _CurrentPerson.ImagePath = string.Empty;
+                   _logoPath= string.Empty;
                     return true;
                 }
                 ///Handle 2.Change or 3.Added
-                string SourceFilePath = pbPersonImage.ImageLocation.ToString();
+                string SourceFilePath = pbLogo.ImageLocation.ToString();
 
-                if (clsUtil.CopyImageToImagesFile(ref SourceFilePath))
+                if (ImageHandler.CopyImageToImagesFile(ref SourceFilePath))
                 {
-                    _CurrentPerson.ImagePath = SourceFilePath;
+                    _logoPath = SourceFilePath;
                     return true;
                 }
                 else
@@ -113,6 +129,12 @@ namespace RealEstate.Company
                 return true;
         }
 
+        void DeleteImageFile()
+        {
+            if (File.Exists(_logoPath))
+                File.Delete(_logoPath);
+        }
+
         private void llSetImage_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             openFileDialog1.DefaultExt = ".jpg";
@@ -120,7 +142,7 @@ namespace RealEstate.Company
             openFileDialog1.FilterIndex = 1;
             openFileDialog1.Title = "اختر صورة";
 
-            openFileDialog1.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
+            openFileDialog1.InitialDirectory = ImageHandler.ImagesLocation;
 
             if (openFileDialog1.ShowDialog() == DialogResult.OK)
             {

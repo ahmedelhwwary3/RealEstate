@@ -11,11 +11,7 @@ public partial class BackupHistory
 
     public DateTime StartedAt { get; set; }
 
-    public DateTime? CompletedAt { get; set; }
-
-    public string? HostBackupPath { get; set; }
-
-    public string? ClientBackupPath { get; set; }
+    public DateTime? CompletedAt { get; set; } 
 
     public byte HostStatus { get; set; }
 

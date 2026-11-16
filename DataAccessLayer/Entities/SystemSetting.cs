@@ -9,15 +9,9 @@ public partial class SystemSetting
 
     public short? AdminAutoLockMinutes { get; set; }
 
-    public short? EmployeeAutoLockMinutes { get; set; }
+    public short? EmployeeAutoLockMinutes { get; set; } 
 
-    public bool BackupEnabled { get; set; }
-
-    public TimeOnly BackupTime { get; set; }
-
-    public string? HostBackupPath { get; set; }
-
-    public string? ClientBackupPath { get; set; }
+    public TimeOnly BackupTime { get; set; } 
 
     public DateTime ModifiedAt { get; set; }
 

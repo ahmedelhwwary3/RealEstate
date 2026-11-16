@@ -23,7 +23,6 @@
 
   <ItemGroup>
     <Folder Include="Repositories\Floors\" />
-    <Folder Include="Repositories\SystemSettings\" />
     <Folder Include="Repositories\Users\Enums\" />
     <Folder Include="Repositories\Users\Results\" />
   </ItemGroup>
