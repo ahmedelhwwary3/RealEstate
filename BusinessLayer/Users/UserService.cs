@@ -38,17 +38,23 @@ public class UserService : IUserService
                 Message = "اسم المستخدم موجود بالفعل."
             };
 
-        if (!(string.IsNullOrEmpty(request.Password) || string.IsNullOrEmpty(request.ConfirmPassword)))
+        if ( string.IsNullOrEmpty(request.Password) || string.IsNullOrEmpty(request.ConfirmPassword) )
         {
-            bool isValidPassword = Regex.IsMatch(request.Password, @"^.{6,}$");
-            if (!isValidPassword)
-
-                return new IsSuccessResponse
-                {
-                    IsSuccess = false,
-                    Message = "كلمة السر غير صحيحة.يجب أن تكون 6 أحرف على الأقل."
-                }; 
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "كلمة السر غير صحيحة.يجب أن تكون 6 أحرف على الأقل."
+            };
         }
+
+        bool isValidPassword = Regex.IsMatch(request.Password, @"^.{6,}$");
+        if (!isValidPassword)
+
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "كلمة السر غير صحيحة.يجب أن تكون 6 أحرف على الأقل."
+            };
 
         var user = new User
         {
@@ -161,14 +167,7 @@ public class UserService : IUserService
             {
                 IsSuccess = false,
                 Message = "المستخدم غير موجود."
-            };
-
-        if(request.Password!=request.ConfirmPassword)
-            return new IsSuccessResponse
-            {
-                IsSuccess = false,
-                Message = "كلمتا السر غير متطابقتان."
-            };
+            }; 
            
         bool isOnlySystemAdmin = await _repo.IsTheOnlySystemAdminAsync(request.UserId);
 
@@ -188,19 +187,7 @@ public class UserService : IUserService
 
         user.Status = request.IsActive ? enRecordStatus.Active : enRecordStatus.Inactive;
         user.FullName = request.FullName;
-        user.UserType = request.UserType;
-        if (!(string.IsNullOrEmpty(request.Password) || string.IsNullOrEmpty(request.ConfirmPassword)))
-        {
-            bool isValidPassword = Regex.IsMatch(request.Password, @"^.{6,}$");
-            if (!isValidPassword)
-
-                return new IsSuccessResponse
-                {
-                    IsSuccess = false,
-                    Message = "كلمة السر غير صحيحة.يجب أن تكون 6 أحرف على الأقل."
-                };
-            user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password);
-        }
+        user.UserType = request.UserType; 
         user.ActivityLogs.Add(new ActivityLog
         {
             ActionType = enActivityLogActionType.UpdateUser,
