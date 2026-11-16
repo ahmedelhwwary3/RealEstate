@@ -12,4 +12,6 @@ public interface IUserService
     Task<GetUserById?> GetByIdAsync(long userId);
     Task<IsSuccessResponse> UpdateAsync(UpdateUserRequest request);
     Task<IsSuccessResponse> AddAsync(AddUserRequest request);
+    Task<string?> GetUserNameByIdAsync(long userId);
+    Task<IsSuccessResponse> ChangePasswordAsync(ChangeUserPasswordRequest request);
 }

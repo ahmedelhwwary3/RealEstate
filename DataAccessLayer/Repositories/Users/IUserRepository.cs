@@ -12,5 +12,6 @@ namespace RepositoryLayer.Repositories.Users
         Task<bool> IsTheOnlySystemAdminAsync(long userId);
         Task<GetUserById?> GetByIdAsync(long userId);
         Task<bool> IsUniqueUserNameAsync(string userName);
+        Task<string?> GetUserNameByIdAsync(long userId);
     }
 }

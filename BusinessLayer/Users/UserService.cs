@@ -108,6 +108,68 @@ public class UserService : IUserService
         return new IsSuccessResponse { IsSuccess = true, Message = $"تم {newStatus} المستخدم بنجاح." };
     }
 
+    public async Task<IsSuccessResponse> ChangePasswordAsync(ChangeUserPasswordRequest request)
+    {
+        var userToUpdate = await _repo.FindAsync(request.UserId);
+        var loggedUser = await _repo.FindAsync(request.LoggedUserId);
+
+        if (loggedUser.UserType != enUserType.Administrator 
+            && string.IsNullOrEmpty(request.CurrentPassword))
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "المستخدم غير المدير يجب أن يدخل كلمة السر الحالية."
+            };
+
+        if (userToUpdate == null)
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "المستخدم غير موجود أو ربما تم حذفه بالفعل."
+            };
+
+        if (request.NewPassword != request.ConfirmPassword)
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "كلمتا السر غير متطابقتان."
+            };
+
+        bool isCorrectPassword = BCrypt.Net.BCrypt.Verify(request.CurrentPassword,userToUpdate.PasswordHash);
+        if( !isCorrectPassword) 
+            return new IsSuccessResponse
+        {
+            IsSuccess = false,
+            Message = "كلمة السر غير صحيحة."
+        };
+
+        if (string.IsNullOrEmpty(request.NewPassword) || string.IsNullOrEmpty(request.ConfirmPassword))
+        {
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "كلمة السر غير صحيحة.يجب أن تكون 6 أحرف على الأقل."
+            };
+        }
+
+        bool isValidPassword = Regex.IsMatch(request.NewPassword, @"^.{6,}$");
+        if (!isValidPassword)
+
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "كلمة السر غير صحيحة.يجب أن تكون 6 أحرف على الأقل."
+            };
+
+        userToUpdate.PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.NewPassword);
+       int rowsAffected= await _repo.SaveChangesAsync();
+        return new IsSuccessResponse
+        {
+            IsSuccess = true,
+            Message = "تم تغيير كلمة السر بنجاح."
+        };
+    }
+
     public async Task<IsSuccessResponse> DeleteIfNotLoggedAdminAsync(long userToDeleteId,long loggedAdminId)
     {
         var user = await _repo.FindAsync(userToDeleteId);
@@ -147,6 +209,11 @@ public class UserService : IUserService
     public async Task<GetUserById?> GetByIdAsync(long userId)
     {
         return await _repo.GetByIdAsync(userId);
+    }
+
+    public async Task<string?> GetUserNameByIdAsync(long userId)
+    {
+        return await _repo.GetUserNameByIdAsync(userId);
     }
 
     public async Task<bool> IsTheOnlySystemAdminAsync(long userId)

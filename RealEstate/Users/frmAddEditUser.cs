@@ -47,9 +47,7 @@ namespace RealEstate.Users
             {
                 var editRequest = new UpdateUserRequest
                 {
-                    IsActive = chkIsActive.Checked,
-                    Password = txtPassword?.Text.Trim(),
-                    ConfirmPassword = txtConfirmPassword?.Text.Trim(),
+                    IsActive = chkIsActive.Checked, 
                     FullName = txtFullName.Text.Trim(),
                     UserType = rbAdmin.Checked ? enUserType.Administrator : enUserType.Employee
                 };
@@ -118,6 +116,8 @@ namespace RealEstate.Users
         private void SetDefaultData()
         {
             txtUserName.Enabled = _mode == enFormMode.Add;// For history
+            txtPassword.Enabled= _mode == enFormMode.Add;
+            txtConfirmPassword.Enabled = _mode == enFormMode.Add;
             SetTitle();
             txtPassword.Clear();
             txtFullName.Clear();
@@ -166,12 +166,12 @@ namespace RealEstate.Users
             if (string.Equals(txtPassword.Text, txtConfirmPassword.Text))
             {
                 e.Cancel = true;
-                errorProvider1.SetError(txtPassword, "كلمتا السر غير متطابقتان");
+                errorProvider1.SetError(txtConfirmPassword, "كلمتا السر غير متطابقتان");
             }
             else
             {
                 e.Cancel = false;
-                errorProvider1.SetError(txtPassword, string.Empty);
+                errorProvider1.SetError(txtConfirmPassword, string.Empty);
             }
         }
     }

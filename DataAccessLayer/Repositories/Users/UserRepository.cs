@@ -127,5 +127,13 @@ namespace RepositoryLayer.Repositories.Users
         {
             return await Context.Users.AllAsync(u => u.Username != userName);
         }
+
+        public async Task<string?> GetUserNameByIdAsync(long userId)
+        {
+            return await Context.Users
+                .Where(u => u.UserId == userId)
+                .Select(u => u.Username)
+                .SingleOrDefaultAsync();
+        }
     }
 }
