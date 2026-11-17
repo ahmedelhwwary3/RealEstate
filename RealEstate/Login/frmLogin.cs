@@ -68,7 +68,7 @@ namespace PresentationLayer.AddLogin
             creds.password = txtPassword.Text.Trim();
             CredsStorage.SaveCredentialsToRegistry(creds);
             this.Hide();
-            frmMain frm = new frmMain(this);
+            frmMainDashboard frm = new frmMainDashboard(this);
             frm.ShowDialog();
         }
 

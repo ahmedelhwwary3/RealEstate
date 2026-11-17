@@ -247,7 +247,7 @@ namespace RealEstate
 
             //Forms
             services.AddTransient<frmLogin>();
-            services.AddTransient<frmMain>();
+            services.AddTransient<frmMainDashboard>();
             ServiceProvider = services.BuildServiceProvider();
         }
     }
