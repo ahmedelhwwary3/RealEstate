@@ -93,28 +93,28 @@
             // العماراتToolStripMenuItem
             // 
             العماراتToolStripMenuItem.Name = "العماراتToolStripMenuItem";
-            العماراتToolStripMenuItem.Size = new Size(180, 30);
+            العماراتToolStripMenuItem.Size = new Size(167, 30);
             العماراتToolStripMenuItem.Text = "العمارات";
             العماراتToolStripMenuItem.Click += العماراتToolStripMenuItem_Click;
             // 
             // الأدوارToolStripMenuItem
             // 
             الأدوارToolStripMenuItem.Name = "الأدوارToolStripMenuItem";
-            الأدوارToolStripMenuItem.Size = new Size(180, 30);
+            الأدوارToolStripMenuItem.Size = new Size(167, 30);
             الأدوارToolStripMenuItem.Text = "الأدوار";
             الأدوارToolStripMenuItem.Click += الأدوارToolStripMenuItem_Click;
             // 
             // الشققToolStripMenuItem
             // 
             الشققToolStripMenuItem.Name = "الشققToolStripMenuItem";
-            الشققToolStripMenuItem.Size = new Size(180, 30);
+            الشققToolStripMenuItem.Size = new Size(167, 30);
             الشققToolStripMenuItem.Text = "الشقق";
             الشققToolStripMenuItem.Click += الشققToolStripMenuItem_Click;
             // 
             // التشطيباتToolStripMenuItem
             // 
             التشطيباتToolStripMenuItem.Name = "التشطيباتToolStripMenuItem";
-            التشطيباتToolStripMenuItem.Size = new Size(180, 30);
+            التشطيباتToolStripMenuItem.Size = new Size(167, 30);
             التشطيباتToolStripMenuItem.Text = "التشطيبات";
             التشطيباتToolStripMenuItem.Click += التشطيباتToolStripMenuItem_Click;
             // 
@@ -130,7 +130,7 @@
             // المبيعاتToolStripMenuItem
             // 
             المبيعاتToolStripMenuItem.Name = "المبيعاتToolStripMenuItem";
-            المبيعاتToolStripMenuItem.Size = new Size(180, 30);
+            المبيعاتToolStripMenuItem.Size = new Size(165, 30);
             المبيعاتToolStripMenuItem.Text = "المبيعات";
             المبيعاتToolStripMenuItem.Click += المبيعاتToolStripMenuItem_Click;
             // 
@@ -138,7 +138,7 @@
             // 
             manageApplicationTypesToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             manageApplicationTypesToolStripMenuItem.Name = "manageApplicationTypesToolStripMenuItem";
-            manageApplicationTypesToolStripMenuItem.Size = new Size(180, 30);
+            manageApplicationTypesToolStripMenuItem.Size = new Size(165, 30);
             manageApplicationTypesToolStripMenuItem.Text = "العملاء";
             manageApplicationTypesToolStripMenuItem.Click += manageApplicationTypesToolStripMenuItem_Click;
             // 
@@ -146,7 +146,7 @@
             // 
             manageTestTypesToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             manageTestTypesToolStripMenuItem.Name = "manageTestTypesToolStripMenuItem";
-            manageTestTypesToolStripMenuItem.Size = new Size(180, 30);
+            manageTestTypesToolStripMenuItem.Size = new Size(165, 30);
             manageTestTypesToolStripMenuItem.Text = "عقود البيع";
             manageTestTypesToolStripMenuItem.Click += manageTestTypesToolStripMenuItem_Click;
             // 
@@ -154,7 +154,7 @@
             // 
             manageUsersPermissionsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             manageUsersPermissionsToolStripMenuItem.Name = "manageUsersPermissionsToolStripMenuItem";
-            manageUsersPermissionsToolStripMenuItem.Size = new Size(180, 30);
+            manageUsersPermissionsToolStripMenuItem.Size = new Size(165, 30);
             manageUsersPermissionsToolStripMenuItem.Text = "الأقساط";
             manageUsersPermissionsToolStripMenuItem.Click += manageUsersPermissionsToolStripMenuItem_Click;
             // 
@@ -162,7 +162,7 @@
             // 
             updateUsersToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             updateUsersToolStripMenuItem.Name = "updateUsersToolStripMenuItem";
-            updateUsersToolStripMenuItem.Size = new Size(180, 30);
+            updateUsersToolStripMenuItem.Size = new Size(165, 30);
             updateUsersToolStripMenuItem.Text = "التحصيلات";
             updateUsersToolStripMenuItem.Click += updateUsersToolStripMenuItem_Click;
             // 
@@ -178,28 +178,28 @@
             // الموردونToolStripMenuItem
             // 
             الموردونToolStripMenuItem.Name = "الموردونToolStripMenuItem";
-            الموردونToolStripMenuItem.Size = new Size(180, 30);
+            الموردونToolStripMenuItem.Size = new Size(178, 30);
             الموردونToolStripMenuItem.Text = "الموردون";
             الموردونToolStripMenuItem.Click += الموردونToolStripMenuItem_Click;
             // 
             // واتيرالشراءToolStripMenuItem
             // 
             واتيرالشراءToolStripMenuItem.Name = "واتيرالشراءToolStripMenuItem";
-            واتيرالشراءToolStripMenuItem.Size = new Size(180, 30);
+            واتيرالشراءToolStripMenuItem.Size = new Size(178, 30);
             واتيرالشراءToolStripMenuItem.Text = "فواتير الشراء";
             واتيرالشراءToolStripMenuItem.Click += واتيرالشراءToolStripMenuItem_Click;
             // 
             // المدفوعاتToolStripMenuItem
             // 
             المدفوعاتToolStripMenuItem.Name = "المدفوعاتToolStripMenuItem";
-            المدفوعاتToolStripMenuItem.Size = new Size(180, 30);
+            المدفوعاتToolStripMenuItem.Size = new Size(178, 30);
             المدفوعاتToolStripMenuItem.Text = "المدفوعات";
             المدفوعاتToolStripMenuItem.Click += المدفوعاتToolStripMenuItem_Click;
             // 
             // المرتجعاتToolStripMenuItem
             // 
             المرتجعاتToolStripMenuItem.Name = "المرتجعاتToolStripMenuItem";
-            المرتجعاتToolStripMenuItem.Size = new Size(180, 30);
+            المرتجعاتToolStripMenuItem.Size = new Size(178, 30);
             المرتجعاتToolStripMenuItem.Text = "المرتجعات";
             المرتجعاتToolStripMenuItem.Click += المرتجعاتToolStripMenuItem_Click;
             // 
