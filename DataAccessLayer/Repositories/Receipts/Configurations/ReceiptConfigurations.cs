@@ -6,34 +6,35 @@ namespace DataAccessLayer.Repositories.Receipts.Configurations
 {
     internal class ReceiptConfigurations : IEntityTypeConfiguration<Receipt>
     {
-        public void Configure(EntityTypeBuilder<Receipt> builder)
+        public void Configure(EntityTypeBuilder<Receipt> builder )
         {
-            builder.HasIndex(e => new { e.ReceiptDate, e.ReceiptType }, "IX_Receipts_Date_Type");
+            builder.HasIndex(e => e.ReceiptDate, "IX_Receipts_Date").IsDescending();
 
             builder.HasIndex(e => new { e.PersonId, e.ReceiptDate }, "IX_Receipts_Person_Date").IsDescending(false, true);
 
-            builder.HasIndex(e => e.ReceiptNumber, "UQ_Receipts_Number").IsUnique();
-
-            builder.Property(e => e.Amount).HasColumnType("decimal(18, 2)");
             builder.Property(e => e.CreatedAt)
                 .HasPrecision(0)
                 .HasDefaultValueSql("(sysdatetime())");
+            builder.Property(e => e.ModifiedAt).HasPrecision(0);
             builder.Property(e => e.Notes).HasMaxLength(1000);
-            builder.Property(e => e.PaymentMethod).HasDefaultValue((byte)1);
-            builder.Property(e => e.PersonNameSnapshot).HasMaxLength(150);
-            builder.Property(e => e.PersonPhoneSnapshot).HasMaxLength(30);
             builder.Property(e => e.ReceiptDate).HasDefaultValueSql("(CONVERT([date],sysdatetime()))");
-            builder.Property(e => e.ReceiptNumber).HasMaxLength(40);
+            builder.Property(e => e.RowVersion)
+                .IsRowVersion()
+                .IsConcurrencyToken();
 
-            builder.HasOne(d => d.CreatedByNavigation).WithMany(p => p.Receipts)
+            builder.HasOne(d => d.CreatedByNavigation).WithMany(p => p.ReceiptCreatedByNavigations)
                 .HasForeignKey(d => d.CreatedBy)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Receipts_Users");
+                .HasConstraintName("FK_Receipts_CreatedBy");
+
+            builder.HasOne(d => d.ModifiedByNavigation).WithMany(p => p.ReceiptModifiedByNavigations)
+                .HasForeignKey(d => d.ModifiedBy)
+                .HasConstraintName("FK_Receipts_ModifiedBy");
 
             builder.HasOne(d => d.Person).WithMany(p => p.Receipts)
                 .HasForeignKey(d => d.PersonId)
-                .HasConstraintName("FK_Receipts_People");
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Receipts_People");
         }
     }
 }
-

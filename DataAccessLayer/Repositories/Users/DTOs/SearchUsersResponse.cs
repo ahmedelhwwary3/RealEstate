@@ -1,7 +1,7 @@
 ﻿using DataAccessLayer.Enums;
-using RepositoryLayer.Enums; 
+using RepositoryLayer.Enums;
 
-namespace DataAccessLayer.Repositories.Users.DTOs
+namespace DataAccessLayer.Repositories.User.DTOs
 {
     public class SearchUsersResponse
     {

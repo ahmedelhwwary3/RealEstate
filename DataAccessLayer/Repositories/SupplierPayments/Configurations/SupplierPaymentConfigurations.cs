@@ -6,32 +6,33 @@ namespace DataAccessLayer.Repositories.SupplierPayments.Configurations
 {
     internal class SupplierPaymentConfigurations : IEntityTypeConfiguration<SupplierPayment>
     {
-        public void Configure(EntityTypeBuilder<SupplierPayment> builder)
+        public void Configure(EntityTypeBuilder<SupplierPayment> builder )
         {
-            builder.HasIndex(e => new { e.SupplierId, e.PaymentDate }, "IX_SupplierPayments_Supplier_Date").IsDescending(false, true);
+            builder.HasIndex(e => new { e.PersonId, e.PaymentDate }, "IX_SupplierPayments_Person_Date").IsDescending(false, true);
 
-            builder.HasIndex(e => e.PaymentNumber, "UQ_SupplierPayments_Number").IsUnique();
-
-            builder.HasIndex(e => new { e.SupplierId, e.SupplierPaymentId }, "UQ_SupplierPayments_Supplier_Payment").IsUnique();
-
-            builder.Property(e => e.Amount).HasColumnType("decimal(18, 2)");
             builder.Property(e => e.CreatedAt)
                 .HasPrecision(0)
                 .HasDefaultValueSql("(sysdatetime())");
+            builder.Property(e => e.ModifiedAt).HasPrecision(0);
             builder.Property(e => e.Notes).HasMaxLength(1000);
             builder.Property(e => e.PaymentDate).HasDefaultValueSql("(CONVERT([date],sysdatetime()))");
-            builder.Property(e => e.PaymentNumber).HasMaxLength(40);
+            builder.Property(e => e.RowVersion)
+                .IsRowVersion()
+                .IsConcurrencyToken();
 
-            builder.HasOne(d => d.CreatedByNavigation).WithMany(p => p.SupplierPayments)
+            builder.HasOne(d => d.CreatedByNavigation).WithMany(p => p.SupplierPaymentCreatedByNavigations)
                 .HasForeignKey(d => d.CreatedBy)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_SupplierPayments_Users");
+                .HasConstraintName("FK_SupplierPayments_CreatedBy");
 
-            builder.HasOne(d => d.Supplier).WithMany(p => p.SupplierPayments)
-                .HasForeignKey(d => d.SupplierId)
+            builder.HasOne(d => d.ModifiedByNavigation).WithMany(p => p.SupplierPaymentModifiedByNavigations)
+                .HasForeignKey(d => d.ModifiedBy)
+                .HasConstraintName("FK_SupplierPayments_ModifiedBy");
+
+            builder.HasOne(d => d.Person).WithMany(p => p.SupplierPayments)
+                .HasForeignKey(d => d.PersonId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_SupplierPayments_Suppliers");
+                .HasConstraintName("FK_SupplierPayments_People");
         }
     }
 }
-

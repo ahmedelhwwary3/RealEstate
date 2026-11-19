@@ -1,5 +1,5 @@
 ﻿using DataAccessLayer.DTOs;
-using DataAccessLayer.Repositories.SystemSettings.DTOs;
+using DataAccessLayer.Repositories.Setting.DTOs;
 
 namespace BusinessLayer.SystemSettings;
 

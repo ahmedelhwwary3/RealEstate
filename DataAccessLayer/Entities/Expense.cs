@@ -7,13 +7,13 @@ public partial class Expense
 {
     public long ExpenseId { get; set; }
 
-    public string ExpenseNumber { get; set; } = null!;
-
     public DateOnly ExpenseDate { get; set; }
 
-    public int ExpenseCategoryId { get; set; }
+    public byte Category { get; set; }
 
-    public long? BuildingId { get; set; }
+    public long BuildingId { get; set; }
+
+    public long? ApartmentId { get; set; }
 
     public decimal Amount { get; set; }
 
@@ -23,9 +23,17 @@ public partial class Expense
 
     public long CreatedBy { get; set; }
 
-    public virtual Building? Building { get; set; }
+    public DateTime? ModifiedAt { get; set; }
+
+    public long? ModifiedBy { get; set; }
+
+    public byte[] RowVersion { get; set; } = null!;
+
+    public virtual Apartment? Apartment { get; set; }
+
+    public virtual Building Building { get; set; } = null!;
 
     public virtual User CreatedByNavigation { get; set; } = null!;
 
-    public virtual ExpenseCategory ExpenseCategory { get; set; } = null!;
+    public virtual User? ModifiedByNavigation { get; set; }
 }

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DataAccessLayer.Repositories.Users.DTOs
+namespace DataAccessLayer.Repositories.User.DTOs
 {
     public class LoginUserRequest
     {

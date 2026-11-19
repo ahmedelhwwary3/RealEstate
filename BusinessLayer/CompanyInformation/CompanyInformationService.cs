@@ -1,7 +1,7 @@
 ﻿using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
+using DataAccessLayer.Repositories.CompanyInformation;
 using DataAccessLayer.Repositories.CompanyInformation.DTOs;
-using RepositoryLayer.Repositories.CompanyInformation;
 
 namespace BusinessLayer.CompanyInformation;
 

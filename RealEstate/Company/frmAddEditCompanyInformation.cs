@@ -1,6 +1,7 @@
 ﻿using BusinessLayer.CompanyInformation;
 using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.CompanyInformation.DTOs;
+using DataAccessLayer.Repositories.VVVVVV.CompanyInformation.DTOs;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Helpers;
 using RealEstate.Properties;

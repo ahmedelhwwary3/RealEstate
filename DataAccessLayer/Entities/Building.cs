@@ -1,5 +1,4 @@
-﻿using RepositoryLayer.Enums;
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace DataAccessLayer.Entities;
@@ -16,19 +15,25 @@ public partial class Building
 
     public string? Notes { get; set; }
 
-    public enRecordStatus Status { get; set; }
+    public bool IsActive { get; set; }
 
     public DateTime CreatedAt { get; set; }
+
+    public long CreatedBy { get; set; }
+
+    public DateTime? ModifiedAt { get; set; }
+
+    public long? ModifiedBy { get; set; }
 
     public byte[] RowVersion { get; set; } = null!;
 
     public virtual ICollection<Apartment> Apartments { get; set; } = new List<Apartment>();
 
-    public virtual ICollection<Expense> Expenses { get; set; } = new List<Expense>();
+    public virtual User CreatedByNavigation { get; set; } = null!;
 
-    public virtual ICollection<Floor> Floors { get; set; } = new List<Floor>();
+    public virtual ICollection<Expense> Expenses { get; set; } = new List<Expense>();
 
     public virtual ICollection<MaterialIssue> MaterialIssues { get; set; } = new List<MaterialIssue>();
 
-    public virtual ICollection<OtherIncome> OtherIncomes { get; set; } = new List<OtherIncome>();
+    public virtual User? ModifiedByNavigation { get; set; }
 }

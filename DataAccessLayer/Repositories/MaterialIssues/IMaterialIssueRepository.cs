@@ -3,7 +3,7 @@ using DataAccessLayer.Entities;
 
 namespace RepositoryLayer.Repositories.MaterialIssues
 {
-    public interface IMaterialIssueRepository : IRepository<MaterialIssue>
+    public interface IMaterialIssueRepository : IRepository<DataAccessLayer.Entities.MaterialIssue>
     {
     }
 }

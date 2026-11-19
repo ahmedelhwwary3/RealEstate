@@ -17,9 +17,7 @@ public partial class RentalInstallment
 
     public DateOnly DueDate { get; set; }
 
-    public decimal OriginalAmount { get; set; }
-
-    public DateTime CreatedAt { get; set; }
+    public decimal Amount { get; set; }
 
     public virtual ICollection<ReceiptAllocation> ReceiptAllocations { get; set; } = new List<ReceiptAllocation>();
 

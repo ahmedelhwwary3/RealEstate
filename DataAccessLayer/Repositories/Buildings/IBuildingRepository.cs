@@ -3,7 +3,7 @@ using DataAccessLayer.Entities;
 
 namespace RepositoryLayer.Repositories.Buildings
 {
-    public interface IBuildingRepository : IRepository<Building>
+    public interface IBuildingRepository : IRepository<DataAccessLayer.Entities.Building>
     {
     }
 }

@@ -1,4 +1,4 @@
-﻿using DataAccessLayer.Repositories.Users.DTOs;
+﻿using DataAccessLayer.Repositories.User.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;

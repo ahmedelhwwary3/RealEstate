@@ -3,7 +3,7 @@ using DataAccessLayer.Entities;
 
 namespace RepositoryLayer.Repositories.RentalInstallments
 {
-    public class RentalInstallmentRepository : Repository<RentalInstallment>, IRentalInstallmentRepository
+    public class RentalInstallmentRepository : Repository<DataAccessLayer.Entities.RentalInstallment>, IRentalInstallmentRepository
     {
         public RentalInstallmentRepository(RealEstateDbContext context) : base(context)
         {

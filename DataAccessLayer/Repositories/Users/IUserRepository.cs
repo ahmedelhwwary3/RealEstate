@@ -1,12 +1,11 @@
-﻿using DataAccessLayer;
-using DataAccessLayer.Entities;
-using DataAccessLayer.Repositories.Users.DTOs;
+﻿ 
+using DataAccessLayer.Repositories.User.DTOs;
 
-namespace RepositoryLayer.Repositories.Users
+namespace DataAccessLayer.Repositories.Users
 {
-    public interface IUserRepository : IRepository<User>
+    public interface IUserRepository : IRepository<DataAccessLayer.Entities.User>
     {
-        Task<User?> GetByUserNameAsync(string userName );
+        Task<DataAccessLayer.Entities.User?> GetByUserNameAsync(string userName );
         Task<LoginSessionResponse?> GetLoginSessionAsync(long userId);
         Task<List<SearchUsersResponse>> SearchUsersAsync(SearchUsersRequest request);
         Task<bool> IsTheOnlySystemAdminAsync(long userId);

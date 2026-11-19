@@ -1,5 +1,5 @@
-﻿using DataAccessLayer.Repositories.Users.DTOs;
-using DataAccessLayer.DTOs;
+﻿using DataAccessLayer.DTOs;
+using DataAccessLayer.Repositories.User.DTOs;
 
 namespace BusinessLayer.Users;
 

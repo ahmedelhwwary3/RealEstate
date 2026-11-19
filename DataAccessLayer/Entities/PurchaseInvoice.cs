@@ -7,23 +7,15 @@ public partial class PurchaseInvoice
 {
     public long PurchaseInvoiceId { get; set; }
 
-    public string InvoiceNumber { get; set; } = null!;
-
-    public string? SupplierInvoiceNumber { get; set; }
-
     public DateOnly InvoiceDate { get; set; }
 
-    public long SupplierId { get; set; }
+    public long PersonId { get; set; }
 
-    public string SupplierNameSnapshot { get; set; } = null!;
-
-    public decimal SubTotal { get; set; }
+    public string? SupplierInvoiceNumber { get; set; }
 
     public decimal DiscountAmount { get; set; }
 
     public decimal AdditionalCosts { get; set; }
-
-    public decimal TotalAmount { get; set; }
 
     public string? Notes { get; set; }
 
@@ -31,13 +23,19 @@ public partial class PurchaseInvoice
 
     public long CreatedBy { get; set; }
 
+    public DateTime? ModifiedAt { get; set; }
+
+    public long? ModifiedBy { get; set; }
+
+    public byte[] RowVersion { get; set; } = null!;
+
     public virtual User CreatedByNavigation { get; set; } = null!;
 
+    public virtual User? ModifiedByNavigation { get; set; }
+
+    public virtual Person Person { get; set; } = null!;
+
     public virtual ICollection<PurchaseInvoiceItem> PurchaseInvoiceItems { get; set; } = new List<PurchaseInvoiceItem>();
-
-    public virtual ICollection<PurchaseReturn> PurchaseReturns { get; set; } = new List<PurchaseReturn>();
-
-    public virtual Supplier Supplier { get; set; } = null!;
 
     public virtual ICollection<SupplierPaymentAllocation> SupplierPaymentAllocations { get; set; } = new List<SupplierPaymentAllocation>();
 }

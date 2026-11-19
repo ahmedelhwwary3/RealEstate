@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace DataAccessLayer.Entities;
+namespace DataAccessLayer.Entities  ;
 
 public partial class SupplierPaymentAllocation
 {
@@ -11,9 +11,7 @@ public partial class SupplierPaymentAllocation
 
     public long PurchaseInvoiceId { get; set; }
 
-    public long SupplierId { get; set; }
-
-    public decimal AllocatedAmount { get; set; }
+    public decimal Amount { get; set; }
 
     public virtual PurchaseInvoice PurchaseInvoice { get; set; } = null!;
 

@@ -1,9 +1,9 @@
 ﻿using BusinessLayer.ActivityLogs;
-using DataAccessLayer.Repositories.Users.DTOs;
+using DataAccessLayer.Repositories.User;
+using DataAccessLayer.Repositories.User.DTOs;
 using Microsoft.EntityFrameworkCore;
 using RepositoryLayer.Enums;
 using RepositoryLayer.Repositories.Buildings;
-using RepositoryLayer.Repositories.Users;
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -1,6 +1,4 @@
-﻿
-
-using DataAccessLayer.Repositories.Users.DTOs;
+﻿using DataAccessLayer.Repositories.User.DTOs;
 
 namespace SmartPOS_UILayer.Global
 {

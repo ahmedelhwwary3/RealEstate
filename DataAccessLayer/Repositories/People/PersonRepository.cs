@@ -1,9 +1,8 @@
-﻿using DataAccessLayer;
-using DataAccessLayer.Entities;
+﻿ 
 
-namespace RepositoryLayer.Repositories.People
+namespace DataAccessLayer.Repositories.People
 {
-    public class PersonRepository : Repository<Person>, IPersonRepository
+    public class PersonRepository : Repository<DataAccessLayer.Entities.Person>, IPersonRepository
     {
         public PersonRepository(RealEstateDbContext context) : base(context)
         {

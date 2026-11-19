@@ -2,7 +2,7 @@
 using Azure.Core;
 using BusinessLayer.Users;
 using DataAccessLayer.Enums.Filters;
-using DataAccessLayer.Repositories.Users.DTOs;
+using DataAccessLayer.Repositories.User.DTOs;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate;
 using RealEstate.Global.Controls;

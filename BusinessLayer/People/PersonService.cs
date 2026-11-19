@@ -1,4 +1,4 @@
-﻿using RepositoryLayer.Repositories.People;
+﻿using DataAccessLayer.Repositories.Person;
 
 namespace BusinessLayer.People;
 

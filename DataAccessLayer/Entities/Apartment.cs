@@ -1,5 +1,4 @@
-﻿using RepositoryLayer.Enums;
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace DataAccessLayer.Entities;
@@ -10,7 +9,7 @@ public partial class Apartment
 
     public long BuildingId { get; set; }
 
-    public long FloorId { get; set; }
+    public int FloorNumber { get; set; }
 
     public string ApartmentNumber { get; set; } = null!;
 
@@ -20,7 +19,7 @@ public partial class Apartment
 
     public byte BathroomsCount { get; set; }
 
-    public int? FinishingTypeId { get; set; }
+    public byte? FinishingType { get; set; }
 
     public byte ConstructionStatus { get; set; }
 
@@ -28,27 +27,33 @@ public partial class Apartment
 
     public decimal? SuggestedRentPrice { get; set; }
 
-    public string? Notes { get; set; }
-
-    public bool IsBlockedForSale { get; set; }
-
-    public bool IsBlockedForRent { get; set; }
+    public byte BlockStatus { get; set; }
 
     public string? BlockReason { get; set; }
 
-    public enRecordStatus Status { get; set; }
+    public string? Notes { get; set; }
+
+    public bool IsActive { get; set; }
 
     public DateTime CreatedAt { get; set; }
 
-    public byte[] RowVersion { get; set; } = null!;
+    public long CreatedBy { get; set; }
 
-    public virtual ICollection<ApartmentHandover> ApartmentHandovers { get; set; } = new List<ApartmentHandover>();
+    public DateTime? ModifiedAt { get; set; }
+
+    public long? ModifiedBy { get; set; }
+
+    public byte[] RowVersion { get; set; } = null!;
 
     public virtual Building Building { get; set; } = null!;
 
-    public virtual FinishingType? FinishingType { get; set; }
+    public virtual User CreatedByNavigation { get; set; } = null!;
 
-    public virtual Floor Floor { get; set; } = null!;
+    public virtual ICollection<Expense> Expenses { get; set; } = new List<Expense>();
+
+    public virtual ICollection<MaterialIssue> MaterialIssues { get; set; } = new List<MaterialIssue>();
+
+    public virtual User? ModifiedByNavigation { get; set; }
 
     public virtual ICollection<RentalContract> RentalContracts { get; set; } = new List<RentalContract>();
 

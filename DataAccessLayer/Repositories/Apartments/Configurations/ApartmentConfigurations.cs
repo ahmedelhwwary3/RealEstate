@@ -1,24 +1,16 @@
-﻿using DataAccessLayer.Entities;
+﻿ 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace DataAccessLayer.Repositories.Apartments.Configurations
+namespace DataAccessLayer.Repositories.Apartment.Configurations
 {
-    internal class ApartmentConfigurations : IEntityTypeConfiguration<Apartment>
+    internal class ApartmentConfigurations : IEntityTypeConfiguration<DataAccessLayer.Entities.Apartment>
     {
-        public void Configure(EntityTypeBuilder<Apartment> builder)
+        public void Configure(EntityTypeBuilder<DataAccessLayer.Entities.Apartment> builder)
         {
-            builder.HasIndex(e => new { e.BuildingId, e.FloorId }, "IX_Apartments_Building_Floor").HasFilter("([Status]<>(3))");
+            builder.HasIndex(e => new { e.BuildingId, e.ApartmentNumber }, "UQ_Apartments_Building_Number").IsUnique();
 
-            builder.HasIndex(e => e.ConstructionStatus, "IX_Apartments_ConstructionStatus").HasFilter("([Status]<>(3))");
-
-            builder.HasIndex(e => e.FinishingTypeId, "IX_Apartments_FinishingType").HasFilter("([Status]<>(3) AND [FinishingTypeId] IS NOT NULL)");
-
-            builder.HasIndex(e => e.Status, "IX_Apartments_Status");
-
-            builder.HasIndex(e => new { e.BuildingId, e.ApartmentNumber }, "UX_Apartments_Building_Number")
-                .IsUnique()
-                .HasFilter("([Status]<>(3))");
+            builder.HasIndex(e => new { e.ApartmentId, e.BuildingId }, "UQ_Apartments_Id_Building").IsUnique();
 
             builder.Property(e => e.ApartmentNumber).HasMaxLength(30);
             builder.Property(e => e.Area).HasColumnType("decimal(10, 2)");
@@ -26,6 +18,8 @@ namespace DataAccessLayer.Repositories.Apartments.Configurations
             builder.Property(e => e.CreatedAt)
                 .HasPrecision(0)
                 .HasDefaultValueSql("(sysdatetime())");
+            builder.Property(e => e.IsActive).HasDefaultValue(true);
+            builder.Property(e => e.ModifiedAt).HasPrecision(0);
             builder.Property(e => e.Notes).HasMaxLength(1000);
             builder.Property(e => e.RowVersion)
                 .IsRowVersion()
@@ -38,16 +32,14 @@ namespace DataAccessLayer.Repositories.Apartments.Configurations
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Apartments_Buildings");
 
-            builder.HasOne(d => d.FinishingType).WithMany(p => p.Apartments)
-                .HasForeignKey(d => d.FinishingTypeId)
-                .HasConstraintName("FK_Apartments_FinishingTypes");
-
-            builder.HasOne(d => d.Floor).WithMany(p => p.Apartments)
-                .HasPrincipalKey(p => new { p.BuildingId, p.FloorId })
-                .HasForeignKey(d => new { d.BuildingId, d.FloorId })
+            builder.HasOne(d => d.CreatedByNavigation).WithMany(p => p.ApartmentCreatedByNavigations)
+                .HasForeignKey(d => d.CreatedBy)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Apartments_Floors");
+                .HasConstraintName("FK_Apartments_CreatedBy");
+
+            builder.HasOne(d => d.ModifiedByNavigation).WithMany(p => p.ApartmentModifiedByNavigations)
+                .HasForeignKey(d => d.ModifiedBy)
+                .HasConstraintName("FK_Apartments_ModifiedBy");
         }
     }
 }
-

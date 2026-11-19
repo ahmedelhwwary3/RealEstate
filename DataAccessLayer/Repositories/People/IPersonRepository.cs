@@ -1,9 +1,6 @@
-﻿using DataAccessLayer;
-using DataAccessLayer.Entities;
-
-namespace RepositoryLayer.Repositories.People
+﻿ namespace DataAccessLayer.Repositories.People
 {
-    public interface IPersonRepository : IRepository<Person>
+    public interface IPersonRepository : IRepository<DataAccessLayer.Entities.Person>
     {
     }
 }

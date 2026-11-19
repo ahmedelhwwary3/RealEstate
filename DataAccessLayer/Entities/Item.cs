@@ -1,5 +1,4 @@
-﻿using RepositoryLayer.Enums;
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace DataAccessLayer.Entities;
@@ -10,17 +9,15 @@ public partial class Item
 
     public string ItemName { get; set; } = null!;
 
-    public int ItemCategoryId { get; set; }
+    public byte Category { get; set; }
 
-    public int UnitId { get; set; }
-
-    public string? Description { get; set; }
-
-    public string? Barcode { get; set; }
+    public byte Unit { get; set; }
 
     public decimal MinimumStock { get; set; }
 
-    public enRecordStatus Status { get; set; }
+    public string? Notes { get; set; }
+
+    public bool IsActive { get; set; }
 
     public DateTime CreatedAt { get; set; }
 
@@ -34,19 +31,9 @@ public partial class Item
 
     public virtual User CreatedByNavigation { get; set; } = null!;
 
-    public virtual ICollection<InventoryMovement> InventoryMovements { get; set; } = new List<InventoryMovement>();
-
-    public virtual ItemCategory ItemCategory { get; set; } = null!;
-
-    public virtual ItemStockBalance? ItemStockBalance { get; set; }
-
     public virtual ICollection<MaterialIssueItem> MaterialIssueItems { get; set; } = new List<MaterialIssueItem>();
 
     public virtual User? ModifiedByNavigation { get; set; }
 
     public virtual ICollection<PurchaseInvoiceItem> PurchaseInvoiceItems { get; set; } = new List<PurchaseInvoiceItem>();
-
-    public virtual ICollection<PurchaseReturnItem> PurchaseReturnItems { get; set; } = new List<PurchaseReturnItem>();
-
-    public virtual UnitOfMeasure Unit { get; set; } = null!;
 }

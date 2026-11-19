@@ -1,15 +1,15 @@
 ﻿using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
-using DataAccessLayer.Repositories.SystemSettings.DTOs;
-using RepositoryLayer.Repositories.SystemSettings;
+using DataAccessLayer.Repositories.Setting;
+using DataAccessLayer.Repositories.Setting.DTOs;
 
 namespace BusinessLayer.SystemSettings;
 
 public class SystemSettingService : ISystemSettingService
 {
-    private readonly ISystemSettingRepository _repo;
+    private readonly ISettingRepository _repo;
 
-    public SystemSettingService(ISystemSettingRepository repo)
+    public SystemSettingService(ISettingRepository repo)
     {
         _repo = repo;
     }
