@@ -8,6 +8,9 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string PasswordPattern = "كلمة السر يجب أن تكون على الأقل 6 أحرف إلى 20 حرف";
+        public const string PasswordsNotMatching = "كلمتا السر غير متطابقتان";
+        public const string UserNotFoundText = "هذا المستخدم غير موجود";
         public const string ConfirmExitAppText = "هل أنت متأكد من رغبتك في إغلاق البرنامج؟";
         public const string ConfirmExitAppCaption = "تأكيد إغلاق البرنامج";
         public const string NotPermittedText = "هذا الحساب ليس لديه صلاحية";

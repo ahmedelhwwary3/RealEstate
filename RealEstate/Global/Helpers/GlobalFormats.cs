@@ -10,5 +10,6 @@ namespace SmartPOS_UILayer.Global.Helpers
     {
         public const string DashboardDateTime = "dd MMMM yyyy • HH:mm";  
            public const string CashSessionDuration = @"hh\:mm\:ss";
+        public const string Password = DataAccessLayer.Helpers.GlobalFormats.Password;
     }
 }

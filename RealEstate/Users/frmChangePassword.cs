@@ -4,6 +4,7 @@ using RealEstate.Global.Helpers;
 using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
+using DataAccessLayer.Enums;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
@@ -14,11 +15,13 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using BusinessLayer.Users;
+using SmartPOS_UILayer.Global.Helpers;
 
 namespace RealEstate.Users
 {
     public partial class frmChangePassword : frmBase
     {
+        private bool _isLoggedEmployee = Session.User.UserType == enUserType.Employee;
         private long _userId;
         protected readonly IUserService _userService;
         public frmChangePassword(long userId)
@@ -30,7 +33,7 @@ namespace RealEstate.Users
                 return;
         }
 
-        public frmChangePassword( )
+        public frmChangePassword()
         {
             InitializeComponent();
             _userId = Session.User.UserId;
@@ -56,7 +59,7 @@ namespace RealEstate.Users
             if (!response.IsSuccess)
             {
                 MessageBox.Show(
-                    response.Message,
+                      response.Message,
                       Messages.FailCaption,
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
@@ -64,10 +67,10 @@ namespace RealEstate.Users
             }
 
             MessageBox.Show(
-                  response.Message,
+                     response.Message,
                      Messages.SuccessCaption,
                   MessageBoxButtons.OK,
-                  MessageBoxIcon.Information); 
+                  MessageBoxIcon.Information);
 
         }
 
@@ -82,16 +85,15 @@ namespace RealEstate.Users
             if (string.IsNullOrEmpty(userName))
             {
                 if (MessageBox.Show(
-                   "هذا المستخدم غير موجود",
-                  Messages.NotFoundCaption,
+                   Messages.UserNotFoundText,
+                   Messages.NotFoundCaption,
                    MessageBoxButtons.OK,
                    MessageBoxIcon.Error) == DialogResult.OK)
                     this.Close();
             }
 
-            txtUserName.Text = userName;
-            bool isLoggedEmployee = Session.User.UserType == DataAccessLayer.Enums.enUserType.Employee;
-            txtCurrentPassword.Enabled = isLoggedEmployee;
+            txtUserName.Text = userName; 
+            txtCurrentPassword.Enabled = _isLoggedEmployee;
             txtConfirmPassword.Clear();
             txtCurrentPassword.Clear();
             txtPassword.Clear();
@@ -99,29 +101,29 @@ namespace RealEstate.Users
 
         private void txtCurrentPassword_Validating(object sender, CancelEventArgs e)
         {
-            if (string.IsNullOrEmpty(txtCurrentPassword.Text))
+            if (string.IsNullOrEmpty(txtCurrentPassword.Text) && _isLoggedEmployee)
             {
                 e.Cancel = true;
-                errorProvider1.SetError(txtCurrentPassword, string.Empty);
+                errorProvider1.SetError(txtCurrentPassword, Messages.RequiredField);
             }
             else
             {
                 e.Cancel = false;
-                errorProvider1.SetError(txtCurrentPassword, Messages.RequiredField );
+                errorProvider1.SetError(txtCurrentPassword, string.Empty );
             }
         }
 
         private void txtPassword_Validating(object sender, CancelEventArgs e)
         {  
-            if (!Regex.IsMatch(txtPassword.Text, @"^.{6,}$"))
+            if (Regex.IsMatch(txtPassword.Text, GlobalFormats.Password))
             {
-                e.Cancel = true;
+                e.Cancel = false;
                 errorProvider1.SetError(txtPassword, string.Empty);
             }
             else
             {
-                e.Cancel = false;
-                errorProvider1.SetError(txtPassword, "كلمة السر يجب أن تكون على الأقل 6 أحرف");
+                e.Cancel = true;
+                errorProvider1.SetError(txtPassword, Messages.PasswordPattern);
             }
         }
 
@@ -133,10 +135,10 @@ namespace RealEstate.Users
                 return;
             }
 
-            if (string.Equals(txtPassword.Text, txtConfirmPassword.Text))
+            if (!string.Equals(txtPassword.Text, txtConfirmPassword.Text))
             {
                 e.Cancel = true;
-                errorProvider1.SetError(txtConfirmPassword, "كلمتا السر غير متطابقتان");
+                errorProvider1.SetError(txtConfirmPassword, Messages.PasswordsNotMatching);
             }
             else
             {

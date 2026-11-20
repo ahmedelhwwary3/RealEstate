@@ -2,6 +2,7 @@
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Enums;
+using DataAccessLayer.Helpers;
 using DataAccessLayer.Repositories.User;
 using DataAccessLayer.Repositories.User.DTOs;
 using DataAccessLayer.Repositories.Users; 
@@ -102,13 +103,34 @@ public class UserService : IUserService
         var userToUpdate = await _repo.FindAsync(request.UserId);
         var loggedUser = await _repo.FindAsync(request.LoggedUserId);
 
-        if (loggedUser.UserType != enUserType.Administrator
-            && string.IsNullOrEmpty(request.CurrentPassword))
+        if (loggedUser.UserType != enUserType.Administrator)
+        {
+            if (string.IsNullOrEmpty(request.CurrentPassword))
+            {
+                return new IsSuccessResponse
+                {
+                    IsSuccess = false,
+                    Message = "المستخدم غير المدير يجب أن يدخل كلمة السر الحالية."
+                };
+            }
+
+            bool isCorrectPassword = BCrypt.Net.BCrypt.Verify(request.CurrentPassword, userToUpdate.PasswordHash);
+            if (!isCorrectPassword)
+                return new IsSuccessResponse
+                {
+                    IsSuccess = false,
+                    Message = "كلمة السر غير صحيحة."
+                };
+        }
+
+        if (string.Equals(request.NewPassword, request.CurrentPassword))
+        {
             return new IsSuccessResponse
             {
                 IsSuccess = false,
-                Message = "المستخدم غير المدير يجب أن يدخل كلمة السر الحالية."
+                Message = "كلمة السر تطابق القديمة."
             };
+        }
 
         if (userToUpdate == null)
             return new IsSuccessResponse
@@ -123,14 +145,7 @@ public class UserService : IUserService
                 IsSuccess = false,
                 Message = "كلمتا السر غير متطابقتان."
             };
-
-        bool isCorrectPassword = BCrypt.Net.BCrypt.Verify(request.CurrentPassword, userToUpdate.PasswordHash);
-        if (!isCorrectPassword)
-            return new IsSuccessResponse
-            {
-                IsSuccess = false,
-                Message = "كلمة السر غير صحيحة."
-            };
+         
 
         if (string.IsNullOrEmpty(request.NewPassword) || string.IsNullOrEmpty(request.ConfirmPassword))
         {
@@ -141,7 +156,7 @@ public class UserService : IUserService
             };
         }
 
-        bool isValidPassword = Regex.IsMatch(request.NewPassword, @"^.{6,}$");
+        bool isValidPassword = Regex.IsMatch(request.NewPassword, GlobalFormats.Password);
         if (!isValidPassword)
 
             return new IsSuccessResponse
