@@ -42,8 +42,8 @@
             label3 = new Label();
             pictureBox2 = new PictureBox();
             lblTitle = new Label();
-            rbAdmin = new RadioButton();
             rbEmployee = new RadioButton();
+            rbAdmin = new RadioButton();
             btnClose = new Button();
             btnSave = new Button();
             txtFullName = new TextBox();
@@ -65,7 +65,7 @@
             txtConfirmPassword.Name = "txtConfirmPassword";
             txtConfirmPassword.PasswordChar = '*';
             txtConfirmPassword.Size = new Size(301, 23);
-            txtConfirmPassword.TabIndex = 50;
+            txtConfirmPassword.TabIndex = 3;
             txtConfirmPassword.Validating += txtConfirmPassword_Validating;
             // 
             // txtPassword
@@ -75,7 +75,7 @@
             txtPassword.Name = "txtPassword";
             txtPassword.PasswordChar = '*';
             txtPassword.Size = new Size(301, 23);
-            txtPassword.TabIndex = 49;
+            txtPassword.TabIndex = 2;
             txtPassword.Validating += txtPassword_Validating;
             // 
             // label5
@@ -153,7 +153,7 @@
             chkIsActive.Margin = new Padding(4, 3, 4, 3);
             chkIsActive.Name = "chkIsActive";
             chkIsActive.Size = new Size(50, 19);
-            chkIsActive.TabIndex = 42;
+            chkIsActive.TabIndex = 6;
             chkIsActive.Text = "نشط";
             chkIsActive.UseVisualStyleBackColor = true;
             // 
@@ -163,7 +163,7 @@
             txtUserName.Margin = new Padding(4, 3, 4, 3);
             txtUserName.Name = "txtUserName";
             txtUserName.Size = new Size(301, 23);
-            txtUserName.TabIndex = 37;
+            txtUserName.TabIndex = 0;
             // 
             // label3
             // 
@@ -200,28 +200,28 @@
             lblTitle.Tag = "MainTitle";
             lblTitle.Text = "إضافة و تعديل المستخدم";
             // 
-            // rbAdmin
-            // 
-            rbAdmin.AutoSize = true;
-            rbAdmin.Checked = true;
-            rbAdmin.Location = new Point(294, 433);
-            rbAdmin.Name = "rbAdmin";
-            rbAdmin.Size = new Size(60, 19);
-            rbAdmin.TabIndex = 56;
-            rbAdmin.TabStop = true;
-            rbAdmin.Text = "موظف";
-            rbAdmin.UseVisualStyleBackColor = true;
-            // 
             // rbEmployee
             // 
             rbEmployee.AutoSize = true;
-            rbEmployee.Location = new Point(396, 433);
+            rbEmployee.Checked = true;
+            rbEmployee.Location = new Point(294, 433);
             rbEmployee.Name = "rbEmployee";
-            rbEmployee.Size = new Size(47, 19);
-            rbEmployee.TabIndex = 57;
+            rbEmployee.Size = new Size(60, 19);
+            rbEmployee.TabIndex = 4;
             rbEmployee.TabStop = true;
-            rbEmployee.Text = "مدير";
+            rbEmployee.Text = "موظف";
             rbEmployee.UseVisualStyleBackColor = true;
+            // 
+            // rbAdmin
+            // 
+            rbAdmin.AutoSize = true;
+            rbAdmin.Location = new Point(396, 433);
+            rbAdmin.Name = "rbAdmin";
+            rbAdmin.Size = new Size(47, 19);
+            rbAdmin.TabIndex = 5;
+            rbAdmin.TabStop = true;
+            rbAdmin.Text = "مدير";
+            rbAdmin.UseVisualStyleBackColor = true;
             // 
             // btnClose
             // 
@@ -230,7 +230,7 @@
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(161, 48);
-            btnClose.TabIndex = 59;
+            btnClose.TabIndex = 8;
             btnClose.Text = "إغلاق";
             btnClose.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnClose.UseVisualStyleBackColor = true;
@@ -242,7 +242,7 @@
             btnSave.Margin = new Padding(4, 3, 4, 3);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(161, 48);
-            btnSave.TabIndex = 58;
+            btnSave.TabIndex = 7;
             btnSave.Text = "حفظ";
             btnSave.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnSave.UseVisualStyleBackColor = true;
@@ -254,7 +254,7 @@
             txtFullName.Margin = new Padding(4, 3, 4, 3);
             txtFullName.Name = "txtFullName";
             txtFullName.Size = new Size(301, 23);
-            txtFullName.TabIndex = 60;
+            txtFullName.TabIndex = 1;
             // 
             // label1
             // 
@@ -284,17 +284,19 @@
             // 
             // frmAddEditUser
             // 
+            AcceptButton = btnSave;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
+            CancelButton = btnClose;
             ClientSize = new Size(622, 631);
             Controls.Add(txtFullName);
             Controls.Add(label1);
             Controls.Add(pictureBox1);
             Controls.Add(btnClose);
             Controls.Add(btnSave);
-            Controls.Add(rbEmployee);
             Controls.Add(rbAdmin);
+            Controls.Add(rbEmployee);
             Controls.Add(lblTitle);
             Controls.Add(txtConfirmPassword);
             Controls.Add(txtPassword);
@@ -308,7 +310,6 @@
             Controls.Add(txtUserName);
             Controls.Add(label3);
             Controls.Add(pictureBox2);
-            FormBorderStyle = FormBorderStyle.FixedToolWindow;
             Name = "frmAddEditUser";
             Text = "frmAddEditUser";
             Load += frmAddEditUser_Load;
@@ -337,8 +338,8 @@
         private Label label3;
         private PictureBox pictureBox2;
         private Label lblTitle;
-        private RadioButton rbAdmin;
         private RadioButton rbEmployee;
+        private RadioButton rbAdmin;
         private Button btnClose;
         private Button btnSave;
         private TextBox txtFullName;

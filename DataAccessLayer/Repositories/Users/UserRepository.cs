@@ -105,17 +105,7 @@ namespace DataAccessLayer.Repositories.User
                     UserType = u.UserType
                 }).SingleOrDefaultAsync();
         }
-
-        public async Task<bool> IsTheOnlySystemAdminAsync(long userId)
-        {
-            return await Context.Users
-                .Where(u => u.UserId != userId &&
-                    Context.Users
-                     .Where(u => u.UserId == userId)
-                     .Any(u => u.UserType == enUserType.Administrator))
-                .AllAsync(u => u.UserType != enUserType.Administrator);
-        }
-
+          
         public async Task<List<SearchUsersResponse>> SearchUsersAsync(SearchUsersRequest request)
         {
             enUserType? type = request.UserType switch

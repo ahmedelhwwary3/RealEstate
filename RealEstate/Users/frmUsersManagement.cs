@@ -16,6 +16,7 @@ namespace PresentationLayer.Users
 {
     public partial class frmUsersManagement : frmBase
     {
+        private bool _isLoading = true;
         protected readonly IUserService _userService;
         private SearchUsersRequest _searchRequest;
 
@@ -30,13 +31,10 @@ namespace PresentationLayer.Users
 
         private async void frmUsersManagement_Load(object sender, EventArgs e)
         {
+            _isLoading = true;
             SetComboBoxesToDefault();
-            var request = new SearchUsersRequest
-            {
-                Status = enRecordStatusFilter.All,
-                UserType = enUserTypeFilter.All
-            };
             await SearchUsersAsync();
+            _isLoading = false;
         }
 
         private async Task SearchUsersAsync()
@@ -48,18 +46,27 @@ namespace PresentationLayer.Users
 
         private async void cbUserType_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (_isLoading)
+                return;
+
             _searchRequest.UserType = GetUserTypeFilter();
             await SearchUsersAsync();
         }
 
         private async void cbStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (_isLoading)
+                return;
+
             _searchRequest.Status = GetUserStatusFilter();
             await SearchUsersAsync();
         }
 
         private async void txtFilterValue_TextChanged(object sender, EventArgs e)
         {
+            if (_isLoading)
+                return;
+
             _searchRequest.SearchText = txtFilterValue.Text.Trim();
             await SearchUsersAsync();
         }
@@ -71,8 +78,15 @@ namespace PresentationLayer.Users
             cbUserType.SelectedIndex = 0;
 
             cbStatus.Items.Clear();
-            cbStatus.Items.AddRange(new string[4] { "الكل", "النشط", "غير النشط", "المحذوف" });
+            cbStatus.Items.AddRange(new string[3] { "الكل", "النشط", "غير النشط" });
             cbStatus.SelectedIndex = 0;
+
+            _searchRequest = new SearchUsersRequest()
+            {
+                SearchText = string.Empty,
+                Status = enRecordStatusFilter.All,
+                UserType = enUserTypeFilter.All
+            };
         }
 
         private void RefressCount()
@@ -80,22 +94,21 @@ namespace PresentationLayer.Users
 
         private enUserTypeFilter GetUserTypeFilter()
         {
-            return cbUserType.Text switch
+            return cbUserType.SelectedIndex switch
             {
-                "الكل" => enUserTypeFilter.All,
-                "المدير" => enUserTypeFilter.Administrator,
+                0 => enUserTypeFilter.All,
+                1 => enUserTypeFilter.Administrator,
                 _ => enUserTypeFilter.Employee,
             };
         }
 
         private enRecordStatusFilter GetUserStatusFilter()
         {
-            return cbUserType.Text switch
+            return cbStatus.SelectedIndex switch
             {
-                "الكل" => enRecordStatusFilter.All,
-                "النشط" => enRecordStatusFilter.Active,
-                "غير النشط" => enRecordStatusFilter.Inactive,
-                _ => enRecordStatusFilter.Deleted,
+                0 => enRecordStatusFilter.All,
+                1 => enRecordStatusFilter.Active,
+                _ => enRecordStatusFilter.Inactive
             };
         }
 
@@ -110,12 +123,11 @@ namespace PresentationLayer.Users
             e.Cancel = false;
             var cells = dgvUsers.CurrentRow.Cells;
             long userId = (long)cells[nameof(SearchUsersResponse.UserId)].Value;
-            bool isActive = (bool)cells[nameof(SearchUsersResponse.IsActive)].Value; 
+            bool isActive = (bool)cells[nameof(SearchUsersResponse.IsActive)].Value;
             bool isLoggedAdmin = Session.User.UserId == userId;
-            bool isTheOnlySystemAdmin = await _userService.IsTheOnlySystemAdminAsync(userId);
-            ActivateOrDeactivateToolStripMenuItem.Enabled = !isLoggedAdmin && !isTheOnlySystemAdmin;
-            DeleteUserToolStripMenuItem.Enabled = !isLoggedAdmin && !isTheOnlySystemAdmin;
-            ActivateOrDeactivateToolStripMenuItem.Text = isActive ? "تعطيل" : "تنشيط";
+            ActivateOrDeactivateToolStripMenuItem.Enabled = !isLoggedAdmin;
+            DeleteUserToolStripMenuItem.Enabled = !isLoggedAdmin;
+            ActivateOrDeactivateToolStripMenuItem.Text = isActive ? Messages.Deactivate :Messages.Activate ;  
 
         }
 
@@ -126,14 +138,14 @@ namespace PresentationLayer.Users
 
         private void dgvUsers_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
-            if (dgvUsers.Columns.Count != 7)
+            if (dgvUsers.Columns.Count != 6)
                 throw new Exception();
 
             dgvUsers.Columns[nameof(SearchUsersResponse.UserId)].Visible = false;
 
             dgvUsers.Columns[nameof(SearchUsersResponse.CreatedDate)].HeaderText = "تاريخ الانشاء";
 
-            dgvUsers.Columns[nameof(SearchUsersResponse.FullName)].HeaderText = "الاسم بالكامل"; 
+            dgvUsers.Columns[nameof(SearchUsersResponse.FullName)].HeaderText = "الاسم بالكامل";
 
             dgvUsers.Columns[nameof(SearchUsersResponse.IsActive)].HeaderText = "الحالة";
 
@@ -142,7 +154,7 @@ namespace PresentationLayer.Users
             dgvUsers.Columns[nameof(SearchUsersResponse.Username)].HeaderText = "اسم الحساب";
 
             dgvUsers.Columns[nameof(SearchUsersResponse.CreatedDate)].FillWeight = 30;
-            dgvUsers.Columns[nameof(SearchUsersResponse.FullName)].FillWeight = 50; 
+            dgvUsers.Columns[nameof(SearchUsersResponse.FullName)].FillWeight = 50;
             dgvUsers.Columns[nameof(SearchUsersResponse.IsActive)].FillWeight = 20;
             dgvUsers.Columns[nameof(SearchUsersResponse.UserType)].FillWeight = 20;
             dgvUsers.Columns[nameof(SearchUsersResponse.Username)].FillWeight = 30;
@@ -183,7 +195,7 @@ namespace PresentationLayer.Users
             long userId = (long)dgvUsers.CurrentRow.Cells[nameof(SearchUsersResponse.UserId)].Value;
 
             if (MessageBox.Show(
-                 "هل أنت متأكد من حذف هذا المستخدم من النظام؟",
+                 Messages.ConfirmDeleteUserText, 
                  Messages.ConfirmDeleteCaption,
                  MessageBoxButtons.YesNo,
                  MessageBoxIcon.Warning) == DialogResult.No)
@@ -208,10 +220,19 @@ namespace PresentationLayer.Users
             await SearchUsersAsync();
 
         }
-         
+
         private async void ActivateOrDeactivateUserToolStripMenuItem_Click(object sender, EventArgs e)
         {
             long userId = (long)dgvUsers.CurrentRow.Cells[nameof(SearchUsersResponse.UserId)].Value;
+            var cells = dgvUsers.CurrentRow.Cells;
+            bool isActive = (bool)cells[nameof(SearchUsersResponse.IsActive)].Value;
+            if (MessageBox.Show(
+                 isActive? Messages.ConfirmDeactivateUserText : Messages.ConfirmActivateUserText,  
+                 isActive ? Messages.ConfirmDeactivateCaption : Messages.ConfirmActivateCaption,  
+                 MessageBoxButtons.YesNo,
+                 MessageBoxIcon.Warning) == DialogResult.No)
+                return;
+
             var response = await _userService.ChangeActivityStatusAsync(userId);
 
             if (!response.IsSuccess)
@@ -230,10 +251,15 @@ namespace PresentationLayer.Users
 
             await SearchUsersAsync();
         }
-         
+
         private void btnRefresh_Click(object sender, EventArgs e)
         {
             frmUsersManagement_Load(null, null);
+        }
+
+        private void AddUserToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            btnAddNewUser.PerformClick();
         }
     }
 }

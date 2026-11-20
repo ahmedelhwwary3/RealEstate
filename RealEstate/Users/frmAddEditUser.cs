@@ -15,11 +15,13 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using BusinessLayer.Users;
+using DataAccessLayer.Helpers;
 
 namespace RealEstate.Users
 {
     public partial class frmAddEditUser : frmBase
     {
+        private bool _isLoggedUser;
         private long _userId;
         private enFormMode _mode;
         protected readonly IUserService _userService;
@@ -27,7 +29,7 @@ namespace RealEstate.Users
         {
             InitializeComponent();
             _mode = enFormMode.Add;
-            _userService = Program.ServiceProvider.GetRequiredService<IUserService>();
+            _userService = Program.ServiceProvider.GetRequiredService<IUserService>(); 
             if (_userService == null)
                 return;
         }
@@ -48,9 +50,10 @@ namespace RealEstate.Users
             {
                 var editRequest = new UpdateUserRequest
                 {
+                    UserId=_userId,
                     IsActive = chkIsActive.Checked, 
                     FullName = txtFullName.Text.Trim(),
-                    UserType = rbAdmin.Checked ? enUserType.Administrator : enUserType.Employee
+                    UserType = rbEmployee.Checked ? enUserType.Administrator : enUserType.Employee
                 };
                 var editResponse = await _userService.UpdateAsync(editRequest);
                 if (!editResponse.IsSuccess)
@@ -65,8 +68,7 @@ namespace RealEstate.Users
                 MessageBox.Show(editResponse.Message,
                   Messages.SuccessCaption,
                         MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                _mode = enFormMode.Edit;
+                        MessageBoxIcon.Information); 
                 frmAddEditUser_Load(null, null);
                 return;
             }
@@ -78,7 +80,7 @@ namespace RealEstate.Users
                 Password = txtPassword.Text.Trim(),
                 ConfirmPassword = txtConfirmPassword?.Text.Trim(),
                 FullName = txtFullName.Text.Trim(),
-                UserType = rbAdmin.Checked ? enUserType.Administrator : enUserType.Employee,
+                UserType = rbEmployee.Checked ? enUserType.Administrator : enUserType.Employee,
                 CreatedByUserId = Session.User.UserId,
                 UserName = txtUserName.Text.Trim()
             };
@@ -97,6 +99,7 @@ namespace RealEstate.Users
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             _mode = enFormMode.Edit;
+            _userId = response.Id;
             frmAddEditUser_Load(null, null);
         }
 
@@ -116,6 +119,7 @@ namespace RealEstate.Users
 
         private void SetDefaultData()
         {
+            _isLoggedUser = Session.User.UserId == _userId;
             txtUserName.Enabled = _mode == enFormMode.Add;// For history
             txtPassword.Enabled= _mode == enFormMode.Add;
             txtConfirmPassword.Enabled = _mode == enFormMode.Add;
@@ -124,13 +128,20 @@ namespace RealEstate.Users
             txtFullName.Clear();
             txtConfirmPassword.Clear();
             txtUserName.Clear();
-            rbAdmin.Checked = true;
+            rbEmployee.Checked = true;
             chkIsActive.Checked = true;
+            if (_isLoggedUser)
+            {
+                rbAdmin.Enabled = false;
+                rbEmployee.Enabled = false;
+                chkIsActive.Enabled = false;
+            }
         }
 
         private void SetTitle()
         {
-            lblTitle.Text = _mode == enFormMode.Add ? "إضافة مستخدم" : "تعديل مستخدم";
+            lblTitle.Text = _mode == enFormMode.Add ?
+                Messages.AddUser: Messages.UpdateUser; 
         }
         private async Task LoadDataAsync()
         {
@@ -138,21 +149,21 @@ namespace RealEstate.Users
             txtFullName.Text = user.FullName;
             txtUserName.Text = user.UserName;
             chkIsActive.Checked = user.IsActive;
-            rbAdmin.Checked = user.UserType == enUserType.Administrator;
-            rbEmployee.Checked = user.UserType == enUserType.Employee;
+            rbEmployee.Checked = user.UserType == enUserType.Administrator;
+            rbAdmin.Checked = user.UserType == enUserType.Employee;
         }
 
         private void txtPassword_Validating(object sender, CancelEventArgs e)
         {
-            if(!Regex.IsMatch(txtPassword.Text, @"^.{6,}$"))
+            if(Regex.IsMatch(txtPassword.Text,GlobalFormats.Password))
             {
-                e.Cancel = true;
+                e.Cancel = false;
                 errorProvider1.SetError(txtPassword,string.Empty);
             }
             else
             {
-                e.Cancel = false;
-                errorProvider1.SetError(txtPassword,  "كلمة السر يجب أن تكون على الأقل 6 أحرف");
+                e.Cancel = true;
+                errorProvider1.SetError(txtPassword,  Messages.PasswordPattern);
             }
         }
 
@@ -164,10 +175,10 @@ namespace RealEstate.Users
                 return;
             }
 
-            if (string.Equals(txtPassword.Text, txtConfirmPassword.Text))
+            if (!string.Equals(txtPassword.Text, txtConfirmPassword.Text))
             {
                 e.Cancel = true;
-                errorProvider1.SetError(txtConfirmPassword, "كلمتا السر غير متطابقتان");
+                errorProvider1.SetError(txtConfirmPassword,Messages.PasswordsNotMatching);
             }
             else
             {

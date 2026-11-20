@@ -19,10 +19,10 @@ public class UserService : IUserService
         _repo = repo;
     }
 
-    public async Task<IsSuccessResponse> AddAsync(AddUserRequest request)
+    public async Task<IsSuccessAddResponse> AddAsync(AddUserRequest request)
     {
         if (request.Password != request.ConfirmPassword)
-            return new IsSuccessResponse
+            return new IsSuccessAddResponse
             {
                 IsSuccess = false,
                 Message = "كلمتا السر غير متطابقتان."
@@ -30,7 +30,7 @@ public class UserService : IUserService
 
         bool isUniqueUserName = await _repo.IsUniqueUserNameAsync(request.UserName);
         if (!isUniqueUserName)
-            return new IsSuccessResponse
+            return new IsSuccessAddResponse
             {
                 IsSuccess = false,
                 Message = "اسم المستخدم موجود بالفعل."
@@ -38,7 +38,7 @@ public class UserService : IUserService
 
         if (string.IsNullOrEmpty(request.Password) || string.IsNullOrEmpty(request.ConfirmPassword))
         {
-            return new IsSuccessResponse
+            return new IsSuccessAddResponse
             {
                 IsSuccess = false,
                 Message = "كلمة السر غير صحيحة.يجب أن تكون 6 أحرف على الأقل."
@@ -48,7 +48,7 @@ public class UserService : IUserService
         bool isValidPassword = Regex.IsMatch(request.Password, @"^.{6,}$");
         if (!isValidPassword)
 
-            return new IsSuccessResponse
+            return new IsSuccessAddResponse
             {
                 IsSuccess = false,
                 Message = "كلمة السر غير صحيحة.يجب أن تكون 6 أحرف على الأقل."
@@ -66,10 +66,11 @@ public class UserService : IUserService
 
         await _repo.AddAsync(user);
         int rowsAffected = await _repo.SaveChangesAsync();
-        return new IsSuccessResponse
+        return new IsSuccessAddResponse
         {
             IsSuccess = true,
-            Message = "تم إضافة المستخدم بنجاح."
+            Message = "تم إضافة المستخدم بنجاح.",
+            Id=user.UserId
         };
 
     }
@@ -83,14 +84,7 @@ public class UserService : IUserService
                 IsSuccess = false,
                 Message = "المستخدم غير موجود أو ربما تم حذفه بالفعل."
             };
-
-        if (user.IsActive)
-            return new IsSuccessResponse
-            {
-                IsSuccess = false,
-                Message = "المستخدم غير نشط."
-            };
-
+          
         bool isActive = user.IsActive; 
         string newStatus = isActive ? "تعطيل" : "تنشيط";
         user.IsActive = !isActive;
@@ -190,17 +184,8 @@ public class UserService : IUserService
             {
                 IsSuccess = false,
                 Message = "المستخدم غير موجود أو ربما تم حذفه بالفعل."
-            };
-
-        bool isOnlySystemAdmin = await _repo.IsTheOnlySystemAdminAsync(userToDeleteId);
-        if (isOnlySystemAdmin)
-            return new IsSuccessResponse
-            {
-                IsSuccess = false,
-                Message = "لا يمكن حذف الحساب الوحيد المدير للنظام."
-            };
-
-        //Soft delete
+            }; 
+         
         _repo.DeleteAsync(user); 
         try
         {
@@ -230,11 +215,7 @@ public class UserService : IUserService
     {
         return await _repo.GetUserNameByIdAsync(userId);
     }
-
-    public async Task<bool> IsTheOnlySystemAdminAsync(long userId)
-    {
-        return await _repo.IsTheOnlySystemAdminAsync(userId);
-    }
+     
 
     public async Task<List<SearchUsersResponse>> SearchUsersAsync(SearchUsersRequest request)
     {
@@ -249,24 +230,8 @@ public class UserService : IUserService
             {
                 IsSuccess = false,
                 Message = "المستخدم غير موجود."
-            };
-
-        bool isOnlySystemAdmin = await _repo.IsTheOnlySystemAdminAsync(request.UserId);
-
-        if (isOnlySystemAdmin && (!request.IsActive))
-            return new IsSuccessResponse
-            {
-                IsSuccess = false,
-                Message = "لايمكن تعطيل المستخدم الوحيد المدير للنظام."
-            };
-
-        if (isOnlySystemAdmin && (request.UserType == enUserType.Employee))
-            return new IsSuccessResponse
-            {
-                IsSuccess = false,
-                Message = "لايمكن إزالة صلاحية المدير الوحيد للنظام."
-            };
-
+            }; 
+          
         user.IsActive = request.IsActive;
         user.FullName = request.FullName;
         user.UserType = request.UserType; 

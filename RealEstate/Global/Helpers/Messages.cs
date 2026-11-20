@@ -8,6 +8,16 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string ConfirmDeactivateUserText = "هل أنت متأكد من تعطيل هذا المستخدم؟";
+        public const string ConfirmDeactivateCaption = "تأكيد تعطيل المستخدم";
+
+        public const string ConfirmActivateUserText = "هل أنت متأكد من تفعيل هذا المستخدم؟";
+        public const string ConfirmActivateCaption = "تأكيد تفعيل المستخدم";
+        public const string Deactivate = "تعطيل";
+        public const string Activate = "تنشيط";
+        public const string UpdateUser = "تعديل مستخدم";
+        public const string AddUser = "إضافة مستخدم";
+        public const string ConfirmDeleteUserText = "هل أنت متأكد من حذف هذا المستخدم من النظام؟";
         public const string PasswordPattern = "كلمة السر يجب أن تكون على الأقل 6 أحرف إلى 20 حرف";
         public const string PasswordsNotMatching = "كلمتا السر غير متطابقتان";
         public const string UserNotFoundText = "هذا المستخدم غير موجود";

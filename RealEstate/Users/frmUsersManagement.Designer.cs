@@ -102,6 +102,7 @@
             AddUserToolStripMenuItem.Name = "AddUserToolStripMenuItem";
             AddUserToolStripMenuItem.Size = new Size(218, 38);
             AddUserToolStripMenuItem.Text = "انشاء مستخدم جديد";
+            AddUserToolStripMenuItem.Click += AddUserToolStripMenuItem_Click;
             // 
             // toolStripMenuItem3
             // 
@@ -131,7 +132,7 @@
             toolStripMenuItem2.Name = "toolStripMenuItem2";
             toolStripMenuItem2.Size = new Size(215, 6);
             // 
-            // DeactivateToolStripMenuItem
+            // ActivateOrDeactivateToolStripMenuItem
             // 
             ActivateOrDeactivateToolStripMenuItem.Image = RealEstate.Properties.Resources.deactivate;
             ActivateOrDeactivateToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
