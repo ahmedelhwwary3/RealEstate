@@ -1,14 +1,13 @@
 ﻿
 
-using BusinessLayer.Users;
-using RealEstate.Global.Helpers;
-using DataAccessLayer.Repositories.Users.DTOs;
+using BusinessLayer.Authentication;
+using DataAccessLayer.Repositories.User.DTOs; 
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Identity.Client.Extensions.Msal;
 using RealEstate;
 using RealEstate.Dashboard;
+using RealEstate.Global.Helpers;
 using SmartPOS_UILayer.Global;
-using BusinessLayer.Authentication;
 
 namespace PresentationLayer.AddLogin
 {

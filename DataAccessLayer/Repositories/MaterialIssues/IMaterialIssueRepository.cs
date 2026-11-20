@@ -1,9 +1,9 @@
 ﻿using DataAccessLayer;
 using DataAccessLayer.Entities;
 
-namespace RepositoryLayer.Repositories.MaterialIssues
+namespace DataAccessLayer.Repositories.MaterialIssues
 {
-    public interface IMaterialIssueRepository : IRepository<DataAccessLayer.Entities.MaterialIssue>
+    public interface IMaterialIssueRepository : IRepository<Entities. MaterialIssue>
     {
     }
 }

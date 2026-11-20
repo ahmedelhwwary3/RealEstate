@@ -1,6 +1,4 @@
-﻿using BusinessLayer.Users;
-using DataAccessLayer.Repositories.Users.DTOs;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Helpers;
 using SmartPOS_UILayer.Global;
@@ -9,11 +7,13 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using DataAccessLayer.Repositories.User.DTOs;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using BusinessLayer.Users;
 
 namespace RealEstate.Users
 {

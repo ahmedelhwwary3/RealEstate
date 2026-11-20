@@ -85,8 +85,8 @@ namespace DataAccessLayer.Repositories.User
         {
             enUserType? type = request.UserType switch
             {
-                enUserTypeFIlter.Administrator => enUserType.Administrator,
-                enUserTypeFIlter.Employee => enUserType.Employee,
+                enUserTypeFilter.Administrator => enUserType.Administrator,
+                enUserTypeFilter.Employee => enUserType.Employee,
                 _ => null
             };
 

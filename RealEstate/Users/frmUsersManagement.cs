@@ -35,7 +35,7 @@ namespace PresentationLayer.Users
             var request = new SearchUsersRequest
             {
                 Status = enRecordStatusFilter.All,
-                UserType = enUserTypeFIlter.All
+                UserType = enUserTypeFilter.All
             };
             await SearchUsersAsync();
         }
@@ -79,13 +79,13 @@ namespace PresentationLayer.Users
         private void RefressCount()
             => lblCount.Text = dgvUsers.Rows.Count.ToString();
 
-        private enUserTypeFIlter GetUserTypeFilter()
+        private enUserTypeFilter GetUserTypeFilter()
         {
             return cbUserType.Text switch
             {
-                "الكل" => enUserTypeFIlter.All,
-                "المدير" => enUserTypeFIlter.Administrator,
-                _ => enUserTypeFIlter.Employee,
+                "الكل" => enUserTypeFilter.All,
+                "المدير" => enUserTypeFilter.Administrator,
+                _ => enUserTypeFilter.Employee,
             };
         }
 

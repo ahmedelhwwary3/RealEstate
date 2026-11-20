@@ -6,11 +6,10 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer.Enums.Filters
 {
-    public enum enUserTypeFIlter
+    public enum enUserTypeFilter
     {
         Administrator = 1,
-        Employee = 2,
-
+        Employee = 2, 
         All=3
     }
 }

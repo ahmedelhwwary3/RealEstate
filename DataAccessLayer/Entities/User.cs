@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DataAccessLayer.Enums;
+using System;
 using System.Collections.Generic;
 
 namespace DataAccessLayer.Entities;
@@ -13,7 +14,7 @@ public partial class User
 
     public string FullName { get; set; } = null!;
 
-    public byte UserType { get; set; }
+    public enUserType UserType { get; set; }
 
     public bool IsActive { get; set; }
 

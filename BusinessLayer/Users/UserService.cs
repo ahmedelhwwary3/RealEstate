@@ -1,9 +1,10 @@
-﻿using BusinessLayer.ActivityLogs;
+﻿
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.User;
 using DataAccessLayer.Repositories.User.DTOs;
+using DataAccessLayer.Repositories.Users;
 using RepositoryLayer.Enums;
 using System.Text.RegularExpressions;
 
@@ -12,17 +13,14 @@ namespace BusinessLayer.Users;
 public class UserService : IUserService
 {
     private readonly IUserRepository _repo;
-    private readonly IActivityLogService _activityLogService;
     public UserService(
-        IUserRepository repo, 
-        IActivityLogService activityLogService)
+        IUserRepository repo)
     {
         _repo = repo;
-        _activityLogService = activityLogService;
     }
 
     public async Task<IsSuccessResponse> AddAsync(AddUserRequest request)
-    { 
+    {
         if (request.Password != request.ConfirmPassword)
             return new IsSuccessResponse
             {
@@ -38,7 +36,7 @@ public class UserService : IUserService
                 Message = "اسم المستخدم موجود بالفعل."
             };
 
-        if ( string.IsNullOrEmpty(request.Password) || string.IsNullOrEmpty(request.ConfirmPassword) )
+        if (string.IsNullOrEmpty(request.Password) || string.IsNullOrEmpty(request.ConfirmPassword))
         {
             return new IsSuccessResponse
             {
@@ -60,19 +58,11 @@ public class UserService : IUserService
         {
             CreatedAt = DateTime.UtcNow,
             FullName = request.FullName,
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password),
-            UserType = request.UserType,
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password), 
             Username = request.UserName,
-            Status = enRecordStatus.Active
-        };
-        user.ActivityLogs.Add(new ActivityLog
-        {
-            ActionType=enActivityLogActionType.CreateUser,
-            CreatedAt=DateTime.UtcNow,
-            Description="تم إاضافة المستخدم بنجاح.",
-            EntityId=user.UserId,
-            EntityType=  "المستخدم" 
-        });
+            IsActive=true,
+            UserType=request.UserType  
+        }; 
 
         await _repo.AddAsync(user);
         int rowsAffected = await _repo.SaveChangesAsync();
@@ -94,17 +84,17 @@ public class UserService : IUserService
                 Message = "المستخدم غير موجود أو ربما تم حذفه بالفعل."
             };
 
-        if (user .Status==enRecordStatus.Deleted)
+        if (user.IsActive)
             return new IsSuccessResponse
             {
                 IsSuccess = false,
-                Message = "المستخدم غير موجود أو ربما تم حذفه بالفعل."
+                Message = "المستخدم غير نشط."
             };
 
-        bool isActive = user.Status == enRecordStatus.Active;
+        bool isActive = user.IsActive; 
         string newStatus = isActive ? "تعطيل" : "تنشيط";
-        user.Status = isActive ? enRecordStatus.Inactive : enRecordStatus.Active;
-       int rowsAffected= await _repo.SaveChangesAsync();
+        user.IsActive = !isActive;
+        int rowsAffected = await _repo.SaveChangesAsync();
         return new IsSuccessResponse { IsSuccess = true, Message = $"تم {newStatus} المستخدم بنجاح." };
     }
 
@@ -113,7 +103,7 @@ public class UserService : IUserService
         var userToUpdate = await _repo.FindAsync(request.UserId);
         var loggedUser = await _repo.FindAsync(request.LoggedUserId);
 
-        if (loggedUser.UserType != enUserType.Administrator 
+        if (loggedUser.UserType != enUserType.Administrator
             && string.IsNullOrEmpty(request.CurrentPassword))
             return new IsSuccessResponse
             {
@@ -135,13 +125,13 @@ public class UserService : IUserService
                 Message = "كلمتا السر غير متطابقتان."
             };
 
-        bool isCorrectPassword = BCrypt.Net.BCrypt.Verify(request.CurrentPassword,userToUpdate.PasswordHash);
-        if( !isCorrectPassword) 
+        bool isCorrectPassword = BCrypt.Net.BCrypt.Verify(request.CurrentPassword, userToUpdate.PasswordHash);
+        if (!isCorrectPassword)
             return new IsSuccessResponse
-        {
-            IsSuccess = false,
-            Message = "كلمة السر غير صحيحة."
-        };
+            {
+                IsSuccess = false,
+                Message = "كلمة السر غير صحيحة."
+            };
 
         if (string.IsNullOrEmpty(request.NewPassword) || string.IsNullOrEmpty(request.ConfirmPassword))
         {
@@ -162,7 +152,7 @@ public class UserService : IUserService
             };
 
         userToUpdate.PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.NewPassword);
-       int rowsAffected= await _repo.SaveChangesAsync();
+        int rowsAffected = await _repo.SaveChangesAsync();
         return new IsSuccessResponse
         {
             IsSuccess = true,
@@ -170,17 +160,17 @@ public class UserService : IUserService
         };
     }
 
-    public async Task<IsSuccessResponse> DeleteIfNotLoggedAdminAsync(long userToDeleteId,long loggedAdminId)
+    public async Task<IsSuccessResponse> DeleteIfNotLoggedAdminAsync(long userToDeleteId, long loggedAdminId)
     {
         var user = await _repo.FindAsync(userToDeleteId);
-         
-        if(userToDeleteId==loggedAdminId)
+
+        if (userToDeleteId == loggedAdminId)
             return new IsSuccessResponse
             {
                 IsSuccess = false,
                 Message = "لا يمكن حذف الحساب الحالي المسجل دخوله إلى النظام."
             };
-         
+
         if (user == null)
             return new IsSuccessResponse
             {
@@ -195,10 +185,21 @@ public class UserService : IUserService
                 IsSuccess = false,
                 Message = "لا يمكن حذف الحساب الوحيد المدير للنظام."
             };
-         
+
         //Soft delete
-        user.Status = enRecordStatus.Deleted;
-        int rowsAffected= await _repo.SaveChangesAsync();
+        _repo.DeleteAsync(user); 
+        try
+        {
+            int rowsAffected = await _repo.SaveChangesAsync();
+        }
+        catch 
+        {
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "فشل الحذف.المستخدم مرتبط بسجلات بالفعل."
+            };
+        }
         return new IsSuccessResponse
         {
             IsSuccess = true,
@@ -234,36 +235,28 @@ public class UserService : IUserService
             {
                 IsSuccess = false,
                 Message = "المستخدم غير موجود."
-            }; 
-           
+            };
+
         bool isOnlySystemAdmin = await _repo.IsTheOnlySystemAdminAsync(request.UserId);
 
-        if(isOnlySystemAdmin&&(!request.IsActive))
+        if (isOnlySystemAdmin && (!request.IsActive))
             return new IsSuccessResponse
-        {
-            IsSuccess = false,
-            Message = "لايمكن تعطيل المستخدم الوحيد المدير للنظام."
-        };
+            {
+                IsSuccess = false,
+                Message = "لايمكن تعطيل المستخدم الوحيد المدير للنظام."
+            };
 
-        if (isOnlySystemAdmin && (request.UserType==enUserType.Employee))
+        if (isOnlySystemAdmin && (request.UserType == enUserType.Employee))
             return new IsSuccessResponse
             {
                 IsSuccess = false,
                 Message = "لايمكن إزالة صلاحية المدير الوحيد للنظام."
             };
 
-        user.Status = request.IsActive ? enRecordStatus.Active : enRecordStatus.Inactive;
+        user.IsActive = request.IsActive;
         user.FullName = request.FullName;
         user.UserType = request.UserType; 
-        user.ActivityLogs.Add(new ActivityLog
-        {
-            ActionType = enActivityLogActionType.UpdateUser,
-            CreatedAt = DateTime.UtcNow,
-            Description = "تم تعديل المستخدم بنجاح.",
-            EntityId = user.UserId,
-            EntityType = "المستخدم"
-        });
-        int rowsAffected= await _repo.SaveChangesAsync();
+        int rowsAffected = await _repo.SaveChangesAsync();
         return new IsSuccessResponse
         {
             IsSuccess = true,

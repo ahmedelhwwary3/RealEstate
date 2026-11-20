@@ -9,6 +9,13 @@ namespace RealEstate.Global.Helpers
     public static class ImageHandler
     {
         public static string ImagesLocation = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
+
+        public static void DeleteImageFile(string path)
+        {
+            if (File.Exists(path))
+                File.Delete(path);
+        }
+
         public static bool CopyImageToImagesFile(ref string SourceFilePath)
         {
             string DestinationFile = ImagesLocation;

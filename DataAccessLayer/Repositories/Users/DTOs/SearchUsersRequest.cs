@@ -10,7 +10,7 @@ namespace DataAccessLayer.Repositories.User.DTOs
 {
     public class SearchUsersRequest
     {
-        public enUserTypeFIlter UserType { get; set; }
+        public enUserTypeFilter UserType { get; set; }
         public enRecordStatusFilter Status { get; set; }
         public string SearchText { get; set; }
     }

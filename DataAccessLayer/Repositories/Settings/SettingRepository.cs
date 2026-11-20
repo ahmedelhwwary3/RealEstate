@@ -4,25 +4,30 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.Repositories.Settings
 {
-    public class SettingRepository : Repository<DataAccessLayer.Entities.Setting>, ISettingRepository
+    public class SettingRepository : Repository< Entities.Setting>, ISettingRepository
     {
         public SettingRepository(RealEstateDbContext context) : base(context)
         {
         }
 
-        public async Task<DataAccessLayer.Entities.Setting?> GetFullSettingsAsync()
+        public async Task< Entities.Setting?> GetFullSettingsAsync()
         {
             return await Context.Settings.SingleOrDefaultAsync();
         }
 
-        public async Task<GetSystemSettingsResponse?> GetSettingsAsync()
+        public async Task<GetSettingsResponse?> GetSettingsAsync()
         {
             return await Context.Settings
-                .Select(s=>new GetSystemSettingsResponse
+                .Select(s=>new GetSettingsResponse
             {
                     AdminAutoLockMinutes=s.AdminAutoLockMinutes,
                     EmployeeAutoLockMinutes=s.EmployeeAutoLockMinutes, 
-                    BackupTime=s.BackupTime 
+                    BackupTime=s.BackupTime ,
+                    Address=s.Address,
+                    CompanyName=s.CompanyName,
+                    LogoPath=s.LogoPath,
+                    MainPhone=s.MainPhone,
+                    SecondaryPhone=s.SecondaryPhone
             }).SingleOrDefaultAsync();
         }
 
