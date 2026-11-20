@@ -16,6 +16,18 @@ namespace DataAccessLayer
             await Context.AddAsync(entity);
         }
 
+        public bool CanConnect()
+        {
+            try
+            {
+                return Context.Database.CanConnect();
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
         public async Task<bool> CanConnectAsync()
         {
             try

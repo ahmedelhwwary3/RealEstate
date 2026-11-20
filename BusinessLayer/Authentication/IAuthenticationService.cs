@@ -10,6 +10,6 @@ namespace BusinessLayer.Authentication
     public interface IAuthenticationService
     {
         Task<bool> IsServerAvailableAsync();
-        Task<LoginUserResponse> LoginAsync(LoginUserRequest request);
+        LoginUserResponse Login(LoginUserRequest request);
     }
 }

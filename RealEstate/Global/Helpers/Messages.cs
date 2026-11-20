@@ -8,7 +8,12 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string ConfirmExitAppText = "هل أنت متأكد من رغبتك في إغلاق البرنامج؟";
+        public const string ConfirmExitAppCaption = "تأكيد إغلاق البرنامج";
+        public const string NotPermittedText = "هذا الحساب ليس لديه صلاحية";
+        public const string NotPermittedCaption = "غير مسموح";
         public const string ConfirmDeleteCaption = "تأكيد حذف";
+        public const string Login = "تسجيل دخول";
         public const string NotFoundCaption = "غير موجود"; 
         public const string RequiredField = "هذا الحقل مطلوب";  
         public const string SuccessCaption = "نجح";

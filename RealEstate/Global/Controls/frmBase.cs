@@ -1,4 +1,5 @@
 ﻿using DataAccessLayer.Enums;
+using RealEstate.Global.Helpers;
 using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
@@ -24,8 +25,8 @@ namespace RealEstate.Global.Controls
             if (Session.User.UserType == enUserType.Employee)
             {
                 MessageBox.Show(
-                    "هذا الحساب ليس لديه صلاحية",
-                    "غير مسموح",
+                    Messages.NotPermittedText,
+                    Messages.NotPermittedCaption,
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 return;

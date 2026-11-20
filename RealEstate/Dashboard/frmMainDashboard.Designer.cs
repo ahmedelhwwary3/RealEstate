@@ -38,16 +38,19 @@
             salesManagementToolStripMenuItem = new ToolStripMenuItem();
             salesContractsToolStripMenuItem = new ToolStripMenuItem();
             saleInstallmentsToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuItem5 = new ToolStripSeparator();
             receiptsToolStripMenuItem = new ToolStripMenuItem();
             materialIssuesToolStripMenuItem = new ToolStripMenuItem();
             suppliersToolStripMenuItem1 = new ToolStripMenuItem();
             purchaseInvoicesToolStripMenuItem = new ToolStripMenuItem();
             supplierPaymentsToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuItem4 = new ToolStripSeparator();
             itemsToolStripMenuItem = new ToolStripMenuItem();
             inventoryStockToolStripMenuItem = new ToolStripMenuItem();
             materialIssueToolStripMenuItem = new ToolStripMenuItem();
             buildingProfitabilityToolStripMenuItem = new ToolStripMenuItem();
             reportsToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuItem3 = new ToolStripSeparator();
             reportsCenterToolStripMenuItem = new ToolStripMenuItem();
             buildingProfitabilityReportToolStripMenuItem = new ToolStripMenuItem();
             systemManagementToolStripMenuItem = new ToolStripMenuItem();
@@ -55,13 +58,11 @@
             toolStripMenuItem1 = new ToolStripSeparator();
             companyInformationToolStripMenuItem2 = new ToolStripMenuItem();
             settingsToolStripMenuItem1 = new ToolStripMenuItem();
-            changePasswordoolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem2 = new ToolStripSeparator();
             تسجيلخروجToolStripMenuItem = new ToolStripMenuItem();
+            changePasswordoolStripMenuItem = new ToolStripMenuItem();
             pbLogo = new PictureBox();
-            toolStripMenuItem3 = new ToolStripSeparator();
-            toolStripMenuItem4 = new ToolStripSeparator();
-            toolStripMenuItem5 = new ToolStripSeparator();
+            exitAppoolStripMenuItem = new ToolStripMenuItem();
             msNav.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbLogo).BeginInit();
             SuspendLayout();
@@ -118,7 +119,7 @@
             buildingsToolStripMenuItem.Image = Properties.Resources.building32;
             buildingsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             buildingsToolStripMenuItem.Name = "buildingsToolStripMenuItem";
-            buildingsToolStripMenuItem.Size = new Size(196, 38);
+            buildingsToolStripMenuItem.Size = new Size(155, 38);
             buildingsToolStripMenuItem.Text = "المباني";
             // 
             // apartmentManagementToolStripMenuItem
@@ -126,7 +127,7 @@
             apartmentManagementToolStripMenuItem.Image = Properties.Resources.apartment;
             apartmentManagementToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             apartmentManagementToolStripMenuItem.Name = "apartmentManagementToolStripMenuItem";
-            apartmentManagementToolStripMenuItem.Size = new Size(196, 38);
+            apartmentManagementToolStripMenuItem.Size = new Size(155, 38);
             apartmentManagementToolStripMenuItem.Text = "الشقق";
             // 
             // salesManagementToolStripMenuItem
@@ -153,6 +154,11 @@
             saleInstallmentsToolStripMenuItem.Name = "saleInstallmentsToolStripMenuItem";
             saleInstallmentsToolStripMenuItem.Size = new Size(220, 38);
             saleInstallmentsToolStripMenuItem.Text = "أقساط البيع";
+            // 
+            // toolStripMenuItem5
+            // 
+            toolStripMenuItem5.Name = "toolStripMenuItem5";
+            toolStripMenuItem5.Size = new Size(217, 6);
             // 
             // receiptsToolStripMenuItem
             // 
@@ -195,6 +201,11 @@
             supplierPaymentsToolStripMenuItem.Size = new Size(253, 38);
             supplierPaymentsToolStripMenuItem.Text = "مدفوعات الموردين";
             // 
+            // toolStripMenuItem4
+            // 
+            toolStripMenuItem4.Name = "toolStripMenuItem4";
+            toolStripMenuItem4.Size = new Size(250, 6);
+            // 
             // itemsToolStripMenuItem
             // 
             itemsToolStripMenuItem.Image = Properties.Resources.items;
@@ -236,6 +247,11 @@
             reportsToolStripMenuItem.Size = new Size(246, 38);
             reportsToolStripMenuItem.Text = "المصروفات";
             // 
+            // toolStripMenuItem3
+            // 
+            toolStripMenuItem3.Name = "toolStripMenuItem3";
+            toolStripMenuItem3.Size = new Size(243, 6);
+            // 
             // reportsCenterToolStripMenuItem
             // 
             reportsCenterToolStripMenuItem.Image = Properties.Resources.reportCenter;
@@ -254,7 +270,7 @@
             // 
             // systemManagementToolStripMenuItem
             // 
-            systemManagementToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { usersToolStripMenuItem1, toolStripMenuItem1, companyInformationToolStripMenuItem2, settingsToolStripMenuItem1, toolStripMenuItem2, تسجيلخروجToolStripMenuItem, changePasswordoolStripMenuItem });
+            systemManagementToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { usersToolStripMenuItem1, toolStripMenuItem1, companyInformationToolStripMenuItem2, settingsToolStripMenuItem1, toolStripMenuItem2, changePasswordoolStripMenuItem, تسجيلخروجToolStripMenuItem, exitAppoolStripMenuItem });
             systemManagementToolStripMenuItem.Image = Properties.Resources.user64;
             systemManagementToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             systemManagementToolStripMenuItem.Name = "systemManagementToolStripMenuItem";
@@ -268,11 +284,12 @@
             usersToolStripMenuItem1.Name = "usersToolStripMenuItem1";
             usersToolStripMenuItem1.Size = new Size(217, 38);
             usersToolStripMenuItem1.Text = "المستخدمون";
+            usersToolStripMenuItem1.Click += usersToolStripMenuItem1_Click;
             // 
             // toolStripMenuItem1
             // 
             toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(198, 6);
+            toolStripMenuItem1.Size = new Size(214, 6);
             // 
             // companyInformationToolStripMenuItem2
             // 
@@ -289,19 +306,12 @@
             settingsToolStripMenuItem1.Name = "settingsToolStripMenuItem1";
             settingsToolStripMenuItem1.Size = new Size(217, 38);
             settingsToolStripMenuItem1.Text = "إعدادات النظام";
-            // 
-            // changePasswordoolStripMenuItem
-            // 
-            changePasswordoolStripMenuItem.Image = Properties.Resources.change_password32;
-            changePasswordoolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            changePasswordoolStripMenuItem.Name = "changePasswordoolStripMenuItem";
-            changePasswordoolStripMenuItem.Size = new Size(217, 38);
-            changePasswordoolStripMenuItem.Text = "تغيير كلمة السر";
+            settingsToolStripMenuItem1.Click += settingsToolStripMenuItem1_Click;
             // 
             // toolStripMenuItem2
             // 
             toolStripMenuItem2.Name = "toolStripMenuItem2";
-            toolStripMenuItem2.Size = new Size(198, 6);
+            toolStripMenuItem2.Size = new Size(214, 6);
             // 
             // تسجيلخروجToolStripMenuItem
             // 
@@ -311,6 +321,15 @@
             تسجيلخروجToolStripMenuItem.Size = new Size(217, 38);
             تسجيلخروجToolStripMenuItem.Text = "تسجيل خروج";
             تسجيلخروجToolStripMenuItem.Click += LogoutToolStripMenuItem_Click;
+            // 
+            // changePasswordoolStripMenuItem
+            // 
+            changePasswordoolStripMenuItem.Image = Properties.Resources.change_password32;
+            changePasswordoolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            changePasswordoolStripMenuItem.Name = "changePasswordoolStripMenuItem";
+            changePasswordoolStripMenuItem.Size = new Size(217, 38);
+            changePasswordoolStripMenuItem.Text = "تغيير كلمة السر";
+            changePasswordoolStripMenuItem.Click += changePasswordoolStripMenuItem_Click;
             // 
             // pbLogo
             // 
@@ -323,20 +342,14 @@
             pbLogo.TabIndex = 27;
             pbLogo.TabStop = false;
             // 
-            // toolStripMenuItem3
+            // exitAppoolStripMenuItem
             // 
-            toolStripMenuItem3.Name = "toolStripMenuItem3";
-            toolStripMenuItem3.Size = new Size(243, 6);
-            // 
-            // toolStripMenuItem4
-            // 
-            toolStripMenuItem4.Name = "toolStripMenuItem4";
-            toolStripMenuItem4.Size = new Size(250, 6);
-            // 
-            // toolStripMenuItem5
-            // 
-            toolStripMenuItem5.Name = "toolStripMenuItem5";
-            toolStripMenuItem5.Size = new Size(217, 6);
+            exitAppoolStripMenuItem.Image = Properties.Resources.Close_32;
+            exitAppoolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            exitAppoolStripMenuItem.Name = "exitAppoolStripMenuItem";
+            exitAppoolStripMenuItem.Size = new Size(217, 38);
+            exitAppoolStripMenuItem.Text = "إغلاق البرنامج";
+            exitAppoolStripMenuItem.Click += exitAppoolStripMenuItem_Click;
             // 
             // frmMainDashboard
             // 
@@ -349,6 +362,7 @@
             IsMdiContainer = true;
             Name = "frmMainDashboard";
             Text = "frmDashboard";
+            WindowState = FormWindowState.Maximized;
             Load += frmMain_Load;
             msNav.ResumeLayout(false);
             msNav.PerformLayout();
@@ -403,5 +417,6 @@
         private ToolStripSeparator toolStripMenuItem5;
         private ToolStripSeparator toolStripMenuItem4;
         private ToolStripSeparator toolStripMenuItem3;
+        private ToolStripMenuItem exitAppoolStripMenuItem;
     }
 }

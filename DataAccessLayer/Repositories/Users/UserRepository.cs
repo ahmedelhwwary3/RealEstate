@@ -1,20 +1,58 @@
-﻿ 
+﻿
 using DataAccessLayer.Enums;
 using DataAccessLayer.Enums.Filters;
 using DataAccessLayer.Repositories.User.DTOs;
-using DataAccessLayer.Repositories.Users; 
-using Microsoft.EntityFrameworkCore;
-using RepositoryLayer.Enums;
+using DataAccessLayer.Repositories.Users;
+using Microsoft.EntityFrameworkCore; 
 
 namespace DataAccessLayer.Repositories.User
 {
-    public class UserRepository : Repository<DataAccessLayer.Entities.User>, IUserRepository
+    public class UserRepository : Repository<Entities.User>, IUserRepository
     {
         public UserRepository(RealEstateDbContext context) : base(context)
         {
         }
+        public Entities.User? GetByUserName(string userName)
+        {
+            return Context.Users
+                .Where(u => u.Username == userName)
+                .SingleOrDefault();
+        }
 
-        public async Task<DataAccessLayer.Entities.User?> GetByUserNameAsync(string userName)
+        public LoginSessionResponse? GetLoginSession(long userId)
+        {
+            var query = Context.Users.Where(u => u.UserId == userId);
+
+            var userType = query
+                .Select(u => u.UserType)
+                .SingleOrDefault();
+
+            return userType switch
+            {
+                enUserType.Administrator
+                => query
+                .Select(u => new LoginSessionResponse
+                {
+                    AutoLockSetting = Context.Settings
+                    .Select(u => u.AdminAutoLockMinutes)
+                    .FirstOrDefault(),
+                    UserId = u.UserId,
+                    UserName = u.Username,
+                    UserType = u.UserType
+                }).SingleOrDefault(),
+                _ => query
+                .Select(u => new LoginSessionResponse
+                {
+                    AutoLockSetting = Context.Settings
+                    .Select(u => u.EmployeeAutoLockMinutes)
+                    .FirstOrDefault(),
+                    UserId = u.UserId,
+                    UserName = u.Username,
+                    UserType = u.UserType
+                }).SingleOrDefault(),
+            };
+        }
+        public async Task<Entities.User?> GetByUserNameAsync(string userName)
         {
             return await Context.Users
                 .Where(u => u.Username == userName)
@@ -29,56 +67,53 @@ namespace DataAccessLayer.Repositories.User
                 .Select(u => u.UserType)
                 .SingleOrDefaultAsync();
 
-            //return userType switch
-            //{
-            //    enUserType.Administrator
-            //    => await query
-            //    .Select(u => new LoginSessionResponse
-            //    {
-            //        AutoLockSetting = Context.SystemSettings
-            //        .Select(u => u.AdminAutoLockMinutes)
-            //        .FirstOrDefault(),
-            //        UserId = u.UserId,
-            //        UserName = u.Username,
-            //        UserType = u.UserType
-            //    }).SingleOrDefaultAsync(),
-            //    _ => await query
-            //    .Select(u => new LoginSessionResponse
-            //    {
-            //        AutoLockSetting = Context.SystemSettings
-            //        .Select(u => u.EmployeeAutoLockMinutes)
-            //        .FirstOrDefault(),
-            //        UserId = u.UserId,
-            //        UserName = u.Username,
-            //        UserType = u.UserType
-            //    }).SingleOrDefaultAsync(),
-            //};
-            return null;
+            return userType switch
+            {
+                enUserType.Administrator
+                => await query
+                .Select(u => new LoginSessionResponse
+                {
+                    AutoLockSetting = Context.Settings
+                    .Select(u => u.AdminAutoLockMinutes)
+                    .FirstOrDefault(),
+                    UserId = u.UserId,
+                    UserName = u.Username,
+                    UserType = u.UserType
+                }).SingleOrDefaultAsync(),
+                _ => await query
+                .Select(u => new LoginSessionResponse
+                {
+                    AutoLockSetting = Context.Settings
+                    .Select(u => u.EmployeeAutoLockMinutes)
+                    .FirstOrDefault(),
+                    UserId = u.UserId,
+                    UserName = u.Username,
+                    UserType = u.UserType
+                }).SingleOrDefaultAsync(),
+            }; 
         }
 
         public async Task<GetUserById?> GetByIdAsync(long userId)
         {
-            //return await Context.Users
-            //    .Where(u => u.UserId == userId)
-            //    .Select(u => new GetUserById
-            //    {
-            //        IsActive = u.Status == enRecordStatus.Active,
-            //        FullName = u.FullName,
-            //        UserName = u.Username,
-            //        UserType = u.UserType
-            //    }).SingleOrDefaultAsync();
-            return null;
+            return await Context.Users
+                .Where(u => u.UserId == userId)
+                .Select(u => new GetUserById
+                {
+                    IsActive = u.IsActive,
+                    FullName = u.FullName,
+                    UserName = u.Username,
+                    UserType = u.UserType
+                }).SingleOrDefaultAsync();
         }
 
         public async Task<bool> IsTheOnlySystemAdminAsync(long userId)
-        { 
-            return  new bool();
-            //return await Context.Users
-            //    .Where(u => u.UserId != userId &&
-            //        Context.Users
-            //         .Where(u => u.UserId == userId)
-            //         .Any(u => u.UserType == enUserType.Administrator))
-            //    .AllAsync(u => u.UserType != enUserType.Administrator);
+        {
+            return await Context.Users
+                .Where(u => u.UserId != userId &&
+                    Context.Users
+                     .Where(u => u.UserId == userId)
+                     .Any(u => u.UserType == enUserType.Administrator))
+                .AllAsync(u => u.UserType != enUserType.Administrator);
         }
 
         public async Task<List<SearchUsersResponse>> SearchUsersAsync(SearchUsersRequest request)
@@ -90,11 +125,10 @@ namespace DataAccessLayer.Repositories.User
                 _ => null
             };
 
-            enRecordStatus? status = request.Status switch
+            bool? isActive = request.Status switch
             {
-                enRecordStatusFilter.Active => enRecordStatus.Active,
-                enRecordStatusFilter.Inactive => enRecordStatus.Inactive,
-                enRecordStatusFilter.Deleted => enRecordStatus.Deleted,
+                enRecordStatusFilter.Active => true,
+                enRecordStatusFilter.Inactive => false, 
                 _ => null
             };
 
@@ -102,29 +136,22 @@ namespace DataAccessLayer.Repositories.User
                 u => u.FullName.Contains(request.SearchText)
                 || u.Username.Contains(request.SearchText));
 
-            //query = query
-            //    .Where(u => status == null || u.Status == status)
-            //    .Where(u => type == null || u.Status == status);
+            query = query
+                .Where(u => isActive == null || u.IsActive == isActive)
+                .Where(u => type == null || u.UserType == type);
 
-            //var result =  await query
-            //.Select(u => new SearchUsersResponse
-            //{
-            //    CreatedDate = u.CreatedAt,
-            //    FullName = u.FullName,
-            //    Status = u.Status,
-            //    UserId = u.UserId,
-            //    Username = u.Username,
-            //    UserType = u.UserType,
-            //    LastLogin =
-            //    u.ActivityLogs
-            //     .Where(l => l.ActionType == enActivityLogActionType.Login)
-            //     .OrderByDescending(l => l.ActivityLogId)
-            //     .Select(l => l.CreatedAt)
-            //     .First()
-            //})
-            //.ToListAsync();
-
-            return null;// result;
+            var result = await query
+            .Select(u => new SearchUsersResponse
+            {
+                CreatedDate = u.CreatedAt,
+                FullName = u.FullName,
+                IsActive = u.IsActive,
+                UserId = u.UserId,
+                Username = u.Username,
+                UserType = u.UserType 
+            })
+            .ToListAsync();
+            return result;
         }
 
         public async Task<bool> IsUniqueUserNameAsync(string userName)
@@ -139,5 +166,7 @@ namespace DataAccessLayer.Repositories.User
                 .Select(u => u.Username)
                 .SingleOrDefaultAsync();
         }
+
+     
     }
 }

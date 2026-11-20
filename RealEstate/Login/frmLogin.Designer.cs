@@ -55,8 +55,6 @@
             // chkRemember
             // 
             chkRemember.AutoSize = true;
-            chkRemember.Checked = true;
-            chkRemember.CheckState = CheckState.Checked;
             chkRemember.Location = new Point(292, 331);
             chkRemember.Margin = new Padding(4, 3, 4, 3);
             chkRemember.Name = "chkRemember";

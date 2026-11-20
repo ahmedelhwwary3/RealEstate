@@ -30,6 +30,15 @@ namespace RealEstate.Users
                 return;
         }
 
+        public frmChangePassword( )
+        {
+            InitializeComponent();
+            _userId = Session.User.UserId;
+            _userService = Program.ServiceProvider.GetRequiredService<IUserService>();
+            if (_userService == null)
+                return;
+        }
+
         private async void btnSave_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren())

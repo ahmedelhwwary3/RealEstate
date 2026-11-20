@@ -14,7 +14,8 @@ namespace PresentationLayer.AddLogin
     public partial class frmLogin : Form
     { 
         protected readonly IAuthenticationService _authService;
-        private (string username, string password) creds;
+        private (string username, string password) _creds;
+        private bool _rememberMe;
         public frmLogin()
         { 
             InitializeComponent();
@@ -31,9 +32,14 @@ namespace PresentationLayer.AddLogin
 
         private void frmLogin_Load(object sender, EventArgs e)
         {
-            CredsStorage.GetCredentialsFromRegistry(out creds);
-            txtUserName.Text = creds.username.Trim();
-            txtPassword.Text = creds.password.Trim();
+            CredsStorage.GetRememberMeFromRegistry(out _rememberMe);
+            CredsStorage.GetCredentialsFromRegistry(out _creds);
+            chkRemember.Checked = _rememberMe;
+            if (_rememberMe)
+            {
+                txtUserName.Text = _creds.username.Trim();
+                txtPassword.Text = _creds.password.Trim();
+            }
         }
 
         private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
@@ -41,7 +47,7 @@ namespace PresentationLayer.AddLogin
             txtPassword.PasswordChar = (chkShowPassword.Checked == true ? '\0' : '*');
         }
 
-        private async void btnLogin_Click(object sender, EventArgs e)
+        private void btnLogin_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren())
                 return;
@@ -51,21 +57,29 @@ namespace PresentationLayer.AddLogin
                 UserName = txtUserName.Text.Trim(),
                 Password = txtPassword.Text.Trim()
             };
-           var response= await _authService.LoginAsync(request);
+            var response = _authService.Login(request);
             if (!response.IsSuccess)
             {
-                MessageBox.Show( 
+                MessageBox.Show(
                     response.Message,
-                    "تسجيل دخول",
+                    Messages.Login,
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+                CredsStorage.RemoveCredentialsFromRegistry();
                 return;
             }
 
             Session.User = response.Session;
-            creds.username = txtUserName.Text.Trim();
-            creds.password = txtPassword.Text.Trim();
-            CredsStorage.SaveCredentialsToRegistry(creds);
+            _creds.username = txtUserName.Text.Trim();
+            _creds.password = txtPassword.Text.Trim();
+            _rememberMe = chkRemember.Checked;
+            CredsStorage.SaveCredentialsToRegistry(_creds);
+            CredsStorage.SaveRememberMeToRegistry(_rememberMe);
+            if (!_rememberMe)
+            {
+                txtPassword.Clear();
+                txtUserName.Clear();
+            }
             this.Hide();
             frmMainDashboard frm = new frmMainDashboard(this);
             frm.ShowDialog();
@@ -76,7 +90,7 @@ namespace PresentationLayer.AddLogin
             if (string.IsNullOrEmpty(txtUserName.Text.Trim()))
             {
                 e.Cancel = true;
-                errorProvider1.SetError(txtUserName, "اسم المستخدم مطلوب");
+                errorProvider1.SetError(txtUserName, Messages.RequiredField);
             }
             else
             {
@@ -90,7 +104,7 @@ namespace PresentationLayer.AddLogin
             if (string.IsNullOrEmpty(txtPassword.Text.Trim()))
             {
                 e.Cancel = true;
-                errorProvider1.SetError(txtPassword, "كلمة السر مطلوبة");
+                errorProvider1.SetError(txtPassword, Messages.RequiredField);
             }
             else
             {

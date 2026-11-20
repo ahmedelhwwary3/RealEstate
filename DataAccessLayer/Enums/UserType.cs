@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer.Enums
 {
-    public enum enUserType
+    public enum enUserType:byte
     {
         Administrator=1,
         Employee=2

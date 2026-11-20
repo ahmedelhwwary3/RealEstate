@@ -1,12 +1,6 @@
 ﻿ 
 using DataAccessLayer.Repositories.User.DTOs;
-using DataAccessLayer.Repositories.Users;
-using Microsoft.EntityFrameworkCore;
-using RepositoryLayer.Enums;
-using RepositoryLayer.Repositories.Buildings;
-using System;
-using System.Collections.Generic;
-using System.Linq;
+using DataAccessLayer.Repositories.Users; 
 using System.Text;
 using System.Threading.Tasks;
 
@@ -32,9 +26,9 @@ namespace BusinessLayer.Authentication
             }
         }
 
-        public async Task<LoginUserResponse> LoginAsync(LoginUserRequest request)
+        public LoginUserResponse Login(LoginUserRequest request)
         {
-            var user = await _repo.GetByUserNameAsync(request.UserName);
+            var user = _repo.GetByUserName(request.UserName);
             if (user == null)
                 return new LoginUserResponse { IsSuccess = false, Message = "اسم المستخدم أو كلمة المرور غير صحيحة" };
 
@@ -43,16 +37,15 @@ namespace BusinessLayer.Authentication
                 return new LoginUserResponse { IsSuccess = false, Message = "اسم المستخدم أو كلمة المرور غير صحيحة" };
 
             // deleted user will be not found, so we only need to check if the user is active or not
-            if (!user .IsActive ) 
+            if (!user.IsActive)
                 return new LoginUserResponse { IsSuccess = false, Message = "الحساب غير مفعل" };
 
-            bool canConnect = await _repo.CanConnectAsync();
-            if(!canConnect)
+            bool canConnect = _repo.CanConnect();
+            if (!canConnect)
                 return new LoginUserResponse { IsSuccess = true, Message = "تعذر الاتصال بالخادم، تأكد من اتصال الشبكة" };
 
-            var session = await _repo.GetLoginSessionAsync(user.UserId); 
-            return new LoginUserResponse { IsSuccess = true, Message = "تم تسجيل الدخول بنجاح", Session = session };
-
+            var session = _repo.GetLoginSession(user.UserId);
+            return new LoginUserResponse { IsSuccess = true, Message = "تم تسجيل الدخول بنجاح", Session = session }; 
         }
     }
 }

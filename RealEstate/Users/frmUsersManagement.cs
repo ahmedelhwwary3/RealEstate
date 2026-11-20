@@ -7,8 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 using RealEstate;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Helpers;
-using RealEstate.Users;
-using RepositoryLayer.Enums;
+using RealEstate.Users; 
 using SmartPOS_UILayer.Global;
 using System.ComponentModel;
 using System.Data;
@@ -111,12 +110,12 @@ namespace PresentationLayer.Users
             e.Cancel = false;
             var cells = dgvUsers.CurrentRow.Cells;
             long userId = (long)cells[nameof(SearchUsersResponse.UserId)].Value;
-            var status = (enRecordStatus)cells[nameof(SearchUsersResponse.Status)].Value; 
+            bool isActive = (bool)cells[nameof(SearchUsersResponse.IsActive)].Value; 
             bool isLoggedAdmin = Session.User.UserId == userId;
             bool isTheOnlySystemAdmin = await _userService.IsTheOnlySystemAdminAsync(userId);
             ActivateOrDeactivateToolStripMenuItem.Enabled = !isLoggedAdmin && !isTheOnlySystemAdmin;
-            DeleteUserToolStripMenuItem.Enabled = !isLoggedAdmin && !isTheOnlySystemAdmin && status!=enRecordStatus.Deleted;
-            ActivateOrDeactivateToolStripMenuItem.Text = status==enRecordStatus.Active ? "تعطيل" : "تنشيط";
+            DeleteUserToolStripMenuItem.Enabled = !isLoggedAdmin && !isTheOnlySystemAdmin;
+            ActivateOrDeactivateToolStripMenuItem.Text = isActive ? "تعطيل" : "تنشيط";
 
         }
 
@@ -134,20 +133,17 @@ namespace PresentationLayer.Users
 
             dgvUsers.Columns[nameof(SearchUsersResponse.CreatedDate)].HeaderText = "تاريخ الانشاء";
 
-            dgvUsers.Columns[nameof(SearchUsersResponse.FullName)].HeaderText = "الاسم بالكامل";
+            dgvUsers.Columns[nameof(SearchUsersResponse.FullName)].HeaderText = "الاسم بالكامل"; 
 
-            dgvUsers.Columns[nameof(SearchUsersResponse.LastLogin)].HeaderText = "آخر تسجيل دخول";
-
-            dgvUsers.Columns[nameof(SearchUsersResponse.Status)].HeaderText = "الحالة";
+            dgvUsers.Columns[nameof(SearchUsersResponse.IsActive)].HeaderText = "الحالة";
 
             dgvUsers.Columns[nameof(SearchUsersResponse.UserType)].HeaderText = "نوعية المستخدم";
 
             dgvUsers.Columns[nameof(SearchUsersResponse.Username)].HeaderText = "اسم الحساب";
 
             dgvUsers.Columns[nameof(SearchUsersResponse.CreatedDate)].FillWeight = 30;
-            dgvUsers.Columns[nameof(SearchUsersResponse.FullName)].FillWeight = 50;
-            dgvUsers.Columns[nameof(SearchUsersResponse.LastLogin)].FillWeight = 30;
-            dgvUsers.Columns[nameof(SearchUsersResponse.Status)].FillWeight = 20;
+            dgvUsers.Columns[nameof(SearchUsersResponse.FullName)].FillWeight = 50; 
+            dgvUsers.Columns[nameof(SearchUsersResponse.IsActive)].FillWeight = 20;
             dgvUsers.Columns[nameof(SearchUsersResponse.UserType)].FillWeight = 20;
             dgvUsers.Columns[nameof(SearchUsersResponse.Username)].FillWeight = 30;
         }
