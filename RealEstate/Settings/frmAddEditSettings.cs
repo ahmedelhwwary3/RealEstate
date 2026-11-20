@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Helpers;
 using RealEstate.Properties;
+using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -21,11 +22,13 @@ namespace RealEstate.Settings
     public partial class frmAddEditSettings : frmBase
     {
         private string _logoPath;
-        protected readonly ISystemSettingService _settingsService;
+        protected readonly ISettingService _settingsService;
         public frmAddEditSettings()
         {
             InitializeComponent();
-            _settingsService = Program.ServiceProvider.GetRequiredService<ISystemSettingService>();
+            _settingsService = Program.ServiceProvider.GetRequiredService<ISettingService>();
+            if (_settingsService == null)
+                return;
         }
 
         private async void btnSave_Click(object sender, EventArgs e)
@@ -40,16 +43,20 @@ namespace RealEstate.Settings
                 Address = txtAddress.Text.Trim(),
                 CompanyName = txtCompanyName.Text.Trim(),
                 LogoPath = _logoPath,
+                BackupTime = backupTime,
+                MainPhone=txtMainPhone.Text.Trim(),
+                ModifiedBy=Session.User.UserId,
+                SecondaryPhone=txtSecondaryPhone.Text.Trim()
             };
             if (chkAdminAutoLock.Checked)
             {
                 request.AdminAutoLockMinutes = (short)nudAdminAutoLock.Value;
             }
-            if (chkEmploteeAutoLock.Checked)
+            if (chkEmployeeAutoLock.Checked)
             {
                 request.EmployeeAutoLockMinutes = (short)nudEmployeeAutoLock.Value;
             }
-            request.BackupTime = backupTime;
+           
             var response = await _settingsService.SaveAsync(request);
             if (!response.IsSuccess)
             {
@@ -65,7 +72,7 @@ namespace RealEstate.Settings
                        Messages.SuccessCaption,
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
-            frmSystemSettings_Load(null, null);
+            frmSettings_Load(null, null);
         }
 
         private bool HandlePersonImage()
@@ -102,10 +109,9 @@ namespace RealEstate.Settings
                 else
                     return false;
             }
-            else
-                //Image was not changed or removed or added
-                //(Same Image State will be saved)
-                return true;
+            //Image was not changed or removed or added
+            //(Same Image State will be saved)
+            return true;
         }
 
 
@@ -114,7 +120,7 @@ namespace RealEstate.Settings
             this.Close();
         }
 
-        private async void frmSystemSettings_Load(object sender, EventArgs e)
+        private async void frmSettings_Load(object sender, EventArgs e)
         {
             SetDefaultData();
             var settings = await _settingsService.GetSettingsAsync();
@@ -129,14 +135,25 @@ namespace RealEstate.Settings
             txtAddress.Text = settings.Address;
             txtCompanyName.Text = settings.CompanyName;
             txtMainPhone.Text = settings.MainPhone;
-            txtSubPhone.Text = settings.SecondaryPhone;
+            txtSecondaryPhone.Text = settings.SecondaryPhone;
             _logoPath = settings.LogoPath;
             chkAdminAutoLock.Checked = settings.AdminAutoLockMinutes != null;
-            chkEmploteeAutoLock.Checked = settings.EmployeeAutoLockMinutes != null;
+            chkEmployeeAutoLock.Checked = settings.EmployeeAutoLockMinutes != null;
             DisplayNumericUpDowns();
-            nudAdminAutoLock.Value = (decimal)settings?.AdminAutoLockMinutes;
-            nudEmployeeAutoLock.Value = (decimal)settings?.EmployeeAutoLockMinutes;
+            nudAdminAutoLock.Value = (short)(settings?.AdminAutoLockMinutes ?? AutoLockManager.AdminDefaultValue);
+            nudEmployeeAutoLock.Value = (short)(settings?.EmployeeAutoLockMinutes ?? AutoLockManager.EmployeeDefaultValue);
             cbBackupTime.SelectedIndex = (short)settings.BackupTime.Hour;
+            if (!string.IsNullOrEmpty(settings.LogoPath))
+            {
+                pbLogo.ImageLocation = settings.LogoPath;
+                llRemoveImage.Visible = true;
+            }
+            else
+            {
+                pbLogo.Image = Resources.logo_placeholer;
+                llRemoveImage.Visible = false;
+            }
+
         }
 
         private void SetDefaultData()
@@ -144,23 +161,23 @@ namespace RealEstate.Settings
             txtAddress.Clear();
             txtCompanyName.Clear();
             txtMainPhone.Clear();
-            txtSubPhone.Clear();
+            txtSecondaryPhone.Clear();
             llRemoveImage.Visible = false;
             llSetImage.Visible = true;
             FillBackupHoursInCombobox();
             nudAdminAutoLock.Maximum = 120;
             nudEmployeeAutoLock.Maximum = 60;
             chkAdminAutoLock.Checked = true;
-            chkEmploteeAutoLock.Checked = true;
-            nudAdminAutoLock.Value = 15;
-            nudEmployeeAutoLock.Value = 10;
+            chkEmployeeAutoLock.Checked = true;
+            nudAdminAutoLock.Value = AutoLockManager.AdminDefaultValue;
+            nudEmployeeAutoLock.Value = AutoLockManager.EmployeeDefaultValue;
             DisplayNumericUpDowns();
         }
 
         private void DisplayNumericUpDowns()
         {
             nudAdminAutoLock.Enabled = chkAdminAutoLock.Checked;
-            nudEmployeeAutoLock.Enabled = chkEmploteeAutoLock.Checked;
+            nudEmployeeAutoLock.Enabled = chkEmployeeAutoLock.Checked;
         }
 
         private void FillBackupHoursInCombobox()
@@ -199,6 +216,7 @@ namespace RealEstate.Settings
             openFileDialog1.Filter = "Image Files|*.png;*.jpg;*.jpeg";
             openFileDialog1.FilterIndex = 1;
             openFileDialog1.Title = "اختر صورة";
+            openFileDialog1.FileName = string.Empty;
 
             openFileDialog1.InitialDirectory = ImageHandler.ImagesLocation;
 
@@ -216,6 +234,16 @@ namespace RealEstate.Settings
             pbLogo.ImageLocation = null;
             pbLogo.Image = Resources.logo_placeholer;
             llRemoveImage.Visible = false;
+        }
+
+        private void chkAdminAutoLock_CheckedChanged(object sender, EventArgs e)
+        {
+            nudAdminAutoLock.Enabled = !nudAdminAutoLock.Enabled;
+        }
+
+        private void chkEmployeeAutoLock_CheckedChanged(object sender, EventArgs e)
+        {
+            nudEmployeeAutoLock.Enabled = !nudEmployeeAutoLock.Enabled;
         }
     }
 }

@@ -33,7 +33,7 @@ namespace DataAccessLayer.Repositories.Settings
 
         public async Task<bool> IsInitialSettingsAsync()
         {
-            return await Context.Settings.AnyAsync();
+            return !await Context.Settings.AnyAsync();
         }
     }
 }

@@ -9,6 +9,8 @@ namespace RealEstate.Global.Helpers
 
     public class AutoLockManager : IMessageFilter, IDisposable
     {
+        public const short AdminDefaultValue = 15;
+        public const short EmployeeDefaultValue = 10;
         private readonly System.Windows.Forms.Timer _timer;
         private readonly TimeSpan _autoLockTime;
         private readonly Action _onLock;

@@ -21,6 +21,7 @@ using BusinessLayer.Users;
 using DataAccessLayer;
 using DataAccessLayer.Repositories.MaterialIssues;
 using DataAccessLayer.Repositories.People;
+using DataAccessLayer.Repositories.Settings;
 using DataAccessLayer.Repositories.User;
 using DataAccessLayer.Repositories.Users;
 using Microsoft.EntityFrameworkCore;
@@ -100,6 +101,7 @@ namespace RealEstate
             services.AddScoped<ISupplierPaymentRepository, SupplierPaymentRepository>();
             services.AddScoped<ISupplierPaymentAllocationRepository, SupplierPaymentAllocationRepository>(); 
             services.AddScoped<IMaterialIssueRepository, MaterialIssueRepository>();
+            services.AddScoped<ISettingRepository,  SettingRepository>();
             services.AddScoped<IMaterialIssueItemRepository, MaterialIssueItemRepository>();
 
             services.AddScoped<IApartmentService, ApartmentService>();
@@ -113,6 +115,7 @@ namespace RealEstate
             services.AddScoped<IReceiptService, ReceiptService>();
             services.AddScoped<IReceiptAllocationService, ReceiptAllocationService>();
             services.AddScoped<IExpenseService, ExpenseService>();
+            services.AddScoped<ISettingService, SettingService>();
             services.AddScoped<IItemService, ItemService>(); 
             services.AddScoped<IPurchaseInvoiceService, PurchaseInvoiceService>();
             services.AddScoped<IAuthenticationService,  AuthenticationService>();

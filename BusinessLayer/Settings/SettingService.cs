@@ -7,11 +7,11 @@ using System.Net;
 
 namespace BusinessLayer.Settings;
 
-public class SystemSettingService : ISystemSettingService
+public class SettingService : ISettingService
 {
     private readonly ISettingRepository _repo;
 
-    public SystemSettingService(ISettingRepository repo)
+    public SettingService(ISettingRepository repo)
     {
         _repo = repo;
     }

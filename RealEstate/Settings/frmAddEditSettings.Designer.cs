@@ -39,7 +39,7 @@
             groupBox3 = new GroupBox();
             label6 = new Label();
             nudEmployeeAutoLock = new NumericUpDown();
-            chkEmploteeAutoLock = new CheckBox();
+            chkEmployeeAutoLock = new CheckBox();
             groupBox2 = new GroupBox();
             label2 = new Label();
             chkAdminAutoLock = new CheckBox();
@@ -55,7 +55,7 @@
             label3 = new Label();
             pictureBox1 = new PictureBox();
             txtAddress = new TextBox();
-            txtSubPhone = new TextBox();
+            txtSecondaryPhone = new TextBox();
             label5 = new Label();
             label4 = new Label();
             pictureBox4 = new PictureBox();
@@ -121,7 +121,7 @@
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(161, 48);
-            btnClose.TabIndex = 101;
+            btnClose.TabIndex = 8;
             btnClose.Text = "إغلاق";
             btnClose.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnClose.UseVisualStyleBackColor = true;
@@ -133,7 +133,7 @@
             btnSave.Margin = new Padding(4, 3, 4, 3);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(161, 48);
-            btnSave.TabIndex = 100;
+            btnSave.TabIndex = 7;
             btnSave.Text = "حفظ";
             btnSave.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnSave.UseVisualStyleBackColor = true;
@@ -172,7 +172,7 @@
             // 
             groupBox3.Controls.Add(label6);
             groupBox3.Controls.Add(nudEmployeeAutoLock);
-            groupBox3.Controls.Add(chkEmploteeAutoLock);
+            groupBox3.Controls.Add(chkEmployeeAutoLock);
             groupBox3.Dock = DockStyle.Fill;
             groupBox3.Location = new Point(3, 3);
             groupBox3.Name = "groupBox3";
@@ -184,7 +184,7 @@
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(309, 86);
+            label6.Location = new Point(275, 86);
             label6.Name = "label6";
             label6.Size = new Size(98, 15);
             label6.TabIndex = 105;
@@ -192,20 +192,21 @@
             // 
             // nudEmployeeAutoLock
             // 
-            nudEmployeeAutoLock.Location = new Point(192, 84);
+            nudEmployeeAutoLock.Location = new Point(149, 84);
             nudEmployeeAutoLock.Name = "nudEmployeeAutoLock";
             nudEmployeeAutoLock.Size = new Size(104, 23);
             nudEmployeeAutoLock.TabIndex = 104;
             // 
-            // chkEmploteeAutoLock
+            // chkEmployeeAutoLock
             // 
-            chkEmploteeAutoLock.AutoSize = true;
-            chkEmploteeAutoLock.Location = new Point(268, 41);
-            chkEmploteeAutoLock.Name = "chkEmploteeAutoLock";
-            chkEmploteeAutoLock.Size = new Size(126, 19);
-            chkEmploteeAutoLock.TabIndex = 0;
-            chkEmploteeAutoLock.Text = "تفعيل الغلق التلقائي";
-            chkEmploteeAutoLock.UseVisualStyleBackColor = true;
+            chkEmployeeAutoLock.AutoSize = true;
+            chkEmployeeAutoLock.Location = new Point(225, 41);
+            chkEmployeeAutoLock.Name = "chkEmployeeAutoLock";
+            chkEmployeeAutoLock.Size = new Size(126, 19);
+            chkEmployeeAutoLock.TabIndex = 5;
+            chkEmployeeAutoLock.Text = "تفعيل الغلق التلقائي";
+            chkEmployeeAutoLock.UseVisualStyleBackColor = true;
+            chkEmployeeAutoLock.CheckedChanged += chkEmployeeAutoLock_CheckedChanged;
             // 
             // groupBox2
             // 
@@ -223,7 +224,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(310, 84);
+            label2.Location = new Point(272, 84);
             label2.Name = "label2";
             label2.Size = new Size(98, 15);
             label2.TabIndex = 2;
@@ -232,16 +233,17 @@
             // chkAdminAutoLock
             // 
             chkAdminAutoLock.AutoSize = true;
-            chkAdminAutoLock.Location = new Point(269, 41);
+            chkAdminAutoLock.Location = new Point(231, 41);
             chkAdminAutoLock.Name = "chkAdminAutoLock";
             chkAdminAutoLock.Size = new Size(126, 19);
-            chkAdminAutoLock.TabIndex = 0;
+            chkAdminAutoLock.TabIndex = 4;
             chkAdminAutoLock.Text = "تفعيل الغلق التلقائي";
             chkAdminAutoLock.UseVisualStyleBackColor = true;
+            chkAdminAutoLock.CheckedChanged += chkAdminAutoLock_CheckedChanged;
             // 
             // nudAdminAutoLock
             // 
-            nudAdminAutoLock.Location = new Point(193, 82);
+            nudAdminAutoLock.Location = new Point(155, 82);
             nudAdminAutoLock.Name = "nudAdminAutoLock";
             nudAdminAutoLock.Size = new Size(104, 23);
             nudAdminAutoLock.TabIndex = 1;
@@ -280,7 +282,7 @@
             // cbBackupTime
             // 
             cbBackupTime.FormattingEnabled = true;
-            cbBackupTime.Location = new Point(475, 36);
+            cbBackupTime.Location = new Point(418, 40);
             cbBackupTime.Name = "cbBackupTime";
             cbBackupTime.Size = new Size(267, 23);
             cbBackupTime.TabIndex = 6;
@@ -288,7 +290,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(773, 39);
+            label1.Location = new Point(716, 43);
             label1.Name = "label1";
             label1.Size = new Size(69, 15);
             label1.TabIndex = 3;
@@ -337,7 +339,7 @@
             txtMainPhone.Margin = new Padding(4, 3, 4, 3);
             txtMainPhone.Name = "txtMainPhone";
             txtMainPhone.Size = new Size(280, 23);
-            txtMainPhone.TabIndex = 113;
+            txtMainPhone.TabIndex = 1;
             // 
             // label3
             // 
@@ -366,18 +368,16 @@
             txtAddress.Location = new Point(233, 238);
             txtAddress.Margin = new Padding(4, 3, 4, 3);
             txtAddress.Name = "txtAddress";
-            txtAddress.PasswordChar = '*';
             txtAddress.Size = new Size(280, 23);
-            txtAddress.TabIndex = 108;
+            txtAddress.TabIndex = 3;
             // 
-            // txtSubPhone
+            // txtSecondaryPhone
             // 
-            txtSubPhone.Location = new Point(232, 180);
-            txtSubPhone.Margin = new Padding(4, 3, 4, 3);
-            txtSubPhone.Name = "txtSubPhone";
-            txtSubPhone.PasswordChar = '*';
-            txtSubPhone.Size = new Size(280, 23);
-            txtSubPhone.TabIndex = 107;
+            txtSecondaryPhone.Location = new Point(232, 180);
+            txtSecondaryPhone.Margin = new Padding(4, 3, 4, 3);
+            txtSecondaryPhone.Name = "txtSecondaryPhone";
+            txtSecondaryPhone.Size = new Size(280, 23);
+            txtSecondaryPhone.TabIndex = 2;
             // 
             // label5
             // 
@@ -429,7 +429,7 @@
             txtCompanyName.Margin = new Padding(4, 3, 4, 3);
             txtCompanyName.Name = "txtCompanyName";
             txtCompanyName.Size = new Size(280, 23);
-            txtCompanyName.TabIndex = 104;
+            txtCompanyName.TabIndex = 0;
             txtCompanyName.Validating += txtCompanyName_Validating;
             // 
             // label7
@@ -471,7 +471,7 @@
             groupBox5.Controls.Add(label4);
             groupBox5.Controls.Add(txtAddress);
             groupBox5.Controls.Add(label5);
-            groupBox5.Controls.Add(txtSubPhone);
+            groupBox5.Controls.Add(txtSecondaryPhone);
             groupBox5.Location = new Point(11, 289);
             groupBox5.Name = "groupBox5";
             groupBox5.RightToLeft = RightToLeft.Yes;
@@ -488,7 +488,7 @@
             // 
             openFileDialog1.FileName = "openFileDialog1";
             // 
-            // frmAddEditSystemSettings
+            // frmAddEditSettings
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -501,9 +501,9 @@
             Controls.Add(lblTitle);
             Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             ForeColor = SystemColors.ActiveCaptionText;
-            Name = "frmAddEditSystemSettings";
+            Name = "frmAddEditSettings";
             Text = "frmAddEditSystemSettings";
-            Load += frmSystemSettings_Load;
+            Load += frmSettings_Load;
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox5).EndInit();
             groupBox1.ResumeLayout(false);
@@ -545,7 +545,7 @@
         private GroupBox groupBox3;
         private Label label6;
         private NumericUpDown nudEmployeeAutoLock;
-        private CheckBox chkEmploteeAutoLock;
+        private CheckBox chkEmployeeAutoLock;
         private GroupBox groupBox2;
         private GroupBox groupBox4;
         private ComboBox cbBackupTime;
@@ -557,7 +557,7 @@
         private Label label3;
         private PictureBox pictureBox1;
         private TextBox txtAddress;
-        private TextBox txtSubPhone;
+        private TextBox txtSecondaryPhone;
         private Label label5;
         private Label label4;
         private PictureBox pictureBox4;
