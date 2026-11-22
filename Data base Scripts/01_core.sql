@@ -1171,63 +1171,58 @@ GO
 
 
 
-
-
-USE RealEstateManagementDb;
-GO
-
-/* ============================================================
-   sp_GetSalesOverview
-   Returns 3 result sets (always in this order):
-     1) Sales + Collections summary   (1 row)
-     2) Installments summary          (1 row)
-     3) Top N overdue installments    (0..N rows)
-
-   @BuildingId       NULL = all buildings
-   @TopOverdueCount  how many overdue installments to return (default 5)
-   ============================================================ */
 CREATE OR ALTER PROCEDURE dbo.sp_GetSalesOverview
-    @BuildingId      BIGINT = NULL,
-    @TopOverdueCount INT    = 5
+    @BuildingId      BIGINT = NULL 
 AS
 BEGIN
     SET NOCOUNT ON;
 
     /* ---------- Result set 1: Sales + Collections ---------- */
     SELECT
-        ContractsCount            = ISNULL(SUM(ContractsCount), 0),
-        TotalContractsValue       = ISNULL(SUM(TotalContractsValue), 0),
+    ContractsCount            = ISNULL(SUM(ContractsCount), 0),
+    TotalContractsValue       = ISNULL(SUM(TotalContractsValue), 0),
 
-        CashContractsCount        = ISNULL(SUM(CashContractsCount), 0),
-        CashContractsValue        = ISNULL(SUM(CashContractsValue), 0),
-        InstallmentContractsCount = ISNULL(SUM(InstallmentContractsCount), 0),
-        InstallmentContractsValue = ISNULL(SUM(InstallmentContractsValue), 0),
+    CashContractsCount        = ISNULL(SUM(CashContractsCount), 0),
+    CashContractsValue        = ISNULL(SUM(CashContractsValue), 0),
+    InstallmentContractsCount = ISNULL(SUM(InstallmentContractsCount), 0),
+    InstallmentContractsValue = ISNULL(SUM(InstallmentContractsValue), 0),
 
-        DownPaymentCollected      = ISNULL(SUM(DownPaymentCollected), 0),
-        InstallmentsCollected     = ISNULL(SUM(InstallmentsCollected), 0),
-        TotalCollected            = ISNULL(SUM(TotalCollected), 0),
-        TotalRemaining            = ISNULL(SUM(TotalRemaining), 0)
-    FROM dbo.vw_SalesOverviewByBuilding
-    WHERE (@BuildingId IS NULL OR BuildingId = @BuildingId)
-    OPTION (RECOMPILE);
+    CashValuePercentage = ISNULL(CAST(
+        SUM(CashContractsValue) * 100.0 / NULLIF(SUM(TotalContractsValue), 0)
+        AS DECIMAL(5,2)), 0),
+    InstallmentValuePercentage = ISNULL(CAST(
+        SUM(InstallmentContractsValue) * 100.0 / NULLIF(SUM(TotalContractsValue), 0)
+        AS DECIMAL(5,2)), 0),
+
+    DownPaymentCollected      = ISNULL(SUM(DownPaymentCollected), 0),
+    InstallmentsCollected     = ISNULL(SUM(InstallmentsCollected), 0),
+    TotalCollected            = ISNULL(SUM(TotalCollected), 0),
+    TotalRemaining            = ISNULL(SUM(TotalRemaining), 0)
+FROM dbo.vw_SalesOverviewByBuilding
+WHERE (@BuildingId IS NULL OR BuildingId = @BuildingId)
+OPTION (RECOMPILE);
 
     /* ---------- Result set 2: Installments ---------- */
     SELECT
-        TotalInstallmentsCount      = ISNULL(SUM(TotalInstallmentsCount), 0),
-        PaidInstallmentsCount       = ISNULL(SUM(PaidInstallmentsCount), 0),
-        UnpaidInstallmentsCount     = ISNULL(SUM(UnpaidInstallmentsCount), 0),
-        OverdueInstallmentsCount    = ISNULL(SUM(OverdueInstallmentsCount), 0),
+    TotalInstallmentsCount      = ISNULL(SUM(TotalInstallmentsCount), 0),
+    PaidInstallmentsCount       = ISNULL(SUM(PaidInstallmentsCount), 0),
+    UnpaidInstallmentsCount     = ISNULL(SUM(UnpaidInstallmentsCount), 0),
+    OverdueInstallmentsCount    = ISNULL(SUM(OverdueInstallmentsCount), 0),
 
-        TotalInstallmentsAmount     = ISNULL(SUM(TotalInstallmentsAmount), 0),
-        PaidInstallmentsAmount      = ISNULL(SUM(PaidInstallmentsAmount), 0),
-        RemainingInstallmentsAmount = ISNULL(SUM(RemainingInstallmentsAmount), 0),
-        OverdueInstallmentsAmount   = ISNULL(SUM(OverdueInstallmentsAmount), 0)
-    FROM dbo.vw_InstallmentsOverviewByBuilding
-    WHERE (@BuildingId IS NULL OR BuildingId = @BuildingId)
-    OPTION (RECOMPILE);
+    TotalInstallmentsAmount     = ISNULL(SUM(TotalInstallmentsAmount), 0),
+    PaidInstallmentsAmount      = ISNULL(SUM(PaidInstallmentsAmount), 0),
+    RemainingInstallmentsAmount = ISNULL(SUM(RemainingInstallmentsAmount), 0),
+    OverdueInstallmentsAmount   = ISNULL(SUM(OverdueInstallmentsAmount), 0),
+
+    ContractsRemainingAmount    = ISNULL((SELECT SUM(s.TotalRemaining)
+                                          FROM dbo.vw_SalesOverviewByBuilding s
+                                          WHERE (@BuildingId IS NULL OR s.BuildingId = @BuildingId)), 0)
+FROM dbo.vw_InstallmentsOverviewByBuilding
+WHERE (@BuildingId IS NULL OR BuildingId = @BuildingId)
+OPTION (RECOMPILE);
 
     /* ---------- Result set 3: Top overdue installments ---------- */
-    SELECT TOP (@TopOverdueCount)
+    SELECT  
         SaleInstallmentId,
         SalesContractId,
         BuildingName,
@@ -1246,6 +1241,174 @@ BEGIN
 END;
 GO
 
+
 -- Test:
--- EXEC dbo.sp_GetSalesOverview;
--- EXEC dbo.sp_GetSalesOverview @BuildingId = 1, @TopOverdueCount = 10;
+-- EXEC dbo.sp_GetSalesOverview; 
+
+
+
+
+
+
+
+
+
+----------------------------------------
+-- 2. Supplier Payments Overview
+----------------------------------------
+
+USE [RealEstateManagementDb]
+GO
+/****** Object:  StoredProcedure [dbo].[sp_GetPurchasesOverview] ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER   PROCEDURE [dbo].[sp_GetPurchasesOverview]
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    ----------------------------------------
+    -- 1. Purchasing Overview
+    ----------------------------------------
+
+    SELECT
+        COUNT(*) AS TotalPurchaseInvoicesCount,
+
+        COALESCE(SUM(v.TotalAmount), 0)
+            AS TotalPurchaseInvoicesValue,
+
+        (
+            SELECT COUNT(*)
+            FROM
+            (
+                SELECT p.PersonId
+                FROM People p
+                INNER JOIN vw_PurchaseInvoiceBalances vw
+                    ON vw.PersonId = p.PersonId
+                GROUP BY p.PersonId
+            ) Suppliers
+        ) AS TotalSuppliersCount
+
+    FROM vw_PurchaseInvoiceBalances v;
+
+
+    ----------------------------------------
+    -- 2. Supplier Payments Overview
+    ----------------------------------------
+
+    SELECT
+
+        -- Total actual paid amount
+        COALESCE(SUM(v.PaidAmount), 0)
+            AS TotalSupplierPaymentsValue,
+
+
+        -- Fully Paid Invoices
+        COUNT(CASE
+            WHEN v.RemainingAmount = 0
+            THEN 1
+        END) AS PaidInvoicesCount,
+
+        COALESCE(SUM(CASE
+            WHEN v.RemainingAmount = 0
+            THEN v.TotalAmount
+            ELSE 0
+        END), 0) AS PaidInvoicesValue,
+
+        CAST(
+            COALESCE(
+                SUM(CASE
+                    WHEN v.RemainingAmount = 0
+                    THEN v.TotalAmount
+                    ELSE 0
+                END) * 100.0 / NULLIF(SUM(v.TotalAmount), 0),
+                0
+            ) AS DECIMAL(5,2)
+        ) AS PaidInvoicesPercentage,
+
+
+        -- Partially Paid Invoices
+        COUNT(CASE
+            WHEN v.PaidAmount > 0
+             AND v.RemainingAmount > 0
+            THEN 1
+        END) AS PartiallyPaidInvoicesCount,
+
+        COALESCE(SUM(CASE
+            WHEN v.PaidAmount > 0
+             AND v.RemainingAmount > 0
+            THEN v.TotalAmount
+            ELSE 0
+        END), 0) AS PartiallyPaidInvoicesValue,
+
+        CAST(
+            COALESCE(
+                SUM(CASE
+                    WHEN v.PaidAmount > 0
+                     AND v.RemainingAmount > 0
+                    THEN v.TotalAmount
+                    ELSE 0
+                END) * 100.0 / NULLIF(SUM(v.TotalAmount), 0),
+                0
+            ) AS DECIMAL(5,2)
+        ) AS PartiallyPaidInvoicesPercentage,
+
+
+        -- Completely Unpaid Invoices
+        COUNT(CASE
+            WHEN v.PaidAmount = 0
+            THEN 1
+        END) AS UnpaidInvoicesCount,
+
+        COALESCE(SUM(CASE
+            WHEN v.PaidAmount = 0
+            THEN v.TotalAmount
+            ELSE 0
+        END), 0) AS UnpaidInvoicesValue,
+
+        CAST(
+            COALESCE(
+                SUM(CASE
+                    WHEN v.PaidAmount = 0
+                    THEN v.TotalAmount
+                    ELSE 0
+                END) * 100.0 / NULLIF(SUM(v.TotalAmount), 0),
+                0
+            ) AS DECIMAL(5,2)
+        ) AS UnpaidInvoicesPercentage,
+
+
+        -- Total Percentage
+        CAST(
+            CASE
+                WHEN COALESCE(SUM(v.TotalAmount), 0) = 0
+                THEN 0
+                ELSE 100.00
+            END AS DECIMAL(5,2)
+        ) AS TotalInvoicesPercentage,
+
+
+        -- Outstanding Purchase Balances
+        COALESCE(SUM(v.RemainingAmount), 0)
+            AS OutstandingPurchaseBalances
+
+    FROM vw_PurchaseInvoiceBalances v;
+
+
+    ----------------------------------------
+    -- 3. Inventory Overview
+    ----------------------------------------
+
+    SELECT
+        COUNT(*) AS TotalItemsCount,
+
+        COALESCE(SUM(v.QuantityOnHand), 0)
+            AS AvailableStock
+
+    FROM vw_ItemStock v;
+
+END;
+GO

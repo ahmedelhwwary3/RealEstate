@@ -5,7 +5,7 @@ using DataAccessLayer.Repositories.User.DTOs;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Identity.Client.Extensions.Msal;
 using RealEstate;
-using RealEstate.Dashboard;
+using RealEstate.Dashboards;
 using RealEstate.Global.Helpers;
 using SmartPOS_UILayer.Global;
 

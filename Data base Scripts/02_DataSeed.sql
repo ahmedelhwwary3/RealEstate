@@ -1,8 +1,4 @@
 
-
-
-
-
 INSERT INTO dbo.Users
 (
     Username,
@@ -14,123 +10,788 @@ INSERT INTO dbo.Users
     ModifiedAt
 )
 VALUES
--- 1. Active Admin
-('admin_active',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'Active Administrator',
- 1, 1, DATEADD(DAY, -180, SYSDATETIME()), NULL),
+('user1',  '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 1 - Active Admin',                 1, 1, DATEADD(DAY, -180, SYSDATETIME()), NULL),
+('user2',  '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 2 - Inactive Admin',               1, 0, DATEADD(DAY, -150, SYSDATETIME()), NULL),
+('user3',  '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 3 - Inactive Employee',            2, 0, DATEADD(DAY, -90, SYSDATETIME()), NULL),
+('user4',  '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 4 - Modified Admin',               1, 1, DATEADD(DAY, -120, SYSDATETIME()), DATEADD(DAY, -5, SYSDATETIME())),
+('user5',  '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 5 - Old Admin',                    1, 1, DATEADD(YEAR, -2, SYSDATETIME()), DATEADD(MONTH, -6, SYSDATETIME())),
+('user6',  '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 6 - Active Employee',              2, 1, DATEADD(DAY, -100, SYSDATETIME()), NULL),
+('user7',  '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 7 - Recently Created Employee',    2, 1, DATEADD(HOUR, -2, SYSDATETIME()), NULL),
+('user8',  '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 8 - Modified Employee',            2, 1, DATEADD(DAY, -80, SYSDATETIME()), DATEADD(DAY, -2, SYSDATETIME())),
+('user9',  '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 9 - Old Employee',                 2, 1, DATEADD(YEAR, -3, SYSDATETIME()), NULL),
+('user10', '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 10 - Recently Reactivated',        2, 1, DATEADD(DAY, -200, SYSDATETIME()), DATEADD(HOUR, -3, SYSDATETIME())),
+('user11', '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 11 - Updated Today',               2, 1, DATEADD(DAY, -30, SYSDATETIME()), SYSDATETIME()),
+('user12', '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 12 - Never Modified',              2, 1, DATEADD(DAY, -365, SYSDATETIME()), NULL),
+('user13', '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 13 - Long Time Employee',          2, 1, DATEADD(YEAR, -2, SYSDATETIME()), DATEADD(YEAR, -1, SYSDATETIME())),
+('user14', '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 14 - Second Active Admin',         1, 1, DATEADD(DAY, -45, SYSDATETIME()), NULL),
+('user15', '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 15 - Second Active Employee',      2, 1, DATEADD(DAY, -15, SYSDATETIME()), NULL),
+('user16', '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 16 - Newly Created Employee',      2, 1, DATEADD(HOUR, -5, SYSDATETIME()), NULL),
+('user17', '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 17 - Frequently Updated Employee', 2, 1, DATEADD(YEAR, -1, SYSDATETIME()), DATEADD(MINUTE, -10, SYSDATETIME())),
+('user18', '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 18 - Recently Modified Admin',     1, 1, DATEADD(DAY, -300, SYSDATETIME()), DATEADD(MINUTE, -30, SYSDATETIME())),
+('user19', '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 19 - Long Standing Employee',      2, 1, DATEADD(YEAR, -4, SYSDATETIME()), NULL),
+('user20', '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em', 'User 20 - Recently Updated Employee',   2, 1, DATEADD(DAY, -60, SYSDATETIME()), DATEADD(MINUTE, -1, SYSDATETIME()));
+GO
 
--- 2. Inactive Admin
-('admin_inactive',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'Inactive Administrator',
- 1, 0, DATEADD(DAY, -150, SYSDATETIME()), NULL),
 
--- 3. Newly Created Admin
-('admin_new',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'New Administrator',
- 1, 1, DATEADD(DAY, -1, SYSDATETIME()), NULL),
 
--- 4. Modified Admin
-('admin_modified',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'Modified Administrator',
- 1, 1, DATEADD(DAY, -120, SYSDATETIME()), DATEADD(DAY, -5, SYSDATETIME())),
 
--- 5. Old Inactive Admin
-('admin_old_inactive',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'Old Inactive Administrator',
- 1, 0, DATEADD(YEAR, -2, SYSDATETIME()), DATEADD(MONTH, -6, SYSDATETIME())),
 
--- 6. Active Employee
-('employee_active',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'Active Employee',
- 2, 1, DATEADD(DAY, -100, SYSDATETIME()), NULL),
 
--- 7. Inactive Employee
-('employee_inactive',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'Inactive Employee',
- 2, 0, DATEADD(DAY, -90, SYSDATETIME()), NULL),
 
--- 8. Newly Created Employee
-('employee_new',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'New Employee',
- 2, 1, DATEADD(HOUR, -2, SYSDATETIME()), NULL),
 
--- 9. Modified Employee
-('employee_modified',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'Modified Employee',
- 2, 1, DATEADD(DAY, -80, SYSDATETIME()), DATEADD(DAY, -2, SYSDATETIME())),
 
--- 10. Old Employee
-('employee_old',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'Old Employee',
- 2, 1, DATEADD(YEAR, -3, SYSDATETIME()), NULL),
 
--- 11. Recently Deactivated Employee
-('employee_deactivated',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'Recently Deactivated Employee',
- 2, 0, DATEADD(DAY, -60, SYSDATETIME()), DATEADD(DAY, -1, SYSDATETIME())),
 
--- 12. Recently Reactivated Employee
-('employee_reactivated',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'Recently Reactivated Employee',
- 2, 1, DATEADD(DAY, -200, SYSDATETIME()), DATEADD(HOUR, -3, SYSDATETIME())),
 
--- 13. Employee Modified Today
-('employee_updated_today',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'Employee Updated Today',
- 2, 1, DATEADD(DAY, -30, SYSDATETIME()), SYSDATETIME()),
+USE RealEstateManagementDb;
+GO
 
--- 14. Employee Never Modified
-('employee_never_modified',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'Employee Never Modified',
- 2, 1, DATEADD(DAY, -365, SYSDATETIME()), NULL),
+/* ============================================================
+   SEED DATA for testing the Sales Overview screen
+   - Re-runnable: every seeded row is marked with Notes = N'SEED',
+     and the script deletes the old seed rows first.
+   - Dates are relative to today, so overdue / upcoming always work.
+   - Installment due dates are 30 days apart (deterministic results).
 
--- 15. Long Inactive Employee
-('employee_long_inactive',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'Long Inactive Employee',
- 2, 0, DATEADD(YEAR, -2, SYSDATETIME()), DATEADD(YEAR, -1, SYSDATETIME())),
+   Coverage:
+   - 2 buildings, 8 apartments (2 unsold)
+   - 6 buyers
+   - Cash contract fully paid            (C1)
+   - Cash contract partially paid        (C6)
+   - Installments: partial down payment + partial installment + overdue   (C2)
+   - Installments: down paid + paid + due TODAY (not overdue) + upcoming  (C3)
+   - Installments: everything paid (completed)                            (C4)
+   - Installments: nothing paid, 4 overdue                                (C5)
+   - Receipts with several allocations (one receipt pays multiple items)
 
--- 16. Second Active Admin
-('admin_second_active',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'Second Active Administrator',
- 1, 1, DATEADD(DAY, -45, SYSDATETIME()), NULL),
+   EXPECTED RESULTS (all buildings) - see bottom of the file.
+   ============================================================ */
 
--- 17. Second Active Employee
-('employee_second_active',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'Second Active Employee',
- 2, 1, DATEADD(DAY, -15, SYSDATETIME()), NULL),
+SET NOCOUNT ON;
+SET XACT_ABORT ON;
 
--- 18. Recently Created Inactive Employee
-('employee_new_inactive',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'New Inactive Employee',
- 2, 0, DATEADD(HOUR, -5, SYSDATETIME()), NULL),
+BEGIN TRAN;
 
--- 19. Frequently Updated Employee
-('employee_frequently_updated',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'Frequently Updated Employee',
- 2, 1, DATEADD(YEAR, -1, SYSDATETIME()), DATEADD(MINUTE, -10, SYSDATETIME())),
+/* ---------- 0. Cleanup of previous seed ---------- */
+DELETE ra
+FROM dbo.ReceiptAllocations ra
+JOIN dbo.Receipts r ON r.ReceiptId = ra.ReceiptId
+WHERE r.Notes = N'SEED';
 
--- 20. Recently Modified Inactive Admin
-('admin_recently_disabled',
- '$2a$11$yNz6wqKeHQUC1XslwRk.ZOlB/M5ZvU0kzrbe0FB1/RqdUC4isj6em',
- 'Recently Disabled Administrator',
- 1, 0, DATEADD(DAY, -300, SYSDATETIME()), DATEADD(MINUTE, -30, SYSDATETIME()));
+DELETE FROM dbo.Receipts       WHERE Notes = N'SEED';
+DELETE FROM dbo.SalesContracts WHERE Notes = N'SEED';   -- installments cascade
+DELETE FROM dbo.Apartments     WHERE Notes = N'SEED';
+DELETE FROM dbo.People         WHERE Notes = N'SEED';
+DELETE FROM dbo.Buildings      WHERE Notes = N'SEED';
+DELETE FROM dbo.Users          WHERE Username = N'seed_admin';
+
+DECLARE @T DATE = CAST(GETDATE() AS DATE);
+
+/* ---------- 1. User ---------- */
+INSERT dbo.Users (Username, PasswordHash, FullName, UserType)
+VALUES (N'seed_admin', N'SEED_NOT_A_REAL_HASH', N'Seed Admin', 1);
+DECLARE @U BIGINT = SCOPE_IDENTITY();
+
+/* ---------- 2. Buildings ---------- */
+INSERT dbo.Buildings (BuildingName, Address, ConstructionStatus, Notes, CreatedBy)
+VALUES
+    (N'عمارة النور (تجريبي)', N'شارع النصر - طنطا',  2, N'SEED', @U),
+    (N'عمارة الأمل (تجريبي)', N'شارع الجلاء - طنطا', 2, N'SEED', @U);
+
+DECLARE @B1 BIGINT = (SELECT BuildingId FROM dbo.Buildings WHERE BuildingName = N'عمارة النور (تجريبي)');
+DECLARE @B2 BIGINT = (SELECT BuildingId FROM dbo.Buildings WHERE BuildingName = N'عمارة الأمل (تجريبي)');
+
+/* ---------- 3. Apartments ---------- */
+INSERT dbo.Apartments
+    (BuildingId, FloorNumber, ApartmentNumber, Area, RoomsCount, BathroomsCount,
+     FinishingType, ConstructionStatus, SuggestedSalePrice, Notes, CreatedBy)
+VALUES
+    (@B1, 1, N'101', 120.00, 3, 2, 3, 2,  500000, N'SEED', @U),
+    (@B1, 1, N'102', 130.00, 3, 2, 3, 2, 1000000, N'SEED', @U),
+    (@B1, 2, N'201', 125.00, 3, 2, 3, 2,  800000, N'SEED', @U),
+    (@B1, 2, N'202', 110.00, 2, 1, 3, 2,  600000, N'SEED', @U),
+    (@B1, 3, N'301', 140.00, 4, 2, 3, 2, 1100000, N'SEED', @U),   -- unsold
+    (@B2, 1, N'101', 150.00, 3, 2, 3, 2, 1200000, N'SEED', @U),
+    (@B2, 1, N'102', 135.00, 3, 2, 3, 2,  750000, N'SEED', @U),
+    (@B2, 2, N'201', 120.00, 3, 2, 3, 2,  900000, N'SEED', @U);   -- unsold
+
+DECLARE @A_B1_101 BIGINT = (SELECT ApartmentId FROM dbo.Apartments WHERE BuildingId = @B1 AND ApartmentNumber = N'101');
+DECLARE @A_B1_102 BIGINT = (SELECT ApartmentId FROM dbo.Apartments WHERE BuildingId = @B1 AND ApartmentNumber = N'102');
+DECLARE @A_B1_201 BIGINT = (SELECT ApartmentId FROM dbo.Apartments WHERE BuildingId = @B1 AND ApartmentNumber = N'201');
+DECLARE @A_B1_202 BIGINT = (SELECT ApartmentId FROM dbo.Apartments WHERE BuildingId = @B1 AND ApartmentNumber = N'202');
+DECLARE @A_B2_101 BIGINT = (SELECT ApartmentId FROM dbo.Apartments WHERE BuildingId = @B2 AND ApartmentNumber = N'101');
+DECLARE @A_B2_102 BIGINT = (SELECT ApartmentId FROM dbo.Apartments WHERE BuildingId = @B2 AND ApartmentNumber = N'102');
+
+/* ---------- 4. People (buyers) ---------- */
+INSERT dbo.People (FullName, Phone, NationalId, Notes, CreatedBy)
+VALUES
+    (N'أحمد محمد علي',   N'01010000001', N'29901010100001', N'SEED', @U),
+    (N'محمود علي حسن',   N'01010000002', N'29901010100002', N'SEED', @U),
+    (N'سارة إبراهيم',    N'01010000003', N'29901010100003', N'SEED', @U),
+    (N'منى خالد',        N'01010000004', N'29901010100004', N'SEED', @U),
+    (N'كريم عادل',       N'01010000005', N'29901010100005', N'SEED', @U),
+    (N'هدى مصطفى',       N'01010000006', N'29901010100006', N'SEED', @U);
+
+DECLARE @P1 BIGINT = (SELECT PersonId FROM dbo.People WHERE NationalId = N'29901010100001');
+DECLARE @P2 BIGINT = (SELECT PersonId FROM dbo.People WHERE NationalId = N'29901010100002');
+DECLARE @P3 BIGINT = (SELECT PersonId FROM dbo.People WHERE NationalId = N'29901010100003');
+DECLARE @P4 BIGINT = (SELECT PersonId FROM dbo.People WHERE NationalId = N'29901010100004');
+DECLARE @P5 BIGINT = (SELECT PersonId FROM dbo.People WHERE NationalId = N'29901010100005');
+DECLARE @P6 BIGINT = (SELECT PersonId FROM dbo.People WHERE NationalId = N'29901010100006');
+
+/* ---------- 5. Sales contracts ---------- */
+INSERT dbo.SalesContracts
+    (ContractDate, ApartmentId, PersonId, PaymentType, ContractPrice, DownPayment,
+     InstallmentCount, InstallmentIntervalMonths, FirstDueDate, AreaAtContract, Notes, CreatedBy)
+VALUES
+    -- C1: cash, fully paid
+    (DATEADD(DAY,  -61, @T), @A_B1_101, @P1, 1,   500000,  500000, NULL, NULL, NULL,                    120.00, N'SEED', @U),
+    -- C2: installments, partial down payment, overdue
+    (DATEADD(DAY, -100, @T), @A_B1_102, @P2, 2,  1000000,  200000,    8,    1, DATEADD(DAY,  -90, @T), 130.00, N'SEED', @U),
+    -- C3: installments, installment #3 due today
+    (DATEADD(DAY,  -70, @T), @A_B1_201, @P3, 2,   800000,  200000,    6,    1, DATEADD(DAY,  -60, @T), 125.00, N'SEED', @U),
+    -- C4: installments, fully paid
+    (DATEADD(DAY, -170, @T), @A_B1_202, @P4, 2,   600000,  100000,    5,    1, DATEADD(DAY, -150, @T), 110.00, N'SEED', @U),
+    -- C5: installments, nothing paid, 4 overdue
+    (DATEADD(DAY, -130, @T), @A_B2_101, @P5, 2,  1200000,  300000,   12,    1, DATEADD(DAY, -120, @T), 150.00, N'SEED', @U),
+    -- C6: cash, partially paid
+    (DATEADD(DAY,  -25, @T), @A_B2_102, @P6, 1,   750000,  750000, NULL, NULL, NULL,                    135.00, N'SEED', @U);
+
+DECLARE @C1 BIGINT = (SELECT SalesContractId FROM dbo.SalesContracts WHERE ApartmentId = @A_B1_101);
+DECLARE @C2 BIGINT = (SELECT SalesContractId FROM dbo.SalesContracts WHERE ApartmentId = @A_B1_102);
+DECLARE @C3 BIGINT = (SELECT SalesContractId FROM dbo.SalesContracts WHERE ApartmentId = @A_B1_201);
+DECLARE @C4 BIGINT = (SELECT SalesContractId FROM dbo.SalesContracts WHERE ApartmentId = @A_B1_202);
+DECLARE @C5 BIGINT = (SELECT SalesContractId FROM dbo.SalesContracts WHERE ApartmentId = @A_B2_101);
+DECLARE @C6 BIGINT = (SELECT SalesContractId FROM dbo.SalesContracts WHERE ApartmentId = @A_B2_102);
+
+/* ---------- 6. Installments (equal amounts, 30 days apart) ---------- */
+;WITH Nums AS
+(
+    SELECT TOP (12) ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS n
+    FROM sys.all_objects
+)
+INSERT dbo.SaleInstallments (SalesContractId, InstallmentNumber, DueDate, Amount)
+SELECT
+    c.SalesContractId,
+    Nums.n,
+    DATEADD(DAY, 30 * (Nums.n - 1), c.FirstDueDate),
+    CAST((c.ContractPrice - c.DownPayment) / c.InstallmentCount AS DECIMAL(18,2))
+FROM dbo.SalesContracts c
+JOIN Nums ON Nums.n <= c.InstallmentCount
+WHERE c.Notes = N'SEED' AND c.PaymentType = 2;
+
+/* ---------- 7. Receipts ---------- */
+DECLARE @R1 BIGINT, @R2 BIGINT, @R3 BIGINT, @R4 BIGINT, @R5 BIGINT,
+        @R6 BIGINT, @R7 BIGINT, @R8 BIGINT, @R9 BIGINT;
+
+INSERT dbo.Receipts (ReceiptDate, PersonId, Notes, CreatedBy) VALUES (DATEADD(DAY,  -60, @T), @P1, N'SEED', @U); SET @R1 = SCOPE_IDENTITY();
+INSERT dbo.Receipts (ReceiptDate, PersonId, Notes, CreatedBy) VALUES (DATEADD(DAY,  -98, @T), @P2, N'SEED', @U); SET @R2 = SCOPE_IDENTITY();
+INSERT dbo.Receipts (ReceiptDate, PersonId, Notes, CreatedBy) VALUES (DATEADD(DAY,  -75, @T), @P2, N'SEED', @U); SET @R3 = SCOPE_IDENTITY();
+INSERT dbo.Receipts (ReceiptDate, PersonId, Notes, CreatedBy) VALUES (DATEADD(DAY,  -60, @T), @P3, N'SEED', @U); SET @R4 = SCOPE_IDENTITY();
+INSERT dbo.Receipts (ReceiptDate, PersonId, Notes, CreatedBy) VALUES (DATEADD(DAY,  -30, @T), @P3, N'SEED', @U); SET @R5 = SCOPE_IDENTITY();
+INSERT dbo.Receipts (ReceiptDate, PersonId, Notes, CreatedBy) VALUES (DATEADD(DAY, -168, @T), @P4, N'SEED', @U); SET @R6 = SCOPE_IDENTITY();
+INSERT dbo.Receipts (ReceiptDate, PersonId, Notes, CreatedBy) VALUES (DATEADD(DAY,  -90, @T), @P4, N'SEED', @U); SET @R7 = SCOPE_IDENTITY();
+INSERT dbo.Receipts (ReceiptDate, PersonId, Notes, CreatedBy) VALUES (DATEADD(DAY,  -10, @T), @P4, N'SEED', @U); SET @R8 = SCOPE_IDENTITY();
+INSERT dbo.Receipts (ReceiptDate, PersonId, Notes, CreatedBy) VALUES (DATEADD(DAY,  -20, @T), @P6, N'SEED', @U); SET @R9 = SCOPE_IDENTITY();
+
+/* ---------- 8a. Allocations: down payment / cash (type 1) ---------- */
+INSERT dbo.ReceiptAllocations (ReceiptId, AllocationType, SalesContractId, Amount)
+VALUES
+    (@R1, 1, @C1, 500000),   -- C1 cash, fully paid
+    (@R2, 1, @C2, 150000),   -- C2 down payment, partial (200,000 agreed)
+    (@R4, 1, @C3, 200000),   -- C3 down payment, full
+    (@R6, 1, @C4, 100000),   -- C4 down payment, full
+    (@R9, 1, @C6, 300000);   -- C6 cash, partial (750,000 agreed)
+
+/* ---------- 8b. Allocations: installments (type 2) ---------- */
+INSERT dbo.ReceiptAllocations (ReceiptId, AllocationType, SaleInstallmentId, Amount)
+SELECT v.ReceiptId, 2, si.SaleInstallmentId, v.Amount
+FROM (VALUES
+        (@R3, @C2, 1, 100000.00),   -- C2 #1 full
+        (@R3, @C2, 2,  40000.00),   -- C2 #2 partial (same receipt as #1)
+        (@R4, @C3, 1, 100000.00),   -- C3 #1 full (same receipt as the down payment)
+        (@R5, @C3, 2, 100000.00),   -- C3 #2 full
+        (@R7, @C4, 1, 100000.00),   -- C4 #1..#3 in one receipt
+        (@R7, @C4, 2, 100000.00),
+        (@R7, @C4, 3, 100000.00),
+        (@R8, @C4, 4, 100000.00),   -- C4 #4..#5 in one receipt
+        (@R8, @C4, 5, 100000.00)
+     ) v (ReceiptId, ContractId, InstallmentNo, Amount)
+JOIN dbo.SaleInstallments si
+  ON si.SalesContractId  = v.ContractId
+ AND si.InstallmentNumber = v.InstallmentNo;
+
+COMMIT TRAN;
+GO
+
+PRINT N'Seed data inserted.';
+GO
+
+/* ============================================================
+   RUN THE PROCEDURE
+   ============================================================ */
+EXEC dbo.sp_GetSalesOverview;                                  -- all buildings
+-- EXEC dbo.sp_GetSalesOverview @BuildingId = <BuildingId>;    -- one building
+
+/* ============================================================
+   EXPECTED RESULTS - ALL BUILDINGS
+
+   Result set 1:
+     ContractsCount 6 | TotalContractsValue 4,850,000
+     CashContractsCount 2 | CashContractsValue 1,250,000
+     InstallmentContractsCount 4 | InstallmentContractsValue 3,600,000
+     CashValuePercentage 25.77 | InstallmentValuePercentage 74.23
+     DownPaymentCollected 1,250,000 | InstallmentsCollected 840,000
+     TotalCollected 2,090,000 | TotalRemaining 2,760,000
+
+   Result set 2:
+     TotalInstallmentsCount 31 | PaidInstallmentsCount 8
+     UnpaidInstallmentsCount 23 | OverdueInstallmentsCount 6
+     TotalInstallmentsAmount 2,800,000 | PaidInstallmentsAmount 840,000
+     RemainingInstallmentsAmount 1,960,000 | OverdueInstallmentsAmount 460,000
+     ContractsRemainingAmount 2,760,000
+
+   Result set 3 (top 5 overdue, in this order):
+     C5 #1 (120 days, 75,000) | C5 #2 (90 days, 75,000) | C5 #3 (60 days, 75,000)
+     C2 #2 (60 days, 60,000)  | C2 #3 (30 days, 100,000)
+
+   Building "عمارة النور" only:  contracts 4 | value 2,900,000 | collected 1,790,000
+                                 remaining 1,110,000 | installments 19 | overdue 2 (160,000)
+   Building "عمارة الأمل" only:  contracts 2 | value 1,950,000 | collected 300,000
+                                 remaining 1,650,000 | installments 12 | overdue 4 (300,000)
+   ============================================================ */
+
+
+
+
+
+
+
+
+USE RealEstateManagementDb;
+GO
+
+SET NOCOUNT ON;
+SET XACT_ABORT ON;
+
+BEGIN TRY
+    BEGIN TRANSACTION;
+
+    ------------------------------------------------
+    -- 1. GET CREATED BY USER
+    ------------------------------------------------
+
+    DECLARE @CreatedBy BIGINT;
+
+    SELECT TOP (1)
+        @CreatedBy = UserId
+    FROM dbo.Users
+    WHERE IsActive = 1
+    ORDER BY UserId;
+
+    IF @CreatedBy IS NULL
+        THROW 50001, 'Create an active user before running seed data.', 1;
+
+
+    ------------------------------------------------
+    -- 2. PEOPLE (SUPPLIERS)
+    ------------------------------------------------
+
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.People
+        WHERE Phone = '01010000001'
+    )
+    BEGIN
+        INSERT INTO dbo.People
+        (
+            FullName, Phone, Address, Notes, CreatedBy
+        )
+        VALUES
+        (
+            N'شركة النور لمواد البناء',
+            '01010000001',
+            N'القاهرة',
+            N'Seed Supplier 1',
+            @CreatedBy
+        );
+    END;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.People
+        WHERE Phone = '01010000002'
+    )
+    BEGIN
+        INSERT INTO dbo.People
+        (
+            FullName, Phone, Address, Notes, CreatedBy
+        )
+        VALUES
+        (
+            N'مؤسسة الأمان للتوريدات',
+            '01010000002',
+            N'الجيزة',
+            N'Seed Supplier 2',
+            @CreatedBy
+        );
+    END;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.People
+        WHERE Phone = '01010000003'
+    )
+    BEGIN
+        INSERT INTO dbo.People
+        (
+            FullName, Phone, Address, Notes, CreatedBy
+        )
+        VALUES
+        (
+            N'شركة البناء الحديث',
+            '01010000003',
+            N'القليوبية',
+            N'Seed Supplier 3',
+            @CreatedBy
+        );
+    END;
+
+
+    DECLARE @Supplier1 BIGINT =
+        (SELECT PersonId FROM dbo.People WHERE Phone = '01010000001');
+
+    DECLARE @Supplier2 BIGINT =
+        (SELECT PersonId FROM dbo.People WHERE Phone = '01010000002');
+
+    DECLARE @Supplier3 BIGINT =
+        (SELECT PersonId FROM dbo.People WHERE Phone = '01010000003');
+
+
+    ------------------------------------------------
+    -- 3. ITEMS
+    ------------------------------------------------
+
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.Items
+        WHERE ItemName = N'أسمنت السويس'
+    )
+    BEGIN
+        INSERT INTO dbo.Items
+        (
+            ItemName, Category, Unit,
+            MinimumStock, Notes, CreatedBy
+        )
+        VALUES
+        (
+            N'أسمنت السويس', 1, 2,
+            50, N'Seed Item', @CreatedBy
+        );
+    END;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.Items
+        WHERE ItemName = N'حديد تسليح'
+    )
+    BEGIN
+        INSERT INTO dbo.Items
+        (
+            ItemName, Category, Unit,
+            MinimumStock, Notes, CreatedBy
+        )
+        VALUES
+        (
+            N'حديد تسليح', 2, 3,
+            1, N'Seed Item', @CreatedBy
+        );
+    END;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.Items
+        WHERE ItemName = N'طوب أحمر'
+    )
+    BEGIN
+        INSERT INTO dbo.Items
+        (
+            ItemName, Category, Unit,
+            MinimumStock, Notes, CreatedBy
+        )
+        VALUES
+        (
+            N'طوب أحمر', 3, 1,
+            1000, N'Seed Item', @CreatedBy
+        );
+    END;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.Items
+        WHERE ItemName = N'رمل'
+    )
+    BEGIN
+        INSERT INTO dbo.Items
+        (
+            ItemName, Category, Unit,
+            MinimumStock, Notes, CreatedBy
+        )
+        VALUES
+        (
+            N'رمل', 3, 7,
+            5, N'Seed Item', @CreatedBy
+        );
+    END;
+
+
+    DECLARE @Cement BIGINT =
+        (SELECT ItemId FROM dbo.Items WHERE ItemName = N'أسمنت السويس');
+
+    DECLARE @Steel BIGINT =
+        (SELECT ItemId FROM dbo.Items WHERE ItemName = N'حديد تسليح');
+
+    DECLARE @Bricks BIGINT =
+        (SELECT ItemId FROM dbo.Items WHERE ItemName = N'طوب أحمر');
+
+    DECLARE @Sand BIGINT =
+        (SELECT ItemId FROM dbo.Items WHERE ItemName = N'رمل');
+
+
+    ------------------------------------------------
+    -- 4. PURCHASE INVOICES
+    ------------------------------------------------
+
+    -- Invoice 1: Fully Paid
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.PurchaseInvoices
+        WHERE PersonId = @Supplier1
+          AND SupplierInvoiceNumber = 'SEED-P-001'
+    )
+    BEGIN
+        INSERT INTO dbo.PurchaseInvoices
+        (
+            InvoiceDate, PersonId,
+            SupplierInvoiceNumber,
+            AdditionalCosts, CreatedBy
+        )
+        VALUES
+        (
+            DATEADD(DAY, -30, CONVERT(DATE, GETDATE())),
+            @Supplier1, 'SEED-P-001',
+            500, @CreatedBy
+        );
+    END;
+
+
+    -- Invoice 2: Partially Paid
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.PurchaseInvoices
+        WHERE PersonId = @Supplier1
+          AND SupplierInvoiceNumber = 'SEED-P-002'
+    )
+    BEGIN
+        INSERT INTO dbo.PurchaseInvoices
+        (
+            InvoiceDate, PersonId,
+            SupplierInvoiceNumber, CreatedBy
+        )
+        VALUES
+        (
+            DATEADD(DAY, -20, CONVERT(DATE, GETDATE())),
+            @Supplier1, 'SEED-P-002',
+            @CreatedBy
+        );
+    END;
+
+
+    -- Invoice 3: Completely Unpaid
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.PurchaseInvoices
+        WHERE PersonId = @Supplier2
+          AND SupplierInvoiceNumber = 'SEED-P-003'
+    )
+    BEGIN
+        INSERT INTO dbo.PurchaseInvoices
+        (
+            InvoiceDate, PersonId,
+            SupplierInvoiceNumber, CreatedBy
+        )
+        VALUES
+        (
+            DATEADD(DAY, -15, CONVERT(DATE, GETDATE())),
+            @Supplier2, 'SEED-P-003',
+            @CreatedBy
+        );
+    END;
+
+
+    -- Invoice 4: Partially Paid
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.PurchaseInvoices
+        WHERE PersonId = @Supplier2
+          AND SupplierInvoiceNumber = 'SEED-P-004'
+    )
+    BEGIN
+        INSERT INTO dbo.PurchaseInvoices
+        (
+            InvoiceDate, PersonId,
+            SupplierInvoiceNumber, CreatedBy
+        )
+        VALUES
+        (
+            DATEADD(DAY, -10, CONVERT(DATE, GETDATE())),
+            @Supplier2, 'SEED-P-004',
+            @CreatedBy
+        );
+    END;
+
+
+    -- Invoice 5: Completely Unpaid
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.PurchaseInvoices
+        WHERE PersonId = @Supplier3
+          AND SupplierInvoiceNumber = 'SEED-P-005'
+    )
+    BEGIN
+        INSERT INTO dbo.PurchaseInvoices
+        (
+            InvoiceDate, PersonId,
+            SupplierInvoiceNumber, CreatedBy
+        )
+        VALUES
+        (
+            DATEADD(DAY, -5, CONVERT(DATE, GETDATE())),
+            @Supplier3, 'SEED-P-005',
+            @CreatedBy
+        );
+    END;
+
+
+    ------------------------------------------------
+    -- 5. GET INVOICE IDS
+    ------------------------------------------------
+
+    DECLARE @Invoice1 BIGINT, @Invoice2 BIGINT,
+            @Invoice3 BIGINT, @Invoice4 BIGINT,
+            @Invoice5 BIGINT;
+
+    SELECT @Invoice1 = PurchaseInvoiceId
+    FROM dbo.PurchaseInvoices
+    WHERE PersonId = @Supplier1
+      AND SupplierInvoiceNumber = 'SEED-P-001';
+
+    SELECT @Invoice2 = PurchaseInvoiceId
+    FROM dbo.PurchaseInvoices
+    WHERE PersonId = @Supplier1
+      AND SupplierInvoiceNumber = 'SEED-P-002';
+
+    SELECT @Invoice3 = PurchaseInvoiceId
+    FROM dbo.PurchaseInvoices
+    WHERE PersonId = @Supplier2
+      AND SupplierInvoiceNumber = 'SEED-P-003';
+
+    SELECT @Invoice4 = PurchaseInvoiceId
+    FROM dbo.PurchaseInvoices
+    WHERE PersonId = @Supplier2
+      AND SupplierInvoiceNumber = 'SEED-P-004';
+
+    SELECT @Invoice5 = PurchaseInvoiceId
+    FROM dbo.PurchaseInvoices
+    WHERE PersonId = @Supplier3
+      AND SupplierInvoiceNumber = 'SEED-P-005';
+
+
+    ------------------------------------------------
+    -- 6. PURCHASE INVOICE ITEMS
+    ------------------------------------------------
+
+    -- Invoice 1: 100 Cement = 25,000 + 500 costs = 25,500
+
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.PurchaseInvoiceItems
+        WHERE PurchaseInvoiceId = @Invoice1 AND ItemId = @Cement
+    )
+    BEGIN
+        INSERT INTO dbo.PurchaseInvoiceItems
+        (PurchaseInvoiceId, ItemId, Quantity, UnitCost)
+        VALUES
+        (@Invoice1, @Cement, 100, 250);
+    END;
+
+
+    -- Invoice 2: 1 Ton Steel = 30,000
+
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.PurchaseInvoiceItems
+        WHERE PurchaseInvoiceId = @Invoice2 AND ItemId = @Steel
+    )
+    BEGIN
+        INSERT INTO dbo.PurchaseInvoiceItems
+        (PurchaseInvoiceId, ItemId, Quantity, UnitCost)
+        VALUES
+        (@Invoice2, @Steel, 1, 30000);
+    END;
+
+
+    -- Invoice 3: 5,000 Bricks = 40,000
+
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.PurchaseInvoiceItems
+        WHERE PurchaseInvoiceId = @Invoice3 AND ItemId = @Bricks
+    )
+    BEGIN
+        INSERT INTO dbo.PurchaseInvoiceItems
+        (PurchaseInvoiceId, ItemId, Quantity, UnitCost)
+        VALUES
+        (@Invoice3, @Bricks, 5000, 8);
+    END;
+
+
+    -- Invoice 4: 20 Cubic Meters Sand = 24,000
+
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.PurchaseInvoiceItems
+        WHERE PurchaseInvoiceId = @Invoice4 AND ItemId = @Sand
+    )
+    BEGIN
+        INSERT INTO dbo.PurchaseInvoiceItems
+        (PurchaseInvoiceId, ItemId, Quantity, UnitCost)
+        VALUES
+        (@Invoice4, @Sand, 20, 1200);
+    END;
+
+
+    -- Invoice 5: 40 Cement = 10,000
+
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.PurchaseInvoiceItems
+        WHERE PurchaseInvoiceId = @Invoice5 AND ItemId = @Cement
+    )
+    BEGIN
+        INSERT INTO dbo.PurchaseInvoiceItems
+        (PurchaseInvoiceId, ItemId, Quantity, UnitCost)
+        VALUES
+        (@Invoice5, @Cement, 40, 250);
+    END;
+
+
+    ------------------------------------------------
+    -- 7. SUPPLIER PAYMENTS
+    ------------------------------------------------
+
+    -- Payment 1: Supplier 1
+    -- Allocated: 25,500 + 10,000 = 35,500
+
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.SupplierPayments
+        WHERE PersonId = @Supplier1
+          AND Notes = N'SEED-PAYMENT-001'
+    )
+    BEGIN
+        INSERT INTO dbo.SupplierPayments
+        (
+            PaymentDate, PersonId, Notes, CreatedBy
+        )
+        VALUES
+        (
+            CONVERT(DATE, GETDATE()),
+            @Supplier1,
+            N'SEED-PAYMENT-001',
+            @CreatedBy
+        );
+    END;
+
+
+    -- Payment 2: Supplier 2
+    -- Allocated: 6,000
+
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.SupplierPayments
+        WHERE PersonId = @Supplier2
+          AND Notes = N'SEED-PAYMENT-002'
+    )
+    BEGIN
+        INSERT INTO dbo.SupplierPayments
+        (
+            PaymentDate, PersonId, Notes, CreatedBy
+        )
+        VALUES
+        (
+            CONVERT(DATE, GETDATE()),
+            @Supplier2,
+            N'SEED-PAYMENT-002',
+            @CreatedBy
+        );
+    END;
+
+
+    DECLARE @Payment1 BIGINT, @Payment2 BIGINT;
+
+    SELECT @Payment1 = SupplierPaymentId
+    FROM dbo.SupplierPayments
+    WHERE PersonId = @Supplier1
+      AND Notes = N'SEED-PAYMENT-001';
+
+    SELECT @Payment2 = SupplierPaymentId
+    FROM dbo.SupplierPayments
+    WHERE PersonId = @Supplier2
+      AND Notes = N'SEED-PAYMENT-002';
+
+
+    ------------------------------------------------
+    -- 8. SUPPLIER PAYMENT ALLOCATIONS
+    ------------------------------------------------
+
+    -- Fully pay Invoice 1
+
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.SupplierPaymentAllocations
+        WHERE SupplierPaymentId = @Payment1
+          AND PurchaseInvoiceId = @Invoice1
+    )
+    BEGIN
+        INSERT INTO dbo.SupplierPaymentAllocations
+        (SupplierPaymentId, PurchaseInvoiceId, Amount)
+        VALUES
+        (@Payment1, @Invoice1, 25500);
+    END;
+
+
+    -- Partially pay Invoice 2
+
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.SupplierPaymentAllocations
+        WHERE SupplierPaymentId = @Payment1
+          AND PurchaseInvoiceId = @Invoice2
+    )
+    BEGIN
+        INSERT INTO dbo.SupplierPaymentAllocations
+        (SupplierPaymentId, PurchaseInvoiceId, Amount)
+        VALUES
+        (@Payment1, @Invoice2, 10000);
+    END;
+
+
+    -- Partially pay Invoice 4
+
+    IF NOT EXISTS (
+        SELECT 1 FROM dbo.SupplierPaymentAllocations
+        WHERE SupplierPaymentId = @Payment2
+          AND PurchaseInvoiceId = @Invoice4
+    )
+    BEGIN
+        INSERT INTO dbo.SupplierPaymentAllocations
+        (SupplierPaymentId, PurchaseInvoiceId, Amount)
+        VALUES
+        (@Payment2, @Invoice4, 6000);
+    END;
+
+
+    COMMIT TRANSACTION;
+
+    PRINT 'Purchases seed data inserted successfully.';
+
+END TRY
+BEGIN CATCH
+
+    IF @@TRANCOUNT > 0
+        ROLLBACK TRANSACTION;
+
+    THROW;
+
+END CATCH;
 GO

@@ -1,6 +1,6 @@
-﻿namespace RealEstate.Dashboard
+﻿namespace RealEstate.PurchaseInvoices
 {
-    partial class frmPurchasesDashboard
+    partial class frmPurchaseInvoices
     {
         /// <summary>
         /// Required designer variable.
@@ -31,7 +31,7 @@
             this.components = new System.ComponentModel.Container();
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "frmPurchasesDashboard";
+            this.Text = "frmPurchaseInvoices";
         }
 
         #endregion

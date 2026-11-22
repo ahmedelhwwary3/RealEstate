@@ -298,7 +298,7 @@
             // llSetImage
             // 
             llSetImage.AutoSize = true;
-            llSetImage.LinkBehavior = LinkBehavior.HoverUnderline;
+            llSetImage.LinkBehavior = LinkBehavior.AlwaysUnderline;
             llSetImage.Location = new Point(636, 261);
             llSetImage.Margin = new Padding(4, 0, 4, 0);
             llSetImage.Name = "llSetImage";
@@ -311,7 +311,7 @@
             // llRemoveImage
             // 
             llRemoveImage.AutoSize = true;
-            llRemoveImage.LinkBehavior = LinkBehavior.HoverUnderline;
+            llRemoveImage.LinkBehavior = LinkBehavior.AlwaysUnderline;
             llRemoveImage.Location = new Point(635, 286);
             llRemoveImage.Margin = new Padding(4, 0, 4, 0);
             llRemoveImage.Name = "llRemoveImage";

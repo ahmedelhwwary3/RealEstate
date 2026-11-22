@@ -1,21 +1,28 @@
-﻿using PresentationLayer.AddLogin;
+﻿using DataAccessLayer.Enums;
+using PresentationLayer.AddLogin;
 using PresentationLayer.Users;
+using RealEstate.Contracts;
 using RealEstate.Global.Helpers;
+using RealEstate.Inventory;
+using RealEstate.Items;
+using RealEstate.PurchaseInvoices;
+using RealEstate.Reciepts;
+using RealEstate.Reports;
 using RealEstate.Settings;
+using RealEstate.SupplierPayments;
 using RealEstate.Users;
 using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using DataAccessLayer.Enums;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace RealEstate.Dashboard
+namespace RealEstate.Dashboards
 {
     public partial class frmMain : Form
     {
@@ -98,6 +105,66 @@ namespace RealEstate.Dashboard
         private void salesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmSalesDashboard frm = new frmSalesDashboard();
+            frm.ShowDialog();
+        }
+
+        private void reportsCenterToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmReportsCenter frm = new frmReportsCenter();
+            frm.ShowDialogIfAdmin();
+        }
+
+        private void receiptsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmReciepts frm = new frmReciepts();
+            frm.ShowDialog();
+        }
+
+        private void cashContractsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmSalesContrants frm = new frmSalesContrants();
+            frm.ShowDialog();
+        }
+
+        private void installmentsContractsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmInstallmentsContracts frm = new frmInstallmentsContracts();
+            frm.ShowDialog();
+        }
+
+        private void purchaseInvoicesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmPurchaseInvoices frm = new frmPurchaseInvoices();
+            frm.ShowDialog();
+        }
+
+        private void supplierPaymentsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmSupplierPayments frm = new frmSupplierPayments();
+            frm.ShowDialog();
+        }
+
+        private void itemsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmItemsManagement frm = new frmItemsManagement();
+            frm.ShowDialog();
+        }
+
+        private void inventoryStockToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmInventoryStock frm = new frmInventoryStock();
+            frm.ShowDialog();
+        }
+
+        private void materialIssueToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmMaterialIssue frm = new frmMaterialIssue();
+            frm.ShowDialog();
+        }
+
+        private void purchasesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmPurchasesDashboard frm = new frmPurchasesDashboard();
             frm.ShowDialog();
         }
     }

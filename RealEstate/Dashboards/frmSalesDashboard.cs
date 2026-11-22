@@ -7,8 +7,11 @@ using DataAccessLayer.Repositories.Sales.DTOs;
 using DataAccessLayer.Repositories.User.DTOs;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.VisualBasic;
+using RealEstate.Contracts;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Helpers;
+using RealEstate.Reciepts;
+using RealEstate.Reports;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -20,7 +23,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Net.WebRequestMethods;
 
-namespace RealEstate.Dashboard
+namespace RealEstate.Dashboards
 {
     public partial class frmSalesDashboard : frmBase
     {
@@ -107,14 +110,14 @@ namespace RealEstate.Dashboard
             lblCashContractsPercent.Text = sales.SalesAndCollections.CashValuePercentage.ToPercentageString();
             lblInstallmentContractsPercent.Text = sales.SalesAndCollections.InstallmentValuePercentage.ToPercentageString();
 
-            lblCashContractsValue.Text = sales.SalesAndCollections.CashContractsValue.ToString("N0"); 
-            lblCashContractsCount.Text = sales.SalesAndCollections.CashContractsCount.ToString( );
+            lblCashContractsValue.Text = sales.SalesAndCollections.CashContractsValue.ToString("N0");
+            lblCashContractsCount.Text = sales.SalesAndCollections.CashContractsCount.ToString();
 
-            lblTotalContractsCount.Text = sales.SalesAndCollections.ContractsCount.ToString( );
+            lblTotalContractsCount.Text = sales.SalesAndCollections.ContractsCount.ToString();
             lblTotalContractsValue.Text = sales.SalesAndCollections.TotalContractsValue.ToString("N0");
 
-            lblInstallmentContractsCount.Text = sales.SalesAndCollections.InstallmentContractsCount.ToString( );
-            lblInstallmentContractsValue.Text = sales.SalesAndCollections.InstallmentContractsValue.ToString("N0"); 
+            lblInstallmentContractsCount.Text = sales.SalesAndCollections.InstallmentContractsCount.ToString();
+            lblInstallmentContractsValue.Text = sales.SalesAndCollections.InstallmentContractsValue.ToString("N0");
             //2. collections  
             lblCollectionRate.Text = sales.SalesAndCollections.CollectionRate.ToPercentageString();
             lblRemainingCollection.Text = sales.SalesAndCollections.TotalRemaining.ToString("N0");
@@ -123,10 +126,10 @@ namespace RealEstate.Dashboard
             lblTotalCollected.Text = sales.SalesAndCollections.TotalCollected.ToString("N0");
 
             //3. installments
-            lblTotalInstallmentsCount.Text = sales.Installments.TotalInstallmentsCount.ToString( );
-            lblPaidnstallmentsCount.Text = sales.Installments.PaidInstallmentsCount.ToString( );
-            lblUnpaidInstallmentsCount.Text = sales.Installments.UnpaidInstallmentsCount.ToString( );
-            lblOverdueInstallmentsCount.Text = sales.Installments.OverdueInstallmentsCount.ToString( );
+            lblTotalInstallmentsCount.Text = sales.Installments.TotalInstallmentsCount.ToString();
+            lblPaidnstallmentsCount.Text = sales.Installments.PaidInstallmentsCount.ToString();
+            lblUnpaidInstallmentsCount.Text = sales.Installments.UnpaidInstallmentsCount.ToString();
+            lblOverdueInstallmentsCount.Text = sales.Installments.OverdueInstallmentsCount.ToString();
 
             lblTotalInstallmentsValue.Text = sales.Installments.TotalInstallmentsAmount.ToString("N0");
             lblPaidInstallmentsValue.Text = sales.Installments.PaidInstallmentsAmount.ToString("N0");
@@ -197,6 +200,30 @@ namespace RealEstate.Dashboard
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void llReportsCenter_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            frmReportsCenter frm = new frmReportsCenter();
+            frm.ShowDialogIfAdmin();
+        }
+
+        private void llSalesContracts_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            frmSalesContrants frm = new frmSalesContrants();
+            frm.ShowDialog();
+        }
+
+        private void llInstallmentsContracts_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            frmInstallmentsContracts frm = new frmInstallmentsContracts();
+            frm.ShowDialog();
+        }
+
+        private void llReciepts_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            frmReciepts frm = new frmReciepts();
+            frm.ShowDialog();
         }
     }
 }
