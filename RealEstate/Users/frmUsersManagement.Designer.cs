@@ -60,7 +60,6 @@
             // 
             // label2
             // 
-            label2.Anchor = AnchorStyles.None;
             label2.AutoSize = true;
             label2.BackColor = Color.White;
             label2.Font = new Font("Microsoft Sans Serif", 26.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -77,7 +76,6 @@
             // 
             dgvUsers.AllowUserToAddRows = false;
             dgvUsers.AllowUserToDeleteRows = false;
-            dgvUsers.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvUsers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvUsers.ContextMenuStrip = cmsModifyUser;
             dgvUsers.Location = new Point(12, 342);
@@ -92,7 +90,7 @@
             // 
             cmsModifyUser.Items.AddRange(new ToolStripItem[] { AddUserToolStripMenuItem, toolStripMenuItem3, EditUserToolStripMenuItem, تغييرالباسووردToolStripMenuItem, toolStripMenuItem2, ActivateOrDeactivateToolStripMenuItem, DeleteUserToolStripMenuItem });
             cmsModifyUser.Name = "cmsModifyUser";
-            cmsModifyUser.Size = new Size(219, 228);
+            cmsModifyUser.Size = new Size(219, 206);
             cmsModifyUser.Opening += contextMenuStrip1_Opening;
             // 
             // AddUserToolStripMenuItem
@@ -172,7 +170,6 @@
             // 
             // btnClose
             // 
-            btnClose.Anchor = AnchorStyles.Right;
             btnClose.DialogResult = DialogResult.Cancel;
             btnClose.Location = new Point(1226, 730);
             btnClose.Margin = new Padding(4, 3, 4, 3);
@@ -186,7 +183,6 @@
             // 
             // lblCount
             // 
-            lblCount.Anchor = AnchorStyles.Left;
             lblCount.AutoSize = true;
             lblCount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblCount.Location = new Point(138, 741);
@@ -198,7 +194,6 @@
             // 
             // label3
             // 
-            label3.Anchor = AnchorStyles.Left;
             label3.AutoSize = true;
             label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label3.Location = new Point(46, 741);
@@ -210,7 +205,6 @@
             // 
             // label1
             // 
-            label1.Anchor = AnchorStyles.Left;
             label1.AutoSize = true;
             label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.Location = new Point(66, 308);
@@ -222,7 +216,6 @@
             // 
             // cbUserType
             // 
-            cbUserType.Anchor = AnchorStyles.Left;
             cbUserType.FormattingEnabled = true;
             cbUserType.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
             cbUserType.Location = new Point(150, 308);
@@ -234,7 +227,6 @@
             // 
             // cbStatus
             // 
-            cbStatus.Anchor = AnchorStyles.Right;
             cbStatus.FormattingEnabled = true;
             cbStatus.Items.AddRange(new object[] { "All", "Yes", "No" });
             cbStatus.Location = new Point(404, 308);
@@ -246,7 +238,6 @@
             // 
             // txtFilterValue
             // 
-            txtFilterValue.Anchor = AnchorStyles.None;
             txtFilterValue.Location = new Point(658, 308);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
@@ -256,7 +247,6 @@
             // 
             // pictureBox1
             // 
-            pictureBox1.Anchor = AnchorStyles.None;
             pictureBox1.Image = RealEstate.Properties.Resources.Users_2_400;
             pictureBox1.Location = new Point(598, 12);
             pictureBox1.Margin = new Padding(4, 3, 4, 3);
@@ -268,7 +258,6 @@
             // 
             // btnAddNewUser
             // 
-            btnAddNewUser.Anchor = AnchorStyles.Right;
             btnAddNewUser.Image = RealEstate.Properties.Resources.Add_New_User_321;
             btnAddNewUser.Location = new Point(1286, 261);
             btnAddNewUser.Name = "btnAddNewUser";
@@ -279,7 +268,6 @@
             // 
             // btnRefresh
             // 
-            btnRefresh.Anchor = AnchorStyles.Right;
             btnRefresh.Image = RealEstate.Properties.Resources.refresh;
             btnRefresh.Location = new Point(1186, 262);
             btnRefresh.Name = "btnRefresh";

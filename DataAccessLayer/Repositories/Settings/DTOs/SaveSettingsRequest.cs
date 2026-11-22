@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer.Repositories.Setting.DTOs
 {
-    public class SaveSettingsRequest
+    public sealed class SaveSettingsRequest
     {
         public short? AdminAutoLockMinutes { get; set; } = null;
 

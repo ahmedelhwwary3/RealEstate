@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer.Repositories.User.DTOs
 {
-    public class ChangeUserPasswordRequest
+    public sealed class ChangeUserPasswordRequest
     {
         public long LoggedUserId { get; set; }
         public long UserId { get; set; }

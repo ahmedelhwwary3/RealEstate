@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer.Repositories.User.DTOs
 {
-    public class UpdateUserRequest
+    public sealed class UpdateUserRequest
     {
         public string FullName { get; set; }
         public bool IsActive { get; set; }

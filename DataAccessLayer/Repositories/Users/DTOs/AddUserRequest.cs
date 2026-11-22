@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer.Repositories.User.DTOs
 {
-    public class AddUserRequest
+    public sealed class AddUserRequest
     {
         public string UserName { get; set; }
         public string FullName { get; set; }

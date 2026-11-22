@@ -8,6 +8,7 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string NotAvailable = "غير متاح";
         public const string ConfirmDeactivateUserText = "هل أنت متأكد من تعطيل هذا المستخدم؟";
         public const string ConfirmDeactivateCaption = "تأكيد تعطيل المستخدم";
 

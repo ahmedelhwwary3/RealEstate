@@ -1,6 +1,6 @@
 ﻿namespace RealEstate.Dashboard
 {
-    partial class frmMainDashboard
+    partial class frmMain
     {
         /// <summary>
         /// Required designer variable.
@@ -59,17 +59,17 @@
             companyInformationToolStripMenuItem2 = new ToolStripMenuItem();
             settingsToolStripMenuItem1 = new ToolStripMenuItem();
             toolStripMenuItem2 = new ToolStripSeparator();
-            تسجيلخروجToolStripMenuItem = new ToolStripMenuItem();
             changePasswordoolStripMenuItem = new ToolStripMenuItem();
-            pbLogo = new PictureBox();
+            تسجيلخروجToolStripMenuItem = new ToolStripMenuItem();
             exitAppoolStripMenuItem = new ToolStripMenuItem();
+            pbLogo = new PictureBox();
             msNav.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbLogo).BeginInit();
             SuspendLayout();
             // 
             // msNav
             // 
-            msNav.BackColor = Color.White;
+            msNav.BackColor = Color.LightBlue;
             msNav.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             msNav.Items.AddRange(new ToolStripItem[] { dashboardToolStripMenuItem, realEstateManagementToolStripMenuItem, salesManagementToolStripMenuItem, materialIssuesToolStripMenuItem, buildingProfitabilityToolStripMenuItem, systemManagementToolStripMenuItem });
             msNav.Location = new Point(0, 0);
@@ -94,15 +94,16 @@
             salesToolStripMenuItem.Image = Properties.Resources.sales32;
             salesToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             salesToolStripMenuItem.Name = "salesToolStripMenuItem";
-            salesToolStripMenuItem.Size = new Size(196, 38);
+            salesToolStripMenuItem.Size = new Size(182, 38);
             salesToolStripMenuItem.Text = "المبيعات";
+            salesToolStripMenuItem.Click += salesToolStripMenuItem_Click;
             // 
             // purchasesToolStripMenuItem
             // 
             purchasesToolStripMenuItem.Image = Properties.Resources.goods;
             purchasesToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             purchasesToolStripMenuItem.Name = "purchasesToolStripMenuItem";
-            purchasesToolStripMenuItem.Size = new Size(196, 38);
+            purchasesToolStripMenuItem.Size = new Size(182, 38);
             purchasesToolStripMenuItem.Text = "المشتريات";
             // 
             // realEstateManagementToolStripMenuItem
@@ -313,15 +314,6 @@
             toolStripMenuItem2.Name = "toolStripMenuItem2";
             toolStripMenuItem2.Size = new Size(214, 6);
             // 
-            // تسجيلخروجToolStripMenuItem
-            // 
-            تسجيلخروجToolStripMenuItem.Image = Properties.Resources.logout;
-            تسجيلخروجToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            تسجيلخروجToolStripMenuItem.Name = "تسجيلخروجToolStripMenuItem";
-            تسجيلخروجToolStripMenuItem.Size = new Size(217, 38);
-            تسجيلخروجToolStripMenuItem.Text = "تسجيل خروج";
-            تسجيلخروجToolStripMenuItem.Click += LogoutToolStripMenuItem_Click;
-            // 
             // changePasswordoolStripMenuItem
             // 
             changePasswordoolStripMenuItem.Image = Properties.Resources.change_password32;
@@ -331,16 +323,14 @@
             changePasswordoolStripMenuItem.Text = "تغيير كلمة السر";
             changePasswordoolStripMenuItem.Click += changePasswordoolStripMenuItem_Click;
             // 
-            // pbLogo
+            // تسجيلخروجToolStripMenuItem
             // 
-            pbLogo.Dock = DockStyle.Fill;
-            pbLogo.Image = Properties.Resources.logo1;
-            pbLogo.Location = new Point(0, 72);
-            pbLogo.Name = "pbLogo";
-            pbLogo.Size = new Size(1382, 561);
-            pbLogo.SizeMode = PictureBoxSizeMode.Zoom;
-            pbLogo.TabIndex = 27;
-            pbLogo.TabStop = false;
+            تسجيلخروجToolStripMenuItem.Image = Properties.Resources.logout;
+            تسجيلخروجToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            تسجيلخروجToolStripMenuItem.Name = "تسجيلخروجToolStripMenuItem";
+            تسجيلخروجToolStripMenuItem.Size = new Size(217, 38);
+            تسجيلخروجToolStripMenuItem.Text = "تسجيل خروج";
+            تسجيلخروجToolStripMenuItem.Click += LogoutToolStripMenuItem_Click;
             // 
             // exitAppoolStripMenuItem
             // 
@@ -351,7 +341,18 @@
             exitAppoolStripMenuItem.Text = "إغلاق البرنامج";
             exitAppoolStripMenuItem.Click += exitAppoolStripMenuItem_Click;
             // 
-            // frmMainDashboard
+            // pbLogo
+            // 
+            pbLogo.Dock = DockStyle.Fill;
+            pbLogo.Image = Properties.Resources.background;
+            pbLogo.Location = new Point(0, 72);
+            pbLogo.Name = "pbLogo";
+            pbLogo.Size = new Size(1382, 561);
+            pbLogo.SizeMode = PictureBoxSizeMode.StretchImage;
+            pbLogo.TabIndex = 27;
+            pbLogo.TabStop = false;
+            // 
+            // frmMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -360,7 +361,7 @@
             Controls.Add(pbLogo);
             Controls.Add(msNav);
             IsMdiContainer = true;
-            Name = "frmMainDashboard";
+            Name = "frmMain";
             Text = "frmDashboard";
             WindowState = FormWindowState.Maximized;
             Load += frmMain_Load;

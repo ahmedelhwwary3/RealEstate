@@ -13,6 +13,7 @@ using BusinessLayer.ReceiptAllocation;
 using BusinessLayer.RentalContract;
 using BusinessLayer.RentalInstallment;
 using BusinessLayer.SaleInstallment;
+using BusinessLayer.Sales;
 using BusinessLayer.SalesContract;
 using BusinessLayer.Settings;
 using BusinessLayer.SupplierPayment;
@@ -21,9 +22,12 @@ using BusinessLayer.Users;
 using DataAccessLayer;
 using DataAccessLayer.Repositories.MaterialIssues;
 using DataAccessLayer.Repositories.People;
+using DataAccessLayer.Repositories.Purchases;
+using DataAccessLayer.Repositories.Sales;
 using DataAccessLayer.Repositories.Settings;
 using DataAccessLayer.Repositories.User;
 using DataAccessLayer.Repositories.Users;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -45,6 +49,8 @@ using RepositoryLayer.Repositories.SalesContracts;
 using RepositoryLayer.Repositories.SupplierPaymentAllocations;
 using RepositoryLayer.Repositories.SupplierPayments;
 using System.Configuration;
+using System.Data;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace RealEstate
 {
@@ -102,7 +108,10 @@ namespace RealEstate
             services.AddScoped<ISupplierPaymentAllocationRepository, SupplierPaymentAllocationRepository>(); 
             services.AddScoped<IMaterialIssueRepository, MaterialIssueRepository>();
             services.AddScoped<ISettingRepository,  SettingRepository>();
-            services.AddScoped<IMaterialIssueItemRepository, MaterialIssueItemRepository>();
+            services.AddScoped<IMaterialIssueItemRepository, MaterialIssueItemRepository>();  
+
+            services.AddScoped<ISalesQuery,  SalesQuery>();
+            services.AddScoped<IPurchasesQuery,  PurchasesQuery>();
 
             services.AddScoped<IApartmentService, ApartmentService>();
             services.AddScoped<IBuildingService, BuildingService>();
@@ -124,10 +133,14 @@ namespace RealEstate
             services.AddScoped<ISupplierPaymentAllocationService, SupplierPaymentAllocationService>();
             services.AddScoped<IMaterialIssueService, MaterialIssueService>();
             services.AddScoped<IMaterialIssueItemService, MaterialIssueItemService>();
-
+            services.AddScoped<ISalesService,  SalesService>(); 
             //Forms
             services.AddTransient<frmLogin>();
-            services.AddTransient<frmMainDashboard>();
+            services.AddTransient<frmMain>();
+            services.AddTransient<frmPurchasesDashboard>();
+            services.AddTransient<frmSalesDashboard>();
+
+            services.AddScoped<IDbConnection>(sp => new SqlConnection(Configuration.GetConnectionString("RealEstateDb"))); 
             ServiceProvider = services.BuildServiceProvider();
         }
     }

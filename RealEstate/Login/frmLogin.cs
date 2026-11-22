@@ -81,7 +81,7 @@ namespace PresentationLayer.AddLogin
                 txtUserName.Clear();
             }
             this.Hide();
-            frmMainDashboard frm = new frmMainDashboard(this);
+            frmMain frm = new frmMain(this);
             frm.ShowDialog();
         }
 

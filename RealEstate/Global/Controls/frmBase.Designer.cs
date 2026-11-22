@@ -38,6 +38,7 @@
             ClientSize = new Size(800, 450);
             FormBorderStyle = FormBorderStyle.FixedToolWindow;
             Name = "frmBase";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "frmBase";
             ResumeLayout(false);
         }

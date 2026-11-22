@@ -104,7 +104,6 @@
             // 
             // pictureBox5
             // 
-            pictureBox5.Anchor = AnchorStyles.None;
             pictureBox5.Image = Properties.Resources.settings;
             pictureBox5.Location = new Point(283, 52);
             pictureBox5.Margin = new Padding(4, 3, 4, 3);

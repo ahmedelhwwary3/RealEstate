@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer.Repositories.User.DTOs
 {
-    public class LoginUserRequest
+    public sealed class LoginUserRequest
     {
         public string UserName { get; set; } 
         public string Password { get; set; }

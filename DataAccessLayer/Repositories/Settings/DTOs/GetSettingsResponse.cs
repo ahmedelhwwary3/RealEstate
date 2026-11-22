@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer.Repositories.Setting.DTOs
 {
-    public class GetSettingsResponse
+    public sealed class GetSettingsResponse
     { 
 
         public short? AdminAutoLockMinutes { get; set; }

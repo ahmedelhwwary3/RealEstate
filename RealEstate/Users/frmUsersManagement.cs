@@ -141,23 +141,22 @@ namespace PresentationLayer.Users
             if (dgvUsers.Columns.Count != 6)
                 throw new Exception();
 
+            dgvUsers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+
             dgvUsers.Columns[nameof(SearchUsersResponse.UserId)].Visible = false;
 
-            dgvUsers.Columns[nameof(SearchUsersResponse.CreatedDate)].HeaderText = "تاريخ الانشاء";
-
+            dgvUsers.Columns[nameof(SearchUsersResponse.CreatedDate)].HeaderText = "تاريخ الإنشاء";
             dgvUsers.Columns[nameof(SearchUsersResponse.FullName)].HeaderText = "الاسم بالكامل";
-
             dgvUsers.Columns[nameof(SearchUsersResponse.IsActive)].HeaderText = "الحالة";
-
             dgvUsers.Columns[nameof(SearchUsersResponse.UserType)].HeaderText = "نوعية المستخدم";
-
             dgvUsers.Columns[nameof(SearchUsersResponse.Username)].HeaderText = "اسم الحساب";
 
-            dgvUsers.Columns[nameof(SearchUsersResponse.CreatedDate)].FillWeight = 30;
-            dgvUsers.Columns[nameof(SearchUsersResponse.FullName)].FillWeight = 50;
-            dgvUsers.Columns[nameof(SearchUsersResponse.IsActive)].FillWeight = 20;
-            dgvUsers.Columns[nameof(SearchUsersResponse.UserType)].FillWeight = 20;
-            dgvUsers.Columns[nameof(SearchUsersResponse.Username)].FillWeight = 30;
+            // Column Widths
+            dgvUsers.Columns[nameof(SearchUsersResponse.CreatedDate)].Width = 120;
+            dgvUsers.Columns[nameof(SearchUsersResponse.FullName)].Width = 200;
+            dgvUsers.Columns[nameof(SearchUsersResponse.IsActive)].Width = 80;
+            dgvUsers.Columns[nameof(SearchUsersResponse.UserType)].Width = 120;
+            dgvUsers.Columns[nameof(SearchUsersResponse.Username)].Width = 130;
         }
 
         private void btnAddUser_Click(object sender, EventArgs e)

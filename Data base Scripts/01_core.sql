@@ -810,12 +810,15 @@ GO
    ============================================================ */
 
 /* ---- Sale installments: due / paid / remaining / overdue ---- */
-CREATE VIEW dbo.vw_SaleInstallmentBalances
+
+ 
+Create VIEW dbo.vw_SaleInstallmentBalances
 AS
 SELECT
     si.SaleInstallmentId,
     si.SalesContractId,
     sc.ApartmentId,
+    a.BuildingId,
     sc.PersonId,
     si.InstallmentNumber,
     si.DueDate,
@@ -827,9 +830,99 @@ SELECT
                           THEN 1 ELSE 0 END AS BIT)
 FROM dbo.SaleInstallments si
 JOIN dbo.SalesContracts sc ON sc.SalesContractId = si.SalesContractId
+JOIN dbo.Apartments a ON a.ApartmentId = sc.ApartmentId
 OUTER APPLY (SELECT SUM(ra.Amount) AS Paid
              FROM dbo.ReceiptAllocations ra
              WHERE ra.SaleInstallmentId = si.SaleInstallmentId) p;
+GO
+
+
+/* ============================================================
+   2. NEW: vw_SaleInstallmentDetails
+   Installments with names. Feeds:
+   - OverdueInstallmentItemDto (WHERE IsOverdue = 1)
+   - the "Sale Installments Management" grid
+   ============================================================ */
+CREATE VIEW dbo.vw_SaleInstallmentDetails
+AS
+SELECT
+    b.SaleInstallmentId,
+    b.SalesContractId,
+    b.BuildingId,
+    BuildingName    = bl.BuildingName,
+    b.ApartmentId,
+    a.ApartmentNumber,
+    b.PersonId,
+    CustomerName    = p.FullName,
+    CustomerPhone   = p.Phone,
+    b.InstallmentNumber,
+    b.DueDate,
+    b.Amount,
+    b.PaidAmount,
+    b.RemainingAmount,
+    b.IsOverdue,
+    DaysOverdue = CASE WHEN b.IsOverdue = 1
+                       THEN DATEDIFF(DAY, b.DueDate, CAST(GETDATE() AS DATE))
+                       ELSE 0 END
+FROM dbo.vw_SaleInstallmentBalances b
+JOIN dbo.Buildings bl ON bl.BuildingId = b.BuildingId
+JOIN dbo.Apartments a ON a.ApartmentId = b.ApartmentId
+JOIN dbo.People p ON p.PersonId = b.PersonId;
+GO
+
+
+
+
+/* ============================================================
+   3. NEW: vw_SalesOverviewByBuilding
+   One row per building (that has contracts). Feeds:
+   - SalesSummaryDto           (ContractsCount, TotalContractsValue, Cash, Installments)
+   - CollectionsSummaryDto     (DownPaymentCollected, InstallmentsCollected, TotalCollected, TotalRemaining)
+   - InstallmentsSummaryDto.ContractsRemainingAmount (= TotalRemaining)
+   ============================================================ */
+CREATE VIEW dbo.vw_SalesOverviewByBuilding
+AS
+SELECT
+    BuildingId,
+
+    ContractsCount            = COUNT(*),
+    TotalContractsValue       = SUM(ContractPrice),
+
+    CashContractsCount        = SUM(CASE WHEN PaymentType = 1 THEN 1 ELSE 0 END),
+    CashContractsValue        = SUM(CASE WHEN PaymentType = 1 THEN ContractPrice ELSE 0 END),
+    InstallmentContractsCount = SUM(CASE WHEN PaymentType = 2 THEN 1 ELSE 0 END),
+    InstallmentContractsValue = SUM(CASE WHEN PaymentType = 2 THEN ContractPrice ELSE 0 END),
+
+    DownPaymentCollected      = SUM(DownPaymentPaid),
+    InstallmentsCollected     = SUM(InstallmentsPaid),
+    TotalCollected            = SUM(TotalPaid),
+    TotalRemaining            = SUM(RemainingAmount)
+FROM dbo.vw_SalesContractBalances
+GROUP BY BuildingId;
+GO
+
+
+
+/* ============================================================
+   4. NEW: vw_InstallmentsOverviewByBuilding
+   One row per building (that has installments). Feeds InstallmentsSummaryDto.
+   ============================================================ */
+CREATE VIEW dbo.vw_InstallmentsOverviewByBuilding
+AS
+SELECT
+    BuildingId,
+
+    TotalInstallmentsCount    = COUNT(*),
+    PaidInstallmentsCount     = SUM(CASE WHEN RemainingAmount <= 0 THEN 1 ELSE 0 END),
+    UnpaidInstallmentsCount   = SUM(CASE WHEN RemainingAmount >  0 THEN 1 ELSE 0 END),
+    OverdueInstallmentsCount  = SUM(CASE WHEN IsOverdue = 1 THEN 1 ELSE 0 END),
+
+    TotalInstallmentsAmount     = SUM(Amount),
+    PaidInstallmentsAmount      = SUM(PaidAmount),
+    RemainingInstallmentsAmount = SUM(RemainingAmount),
+    OverdueInstallmentsAmount   = SUM(CASE WHEN IsOverdue = 1 THEN RemainingAmount ELSE 0 END)
+FROM dbo.vw_SaleInstallmentBalances
+GROUP BY BuildingId;
 GO
 
 /* ---- Sales contracts: price / paid / remaining / completed ---- */
@@ -1066,3 +1159,93 @@ GO
 
 PRINT N'Real Estate Management Database created successfully.';
 GO
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+USE RealEstateManagementDb;
+GO
+
+/* ============================================================
+   sp_GetSalesOverview
+   Returns 3 result sets (always in this order):
+     1) Sales + Collections summary   (1 row)
+     2) Installments summary          (1 row)
+     3) Top N overdue installments    (0..N rows)
+
+   @BuildingId       NULL = all buildings
+   @TopOverdueCount  how many overdue installments to return (default 5)
+   ============================================================ */
+CREATE OR ALTER PROCEDURE dbo.sp_GetSalesOverview
+    @BuildingId      BIGINT = NULL,
+    @TopOverdueCount INT    = 5
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    /* ---------- Result set 1: Sales + Collections ---------- */
+    SELECT
+        ContractsCount            = ISNULL(SUM(ContractsCount), 0),
+        TotalContractsValue       = ISNULL(SUM(TotalContractsValue), 0),
+
+        CashContractsCount        = ISNULL(SUM(CashContractsCount), 0),
+        CashContractsValue        = ISNULL(SUM(CashContractsValue), 0),
+        InstallmentContractsCount = ISNULL(SUM(InstallmentContractsCount), 0),
+        InstallmentContractsValue = ISNULL(SUM(InstallmentContractsValue), 0),
+
+        DownPaymentCollected      = ISNULL(SUM(DownPaymentCollected), 0),
+        InstallmentsCollected     = ISNULL(SUM(InstallmentsCollected), 0),
+        TotalCollected            = ISNULL(SUM(TotalCollected), 0),
+        TotalRemaining            = ISNULL(SUM(TotalRemaining), 0)
+    FROM dbo.vw_SalesOverviewByBuilding
+    WHERE (@BuildingId IS NULL OR BuildingId = @BuildingId)
+    OPTION (RECOMPILE);
+
+    /* ---------- Result set 2: Installments ---------- */
+    SELECT
+        TotalInstallmentsCount      = ISNULL(SUM(TotalInstallmentsCount), 0),
+        PaidInstallmentsCount       = ISNULL(SUM(PaidInstallmentsCount), 0),
+        UnpaidInstallmentsCount     = ISNULL(SUM(UnpaidInstallmentsCount), 0),
+        OverdueInstallmentsCount    = ISNULL(SUM(OverdueInstallmentsCount), 0),
+
+        TotalInstallmentsAmount     = ISNULL(SUM(TotalInstallmentsAmount), 0),
+        PaidInstallmentsAmount      = ISNULL(SUM(PaidInstallmentsAmount), 0),
+        RemainingInstallmentsAmount = ISNULL(SUM(RemainingInstallmentsAmount), 0),
+        OverdueInstallmentsAmount   = ISNULL(SUM(OverdueInstallmentsAmount), 0)
+    FROM dbo.vw_InstallmentsOverviewByBuilding
+    WHERE (@BuildingId IS NULL OR BuildingId = @BuildingId)
+    OPTION (RECOMPILE);
+
+    /* ---------- Result set 3: Top overdue installments ---------- */
+    SELECT TOP (@TopOverdueCount)
+        SaleInstallmentId,
+        SalesContractId,
+        BuildingName,
+        ApartmentNumber,
+        CustomerName,
+        CustomerPhone,
+        InstallmentNumber,
+        DueDate,
+        RemainingAmount,
+        DaysOverdue
+    FROM dbo.vw_SaleInstallmentDetails
+    WHERE IsOverdue = 1
+      AND (@BuildingId IS NULL OR BuildingId = @BuildingId)
+    ORDER BY DaysOverdue DESC, RemainingAmount DESC
+    OPTION (RECOMPILE);
+END;
+GO
+
+-- Test:
+-- EXEC dbo.sp_GetSalesOverview;
+-- EXEC dbo.sp_GetSalesOverview @BuildingId = 1, @TopOverdueCount = 10;

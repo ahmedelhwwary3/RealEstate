@@ -1,4 +1,5 @@
-﻿ 
+﻿
+using DataAccessLayer.DTOs;
 using RepositoryLayer.Repositories.Buildings;
 
 namespace BusinessLayer.Building;
@@ -10,5 +11,10 @@ public class BuildingService : IBuildingService
     public BuildingService(IBuildingRepository repo)
     {
         _repo = repo;
+    }
+
+    public async Task<List<LookupDTO>> GetBuildingsLookUpAsync()
+    {
+        return await _repo.GetBuildingsLookUpAsync();
     }
 }

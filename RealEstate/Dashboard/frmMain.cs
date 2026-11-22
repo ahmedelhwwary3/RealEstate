@@ -17,11 +17,11 @@ using System.Windows.Forms;
 
 namespace RealEstate.Dashboard
 {
-    public partial class frmMainDashboard : Form
+    public partial class frmMain : Form
     {
         private AutoLockManager _autoLockManager;
         private readonly frmLogin _frmLogin;
-        public frmMainDashboard(frmLogin frmLogin)
+        public frmMain(frmLogin frmLogin)
         {
             InitializeComponent();
             _frmLogin = frmLogin;
@@ -31,7 +31,7 @@ namespace RealEstate.Dashboard
         {
             SetAutoLockTimer();
             HandleFormsAccessibility();
-        } 
+        }
 
         private void HandleFormsAccessibility()
         {
@@ -81,7 +81,7 @@ namespace RealEstate.Dashboard
         {
             ShowExitMessage();
         }
-         
+
         private void ShowExitMessage()
         {
             if (MessageBox.Show(
@@ -93,6 +93,12 @@ namespace RealEstate.Dashboard
                 return;
             }
             Application.Exit();
+        }
+
+        private void salesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmSalesDashboard frm = new frmSalesDashboard();
+            frm.ShowDialog();
         }
     }
 }

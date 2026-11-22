@@ -2,7 +2,7 @@
 
 namespace DataAccessLayer.Repositories.User.DTOs
 {
-    public class SearchUsersResponse
+    public sealed class SearchUsersResponse
     {
         public long UserId { get; set; } 
         public string Username { get; set; }
