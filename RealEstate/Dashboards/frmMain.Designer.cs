@@ -32,6 +32,10 @@
             dashboardToolStripMenuItem = new ToolStripMenuItem();
             salesToolStripMenuItem = new ToolStripMenuItem();
             purchasesToolStripMenuItem = new ToolStripMenuItem();
+            expensesToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuItem6 = new ToolStripSeparator();
+            buildingProfitabilityReportToolStripMenuItem = new ToolStripMenuItem();
+            reportsCenterToolStripMenuItem = new ToolStripMenuItem();
             realEstateManagementToolStripMenuItem = new ToolStripMenuItem();
             buildingsToolStripMenuItem = new ToolStripMenuItem();
             apartmentManagementToolStripMenuItem = new ToolStripMenuItem();
@@ -48,11 +52,7 @@
             itemsToolStripMenuItem = new ToolStripMenuItem();
             inventoryStockToolStripMenuItem = new ToolStripMenuItem();
             materialIssueToolStripMenuItem = new ToolStripMenuItem();
-            buildingProfitabilityToolStripMenuItem = new ToolStripMenuItem();
-            reportsToolStripMenuItem = new ToolStripMenuItem();
-            toolStripMenuItem3 = new ToolStripSeparator();
-            reportsCenterToolStripMenuItem = new ToolStripMenuItem();
-            buildingProfitabilityReportToolStripMenuItem = new ToolStripMenuItem();
+            المصروفاتوالتقاريرToolStripMenuItem = new ToolStripMenuItem();
             systemManagementToolStripMenuItem = new ToolStripMenuItem();
             usersToolStripMenuItem1 = new ToolStripMenuItem();
             toolStripMenuItem1 = new ToolStripSeparator();
@@ -71,7 +71,7 @@
             // 
             msNav.BackColor = Color.LightBlue;
             msNav.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            msNav.Items.AddRange(new ToolStripItem[] { dashboardToolStripMenuItem, realEstateManagementToolStripMenuItem, salesManagementToolStripMenuItem, materialIssuesToolStripMenuItem, buildingProfitabilityToolStripMenuItem, systemManagementToolStripMenuItem });
+            msNav.Items.AddRange(new ToolStripItem[] { dashboardToolStripMenuItem, realEstateManagementToolStripMenuItem, salesManagementToolStripMenuItem, materialIssuesToolStripMenuItem, systemManagementToolStripMenuItem });
             msNav.Location = new Point(0, 0);
             msNav.Name = "msNav";
             msNav.Padding = new Padding(7, 2, 0, 2);
@@ -82,7 +82,7 @@
             // 
             // dashboardToolStripMenuItem
             // 
-            dashboardToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { salesToolStripMenuItem, purchasesToolStripMenuItem });
+            dashboardToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { salesToolStripMenuItem, purchasesToolStripMenuItem, expensesToolStripMenuItem, toolStripMenuItem6, buildingProfitabilityReportToolStripMenuItem, reportsCenterToolStripMenuItem });
             dashboardToolStripMenuItem.Image = Properties.Resources.home;
             dashboardToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             dashboardToolStripMenuItem.Name = "dashboardToolStripMenuItem";
@@ -94,7 +94,7 @@
             salesToolStripMenuItem.Image = Properties.Resources.sales32;
             salesToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             salesToolStripMenuItem.Name = "salesToolStripMenuItem";
-            salesToolStripMenuItem.Size = new Size(196, 38);
+            salesToolStripMenuItem.Size = new Size(246, 38);
             salesToolStripMenuItem.Text = "المبيعات";
             salesToolStripMenuItem.Click += salesToolStripMenuItem_Click;
             // 
@@ -103,9 +103,40 @@
             purchasesToolStripMenuItem.Image = Properties.Resources.goods;
             purchasesToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             purchasesToolStripMenuItem.Name = "purchasesToolStripMenuItem";
-            purchasesToolStripMenuItem.Size = new Size(196, 38);
+            purchasesToolStripMenuItem.Size = new Size(246, 38);
             purchasesToolStripMenuItem.Text = "المشتريات";
             purchasesToolStripMenuItem.Click += purchasesToolStripMenuItem_Click;
+            // 
+            // expensesToolStripMenuItem
+            // 
+            expensesToolStripMenuItem.Image = Properties.Resources.expenses32;
+            expensesToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            expensesToolStripMenuItem.Name = "expensesToolStripMenuItem";
+            expensesToolStripMenuItem.Size = new Size(246, 38);
+            expensesToolStripMenuItem.Text = "المصروفات";
+            expensesToolStripMenuItem.Click += expensesToolStripMenuItem_Click;
+            // 
+            // toolStripMenuItem6
+            // 
+            toolStripMenuItem6.Name = "toolStripMenuItem6";
+            toolStripMenuItem6.Size = new Size(243, 6);
+            // 
+            // buildingProfitabilityReportToolStripMenuItem
+            // 
+            buildingProfitabilityReportToolStripMenuItem.Image = Properties.Resources.profit;
+            buildingProfitabilityReportToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            buildingProfitabilityReportToolStripMenuItem.Name = "buildingProfitabilityReportToolStripMenuItem";
+            buildingProfitabilityReportToolStripMenuItem.Size = new Size(246, 38);
+            buildingProfitabilityReportToolStripMenuItem.Text = "تقرير ربحية المباني";
+            // 
+            // reportsCenterToolStripMenuItem
+            // 
+            reportsCenterToolStripMenuItem.Image = Properties.Resources.reportCenter;
+            reportsCenterToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            reportsCenterToolStripMenuItem.Name = "reportsCenterToolStripMenuItem";
+            reportsCenterToolStripMenuItem.Size = new Size(246, 38);
+            reportsCenterToolStripMenuItem.Text = "مركز التقارير";
+            reportsCenterToolStripMenuItem.Click += reportsCenterToolStripMenuItem_Click;
             // 
             // realEstateManagementToolStripMenuItem
             // 
@@ -175,7 +206,7 @@
             // 
             // materialIssuesToolStripMenuItem
             // 
-            materialIssuesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { suppliersToolStripMenuItem1, purchaseInvoicesToolStripMenuItem, supplierPaymentsToolStripMenuItem, toolStripMenuItem4, itemsToolStripMenuItem, inventoryStockToolStripMenuItem, materialIssueToolStripMenuItem });
+            materialIssuesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { suppliersToolStripMenuItem1, purchaseInvoicesToolStripMenuItem, supplierPaymentsToolStripMenuItem, toolStripMenuItem4, itemsToolStripMenuItem, inventoryStockToolStripMenuItem, materialIssueToolStripMenuItem, المصروفاتوالتقاريرToolStripMenuItem });
             materialIssuesToolStripMenuItem.Image = Properties.Resources.inventory;
             materialIssuesToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             materialIssuesToolStripMenuItem.Name = "materialIssuesToolStripMenuItem";
@@ -187,7 +218,7 @@
             suppliersToolStripMenuItem1.Image = Properties.Resources.suppliers;
             suppliersToolStripMenuItem1.ImageScaling = ToolStripItemImageScaling.None;
             suppliersToolStripMenuItem1.Name = "suppliersToolStripMenuItem1";
-            suppliersToolStripMenuItem1.Size = new Size(253, 38);
+            suppliersToolStripMenuItem1.Size = new Size(258, 38);
             suppliersToolStripMenuItem1.Text = "الموردون";
             // 
             // purchaseInvoicesToolStripMenuItem
@@ -195,7 +226,7 @@
             purchaseInvoicesToolStripMenuItem.Image = Properties.Resources.invoice;
             purchaseInvoicesToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             purchaseInvoicesToolStripMenuItem.Name = "purchaseInvoicesToolStripMenuItem";
-            purchaseInvoicesToolStripMenuItem.Size = new Size(253, 38);
+            purchaseInvoicesToolStripMenuItem.Size = new Size(258, 38);
             purchaseInvoicesToolStripMenuItem.Text = "فواتير المشتريات";
             purchaseInvoicesToolStripMenuItem.Click += purchaseInvoicesToolStripMenuItem_Click;
             // 
@@ -204,21 +235,21 @@
             supplierPaymentsToolStripMenuItem.Image = Properties.Resources.payment;
             supplierPaymentsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             supplierPaymentsToolStripMenuItem.Name = "supplierPaymentsToolStripMenuItem";
-            supplierPaymentsToolStripMenuItem.Size = new Size(253, 38);
+            supplierPaymentsToolStripMenuItem.Size = new Size(258, 38);
             supplierPaymentsToolStripMenuItem.Text = "مدفوعات الموردين";
             supplierPaymentsToolStripMenuItem.Click += supplierPaymentsToolStripMenuItem_Click;
             // 
             // toolStripMenuItem4
             // 
             toolStripMenuItem4.Name = "toolStripMenuItem4";
-            toolStripMenuItem4.Size = new Size(250, 6);
+            toolStripMenuItem4.Size = new Size(255, 6);
             // 
             // itemsToolStripMenuItem
             // 
             itemsToolStripMenuItem.Image = Properties.Resources.items;
             itemsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             itemsToolStripMenuItem.Name = "itemsToolStripMenuItem";
-            itemsToolStripMenuItem.Size = new Size(253, 38);
+            itemsToolStripMenuItem.Size = new Size(258, 38);
             itemsToolStripMenuItem.Text = "الأصناف";
             itemsToolStripMenuItem.Click += itemsToolStripMenuItem_Click;
             // 
@@ -227,7 +258,7 @@
             inventoryStockToolStripMenuItem.Image = Properties.Resources.stock;
             inventoryStockToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             inventoryStockToolStripMenuItem.Name = "inventoryStockToolStripMenuItem";
-            inventoryStockToolStripMenuItem.Size = new Size(253, 38);
+            inventoryStockToolStripMenuItem.Size = new Size(258, 38);
             inventoryStockToolStripMenuItem.Text = "مخزون المستودعات";
             inventoryStockToolStripMenuItem.Click += inventoryStockToolStripMenuItem_Click;
             // 
@@ -236,48 +267,15 @@
             materialIssueToolStripMenuItem.Image = Properties.Resources.material;
             materialIssueToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             materialIssueToolStripMenuItem.Name = "materialIssueToolStripMenuItem";
-            materialIssueToolStripMenuItem.Size = new Size(253, 38);
+            materialIssueToolStripMenuItem.Size = new Size(258, 38);
             materialIssueToolStripMenuItem.Text = "صرف المواد";
             materialIssueToolStripMenuItem.Click += materialIssueToolStripMenuItem_Click;
             // 
-            // buildingProfitabilityToolStripMenuItem
+            // المصروفاتوالتقاريرToolStripMenuItem
             // 
-            buildingProfitabilityToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { reportsToolStripMenuItem, toolStripMenuItem3, reportsCenterToolStripMenuItem, buildingProfitabilityReportToolStripMenuItem });
-            buildingProfitabilityToolStripMenuItem.Image = Properties.Resources.report__1_;
-            buildingProfitabilityToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            buildingProfitabilityToolStripMenuItem.Name = "buildingProfitabilityToolStripMenuItem";
-            buildingProfitabilityToolStripMenuItem.Size = new Size(246, 68);
-            buildingProfitabilityToolStripMenuItem.Text = "المصروفات والتقارير";
-            // 
-            // reportsToolStripMenuItem
-            // 
-            reportsToolStripMenuItem.Image = Properties.Resources.expenses32;
-            reportsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            reportsToolStripMenuItem.Name = "reportsToolStripMenuItem";
-            reportsToolStripMenuItem.Size = new Size(246, 38);
-            reportsToolStripMenuItem.Text = "المصروفات";
-            // 
-            // toolStripMenuItem3
-            // 
-            toolStripMenuItem3.Name = "toolStripMenuItem3";
-            toolStripMenuItem3.Size = new Size(243, 6);
-            // 
-            // reportsCenterToolStripMenuItem
-            // 
-            reportsCenterToolStripMenuItem.Image = Properties.Resources.reportCenter;
-            reportsCenterToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            reportsCenterToolStripMenuItem.Name = "reportsCenterToolStripMenuItem";
-            reportsCenterToolStripMenuItem.Size = new Size(246, 38);
-            reportsCenterToolStripMenuItem.Text = "مركز التقارير";
-            reportsCenterToolStripMenuItem.Click += reportsCenterToolStripMenuItem_Click;
-            // 
-            // buildingProfitabilityReportToolStripMenuItem
-            // 
-            buildingProfitabilityReportToolStripMenuItem.Image = Properties.Resources.profit;
-            buildingProfitabilityReportToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            buildingProfitabilityReportToolStripMenuItem.Name = "buildingProfitabilityReportToolStripMenuItem";
-            buildingProfitabilityReportToolStripMenuItem.Size = new Size(246, 38);
-            buildingProfitabilityReportToolStripMenuItem.Text = "تقرير ربحية المباني";
+            المصروفاتوالتقاريرToolStripMenuItem.Name = "المصروفاتوالتقاريرToolStripMenuItem";
+            المصروفاتوالتقاريرToolStripMenuItem.Size = new Size(258, 38);
+            المصروفاتوالتقاريرToolStripMenuItem.Text = "المصروفات والتقارير";
             // 
             // systemManagementToolStripMenuItem
             // 
@@ -421,13 +419,16 @@
         private ToolStripMenuItem itemsToolStripMenuItem;
         private ToolStripMenuItem inventoryStockToolStripMenuItem;
         private ToolStripMenuItem materialIssueToolStripMenuItem;
-        private ToolStripMenuItem reportsToolStripMenuItem;
-        private ToolStripMenuItem reportsCenterToolStripMenuItem;
-        private ToolStripMenuItem buildingProfitabilityReportToolStripMenuItem;
+        private ToolStripMenuItem expensesToolStripMenuItem; 
         private ToolStripMenuItem changePasswordoolStripMenuItem;
         private ToolStripSeparator toolStripMenuItem5;
         private ToolStripSeparator toolStripMenuItem4;
         private ToolStripSeparator toolStripMenuItem3;
         private ToolStripMenuItem exitAppoolStripMenuItem;
+        private ToolStripMenuItem المصروفاتToolStripMenuItem;
+        private ToolStripSeparator toolStripMenuItem6; 
+        private ToolStripMenuItem buildingProfitabilityReportToolStripMenuItem;
+        private ToolStripMenuItem المصروفاتوالتقاريرToolStripMenuItem;
+        private ToolStripMenuItem reportsCenterToolStripMenuItem;
     }
 }

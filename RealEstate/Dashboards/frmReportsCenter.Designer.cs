@@ -1,4 +1,4 @@
-﻿namespace RealEstate.Reports
+﻿namespace RealEstate.Dashboards
 {
     partial class frmReportsCenter
     {

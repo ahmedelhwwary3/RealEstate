@@ -2,12 +2,12 @@
 using PresentationLayer.AddLogin;
 using PresentationLayer.Users;
 using RealEstate.Contracts;
+using RealEstate.Expenses;
 using RealEstate.Global.Helpers;
 using RealEstate.Inventory;
 using RealEstate.Items;
 using RealEstate.PurchaseInvoices;
-using RealEstate.Reciepts;
-using RealEstate.Reports;
+using RealEstate.Reciepts; 
 using RealEstate.Settings;
 using RealEstate.SupplierPayments;
 using RealEstate.Users;
@@ -108,12 +108,6 @@ namespace RealEstate.Dashboards
             frm.ShowDialog();
         }
 
-        private void reportsCenterToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            frmReportsCenter frm = new frmReportsCenter();
-            frm.ShowDialogIfAdmin();
-        }
-
         private void receiptsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmReciepts frm = new frmReciepts();
@@ -165,6 +159,18 @@ namespace RealEstate.Dashboards
         private void purchasesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmPurchasesDashboard frm = new frmPurchasesDashboard();
+            frm.ShowDialog();
+        }
+
+        private void reportsCenterToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmReportsCenter frm = new frmReportsCenter();
+            frm.ShowDialog();
+        }
+
+        private void expensesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmExpensesManagement frm = new frmExpensesManagement();
             frm.ShowDialog();
         }
     }
