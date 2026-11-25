@@ -626,13 +626,18 @@ namespace RealEstate.Dashboards
                         worksheet.RangeUsed().SetAutoFilter();
                         worksheet.SheetView.FreezeRows(1);
 
-                        workbook.SaveAs(saveFileDialog1.FileName);
+                        workbook.SaveAs(saveFileDialog1.FileName); 
                     }
 
                     MessageBox.Show("تم تصدير التقرير بنجاح.",
                         "نجاح",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                    {
+                        FileName = saveFileDialog1.FileName,
+                        UseShellExecute = true
+                    });
                 }
                 catch (Exception ex)
                 {
@@ -670,30 +675,37 @@ namespace RealEstate.Dashboards
 
                 case decimal v:
                     cell.Value = v;
+                    cell.Style.NumberFormat.Format = "#,##0.00";
                     break;
 
                 case double v:
                     cell.Value = v;
+                    cell.Style.NumberFormat.Format = "#,##0.00";
                     break;
 
                 case float v:
                     cell.Value = v;
+                    cell.Style.NumberFormat.Format = "#,##0.00";
                     break;
 
                 case int v:
                     cell.Value = v;
+                    cell.Style.NumberFormat.Format = "#,##0";
                     break;
 
                 case long v:
                     cell.Value = v;
+                    cell.Style.NumberFormat.Format = "#,##0";
                     break;
 
                 case short v:
                     cell.Value = v;
+                    cell.Style.NumberFormat.Format = "#,##0";
                     break;
 
                 case byte v:
                     cell.Value = v;
+                    cell.Style.NumberFormat.Format = "#,##0";
                     break;
 
                 default:
