@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DataAccessLayer.Enums;
+using System;
 using System.Collections.Generic;
 
 namespace DataAccessLayer.Entities;
@@ -19,7 +20,7 @@ public partial class Apartment
 
     public byte BathroomsCount { get; set; }
 
-    public byte? FinishingType { get; set; }
+    public enFinishingType? FinishingType { get; set; }
 
     public byte ConstructionStatus { get; set; }
 
@@ -27,7 +28,7 @@ public partial class Apartment
 
     public decimal? SuggestedRentPrice { get; set; }
 
-    public byte BlockStatus { get; set; }
+    public enBlockStatus BlockStatus { get; set; }
 
     public string? BlockReason { get; set; }
 

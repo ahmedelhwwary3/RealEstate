@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,7 +9,7 @@ namespace DataAccessLayer.Enums
 {
     public enum enUserType:byte
     {
-        Administrator=1,
-        Employee=2
+        [Display(Name = "مدير")] Admin =1,
+        [Display(Name = "موظف")] Employee =2
     }
 }

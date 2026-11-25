@@ -13,6 +13,7 @@ using BusinessLayer.Receipt;
 using BusinessLayer.ReceiptAllocation;
 using BusinessLayer.RentalContract;
 using BusinessLayer.RentalInstallment;
+using BusinessLayer.Report;
 using BusinessLayer.SaleInstallment;
 using BusinessLayer.Sales;
 using BusinessLayer.SalesContract;
@@ -24,6 +25,7 @@ using DataAccessLayer;
 using DataAccessLayer.Repositories.MaterialIssues;
 using DataAccessLayer.Repositories.People;
 using DataAccessLayer.Repositories.Purchases;
+using DataAccessLayer.Repositories.Reports;
 using DataAccessLayer.Repositories.Sales;
 using DataAccessLayer.Repositories.Settings;
 using DataAccessLayer.Repositories.User;
@@ -33,7 +35,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using PresentationLayer.AddLogin;
+using RealEstate.Contracts;
 using RealEstate.Dashboards;
+using RealEstate.Expenses;
+using RealEstate.Global.Controls;
+using RealEstate.Inventory;
+using RealEstate.Items;
+using RealEstate.Reciepts;
+using RealEstate.SupplierPayments;
 using RepositoryLayer.Repositories.Apartments;
 using RepositoryLayer.Repositories.Buildings;
 using RepositoryLayer.Repositories.Expenses;
@@ -109,7 +118,8 @@ namespace RealEstate
             services.AddScoped<ISupplierPaymentAllocationRepository, SupplierPaymentAllocationRepository>(); 
             services.AddScoped<IMaterialIssueRepository, MaterialIssueRepository>();
             services.AddScoped<ISettingRepository,  SettingRepository>();
-            services.AddScoped<IMaterialIssueItemRepository, MaterialIssueItemRepository>();  
+            services.AddScoped<IMaterialIssueItemRepository, MaterialIssueItemRepository>();
+            services.AddScoped<IReportQuery, ReportQuery>();
 
             services.AddScoped<ISalesQuery,  SalesQuery>();
             services.AddScoped<IPurchasesQuery,  PurchasesQuery>();
@@ -135,10 +145,21 @@ namespace RealEstate
             services.AddScoped<ISupplierPaymentAllocationService, SupplierPaymentAllocationService>();
             services.AddScoped<IMaterialIssueService, MaterialIssueService>();
             services.AddScoped<IMaterialIssueItemService, MaterialIssueItemService>();
-            services.AddScoped<ISalesService,  SalesService>(); 
+            services.AddScoped<ISalesService,  SalesService>();
+            services.AddScoped<IReportService, ReportService>();
+            services.AddScoped<IDBManager,  DBManager>();
+
             //Forms
-            services.AddTransient<frmLogin>();
-            services.AddTransient<frmMain>();
+            services.AddTransient<frmLogin>(); 
+            services.AddTransient<frmReportsCenter>(); 
+            services.AddTransient<frmExpensesManagement>();
+            services.AddTransient<frmMaterialIssue>();
+            services.AddTransient<frmInstallmentsContracts>();
+            services.AddTransient<frmReportsCenter>();
+            services.AddTransient<frmSalesContrants>();
+            services.AddTransient<frmSupplierPayments>();
+            services.AddTransient<frmReciepts>();
+            services.AddTransient<frmInventoryStock>();
             services.AddTransient<frmPurchasesDashboard>();
             services.AddTransient<frmSalesDashboard>();
 

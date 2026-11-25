@@ -4,10 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace RealEstate.Global.Helpers
+namespace RealEstate.Global.Extensions
 {
 
-    public static class GlobalExtensions
+    public static class NumericExtensions
     {
         public static string ToPercentageString(this int value)
         {
@@ -23,6 +23,8 @@ namespace RealEstate.Global.Helpers
         {
             return value.ToString("N2") + " %";
         }
+
+
     }
 
 }

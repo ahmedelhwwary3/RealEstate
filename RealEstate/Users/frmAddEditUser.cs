@@ -53,7 +53,7 @@ namespace RealEstate.Users
                     UserId=_userId,
                     IsActive = chkIsActive.Checked, 
                     FullName = txtFullName.Text.Trim(),
-                    UserType = rbEmployee.Checked ? enUserType.Employee : enUserType.Administrator
+                    UserType = rbEmployee.Checked ? enUserType.Employee : enUserType.Admin
                 };
                 var editResponse = await _userService.UpdateAsync(editRequest);
                 if (!editResponse.IsSuccess)
@@ -80,7 +80,7 @@ namespace RealEstate.Users
                 Password = txtPassword.Text.Trim(),
                 ConfirmPassword = txtConfirmPassword?.Text.Trim(),
                 FullName = txtFullName.Text.Trim(),
-                UserType = rbEmployee.Checked ? enUserType.Employee : enUserType.Administrator,
+                UserType = rbEmployee.Checked ? enUserType.Employee : enUserType.Admin,
                 CreatedByUserId = Session.User.UserId,
                 UserName = txtUserName.Text.Trim()
             };
@@ -150,7 +150,7 @@ namespace RealEstate.Users
             txtUserName.Text = user.UserName;
             chkIsActive.Checked = user.IsActive;
             rbEmployee.Checked = user.UserType == enUserType.Employee;
-            rbAdmin.Checked = user.UserType == enUserType.Administrator;
+            rbAdmin.Checked = user.UserType == enUserType.Admin;
         }
 
         private void txtPassword_Validating(object sender, CancelEventArgs e)

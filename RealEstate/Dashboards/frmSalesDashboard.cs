@@ -9,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.VisualBasic;
 using RealEstate.Contracts;
 using RealEstate.Global.Controls;
+using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
 using RealEstate.Reciepts; 
 using System;
@@ -93,13 +94,14 @@ namespace RealEstate.Dashboards
             buildings.Insert(0, new LookupDTO
             {
                 Id = null,
-                Name = "الكل"
+                Name = Messages.AllBuildings
             });
 
             cbBuildings.DataSource = buildings;
             cbBuildings.DisplayMember = nameof(LookupDTO.Name);
             cbBuildings.ValueMember = nameof(LookupDTO.Id);
             cbBuildings.SelectedIndex = 0;
+            cbBuildings.DropDownStyle = ComboBoxStyle.DropDownList;
         }
 
         private async Task SearchSalesAsync(GetSalesOverviewRequest filter)
@@ -142,7 +144,7 @@ namespace RealEstate.Dashboards
             lblTotalContractsPercent.Text = 100.ToPercentageString();
             lblTotalInstallmentsPercent.Text = 100.ToPercentageString();
 
-            dgvTopOverdueInstallments.DataSource = sales.TopOverdueInstallments;
+            dgvOverdueInstallments.DataSource = sales.TopOverdueInstallments;
 
         }
 
@@ -159,40 +161,40 @@ namespace RealEstate.Dashboards
 
         private void dgvTopOverdueInstallments_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
-            if (dgvTopOverdueInstallments.Columns.Count != 10)
+            if (dgvOverdueInstallments.Columns.Count != 10)
                 throw new Exception();
 
-            dgvTopOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.SaleInstallmentId)].Visible = false;
+            dgvOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.SaleInstallmentId)].Visible = false;
 
-            dgvTopOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.SalesContractId)].Visible = false;
+            dgvOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.SalesContractId)].Visible = false;
 
-            dgvTopOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.BuildingName)].HeaderText = "اسم العمارة";
+            dgvOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.BuildingName)].HeaderText = "اسم العمارة";
 
-            dgvTopOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.ApartmentNumber)].HeaderText = "رقم الشقة";
+            dgvOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.ApartmentNumber)].HeaderText = "رقم الشقة";
 
-            dgvTopOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.CustomerName)].HeaderText = "اسم العميل";
+            dgvOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.CustomerName)].HeaderText = "اسم العميل";
 
-            dgvTopOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.CustomerPhone)].HeaderText = "رقم الهاتف";
+            dgvOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.CustomerPhone)].HeaderText = "رقم الهاتف";
 
-            dgvTopOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.InstallmentNumber)].HeaderText = "رقم القسط";
+            dgvOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.InstallmentNumber)].HeaderText = "رقم القسط";
 
-            dgvTopOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.DueDate)].HeaderText = "تاريخ الاستحقاق";
+            dgvOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.DueDate)].HeaderText = "تاريخ الاستحقاق";
 
-            dgvTopOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.RemainingAmount)].HeaderText = "المبلغ المتبقي";
+            dgvOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.RemainingAmount)].HeaderText = "المبلغ المتبقي";
 
-            dgvTopOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.DaysOverdue)].HeaderText = "أيام التأخير";
+            dgvOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.DaysOverdue)].HeaderText = "أيام التأخير";
 
 
-            dgvTopOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.BuildingName)].Width = 180;
-            dgvTopOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.ApartmentNumber)].Width = 75;
-            dgvTopOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.CustomerName)].Width = 140;
-            dgvTopOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.CustomerPhone)].Width = 110;
-            dgvTopOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.InstallmentNumber)].Width = 85;
-            dgvTopOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.DueDate)].Width = 100;
-            dgvTopOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.RemainingAmount)].Width = 110;
-            dgvTopOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.DaysOverdue)].Width = 85;
+            dgvOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.BuildingName)].Width = 180;
+            dgvOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.ApartmentNumber)].Width = 75;
+            dgvOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.CustomerName)].Width = 140;
+            dgvOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.CustomerPhone)].Width = 110;
+            dgvOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.InstallmentNumber)].Width = 85;
+            dgvOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.DueDate)].Width = 100;
+            dgvOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.RemainingAmount)].Width = 110;
+            dgvOverdueInstallments.Columns[nameof(OverdueInstallmentItemDto.DaysOverdue)].Width = 85;
 
-            dgvTopOverdueInstallments.AutoSizeColumnsMode =
+            dgvOverdueInstallments.AutoSizeColumnsMode =
                  DataGridViewAutoSizeColumnsMode.None;
         }
 

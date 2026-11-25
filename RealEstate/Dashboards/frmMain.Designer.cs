@@ -82,7 +82,7 @@
             // 
             // dashboardToolStripMenuItem
             // 
-            dashboardToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { salesToolStripMenuItem, purchasesToolStripMenuItem, expensesToolStripMenuItem, toolStripMenuItem6, buildingProfitabilityReportToolStripMenuItem, reportsCenterToolStripMenuItem });
+            dashboardToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { salesToolStripMenuItem, purchasesToolStripMenuItem, expensesToolStripMenuItem, toolStripMenuItem6, reportsCenterToolStripMenuItem, buildingProfitabilityReportToolStripMenuItem });
             dashboardToolStripMenuItem.Image = Properties.Resources.home;
             dashboardToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             dashboardToolStripMenuItem.Name = "dashboardToolStripMenuItem";

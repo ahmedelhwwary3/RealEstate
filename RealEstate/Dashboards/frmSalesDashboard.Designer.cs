@@ -44,7 +44,7 @@
             qwewe = new Label();
             lblCollectedInstallments = new Label();
             lblDownPaymentCollection = new Label();
-            dgvTopOverdueInstallments = new DataGridView();
+            dgvOverdueInstallments = new DataGridView();
             btnClose = new Button();
             label11 = new Label();
             llReciepts = new LinkLabel();
@@ -130,7 +130,7 @@
             panel40 = new Panel();
             panel41 = new Panel();
             panel7.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvTopOverdueInstallments).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvOverdueInstallments).BeginInit();
             panel38.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             panel31.SuspendLayout();
@@ -371,19 +371,19 @@
             lblDownPaymentCollection.TabIndex = 146;
             lblDownPaymentCollection.Text = "القيمة";
             // 
-            // dgvTopOverdueInstallments
+            // dgvOverdueInstallments
             // 
-            dgvTopOverdueInstallments.AllowUserToAddRows = false;
-            dgvTopOverdueInstallments.AllowUserToDeleteRows = false;
-            dgvTopOverdueInstallments.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvTopOverdueInstallments.Dock = DockStyle.Bottom;
-            dgvTopOverdueInstallments.Location = new Point(0, 46);
-            dgvTopOverdueInstallments.Margin = new Padding(4, 3, 4, 3);
-            dgvTopOverdueInstallments.Name = "dgvTopOverdueInstallments";
-            dgvTopOverdueInstallments.ReadOnly = true;
-            dgvTopOverdueInstallments.Size = new Size(923, 170);
-            dgvTopOverdueInstallments.TabIndex = 138;
-            dgvTopOverdueInstallments.DataBindingComplete += dgvTopOverdueInstallments_DataBindingComplete;
+            dgvOverdueInstallments.AllowUserToAddRows = false;
+            dgvOverdueInstallments.AllowUserToDeleteRows = false;
+            dgvOverdueInstallments.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvOverdueInstallments.Dock = DockStyle.Bottom;
+            dgvOverdueInstallments.Location = new Point(0, 46);
+            dgvOverdueInstallments.Margin = new Padding(4, 3, 4, 3);
+            dgvOverdueInstallments.Name = "dgvOverdueInstallments";
+            dgvOverdueInstallments.ReadOnly = true;
+            dgvOverdueInstallments.Size = new Size(923, 170);
+            dgvOverdueInstallments.TabIndex = 138;
+            dgvOverdueInstallments.DataBindingComplete += dgvTopOverdueInstallments_DataBindingComplete;
             // 
             // btnClose
             // 
@@ -1324,7 +1324,7 @@
             // 
             panel41.BorderStyle = BorderStyle.FixedSingle;
             panel41.Controls.Add(label11);
-            panel41.Controls.Add(dgvTopOverdueInstallments);
+            panel41.Controls.Add(dgvOverdueInstallments);
             panel41.Location = new Point(27, 749);
             panel41.Name = "panel41";
             panel41.Size = new Size(925, 218);
@@ -1351,7 +1351,7 @@
             Load += frmSalesDashboard_Load;
             panel7.ResumeLayout(false);
             panel7.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvTopOverdueInstallments).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvOverdueInstallments).EndInit();
             panel38.ResumeLayout(false);
             panel38.PerformLayout();
             tableLayoutPanel1.ResumeLayout(false);
@@ -1442,7 +1442,7 @@
         private ComboBox cbBuildings;
         private Label label9;
         private Panel panel7;
-        private DataGridView dgvTopOverdueInstallments;
+        private DataGridView dgvOverdueInstallments;
         private Label lblCollectionRate;
         private Label asdasd;
         private Label label12;

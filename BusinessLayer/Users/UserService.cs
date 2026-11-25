@@ -97,7 +97,7 @@ public class UserService : IUserService
         var userToUpdate = await _repo.FindAsync(request.UserId);
         var loggedUser = await _repo.FindAsync(request.LoggedUserId);
 
-        if (loggedUser.UserType != enUserType.Administrator)
+        if (loggedUser.UserType != enUserType.Admin)
         {
             if (string.IsNullOrEmpty(request.CurrentPassword))
             {

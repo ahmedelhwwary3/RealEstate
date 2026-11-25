@@ -2,6 +2,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Contracts;
 using RealEstate.Global.Controls;
+using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
 using RealEstate.Inventory;
 using RealEstate.Items;

@@ -29,7 +29,7 @@ namespace DataAccessLayer.Repositories.User
 
             return userType switch
             {
-                enUserType.Administrator
+                enUserType.Admin
                 => query
                 .Select(u => new LoginSessionResponse
                 {
@@ -69,7 +69,7 @@ namespace DataAccessLayer.Repositories.User
 
             return userType switch
             {
-                enUserType.Administrator
+                enUserType.Admin
                 => await query
                 .Select(u => new LoginSessionResponse
                 {
@@ -110,7 +110,7 @@ namespace DataAccessLayer.Repositories.User
         {
             enUserType? type = request.UserType switch
             {
-                enUserTypeFilter.Administrator => enUserType.Administrator,
+                enUserTypeFilter.Administrator => enUserType.Admin,
                 enUserTypeFilter.Employee => enUserType.Employee,
                 _ => null
             };
