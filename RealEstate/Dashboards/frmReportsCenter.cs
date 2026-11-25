@@ -2,6 +2,7 @@
 using Azure.Core;
 using BusinessLayer.Building;
 using BusinessLayer.Report;
+using ClosedXML.Excel;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Enums;
@@ -50,7 +51,7 @@ namespace RealEstate.Dashboards
 
         private async void btnRefresh_Click(object sender, EventArgs e)
         {
-            if (dtpEnd.Value < dtpStart.Value)
+            if (dtpEnd.Value.Date < dtpStart.Value.Date)
             {
                 MessageBox.Show(
                       Messages.InvalidDateRangeText,
@@ -542,6 +543,163 @@ namespace RealEstate.Dashboards
             e.Value = ((Enum)Enum.ToObject(enumType, Convert.ToByte(e.Value))).GetDisplayName();
             e.FormattingApplied = true;
         }
-         
+
+        private void btnExportExcel_Click(object sender, EventArgs e)
+        {
+            if (dgvReport.Rows.Count == 0)
+            {
+                MessageBox.Show("لا توجد بيانات لتصديرها.",
+                    "تنبيه",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            using (SaveFileDialog saveFileDialog1 = new SaveFileDialog())
+            {
+                saveFileDialog1.Filter = "Excel Workbook (*.xlsx)|*.xlsx";
+                saveFileDialog1.Title = "حفظ تقرير Excel";
+                saveFileDialog1.FileName = "Report.xlsx";
+                saveFileDialog1.DefaultExt = "xlsx";
+                saveFileDialog1.AddExtension = true;
+
+                if (saveFileDialog1.ShowDialog() != DialogResult.OK)
+                    return;
+
+                try
+                {
+                    using (var workbook = new XLWorkbook())
+                    {
+                        var worksheet = workbook.Worksheets.Add("Report");
+
+                        // الأعمدة الظاهرة في DataGridView
+                        var columns = dgvReport.Columns
+                            .Cast<DataGridViewColumn>()
+                            .Where(c => c.Visible)
+                            .OrderBy(c => c.DisplayIndex)
+                            .ToList();
+
+                        // إضافة عناوين الأعمدة
+                        for (int col = 0; col < columns.Count; col++)
+                        {
+                            worksheet.Cell(1, col + 1).Value =
+                                columns[col].HeaderText;
+                        }
+
+                        // تنسيق العناوين
+                        var headerRange = worksheet.Range(
+                            1, 1, 1, columns.Count);
+
+                        headerRange.Style.Font.Bold = true;
+                        headerRange.Style.Fill.BackgroundColor =
+                            XLColor.LightBlue;
+
+                        headerRange.Style.Alignment.Horizontal =
+                            XLAlignmentHorizontalValues.Center;
+
+                        // إضافة بيانات التقرير
+                        int excelRow = 2;
+
+                        foreach (DataGridViewRow row in dgvReport.Rows)
+                        {
+                            if (row.IsNewRow)
+                                continue;
+
+                            for (int col = 0; col < columns.Count; col++)
+                            {
+                                object value = row.Cells[columns[col].Index].Value;
+
+                                SetExcelCellValue(
+                                    worksheet.Cell(excelRow, col + 1),
+                                    value
+                                );
+                            }
+
+                            excelRow++;
+                        }
+
+                        // ضبط عرض الأعمدة
+                        worksheet.Columns().AdjustToContents();
+
+                        // إضافة Filter وتثبيت صف العناوين
+                        worksheet.RangeUsed().SetAutoFilter();
+                        worksheet.SheetView.FreezeRows(1);
+
+                        workbook.SaveAs(saveFileDialog1.FileName);
+                    }
+
+                    MessageBox.Show("تم تصدير التقرير بنجاح.",
+                        "نجاح",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(
+                        "حدث خطأ أثناء تصدير التقرير:\n" + ex.Message,
+                        "خطأ",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void SetExcelCellValue(IXLCell cell, object value)
+        {
+            if (value == null || value == DBNull.Value)
+            {
+                cell.Value = "";
+                return;
+            }
+
+            switch (value)
+            {
+                case string v:
+                    cell.Value = v;
+                    break;
+
+                case DateTime v:
+                    cell.Value = v;
+                    cell.Style.DateFormat.Format = "dd/MM/yyyy";
+                    break;
+
+                case bool v:
+                    cell.Value = v;
+                    break;
+
+                case decimal v:
+                    cell.Value = v;
+                    break;
+
+                case double v:
+                    cell.Value = v;
+                    break;
+
+                case float v:
+                    cell.Value = v;
+                    break;
+
+                case int v:
+                    cell.Value = v;
+                    break;
+
+                case long v:
+                    cell.Value = v;
+                    break;
+
+                case short v:
+                    cell.Value = v;
+                    break;
+
+                case byte v:
+                    cell.Value = v;
+                    break;
+
+                default:
+                    cell.Value = value.ToString();
+                    break;
+            }
+        }
     }
 }

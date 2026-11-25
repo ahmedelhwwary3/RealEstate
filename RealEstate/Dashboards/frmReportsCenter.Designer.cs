@@ -42,6 +42,7 @@
             label5 = new Label();
             cbBuildings = new ComboBox();
             btnExportExcel = new Button();
+            saveFileDialog1 = new SaveFileDialog();
             panel41.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvReport).BeginInit();
             SuspendLayout();
@@ -130,7 +131,6 @@
             cbReportType.Name = "cbReportType";
             cbReportType.Size = new Size(320, 23);
             cbReportType.TabIndex = 150;
-            cbReportType.SelectedIndexChanged += cbReportType_SelectedIndexChanged;
             cbReportType.SelectedValueChanged += cbFilters_SelectedValueChanged;
             // 
             // label3
@@ -207,6 +207,7 @@
             btnExportExcel.TabIndex = 163;
             btnExportExcel.TextAlign = ContentAlignment.MiddleRight;
             btnExportExcel.UseVisualStyleBackColor = true;
+            btnExportExcel.Click += btnExportExcel_Click;
             // 
             // frmReportsCenter
             // 
@@ -251,5 +252,6 @@
         private Label label5;
         private ComboBox cbBuildings;
         private Button btnExportExcel;
+        private SaveFileDialog saveFileDialog1;
     }
 }
