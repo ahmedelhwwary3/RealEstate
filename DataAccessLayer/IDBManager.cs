@@ -17,7 +17,8 @@ namespace DataAccessLayer
         Task<T?> ExecuteObjectAsync<T>(string spName, HashSet<SqlParameter> Parameters) where T : class, new();
         T? ExecuteObject<T>(string spName) where T : class, new();
         T? ExecuteObject<T>(string spName, HashSet<SqlParameter> Parameters) where T : class, new();
-         
+        Task<T?> ExecuteMultipleObjectAsync<T>( string spName, HashSet<SqlParameter> parameters) where T : class, new();
+
         bool ExecuteNonQuery(string spName);
         bool ExecuteNonQuery(string spName, HashSet<SqlParameter> Parameters);
         Task<bool> ExecuteNonQueryAsync(string spName);
@@ -27,5 +28,8 @@ namespace DataAccessLayer
         List<T> ExecuteList<T>(string spName, HashSet<SqlParameter> Parameters) where T : class, new();
         Task<List<T>> ExecuteListAsync<T>(string spName) where T : class, new();
         Task<List<T>> ExecuteListAsync<T>(string spName, HashSet<SqlParameter> Parameters) where T : class, new();
+         
+
+       
     }
 }

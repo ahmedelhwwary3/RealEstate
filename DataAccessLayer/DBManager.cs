@@ -1,5 +1,6 @@
 ﻿
 using Microsoft.Data.SqlClient;
+using System.Collections;
 using System.Collections.Concurrent;
 using System.Data;
 using System.Globalization;
@@ -211,10 +212,9 @@ namespace DataAccessLayer
                      StringComparer.OrdinalIgnoreCase
                  ));
         }
-
         private static object? ConvertValue(
-            object value,
-            Type targetType)
+    object value,
+    Type targetType)
         {
             Type actualType =
                 Nullable.GetUnderlyingType(targetType) ?? targetType;
@@ -233,10 +233,46 @@ namespace DataAccessLayer
             if (actualType == typeof(Guid))
                 return Guid.Parse(value.ToString()!);
 
+            if (actualType == typeof(DateOnly))
+            {
+                return value switch
+                {
+                    DateTime dateTime => DateOnly.FromDateTime(dateTime),
+                    DateOnly dateOnly => dateOnly,
+                    string dateString => DateOnly.Parse(
+                        dateString,
+                        CultureInfo.InvariantCulture),
+                    _ => throw new InvalidCastException(
+                        $"Cannot convert {value.GetType().Name} to DateOnly.")
+                };
+            }
+
+            if (actualType == typeof(TimeOnly))
+            {
+                return value switch
+                {
+                    DateTime dateTime => TimeOnly.FromDateTime(dateTime),
+                    TimeSpan timeSpan => TimeOnly.FromTimeSpan(timeSpan),
+                    TimeOnly timeOnly => timeOnly,
+                    string timeString => TimeOnly.Parse(
+                        timeString,
+                        CultureInfo.InvariantCulture),
+                    _ => throw new InvalidCastException(
+                        $"Cannot convert {value.GetType().Name} to TimeOnly.")
+                };
+            }
+
             if (actualType == typeof(DateTimeOffset))
-                return DateTimeOffset.Parse(
-                    value.ToString()!,
-                    CultureInfo.InvariantCulture);
+            {
+                return value switch
+                {
+                    DateTime dateTime => new DateTimeOffset(dateTime),
+                    DateTimeOffset offset => offset,
+                    _ => DateTimeOffset.Parse(
+                        value.ToString()!,
+                        CultureInfo.InvariantCulture)
+                };
+            }
 
             return Convert.ChangeType(
                 value,
@@ -244,19 +280,116 @@ namespace DataAccessLayer
                 CultureInfo.InvariantCulture);
         }
 
+        public async Task<T?> ExecuteMultipleObjectAsync<T>(
+    string spName,
+    HashSet<SqlParameter> parameters)
+    where T : class, new()
+        {
+            using var CN = new SqlConnection(_connectionString);
+
+            using var cmd = new SqlCommand(spName, CN);
+            using var setContextCmd = new SqlCommand(SessionContextSP, CN);
+
+            await CN.OpenAsync();
+
+            cmd.CommandType = CommandType.StoredProcedure;
+            setContextCmd.CommandType = CommandType.StoredProcedure;
+
+            AddParameters(cmd, setContextCmd, parameters);
+
+            await ExecuteSessionContextAsync(setContextCmd);
+
+            using var reader = await cmd.ExecuteReaderAsync();
+
+            var result = new T();
+
+            // Properties will be mapped according to Result Set order.
+            var properties = typeof(T)
+                .GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                .Where(p => p.CanWrite)
+                .OrderBy(p => p.MetadataToken)
+                .ToArray();
+
+            // Initialize List properties with empty lists.
+            foreach (var property in properties)
+            {
+                if (IsListProperty(property.PropertyType))
+                {
+                    var elementType = property.PropertyType.GetGenericArguments()[0];
+
+                    var list = Activator.CreateInstance(
+                        typeof(List<>).MakeGenericType(elementType));
+
+                    property.SetValue(result, list);
+                }
+            }
+
+            int propertyIndex = 0;
+
+            do
+            {
+                if (propertyIndex >= properties.Length)
+                    break;
+
+                var property = properties[propertyIndex];
+
+                if (IsListProperty(property.PropertyType))
+                {
+                    var elementType = property.PropertyType.GetGenericArguments()[0];
+
+                    var list = (IList)property.GetValue(result)!;
+
+                    while (await reader.ReadAsync())
+                    {
+                        var item = MapToObject(elementType, reader);
+                        list.Add(item);
+                    }
+                }
+                else
+                {
+                    if (await reader.ReadAsync())
+                    {
+                        var value = MapToObject(property.PropertyType, reader);
+
+                        property.SetValue(result, value);
+                    }
+
+                    // Consume remaining rows if this is an object Result Set.
+                    while (await reader.ReadAsync())
+                    {
+                    }
+                }
+
+                propertyIndex++;
+
+            } while (await reader.NextResultAsync());
+
+            return result;
+        }
+
+        private bool IsListProperty(Type type)
+        {
+            return type.IsGenericType &&
+                   type.GetGenericTypeDefinition() == typeof(List<>);
+        }
+
         private T MapToObject<T>(SqlDataReader reader)
             where T : class, new()
         {
-            T obj = new T();
+            return (T)MapToObject(typeof(T), reader);
+        }
 
-            var properties = GetProperties(typeof(T));
+        private object MapToObject(Type targetType, SqlDataReader reader)
+        {
+            object obj = Activator.CreateInstance(targetType)!;
+
+            var properties = GetProperties(targetType);
 
             for (int i = 0; i < reader.FieldCount; i++)
             {
                 string columnName = reader.GetName(i);
 
-                if (!properties.TryGetValue(
-                    columnName, out var property))
+                if (!properties.TryGetValue(columnName, out var property))
                     continue;
 
                 if (reader.IsDBNull(i))
