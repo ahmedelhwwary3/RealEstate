@@ -345,15 +345,15 @@ namespace RealEstate.Dashboards
                         dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.RemainingAmount)].HeaderText = "المبلغ المتبقي";
 
                         // Column Widths
-                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.InvoiceDate)].Width = 120;
-                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.SupplierName)].Width = 180;
-                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.SupplierInvoiceNumber)].Width = 150;
-                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.SubTotal)].Width = 130;
+                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.InvoiceDate)].Width = 100;
+                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.SupplierName)].Width = 150;
+                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.SupplierInvoiceNumber)].Width = 100;
+                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.SubTotal)].Width = 100;
                         dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.DiscountAmount)].Width = 100;
-                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.AdditionalCosts)].Width = 130;
-                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.TotalAmount)].Width = 130;
-                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.PaidAmount)].Width = 130;
-                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.RemainingAmount)].Width = 130;
+                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.AdditionalCosts)].Width = 80;
+                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.TotalAmount)].Width = 100;
+                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.PaidAmount)].Width = 100;
+                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.RemainingAmount)].Width = 100;
 
                         // Numeric Format
                         dgvReport.SetCountFormat(
@@ -418,7 +418,7 @@ namespace RealEstate.Dashboards
 
                 case enReportTypeFilter.SalesContractBalances:
                     {
-                        if (dgvReport.Columns.Count != 19)
+                        if (dgvReport.Columns.Count != 18)
                             throw new Exception();
 
                         dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.SalesContractId)].Visible = false;
@@ -439,25 +439,23 @@ namespace RealEstate.Dashboards
                         dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.InstallmentsPaid)].HeaderText = "الأقساط المدفوعة";
                         dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.TotalPaid)].HeaderText = "إجمالي المدفوع";
                         dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.RemainingAmount)].HeaderText = "المبلغ المتبقي";
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.IsCompleted)].HeaderText = "مكتمل السداد";
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.HasOverdue)].HeaderText = "يوجد تأخير";
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.IsCompleted)].HeaderText = "مكتمل السداد"; 
 
                         // Column Widths
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.ContractDate)].Width = 120;
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.BuildingName)].Width = 180;
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.ApartmentNumber)].Width = 100;
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.CustomerName)].Width = 180;
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.CustomerPhone)].Width = 130;
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.PaymentType)].Width = 100;
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.ContractPrice)].Width = 130;
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.DownPayment)].Width = 130;
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.DownPaymentPaid)].Width = 130;
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.InstallmentsTotal)].Width = 130;
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.InstallmentsPaid)].Width = 130;
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.TotalPaid)].Width = 130;
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.RemainingAmount)].Width = 130;
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.IsCompleted)].Width = 120;
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.HasOverdue)].Width = 120;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.ContractDate)].Width = 80;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.BuildingName)].Width = 120;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.ApartmentNumber)].Width = 65;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.CustomerName)].Width = 150;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.CustomerPhone)].Width = 80;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.PaymentType)].Width = 80;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.ContractPrice)].Width = 80;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.DownPayment)].Width = 80;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.DownPaymentPaid)].Width = 80;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.InstallmentsTotal)].Width = 80;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.InstallmentsPaid)].Width = 80;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.TotalPaid)].Width = 80;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.RemainingAmount)].Width = 80;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.IsCompleted)].Width = 60; 
 
                         // Numeric Format
                         dgvReport.SetCountFormat(

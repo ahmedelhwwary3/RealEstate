@@ -219,8 +219,8 @@ BEGIN
         InstallmentsPaid,
         TotalPaid,
         RemainingAmount,
-        IsCompleted,
-        HasOverdue
+        IsCompleted 
+        
 
     FROM dbo.vw_SalesContractBalances
     WHERE ContractDate >= @FromDate
@@ -563,7 +563,7 @@ BEGIN
     COALESCE(SUM(v.QuantityIn), 0)
         AS AvailableStock
 
-FROM vw_ItemStock v;
+FROM vw_ItemMovements v;
 
 END;
 GO

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DataAccessLayer.Enums;
+using System;
 using System.Collections.Generic;
 
 namespace DataAccessLayer.Entities;
@@ -13,7 +14,7 @@ public partial class SalesContract
 
     public long PersonId { get; set; }
 
-    public byte PaymentType { get; set; }
+    public enSalePaymentType PaymentType { get; set; }
 
     public decimal ContractPrice { get; set; }
 

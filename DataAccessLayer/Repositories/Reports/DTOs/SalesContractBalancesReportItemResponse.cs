@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DataAccessLayer.Enums;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -23,7 +24,7 @@ namespace DataAccessLayer.Repositories.Reports.DTOs
         public string CustomerName { get; set; }
         public string CustomerPhone { get; set; }
 
-        public byte PaymentType { get; set; }
+        public enSalePaymentType PaymentType { get; set; }
 
         public decimal ContractPrice { get; set; }
         public decimal DownPayment { get; set; }
@@ -36,7 +37,6 @@ namespace DataAccessLayer.Repositories.Reports.DTOs
         public decimal TotalPaid { get; set; }
         public decimal RemainingAmount { get; set; }
 
-        public bool IsCompleted { get; set; }
-        public bool HasOverdue { get; set; }
+        public bool IsCompleted { get; set; } 
     }
 }
