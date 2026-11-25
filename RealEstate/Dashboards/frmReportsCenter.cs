@@ -1,4 +1,5 @@
-﻿using Azure.Core;
+﻿using Azure;
+using Azure.Core;
 using BusinessLayer.Building;
 using BusinessLayer.Report;
 using DataAccessLayer.DTOs;
@@ -49,6 +50,16 @@ namespace RealEstate.Dashboards
 
         private async void btnRefresh_Click(object sender, EventArgs e)
         {
+            if (dtpEnd.Value < dtpStart.Value)
+            {
+                MessageBox.Show(
+                      Messages.InvalidDateRangeText,
+                      Messages.InvalidDateRangeCaption,
+                      MessageBoxButtons.OK,
+                      MessageBoxIcon.Error);
+                return;
+            }
+
             btnRefresh.Enabled = false;
             var request = new GetReportRequest
             {
@@ -324,7 +335,7 @@ namespace RealEstate.Dashboards
                         );
 
                         break;
-                    } 
+                    }
 
                 case enReportTypeFilter.PurchaseInvoiceBalances:
                     {
@@ -393,18 +404,18 @@ namespace RealEstate.Dashboards
                         dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.IsOverdue)].HeaderText = "متأخر";
 
                         // Column Widths
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.BuildingName)].Width = 180;
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.ApartmentNumber)].Width = 100;
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.CustomerName)].Width = 180;
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.CustomerPhone)].Width = 130;
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.InstallmentNumber)].Width = 100;
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.PeriodStartDate)].Width = 120;
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.PeriodEndDate)].Width = 120;
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.DueDate)].Width = 120;
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.Amount)].Width = 120;
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.PaidAmount)].Width = 120;
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.RemainingAmount)].Width = 120;
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.IsOverdue)].Width = 90;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.BuildingName)].Width = 120;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.ApartmentNumber)].Width = 80;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.CustomerName)].Width = 140;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.CustomerPhone)].Width = 80;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.InstallmentNumber)].Width = 60;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.PeriodStartDate)].Width = 90;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.PeriodEndDate)].Width = 90;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.DueDate)].Width = 90;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.Amount)].Width = 100;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.PaidAmount)].Width = 90;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.RemainingAmount)].Width = 90;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.IsOverdue)].Width = 65;
 
                         // Numeric Format
                         dgvReport.SetCountFormat(
@@ -439,7 +450,7 @@ namespace RealEstate.Dashboards
                         dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.InstallmentsPaid)].HeaderText = "الأقساط المدفوعة";
                         dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.TotalPaid)].HeaderText = "إجمالي المدفوع";
                         dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.RemainingAmount)].HeaderText = "المبلغ المتبقي";
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.IsCompleted)].HeaderText = "مكتمل السداد"; 
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.IsCompleted)].HeaderText = "مكتمل السداد";
 
                         // Column Widths
                         dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.ContractDate)].Width = 80;
@@ -455,7 +466,7 @@ namespace RealEstate.Dashboards
                         dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.InstallmentsPaid)].Width = 80;
                         dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.TotalPaid)].Width = 80;
                         dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.RemainingAmount)].Width = 80;
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.IsCompleted)].Width = 60; 
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.IsCompleted)].Width = 60;
 
                         // Numeric Format
                         dgvReport.SetCountFormat(
@@ -479,7 +490,7 @@ namespace RealEstate.Dashboards
 
             btnRefresh.Enabled = true;
         }
-         
+
 
         private void dgvReport_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
@@ -521,7 +532,7 @@ namespace RealEstate.Dashboards
 
                 case nameof(ItemMovementItemResponse.MovementType):
                     SetEnumText(e, typeof(enMovementType));
-                    break; 
+                    break;
             }
         }
 
@@ -531,5 +542,6 @@ namespace RealEstate.Dashboards
             e.Value = ((Enum)Enum.ToObject(enumType, Convert.ToByte(e.Value))).GetDisplayName();
             e.FormattingApplied = true;
         }
+         
     }
 }

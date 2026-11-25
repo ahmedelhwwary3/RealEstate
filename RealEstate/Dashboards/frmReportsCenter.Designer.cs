@@ -130,6 +130,7 @@
             cbReportType.Name = "cbReportType";
             cbReportType.Size = new Size(320, 23);
             cbReportType.TabIndex = 150;
+            cbReportType.SelectedIndexChanged += cbReportType_SelectedIndexChanged;
             cbReportType.SelectedValueChanged += cbFilters_SelectedValueChanged;
             // 
             // label3

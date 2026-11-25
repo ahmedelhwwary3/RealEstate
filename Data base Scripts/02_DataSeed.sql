@@ -1042,3 +1042,518 @@ EXEC dbo.sp_GetSalesOverview;                                  -- all buildings
    Building "عمارة الأمل" only:  contracts 2 | value 1,950,000 | collected 300,000
                                  remaining 1,650,000 | installments 12 | overdue 4 (300,000)
    ============================================================ */
+
+
+
+
+
+
+
+
+
+
+USE RealEstateManagementDb;
+GO
+
+SET NOCOUNT ON;
+SET XACT_ABORT ON;
+
+BEGIN TRY
+    BEGIN TRANSACTION;
+
+    DECLARE @T DATE = CONVERT(DATE, GETDATE());
+    DECLARE @CreatedBy BIGINT;
+
+    SELECT TOP (1)
+        @CreatedBy = UserId
+    FROM dbo.Users
+    WHERE IsActive = 1
+    ORDER BY UserId;
+
+    IF @CreatedBy IS NULL
+        THROW 50001, 'No active user found.', 1;
+
+    /* ========================================================
+       1. CLEANUP PREVIOUS RENTAL SEED
+       ======================================================== */
+
+    DELETE ra
+    FROM dbo.ReceiptAllocations ra
+    WHERE ra.ReceiptId IN
+    (
+        SELECT ReceiptId
+        FROM dbo.Receipts
+        WHERE Notes LIKE N'SEED-RENTAL-%'
+    )
+    OR ra.RentalContractId IN
+    (
+        SELECT RentalContractId
+        FROM dbo.RentalContracts
+        WHERE Notes LIKE N'SEED-RENTAL-%'
+    )
+    OR ra.RentalInstallmentId IN
+    (
+        SELECT ri.RentalInstallmentId
+        FROM dbo.RentalInstallments ri
+        JOIN dbo.RentalContracts rc
+            ON rc.RentalContractId = ri.RentalContractId
+        WHERE rc.Notes LIKE N'SEED-RENTAL-%'
+    );
+
+    DELETE FROM dbo.Receipts
+    WHERE Notes LIKE N'SEED-RENTAL-%';
+
+    DELETE FROM dbo.RentalContracts
+    WHERE Notes LIKE N'SEED-RENTAL-%';
+    -- RentalInstallments are deleted by CASCADE.
+
+    DELETE FROM dbo.People
+    WHERE Notes LIKE N'SEED-RENTAL-%';
+
+
+    /* ========================================================
+       2. GET EXISTING APARTMENTS
+       ======================================================== */
+
+    DECLARE @A1 BIGINT, @A2 BIGINT;
+
+    SELECT @A1 = a.ApartmentId
+    FROM dbo.Apartments a
+    JOIN dbo.Buildings b ON b.BuildingId = a.BuildingId
+    WHERE b.BuildingName = N'عمارة النور (تجريبي)'
+      AND a.ApartmentNumber = N'301';
+
+    SELECT @A2 = a.ApartmentId
+    FROM dbo.Apartments a
+    JOIN dbo.Buildings b ON b.BuildingId = a.BuildingId
+    WHERE b.BuildingName = N'عمارة الأمل (تجريبي)'
+      AND a.ApartmentNumber = N'201';
+
+    IF @A1 IS NULL OR @A2 IS NULL
+        THROW 50002, 'Required seed apartments were not found.', 1;
+
+
+    /* ========================================================
+       3. TENANTS
+       ======================================================== */
+
+    INSERT INTO dbo.People
+    (
+        FullName, Phone, Address, Notes, CreatedBy
+    )
+    VALUES
+    (
+        N'يوسف أحمد - مستأجر تجريبي',
+        N'01120000001',
+        N'طنطا',
+        N'SEED-RENTAL-TENANT-001',
+        @CreatedBy
+    ),
+    (
+        N'عمر محمود - مستأجر تجريبي',
+        N'01120000002',
+        N'طنطا',
+        N'SEED-RENTAL-TENANT-002',
+        @CreatedBy
+    );
+
+    DECLARE @P1 BIGINT =
+    (
+        SELECT PersonId FROM dbo.People
+        WHERE Phone = N'01120000001'
+    );
+
+    DECLARE @P2 BIGINT =
+    (
+        SELECT PersonId FROM dbo.People
+        WHERE Phone = N'01120000002'
+    );
+
+
+    /* ========================================================
+       4. RENTAL CONTRACTS
+       ======================================================== */
+
+    INSERT INTO dbo.RentalContracts
+    (
+        ContractDate,
+        ApartmentId,
+        PersonId,
+
+        StartDate,
+        DurationMonths,
+        RentAmount,
+        PaymentIntervalMonths,
+        FirstDueDate,
+
+        SecurityDepositAgreed,
+
+        DeliveryDate,
+        DeliveryNotes,
+
+        ReturnDate,
+        ReturnNotes,
+
+        ActualTerminationDate,
+
+        DepositRefundedAmount,
+        DepositSettlementDate,
+        DepositSettlementNotes,
+
+        Notes,
+        CreatedBy
+    )
+    VALUES
+
+    /* C1: Active - partially paid */
+    (
+        DATEADD(MONTH, -5, @T),
+        @A1,
+        @P1,
+
+        DATEADD(MONTH, -5, @T),
+        12,
+        12000,
+        1,
+        DATEADD(MONTH, -4, @T),
+
+        10000,
+
+        DATEADD(MONTH, -5, @T),
+        N'SEED: Apartment delivered',
+
+        NULL,
+        NULL,
+
+        NULL,
+
+        NULL,
+        NULL,
+        NULL,
+
+        N'SEED-RENTAL-C01',
+        @CreatedBy
+    ),
+
+    /* C2: Active - payments and upcoming installments */
+    (
+        DATEADD(MONTH, -2, @T),
+        @A2,
+        @P2,
+
+        DATEADD(MONTH, -2, @T),
+        12,
+        15000,
+        1,
+        DATEADD(MONTH, -1, @T),
+
+        15000,
+
+        DATEADD(MONTH, -2, @T),
+        N'SEED: Apartment delivered',
+
+        NULL,
+        NULL,
+
+        NULL,
+
+        NULL,
+        NULL,
+        NULL,
+
+        N'SEED-RENTAL-C02',
+        @CreatedBy
+    ),
+
+    /* C3: Expired contract */
+    (
+        DATEADD(MONTH, -24, @T),
+        @A1,
+        @P2,
+
+        DATEADD(MONTH, -24, @T),
+        6,
+        9000,
+        1,
+        DATEADD(MONTH, -23, @T),
+
+        8000,
+
+        DATEADD(MONTH, -24, @T),
+        N'SEED: Apartment delivered',
+
+        DATEADD(DAY, -1, DATEADD(MONTH, -18, @T)),
+        N'SEED: Contract completed',
+
+        NULL,
+
+        NULL,
+        NULL,
+        NULL,
+
+        N'SEED-RENTAL-C03',
+        @CreatedBy
+    ),
+
+    /* C4: Early termination */
+    (
+        DATEADD(MONTH, -18, @T),
+        @A2,
+        @P1,
+
+        DATEADD(MONTH, -18, @T),
+        12,
+        10000,
+        1,
+        DATEADD(MONTH, -17, @T),
+
+        8000,
+
+        DATEADD(MONTH, -18, @T),
+        N'SEED: Apartment delivered',
+
+        DATEADD(MONTH, -10, @T),
+        N'SEED: Apartment returned after early termination',
+
+        DATEADD(MONTH, -10, @T),
+
+        6000,
+        DATEADD(MONTH, -10, @T),
+        N'SEED: Deposit settlement',
+
+        N'SEED-RENTAL-C04',
+        @CreatedBy
+    );
+
+
+    /* ========================================================
+       5. RENTAL INSTALLMENTS
+       ======================================================== */
+
+    ;WITH Numbers AS
+    (
+        SELECT TOP (120)
+            ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS N
+        FROM sys.all_objects a
+        CROSS JOIN sys.all_objects b
+    )
+    INSERT INTO dbo.RentalInstallments
+    (
+        RentalContractId,
+        InstallmentNumber,
+        PeriodStartDate,
+        PeriodEndDate,
+        DueDate,
+        Amount
+    )
+    SELECT
+        rc.RentalContractId,
+        n.N,
+
+        DATEADD(MONTH,
+            (n.N - 1) * rc.PaymentIntervalMonths,
+            rc.StartDate),
+
+        DATEADD(DAY, -1,
+            DATEADD(MONTH,
+                n.N * rc.PaymentIntervalMonths,
+                rc.StartDate)),
+
+        DATEADD(MONTH,
+            n.N - 1,
+            rc.FirstDueDate),
+
+        rc.RentAmount * rc.PaymentIntervalMonths
+
+    FROM dbo.RentalContracts rc
+    JOIN Numbers n
+        ON n.N <= rc.DurationMonths / rc.PaymentIntervalMonths
+
+    WHERE rc.Notes LIKE N'SEED-RENTAL-%';
+
+
+    /* ========================================================
+       6. RECEIPTS
+       ======================================================== */
+
+    DECLARE
+        @R1 BIGINT,
+        @R2 BIGINT,
+        @R3 BIGINT,
+        @R4 BIGINT,
+        @R5 BIGINT,
+        @R6 BIGINT,
+        @R7 BIGINT;
+
+    -- C1: Deposit
+
+    INSERT INTO dbo.Receipts
+    (ReceiptDate, PersonId, Notes, CreatedBy)
+    VALUES
+    (DATEADD(MONTH, -5, @T), @P1, N'SEED-RENTAL-R01', @CreatedBy);
+
+    SET @R1 = SCOPE_IDENTITY();
+
+
+    -- C1: Installments
+
+    INSERT INTO dbo.Receipts
+    (ReceiptDate, PersonId, Notes, CreatedBy)
+    VALUES
+    (DATEADD(MONTH, -4, @T), @P1, N'SEED-RENTAL-R02', @CreatedBy);
+
+    SET @R2 = SCOPE_IDENTITY();
+
+
+    -- C2: Deposit
+
+    INSERT INTO dbo.Receipts
+    (ReceiptDate, PersonId, Notes, CreatedBy)
+    VALUES
+    (DATEADD(MONTH, -2, @T), @P2, N'SEED-RENTAL-R03', @CreatedBy);
+
+    SET @R3 = SCOPE_IDENTITY();
+
+
+    -- C2: Installments
+
+    INSERT INTO dbo.Receipts
+    (ReceiptDate, PersonId, Notes, CreatedBy)
+    VALUES
+    (DATEADD(MONTH, -1, @T), @P2, N'SEED-RENTAL-R04', @CreatedBy);
+
+    SET @R4 = SCOPE_IDENTITY();
+
+
+    -- C3: Expired contract - full payment
+
+    INSERT INTO dbo.Receipts
+    (ReceiptDate, PersonId, Notes, CreatedBy)
+    VALUES
+    (DATEADD(MONTH, -23, @T), @P2, N'SEED-RENTAL-R05', @CreatedBy);
+
+    SET @R5 = SCOPE_IDENTITY();
+
+
+    -- C4: Deposit
+
+    INSERT INTO dbo.Receipts
+    (ReceiptDate, PersonId, Notes, CreatedBy)
+    VALUES
+    (DATEADD(MONTH, -18, @T), @P1, N'SEED-RENTAL-R06', @CreatedBy);
+
+    SET @R6 = SCOPE_IDENTITY();
+
+
+    -- C4: Installments
+
+    INSERT INTO dbo.Receipts
+    (ReceiptDate, PersonId, Notes, CreatedBy)
+    VALUES
+    (DATEADD(MONTH, -15, @T), @P1, N'SEED-RENTAL-R07', @CreatedBy);
+
+    SET @R7 = SCOPE_IDENTITY();
+
+
+    /* ========================================================
+       7. DEPOSIT ALLOCATIONS
+       AllocationType = 4
+       ======================================================== */
+
+    INSERT INTO dbo.ReceiptAllocations
+    (
+        ReceiptId,
+        AllocationType,
+        RentalContractId,
+        Amount
+    )
+    VALUES
+        (@R1, 4,
+            (SELECT RentalContractId FROM dbo.RentalContracts
+             WHERE Notes = N'SEED-RENTAL-C01'), 10000),
+
+        (@R3, 4,
+            (SELECT RentalContractId FROM dbo.RentalContracts
+             WHERE Notes = N'SEED-RENTAL-C02'), 15000),
+
+        (@R5, 4,
+            (SELECT RentalContractId FROM dbo.RentalContracts
+             WHERE Notes = N'SEED-RENTAL-C03'), 8000),
+
+        (@R6, 4,
+            (SELECT RentalContractId FROM dbo.RentalContracts
+             WHERE Notes = N'SEED-RENTAL-C04'), 8000);
+
+
+    /* ========================================================
+       8. INSTALLMENT ALLOCATIONS
+       AllocationType = 3
+       ======================================================== */
+
+    DECLARE @Payments TABLE
+    (
+        ReceiptId BIGINT,
+        ContractTag NVARCHAR(50),
+        InstallmentNumber INT,
+        Amount DECIMAL(18,2)
+    );
+
+    INSERT INTO @Payments
+    VALUES
+        -- C1: Full first installment
+        (@R2, N'SEED-RENTAL-C01', 1, 12000),
+
+        -- C1: Partial second installment
+        (@R2, N'SEED-RENTAL-C01', 2, 6000),
+
+        -- C2: Two full installments
+        (@R4, N'SEED-RENTAL-C02', 1, 15000),
+        (@R4, N'SEED-RENTAL-C02', 2, 15000),
+
+        -- C3: All six installments paid
+        (@R5, N'SEED-RENTAL-C03', 1, 9000),
+        (@R5, N'SEED-RENTAL-C03', 2, 9000),
+        (@R5, N'SEED-RENTAL-C03', 3, 9000),
+        (@R5, N'SEED-RENTAL-C03', 4, 9000),
+        (@R5, N'SEED-RENTAL-C03', 5, 9000),
+        (@R5, N'SEED-RENTAL-C03', 6, 9000),
+
+        -- C4: Three paid installments
+        (@R7, N'SEED-RENTAL-C04', 1, 10000),
+        (@R7, N'SEED-RENTAL-C04', 2, 10000),
+        (@R7, N'SEED-RENTAL-C04', 3, 10000);
+
+    INSERT INTO dbo.ReceiptAllocations
+    (
+        ReceiptId,
+        AllocationType,
+        RentalInstallmentId,
+        Amount
+    )
+    SELECT
+        p.ReceiptId,
+        3,
+        ri.RentalInstallmentId,
+        p.Amount
+    FROM @Payments p
+    JOIN dbo.RentalContracts rc
+        ON rc.Notes = p.ContractTag
+    JOIN dbo.RentalInstallments ri
+        ON ri.RentalContractId = rc.RentalContractId
+       AND ri.InstallmentNumber = p.InstallmentNumber;
+
+
+    COMMIT TRANSACTION;
+
+    PRINT N'Rental seed data inserted successfully.';
+
+END TRY
+BEGIN CATCH
+
+    IF @@TRANCOUNT > 0
+        ROLLBACK TRANSACTION;
+
+    THROW;
+
+END CATCH;
+GO

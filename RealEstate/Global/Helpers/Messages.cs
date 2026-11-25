@@ -8,8 +8,12 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
-        public const string AllBuildings = "كل المباني";
+        public const string InvalidDateRangeText = "تاريخ البداية يجب أن يكون أصغر من أو يساوي تاريخ النهاية.";
+        public const string InvalidDateRangeCaption = "نطاق تواريخ غير صحيح";
+
         public const string NotAvailable = "غير متاح";
+        public const string AllBuildings = "كل المباني";
+
         public const string ConfirmDeactivateUserText = "هل أنت متأكد من تعطيل هذا المستخدم؟";
         public const string ConfirmDeactivateCaption = "تأكيد تعطيل المستخدم";
 
