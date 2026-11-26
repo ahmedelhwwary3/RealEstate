@@ -1,0 +1,116 @@
+﻿using BusinessLayer.Building;
+using BusinessLayer.Report;
+using DataAccessLayer.DTOs;
+using DataAccessLayer.Repositories.Reports.DTOs;
+using Microsoft.Extensions.DependencyInjection;
+using RealEstate.Global.Controls;
+using RealEstate.Global.Extensions;
+using RealEstate.Global.Helpers;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace RealEstate.Dashboards
+{
+    public partial class frmBuildingProfitability : frmBase
+    {
+        private readonly IReportService _reportService;
+        private readonly IBuildingService _buildingService;
+        public frmBuildingProfitability()
+        {
+            InitializeComponent();
+            _reportService = Program.ServiceProvider.GetRequiredService<IReportService>();
+            _buildingService = Program.ServiceProvider.GetRequiredService<IBuildingService>();
+            if (_reportService == null || _buildingService==null)
+                return;
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnExportExcel_Click(object sender, EventArgs e)
+        {
+            ExportHelper.ExportExcel(dgvReport);
+        }
+
+        private async void btnRefresh_Click(object sender, EventArgs e)
+        {
+            await SearchBuildingProfitAsync();
+        }
+
+        private async void frmBuildingProfitability_Load(object sender, EventArgs e)
+        {
+            await FillBuildingsInCombobox();
+            await SearchBuildingProfitAsync();
+        }
+
+        private async Task FillBuildingsInCombobox()
+        {
+            var buildings = await _buildingService.GetBuildingsLookUpAsync();
+            cbBuildings.FillLookUpItems(buildings);
+        }
+
+        private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            await SearchBuildingProfitAsync();
+        }
+
+        private async Task SearchBuildingProfitAsync()
+        {
+            var request = new GetReportRequest
+            {
+                BuildingId = ((LookupDTO)cbBuildings.SelectedItem).Id
+            };
+            var profits = await _reportService.GetBuildingProfitabilityReportAsync(request);
+            dgvReport.DataSource = profits;
+        }
+
+        private void dgvReport_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            if (dgvReport.Columns.Count != 8)
+                throw new Exception();
+
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.BuildingId)].Visible = false;
+
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.BuildingName)].HeaderText = Messages.BuildingProfitabilityReportBuildingNameText;
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.TransactionDate)].HeaderText = Messages.BuildingProfitabilityReportTransactionDateText;
+
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.SalesCollected)].HeaderText = Messages.BuildingProfitabilityReportSalesCollectedText;
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.RentCollected)].HeaderText = Messages.BuildingProfitabilityReportRentCollectedText;
+
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.MaterialsCost)].HeaderText = Messages.BuildingProfitabilityReportMaterialsCostText;
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.ExpensesTotal)].HeaderText = Messages.BuildingProfitabilityReportExpensesTotalText;
+
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.Profit)].HeaderText = Messages.BuildingProfitabilityReportProfitText;
+
+            // Column Widths
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.BuildingName)].Width = 180;
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.TransactionDate)].Width = 130;
+
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.SalesCollected)].Width = 150;
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.RentCollected)].Width = 150;
+
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.MaterialsCost)].Width = 130;
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.ExpensesTotal)].Width = 150;
+
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.Profit)].Width = 130;
+
+            // Numeric Format
+            dgvReport.SetCountFormat(
+                nameof(BuildingProfitabilityReportItemResponse.SalesCollected),
+                nameof(BuildingProfitabilityReportItemResponse.RentCollected),
+                nameof(BuildingProfitabilityReportItemResponse.MaterialsCost),
+                nameof(BuildingProfitabilityReportItemResponse.ExpensesTotal),
+                nameof(BuildingProfitabilityReportItemResponse.Profit)
+            );
+        }
+    }
+}

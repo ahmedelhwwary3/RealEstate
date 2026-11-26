@@ -34,8 +34,8 @@
             purchasesToolStripMenuItem = new ToolStripMenuItem();
             expensesToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem6 = new ToolStripSeparator();
-            buildingProfitabilityReportToolStripMenuItem = new ToolStripMenuItem();
             reportsCenterToolStripMenuItem = new ToolStripMenuItem();
+            buildingProfitabilityReportToolStripMenuItem = new ToolStripMenuItem();
             realEstateManagementToolStripMenuItem = new ToolStripMenuItem();
             buildingsToolStripMenuItem = new ToolStripMenuItem();
             apartmentManagementToolStripMenuItem = new ToolStripMenuItem();
@@ -121,14 +121,6 @@
             toolStripMenuItem6.Name = "toolStripMenuItem6";
             toolStripMenuItem6.Size = new Size(243, 6);
             // 
-            // buildingProfitabilityReportToolStripMenuItem
-            // 
-            buildingProfitabilityReportToolStripMenuItem.Image = Properties.Resources.profit;
-            buildingProfitabilityReportToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            buildingProfitabilityReportToolStripMenuItem.Name = "buildingProfitabilityReportToolStripMenuItem";
-            buildingProfitabilityReportToolStripMenuItem.Size = new Size(246, 38);
-            buildingProfitabilityReportToolStripMenuItem.Text = "تقرير ربحية المباني";
-            // 
             // reportsCenterToolStripMenuItem
             // 
             reportsCenterToolStripMenuItem.Image = Properties.Resources.reportCenter;
@@ -137,6 +129,15 @@
             reportsCenterToolStripMenuItem.Size = new Size(246, 38);
             reportsCenterToolStripMenuItem.Text = "مركز التقارير";
             reportsCenterToolStripMenuItem.Click += reportsCenterToolStripMenuItem_Click;
+            // 
+            // buildingProfitabilityReportToolStripMenuItem
+            // 
+            buildingProfitabilityReportToolStripMenuItem.Image = Properties.Resources.profit;
+            buildingProfitabilityReportToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            buildingProfitabilityReportToolStripMenuItem.Name = "buildingProfitabilityReportToolStripMenuItem";
+            buildingProfitabilityReportToolStripMenuItem.Size = new Size(246, 38);
+            buildingProfitabilityReportToolStripMenuItem.Text = "تقرير ربحية المباني";
+            buildingProfitabilityReportToolStripMenuItem.Click += buildingProfitabilityReportToolStripMenuItem_Click;
             // 
             // realEstateManagementToolStripMenuItem
             // 

@@ -175,18 +175,7 @@ namespace RealEstate.Dashboards
         private async Task FillBuildingsInCombobox()
         {
             var buildings = await _buildingService.GetBuildingsLookUpAsync();
-
-            buildings.Insert(0, new LookupDTO
-            {
-                Id = null,
-                Name = Messages.AllBuildings
-            });
-
-            cbBuildings.DataSource = buildings;
-            cbBuildings.DisplayMember = nameof(LookupDTO.Name);
-            cbBuildings.ValueMember = nameof(LookupDTO.Id);
-            cbBuildings.SelectedIndex = 0;
-            cbBuildings.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbBuildings.FillLookUpItems(buildings);
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -206,29 +195,27 @@ namespace RealEstate.Dashboards
         {
             dgvReport.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
 
-
             switch (_reportType)
             {
                 case enReportTypeFilter.ApartmentStatus:
                     {
-
                         if (dgvReport.Columns.Count != 13)
                             throw new Exception();
 
                         dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.ApartmentId)].Visible = false;
                         dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.BuildingId)].Visible = false;
 
-                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.BuildingName)].HeaderText = "اسم العمارة";
-                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.FloorNumber)].HeaderText = "رقم الدور";
-                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.ApartmentNumber)].HeaderText = "رقم الشقة";
-                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.BlockStatus)].HeaderText = "حالة الحظر";
-                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.ConstructionStatus)].HeaderText = "حالة الإنشاء";
-                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.IsActive)].HeaderText = "نشطة";
-                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.Area)].HeaderText = "المساحة";
-                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.RoomsCount)].HeaderText = "عدد الغرف";
-                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.BathroomsCount)].HeaderText = "عدد الحمامات";
-                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.FinishingType)].HeaderText = "نوع التشطيب";
-                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.CreatedAt)].HeaderText = "تاريخ الإنشاء";
+                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.BuildingName)].HeaderText = Messages.ApartmentStatusReportBuildingNameText;
+                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.FloorNumber)].HeaderText = Messages.ApartmentStatusReportFloorNumberText;
+                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.ApartmentNumber)].HeaderText = Messages.ApartmentStatusReportApartmentNumberText;
+                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.BlockStatus)].HeaderText = Messages.ApartmentStatusReportBlockStatusText;
+                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.ConstructionStatus)].HeaderText = Messages.ApartmentStatusReportConstructionStatusText;
+                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.IsActive)].HeaderText = Messages.ApartmentStatusReportIsActiveText;
+                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.Area)].HeaderText = Messages.ApartmentStatusReportAreaText;
+                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.RoomsCount)].HeaderText = Messages.ApartmentStatusReportRoomsCountText;
+                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.BathroomsCount)].HeaderText = Messages.ApartmentStatusReportBathroomsCountText;
+                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.FinishingType)].HeaderText = Messages.ApartmentStatusReportFinishingTypeText;
+                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.CreatedAt)].HeaderText = Messages.ApartmentStatusReportCreatedAtText;
 
                         // Column Widths
                         dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.BuildingName)].Width = 180;
@@ -248,7 +235,11 @@ namespace RealEstate.Dashboards
                             nameof(ApartmentStatusReportItemResponse.BathroomsCount),
                             nameof(ApartmentStatusReportItemResponse.RoomsCount)
                         );
-                        dgvReport.SetDecimalFormat(nameof(ApartmentStatusReportItemResponse.Area));
+
+                        dgvReport.SetDecimalFormat(
+                            nameof(ApartmentStatusReportItemResponse.Area)
+                        );
+
                         break;
                     }
 
@@ -259,16 +250,16 @@ namespace RealEstate.Dashboards
 
                         dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.BuildingId)].Visible = false;
 
-                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.BuildingName)].HeaderText = "اسم العمارة";
-                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.TransactionDate)].HeaderText = "تاريخ التقرير";
+                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.BuildingName)].HeaderText = Messages.BuildingProfitabilityReportBuildingNameText;
+                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.TransactionDate)].HeaderText = Messages.BuildingProfitabilityReportTransactionDateText;
 
-                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.SalesCollected)].HeaderText = "متحصلات البيع";
-                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.RentCollected)].HeaderText = "متحصلات الإيجار";
+                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.SalesCollected)].HeaderText = Messages.BuildingProfitabilityReportSalesCollectedText;
+                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.RentCollected)].HeaderText = Messages.BuildingProfitabilityReportRentCollectedText;
 
-                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.MaterialsCost)].HeaderText = "تكلفة المواد";
-                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.ExpensesTotal)].HeaderText = "إجمالي المصروفات";
+                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.MaterialsCost)].HeaderText = Messages.BuildingProfitabilityReportMaterialsCostText;
+                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.ExpensesTotal)].HeaderText = Messages.BuildingProfitabilityReportExpensesTotalText;
 
-                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.Profit)].HeaderText = "صافي الربح";
+                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.Profit)].HeaderText = Messages.BuildingProfitabilityReportProfitText;
 
                         // Column Widths
                         dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.BuildingName)].Width = 180;
@@ -304,15 +295,15 @@ namespace RealEstate.Dashboards
                         dgvReport.Columns[nameof(ItemMovementItemResponse.ApartmentId)].Visible = false;
 
                         // Header Text
-                        dgvReport.Columns[nameof(ItemMovementItemResponse.MovementType)].HeaderText = "نوع الحركة";
-                        dgvReport.Columns[nameof(ItemMovementItemResponse.TransactionDate)].HeaderText = "التاريخ";
-                        dgvReport.Columns[nameof(ItemMovementItemResponse.ItemName)].HeaderText = "اسم الصنف";
-                        dgvReport.Columns[nameof(ItemMovementItemResponse.Category)].HeaderText = "التصنيف";
-                        dgvReport.Columns[nameof(ItemMovementItemResponse.Unit)].HeaderText = "الوحدة";
-                        dgvReport.Columns[nameof(ItemMovementItemResponse.BuildingName)].HeaderText = "المبنى";
-                        dgvReport.Columns[nameof(ItemMovementItemResponse.ApartmentNumber)].HeaderText = "الشقة";
-                        dgvReport.Columns[nameof(ItemMovementItemResponse.Quantity)].HeaderText = "الكمية";
-                        dgvReport.Columns[nameof(ItemMovementItemResponse.TotalCost)].HeaderText = "التكلفة";
+                        dgvReport.Columns[nameof(ItemMovementItemResponse.MovementType)].HeaderText = Messages.ItemMovementReportMovementTypeText;
+                        dgvReport.Columns[nameof(ItemMovementItemResponse.TransactionDate)].HeaderText = Messages.ItemMovementReportTransactionDateText;
+                        dgvReport.Columns[nameof(ItemMovementItemResponse.ItemName)].HeaderText = Messages.ItemMovementReportItemNameText;
+                        dgvReport.Columns[nameof(ItemMovementItemResponse.Category)].HeaderText = Messages.ItemMovementReportCategoryText;
+                        dgvReport.Columns[nameof(ItemMovementItemResponse.Unit)].HeaderText = Messages.ItemMovementReportUnitText;
+                        dgvReport.Columns[nameof(ItemMovementItemResponse.BuildingName)].HeaderText = Messages.ItemMovementReportBuildingNameText;
+                        dgvReport.Columns[nameof(ItemMovementItemResponse.ApartmentNumber)].HeaderText = Messages.ItemMovementReportApartmentNumberText;
+                        dgvReport.Columns[nameof(ItemMovementItemResponse.Quantity)].HeaderText = Messages.ItemMovementReportQuantityText;
+                        dgvReport.Columns[nameof(ItemMovementItemResponse.TotalCost)].HeaderText = Messages.ItemMovementReportTotalCostText;
 
                         // Column Widths
                         dgvReport.Columns[nameof(ItemMovementItemResponse.MovementType)].Width = 90;
@@ -346,15 +337,15 @@ namespace RealEstate.Dashboards
                         dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.PurchaseInvoiceId)].Visible = false;
                         dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.PersonId)].Visible = false;
 
-                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.InvoiceDate)].HeaderText = "تاريخ الفاتورة";
-                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.SupplierName)].HeaderText = "اسم المورد";
-                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.SupplierInvoiceNumber)].HeaderText = "رقم فاتورة المورد";
-                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.SubTotal)].HeaderText = "الإجمالي قبل الخصم";
-                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.DiscountAmount)].HeaderText = "الخصم";
-                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.AdditionalCosts)].HeaderText = "مصاريف إضافية";
-                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.TotalAmount)].HeaderText = "إجمالي الفاتورة";
-                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.PaidAmount)].HeaderText = "المبلغ المدفوع";
-                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.RemainingAmount)].HeaderText = "المبلغ المتبقي";
+                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.InvoiceDate)].HeaderText = Messages.PurchaseInvoiceBalancesReportInvoiceDateText;
+                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.SupplierName)].HeaderText = Messages.PurchaseInvoiceBalancesReportSupplierNameText;
+                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.SupplierInvoiceNumber)].HeaderText = Messages.PurchaseInvoiceBalancesReportSupplierInvoiceNumberText;
+                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.SubTotal)].HeaderText = Messages.PurchaseInvoiceBalancesReportSubTotalText;
+                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.DiscountAmount)].HeaderText = Messages.PurchaseInvoiceBalancesReportDiscountAmountText;
+                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.AdditionalCosts)].HeaderText = Messages.PurchaseInvoiceBalancesReportAdditionalCostsText;
+                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.TotalAmount)].HeaderText = Messages.PurchaseInvoiceBalancesReportTotalAmountText;
+                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.PaidAmount)].HeaderText = Messages.PurchaseInvoiceBalancesReportPaidAmountText;
+                        dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.RemainingAmount)].HeaderText = Messages.PurchaseInvoiceBalancesReportRemainingAmountText;
 
                         // Column Widths
                         dgvReport.Columns[nameof(PurchaseInvoiceBalancesReportItemResponse.InvoiceDate)].Width = 100;
@@ -391,18 +382,18 @@ namespace RealEstate.Dashboards
                         dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.BuildingId)].Visible = false;
                         dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.PersonId)].Visible = false;
 
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.BuildingName)].HeaderText = "اسم العمارة";
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.ApartmentNumber)].HeaderText = "رقم الشقة";
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.CustomerName)].HeaderText = "اسم العميل";
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.CustomerPhone)].HeaderText = "رقم الهاتف";
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.InstallmentNumber)].HeaderText = "رقم القسط";
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.PeriodStartDate)].HeaderText = "بداية الفترة";
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.PeriodEndDate)].HeaderText = "نهاية الفترة";
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.DueDate)].HeaderText = "تاريخ الاستحقاق";
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.Amount)].HeaderText = "قيمة القسط";
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.PaidAmount)].HeaderText = "المبلغ المدفوع";
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.RemainingAmount)].HeaderText = "المبلغ المتبقي";
-                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.IsOverdue)].HeaderText = "متأخر";
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.BuildingName)].HeaderText = Messages.RentalInstallmentBalancesReportBuildingNameText;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.ApartmentNumber)].HeaderText = Messages.RentalInstallmentBalancesReportApartmentNumberText;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.CustomerName)].HeaderText = Messages.RentalInstallmentBalancesReportCustomerNameText;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.CustomerPhone)].HeaderText = Messages.RentalInstallmentBalancesReportCustomerPhoneText;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.InstallmentNumber)].HeaderText = Messages.RentalInstallmentBalancesReportInstallmentNumberText;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.PeriodStartDate)].HeaderText = Messages.RentalInstallmentBalancesReportPeriodStartDateText;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.PeriodEndDate)].HeaderText = Messages.RentalInstallmentBalancesReportPeriodEndDateText;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.DueDate)].HeaderText = Messages.RentalInstallmentBalancesReportDueDateText;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.Amount)].HeaderText = Messages.RentalInstallmentBalancesReportAmountText;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.PaidAmount)].HeaderText = Messages.RentalInstallmentBalancesReportPaidAmountText;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.RemainingAmount)].HeaderText = Messages.RentalInstallmentBalancesReportRemainingAmountText;
+                        dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.IsOverdue)].HeaderText = Messages.RentalInstallmentBalancesReportIsOverdueText;
 
                         // Column Widths
                         dgvReport.Columns[nameof(RentalInstallmentBalancesReportItemResponse.BuildingName)].Width = 120;
@@ -438,26 +429,26 @@ namespace RealEstate.Dashboards
                         dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.BuildingId)].Visible = false;
                         dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.PersonId)].Visible = false;
 
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.ContractDate)].HeaderText = "تاريخ العقد";
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.BuildingName)].HeaderText = "اسم العمارة";
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.ApartmentNumber)].HeaderText = "رقم الشقة";
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.CustomerName)].HeaderText = "اسم العميل";
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.CustomerPhone)].HeaderText = "رقم الهاتف";
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.PaymentType)].HeaderText = "نوع السداد";
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.ContractPrice)].HeaderText = "قيمة العقد";
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.DownPayment)].HeaderText = "مقدم التعاقد";
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.DownPaymentPaid)].HeaderText = "المقدم المدفوع";
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.InstallmentsTotal)].HeaderText = "إجمالي الأقساط";
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.InstallmentsPaid)].HeaderText = "الأقساط المدفوعة";
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.TotalPaid)].HeaderText = "إجمالي المدفوع";
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.RemainingAmount)].HeaderText = "المبلغ المتبقي";
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.IsCompleted)].HeaderText = "مكتمل السداد";
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.ContractDate)].HeaderText = Messages.SalesContractBalancesReportContractDateText;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.BuildingName)].HeaderText = Messages.SalesContractBalancesReportBuildingNameText;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.ApartmentNumber)].HeaderText = Messages.SalesContractBalancesReportApartmentNumberText;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.CustomerName)].HeaderText = Messages.SalesContractBalancesReportCustomerNameText;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.CustomerPhone)].HeaderText = Messages.SalesContractBalancesReportCustomerPhoneText;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.PaymentType)].HeaderText = Messages.SalesContractBalancesReportPaymentTypeText;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.ContractPrice)].HeaderText = Messages.SalesContractBalancesReportContractPriceText;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.DownPayment)].HeaderText = Messages.SalesContractBalancesReportDownPaymentText;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.DownPaymentPaid)].HeaderText = Messages.SalesContractBalancesReportDownPaymentPaidText;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.InstallmentsTotal)].HeaderText = Messages.SalesContractBalancesReportInstallmentsTotalText;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.InstallmentsPaid)].HeaderText = Messages.SalesContractBalancesReportInstallmentsPaidText;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.TotalPaid)].HeaderText = Messages.SalesContractBalancesReportTotalPaidText;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.RemainingAmount)].HeaderText = Messages.SalesContractBalancesReportRemainingAmountText;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.IsCompleted)].HeaderText = Messages.SalesContractBalancesReportIsCompletedText;
 
                         // Column Widths
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.ContractDate)].Width = 80;
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.BuildingName)].Width = 120;
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.ApartmentNumber)].Width = 65;
-                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.CustomerName)].Width = 150;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.ContractDate)].Width = 65;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.BuildingName)].Width = 105;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.ApartmentNumber)].Width = 50;
+                        dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.CustomerName)].Width = 125;
                         dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.CustomerPhone)].Width = 80;
                         dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.PaymentType)].Width = 80;
                         dgvReport.Columns[nameof(SalesContractBalancesReportItemResponse.ContractPrice)].Width = 80;
@@ -534,6 +525,10 @@ namespace RealEstate.Dashboards
                 case nameof(ItemMovementItemResponse.MovementType):
                     SetEnumText(e, typeof(enMovementType));
                     break;
+
+                case nameof(SalesContractBalancesReportItemResponse.PaymentType):
+                    SetEnumText(e, typeof(enSalePaymentType));
+                    break;
             }
         }
 
@@ -546,172 +541,9 @@ namespace RealEstate.Dashboards
 
         private void btnExportExcel_Click(object sender, EventArgs e)
         {
-            if (dgvReport.Rows.Count == 0)
-            {
-                MessageBox.Show("لا توجد بيانات لتصديرها.",
-                    "تنبيه",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-
-                return;
-            }
-
-            using (SaveFileDialog saveFileDialog1 = new SaveFileDialog())
-            {
-                saveFileDialog1.Filter = "Excel Workbook (*.xlsx)|*.xlsx";
-                saveFileDialog1.Title = "حفظ تقرير Excel";
-                saveFileDialog1.FileName = "Report.xlsx";
-                saveFileDialog1.DefaultExt = "xlsx";
-                saveFileDialog1.AddExtension = true;
-
-                if (saveFileDialog1.ShowDialog() != DialogResult.OK)
-                    return;
-
-                try
-                {
-                    using (var workbook = new XLWorkbook())
-                    {
-                        var worksheet = workbook.Worksheets.Add("Report");
-
-                        // الأعمدة الظاهرة في DataGridView
-                        var columns = dgvReport.Columns
-                            .Cast<DataGridViewColumn>()
-                            .Where(c => c.Visible)
-                            .OrderBy(c => c.DisplayIndex)
-                            .ToList();
-
-                        // إضافة عناوين الأعمدة
-                        for (int col = 0; col < columns.Count; col++)
-                        {
-                            worksheet.Cell(1, col + 1).Value =
-                                columns[col].HeaderText;
-                        }
-
-                        // تنسيق العناوين
-                        var headerRange = worksheet.Range(
-                            1, 1, 1, columns.Count);
-
-                        headerRange.Style.Font.Bold = true;
-                        headerRange.Style.Fill.BackgroundColor =
-                            XLColor.LightBlue;
-
-                        headerRange.Style.Alignment.Horizontal =
-                            XLAlignmentHorizontalValues.Center;
-
-                        // إضافة بيانات التقرير
-                        int excelRow = 2;
-
-                        foreach (DataGridViewRow row in dgvReport.Rows)
-                        {
-                            if (row.IsNewRow)
-                                continue;
-
-                            for (int col = 0; col < columns.Count; col++)
-                            {
-                                object value = row.Cells[columns[col].Index].Value;
-
-                                SetExcelCellValue(
-                                    worksheet.Cell(excelRow, col + 1),
-                                    value
-                                );
-                            }
-
-                            excelRow++;
-                        }
-
-                        // ضبط عرض الأعمدة
-                        worksheet.Columns().AdjustToContents();
-
-                        // إضافة Filter وتثبيت صف العناوين
-                        worksheet.RangeUsed().SetAutoFilter();
-                        worksheet.SheetView.FreezeRows(1);
-
-                        workbook.SaveAs(saveFileDialog1.FileName); 
-                    }
-
-                    MessageBox.Show("تم تصدير التقرير بنجاح.",
-                        "نجاح",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
-                    {
-                        FileName = saveFileDialog1.FileName,
-                        UseShellExecute = true
-                    });
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(
-                        "حدث خطأ أثناء تصدير التقرير:\n" + ex.Message,
-                        "خطأ",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
-                }
-            }
+            ExportHelper.ExportExcel(dgvReport);
         }
 
-        private void SetExcelCellValue(IXLCell cell, object value)
-        {
-            if (value == null || value == DBNull.Value)
-            {
-                cell.Value = "";
-                return;
-            }
-
-            switch (value)
-            {
-                case string v:
-                    cell.Value = v;
-                    break;
-
-                case DateTime v:
-                    cell.Value = v;
-                    cell.Style.DateFormat.Format = "dd/MM/yyyy";
-                    break;
-
-                case bool v:
-                    cell.Value = v;
-                    break;
-
-                case decimal v:
-                    cell.Value = v;
-                    cell.Style.NumberFormat.Format = "#,##0.00";
-                    break;
-
-                case double v:
-                    cell.Value = v;
-                    cell.Style.NumberFormat.Format = "#,##0.00";
-                    break;
-
-                case float v:
-                    cell.Value = v;
-                    cell.Style.NumberFormat.Format = "#,##0.00";
-                    break;
-
-                case int v:
-                    cell.Value = v;
-                    cell.Style.NumberFormat.Format = "#,##0";
-                    break;
-
-                case long v:
-                    cell.Value = v;
-                    cell.Style.NumberFormat.Format = "#,##0";
-                    break;
-
-                case short v:
-                    cell.Value = v;
-                    cell.Style.NumberFormat.Format = "#,##0";
-                    break;
-
-                case byte v:
-                    cell.Value = v;
-                    cell.Style.NumberFormat.Format = "#,##0";
-                    break;
-
-                default:
-                    cell.Value = value.ToString();
-                    break;
-            }
-        }
+         
     }
 }

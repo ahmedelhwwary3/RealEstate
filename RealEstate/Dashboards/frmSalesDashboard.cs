@@ -90,18 +90,7 @@ namespace RealEstate.Dashboards
         private async Task FillBuildingsInCombobox()
         {
             var buildings = await _buildingService.GetBuildingsLookUpAsync();
-
-            buildings.Insert(0, new LookupDTO
-            {
-                Id = null,
-                Name = Messages.AllBuildings
-            });
-
-            cbBuildings.DataSource = buildings;
-            cbBuildings.DisplayMember = nameof(LookupDTO.Name);
-            cbBuildings.ValueMember = nameof(LookupDTO.Id);
-            cbBuildings.SelectedIndex = 0;
-            cbBuildings.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbBuildings.FillLookUpItems(buildings);
         }
 
         private async Task SearchSalesAsync(GetSalesOverviewRequest filter)

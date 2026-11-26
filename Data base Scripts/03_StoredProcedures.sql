@@ -18,7 +18,7 @@ ALTER   PROCEDURE [dbo].[sp_GetBuildingProfitabilityReport]
     @EndDate DATETIME = NULL
 AS
 BEGIN
-        SET NOCOUNT ON;
+    SET NOCOUNT ON;
 
      
 
@@ -34,8 +34,8 @@ BEGIN
         Profit = SUM(Profit)
 
     FROM dbo.vw_BuildingProfitability
-    WHERE ( @StartDate is null OR TransactionDate >= @StartDate)
-   AND dbo.fn_IsDateInRange(TransactionDate, @StartDate, @EndDate) = 1
+    WHERE  dbo.fn_IsDateInRange(TransactionDate, @StartDate, @EndDate) = 1
+    AND @BuildingId IS NULL OR BuildingId=@BuildingId
 
     GROUP BY BuildingId, BuildingName,TransactionDate
     ORDER BY BuildingName,TransactionDate;
@@ -141,7 +141,7 @@ BEGIN
         TotalCost = m.CostIn
 
     FROM dbo.vw_ItemMovements m
-    WHERE m.MovementType = 1
+    WHERE m.MovementType = 1 AND  (@BuildingId IS NULL OR BuildingId = @BuildingId)
      AND dbo.fn_IsDateInRange(TransactionDate, @StartDate, @EndDate) = 1
 
     UNION ALL
@@ -171,8 +171,8 @@ BEGIN
     LEFT JOIN dbo.Apartments a
         ON a.ApartmentId = m.ApartmentId
 
-    WHERE m.MovementType = 2
-      AND m.TransactionDate BETWEEN @From AND @To
+    WHERE m.MovementType = 2 
+      AND dbo.fn_IsDateInRange(m.TransactionDate, @StartDate, @EndDate) = 1
       AND (@BuildingId IS NULL OR m.BuildingId = @BuildingId)
 
     ORDER BY TransactionDate, ItemName;
@@ -223,9 +223,8 @@ BEGIN
         
 
     FROM dbo.vw_SalesContractBalances
-    WHERE ContractDate >= @FromDate
-      AND ContractDate < @ToDateExclusive
-      AND (@BuildingId IS NULL OR BuildingId = @BuildingId)
+   WHERE  dbo.fn_IsDateInRange(ContractDate, @StartDate, @EndDate) = 1 
+  AND (@BuildingId IS NULL OR BuildingId = @BuildingId)
 
     ORDER BY ContractDate DESC, SalesContractId DESC;
 END;
@@ -271,8 +270,7 @@ BEGIN
         IsOverdue
 
     FROM dbo.vw_RentalInstallmentBalances
-    WHERE DueDate >= @FromDate
-      AND DueDate < @ToDateExclusive
+    WHERE  dbo.fn_IsDateInRange(DueDate, @StartDate, @EndDate) = 1 
       AND (@BuildingId IS NULL OR BuildingId = @BuildingId)
 
     ORDER BY DueDate, BuildingName, ApartmentNumber;
@@ -314,9 +312,8 @@ BEGIN
         PaidAmount,
         RemainingAmount
 
-    FROM dbo.vw_PurchaseInvoiceBalances
-    WHERE InvoiceDate >= @FromDate
-      AND InvoiceDate < @ToDateExclusive
+    FROM dbo.vw_PurchaseInvoiceBalances  
+    WHERE   dbo.fn_IsDateInRange(InvoiceDate, @StartDate, @EndDate) = 1 
 
     ORDER BY InvoiceDate DESC, PurchaseInvoiceId DESC;
 END;

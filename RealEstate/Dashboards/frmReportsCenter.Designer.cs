@@ -42,7 +42,6 @@
             label5 = new Label();
             cbBuildings = new ComboBox();
             btnExportExcel = new Button();
-            saveFileDialog1 = new SaveFileDialog();
             panel41.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvReport).BeginInit();
             SuspendLayout();
@@ -252,6 +251,5 @@
         private Label label5;
         private ComboBox cbBuildings;
         private Button btnExportExcel;
-        private SaveFileDialog saveFileDialog1;
     }
 }

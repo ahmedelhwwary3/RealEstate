@@ -1,8 +1,8 @@
-﻿using DataAccessLayer.DTOs;
+﻿using DataAccessLayer.DTOs; 
 
 namespace BusinessLayer.Building;
 
 public interface IBuildingService
 {
-    Task<List<LookupDTO>> GetBuildingsLookUpAsync();
+    Task<List<LookupDTO>> GetBuildingsLookUpAsync(); 
 }

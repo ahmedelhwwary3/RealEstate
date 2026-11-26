@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace RealEstate.Expenses
+namespace RealEstate.Dashboards
 {
     public partial class frmExpensesManagement : frmBase
     {

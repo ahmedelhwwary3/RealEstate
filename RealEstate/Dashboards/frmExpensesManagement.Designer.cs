@@ -1,4 +1,4 @@
-﻿namespace RealEstate.Expenses
+﻿namespace RealEstate.Dashboards
 {
     partial class frmExpensesManagement
     {

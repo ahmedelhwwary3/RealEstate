@@ -8,6 +8,79 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string ApartmentStatusReportBuildingNameText = "اسم العمارة";
+        public const string ApartmentStatusReportFloorNumberText = "رقم الدور";
+        public const string ApartmentStatusReportApartmentNumberText = "رقم الشقة";
+        public const string ApartmentStatusReportBlockStatusText = "حالة الحظر";
+        public const string ApartmentStatusReportConstructionStatusText = "حالة الإنشاء";
+        public const string ApartmentStatusReportIsActiveText = "نشطة";
+        public const string ApartmentStatusReportAreaText = "المساحة";
+        public const string ApartmentStatusReportRoomsCountText = "عدد الغرف";
+        public const string ApartmentStatusReportBathroomsCountText = "عدد الحمامات";
+        public const string ApartmentStatusReportFinishingTypeText = "نوع التشطيب";
+        public const string ApartmentStatusReportCreatedAtText = "تاريخ الإنشاء";
+
+
+        public const string BuildingProfitabilityReportBuildingNameText = "اسم العمارة";
+        public const string BuildingProfitabilityReportTransactionDateText = "تاريخ التقرير";
+        public const string BuildingProfitabilityReportSalesCollectedText = "متحصلات البيع";
+        public const string BuildingProfitabilityReportRentCollectedText = "متحصلات الإيجار";
+        public const string BuildingProfitabilityReportMaterialsCostText = "تكلفة المواد";
+        public const string BuildingProfitabilityReportExpensesTotalText = "إجمالي المصروفات";
+        public const string BuildingProfitabilityReportProfitText = "صافي الربح";
+
+
+        public const string ItemMovementReportMovementTypeText = "نوع الحركة";
+        public const string ItemMovementReportTransactionDateText = "التاريخ";
+        public const string ItemMovementReportItemNameText = "اسم الصنف";
+        public const string ItemMovementReportCategoryText = "التصنيف";
+        public const string ItemMovementReportUnitText = "الوحدة";
+        public const string ItemMovementReportBuildingNameText = "المبنى";
+        public const string ItemMovementReportApartmentNumberText = "الشقة";
+        public const string ItemMovementReportQuantityText = "الكمية";
+        public const string ItemMovementReportTotalCostText = "التكلفة";
+
+
+        public const string PurchaseInvoiceBalancesReportInvoiceDateText = "تاريخ الفاتورة";
+        public const string PurchaseInvoiceBalancesReportSupplierNameText = "اسم المورد";
+        public const string PurchaseInvoiceBalancesReportSupplierInvoiceNumberText = "رقم فاتورة المورد";
+        public const string PurchaseInvoiceBalancesReportSubTotalText = "الإجمالي قبل الخصم";
+        public const string PurchaseInvoiceBalancesReportDiscountAmountText = "الخصم";
+        public const string PurchaseInvoiceBalancesReportAdditionalCostsText = "مصاريف إضافية";
+        public const string PurchaseInvoiceBalancesReportTotalAmountText = "إجمالي الفاتورة";
+        public const string PurchaseInvoiceBalancesReportPaidAmountText = "المبلغ المدفوع";
+        public const string PurchaseInvoiceBalancesReportRemainingAmountText = "المبلغ المتبقي";
+
+
+        public const string RentalInstallmentBalancesReportBuildingNameText = "اسم العمارة";
+        public const string RentalInstallmentBalancesReportApartmentNumberText = "رقم الشقة";
+        public const string RentalInstallmentBalancesReportCustomerNameText = "اسم العميل";
+        public const string RentalInstallmentBalancesReportCustomerPhoneText = "رقم الهاتف";
+        public const string RentalInstallmentBalancesReportInstallmentNumberText = "رقم القسط";
+        public const string RentalInstallmentBalancesReportPeriodStartDateText = "بداية الفترة";
+        public const string RentalInstallmentBalancesReportPeriodEndDateText = "نهاية الفترة";
+        public const string RentalInstallmentBalancesReportDueDateText = "تاريخ الاستحقاق";
+        public const string RentalInstallmentBalancesReportAmountText = "قيمة القسط";
+        public const string RentalInstallmentBalancesReportPaidAmountText = "المبلغ المدفوع";
+        public const string RentalInstallmentBalancesReportRemainingAmountText = "المبلغ المتبقي";
+        public const string RentalInstallmentBalancesReportIsOverdueText = "متأخر";
+
+
+        public const string SalesContractBalancesReportContractDateText = "تاريخ العقد";
+        public const string SalesContractBalancesReportBuildingNameText = "اسم العمارة";
+        public const string SalesContractBalancesReportApartmentNumberText = "رقم الشقة";
+        public const string SalesContractBalancesReportCustomerNameText = "اسم العميل";
+        public const string SalesContractBalancesReportCustomerPhoneText = "رقم الهاتف";
+        public const string SalesContractBalancesReportPaymentTypeText = "نوع السداد";
+        public const string SalesContractBalancesReportContractPriceText = "قيمة العقد";
+        public const string SalesContractBalancesReportDownPaymentText = "مقدم التعاقد";
+        public const string SalesContractBalancesReportDownPaymentPaidText = "المقدم المدفوع";
+        public const string SalesContractBalancesReportInstallmentsTotalText = "إجمالي الأقساط";
+        public const string SalesContractBalancesReportInstallmentsPaidText = "الأقساط المدفوعة";
+        public const string SalesContractBalancesReportTotalPaidText = "إجمالي المدفوع";
+        public const string SalesContractBalancesReportRemainingAmountText = "المبلغ المتبقي";
+        public const string SalesContractBalancesReportIsCompletedText = "مكتمل السداد";
+
         public const string InvalidDateRangeText = "تاريخ البداية يجب أن يكون أصغر من أو يساوي تاريخ النهاية.";
         public const string InvalidDateRangeCaption = "نطاق تواريخ غير صحيح";
 
