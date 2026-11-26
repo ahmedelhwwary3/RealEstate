@@ -1,0 +1,323 @@
+﻿namespace RealEstate.Expenses {  
+    partial class frmExpensesManagement
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            btnRefresh = new Button();
+            label2 = new Label();
+            label1 = new Label();
+            cbBuildings = new ComboBox();
+            txtFilterValue = new TextBox();
+            label3 = new Label();
+            cbCategory = new ComboBox();
+            label4 = new Label();
+            dtpEnd = new DateTimePicker();
+            label5 = new Label();
+            dtpStart = new DateTimePicker();
+            label6 = new Label();
+            btnAddExpense = new Button();
+            panel41 = new Panel();
+            dgvReport = new DataGridView();
+            btnClose = new Button();
+            btnExportExcel = new Button();
+            lblCount = new Label();
+            label7 = new Label();
+            panel41.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvReport).BeginInit();
+            SuspendLayout();
+            // 
+            // btnRefresh
+            // 
+            btnRefresh.AllowDrop = true;
+            btnRefresh.Image = Properties.Resources.refresh;
+            btnRefresh.Location = new Point(1051, 139);
+            btnRefresh.Name = "btnRefresh";
+            btnRefresh.Size = new Size(71, 64);
+            btnRefresh.TabIndex = 36;
+            btnRefresh.UseVisualStyleBackColor = true;
+            btnRefresh.Click += btnRefresh_Click;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.BackColor = Color.White;
+            label2.Font = new Font("Microsoft Sans Serif", 26.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.ForeColor = Color.FromArgb(192, 0, 0);
+            label2.Location = new Point(464, 9);
+            label2.Margin = new Padding(4, 0, 4, 0);
+            label2.Name = "label2";
+            label2.Size = new Size(232, 39);
+            label2.TabIndex = 35;
+            label2.Tag = "";
+            label2.Text = "إدارة المصروفات";
+            // 
+            // label1
+            // 
+            label1.AllowDrop = true;
+            label1.AutoSize = true;
+            label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.Location = new Point(698, 104);
+            label1.Margin = new Padding(4, 0, 4, 0);
+            label1.Name = "label1";
+            label1.Size = new Size(51, 20);
+            label1.TabIndex = 34;
+            label1.Text = "العمارة";
+            // 
+            // cbBuildings
+            // 
+            cbBuildings.AllowDrop = true;
+            cbBuildings.FormattingEnabled = true;
+            cbBuildings.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
+            cbBuildings.Location = new Point(402, 104);
+            cbBuildings.Margin = new Padding(4, 3, 4, 3);
+            cbBuildings.Name = "cbBuildings";
+            cbBuildings.Size = new Size(288, 23);
+            cbBuildings.TabIndex = 33;
+            cbBuildings.SelectedValueChanged += cbBuildings_SelectedValueChanged;
+            // 
+            // txtFilterValue
+            // 
+            txtFilterValue.Location = new Point(772, 104);
+            txtFilterValue.Margin = new Padding(4, 3, 4, 3);
+            txtFilterValue.Name = "txtFilterValue";
+            txtFilterValue.Size = new Size(288, 23);
+            txtFilterValue.TabIndex = 37;
+            txtFilterValue.TextChanged += txtFilterValue_TextChanged;
+            // 
+            // label3
+            // 
+            label3.AllowDrop = true;
+            label3.AutoSize = true;
+            label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label3.Location = new Point(328, 105);
+            label3.Margin = new Padding(4, 0, 4, 0);
+            label3.Name = "label3";
+            label3.Size = new Size(62, 20);
+            label3.TabIndex = 39;
+            label3.Text = "التصنيف";
+            // 
+            // cbCategory
+            // 
+            cbCategory.AllowDrop = true;
+            cbCategory.FormattingEnabled = true;
+            cbCategory.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
+            cbCategory.Location = new Point(32, 104);
+            cbCategory.Margin = new Padding(4, 3, 4, 3);
+            cbCategory.Name = "cbCategory";
+            cbCategory.Size = new Size(288, 23);
+            cbCategory.TabIndex = 38;
+            cbCategory.SelectedValueChanged += cbBuildings_SelectedValueChanged;
+            // 
+            // label4
+            // 
+            label4.AllowDrop = true;
+            label4.AutoSize = true;
+            label4.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label4.Location = new Point(1068, 105);
+            label4.Margin = new Padding(4, 0, 4, 0);
+            label4.Name = "label4";
+            label4.Size = new Size(35, 20);
+            label4.TabIndex = 40;
+            label4.Text = "بحث";
+            // 
+            // dtpEnd
+            // 
+            dtpEnd.Location = new Point(32, 158);
+            dtpEnd.Name = "dtpEnd";
+            dtpEnd.Size = new Size(319, 23);
+            dtpEnd.TabIndex = 164;
+            // 
+            // label5
+            // 
+            label5.AllowDrop = true;
+            label5.AutoSize = true;
+            label5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label5.Location = new Point(359, 158);
+            label5.Margin = new Padding(4, 0, 4, 0);
+            label5.Name = "label5";
+            label5.Size = new Size(67, 20);
+            label5.TabIndex = 163;
+            label5.Text = "إلى تاريخ";
+            // 
+            // dtpStart
+            // 
+            dtpStart.Location = new Point(446, 158);
+            dtpStart.Name = "dtpStart";
+            dtpStart.Size = new Size(319, 23);
+            dtpStart.TabIndex = 162;
+            // 
+            // label6
+            // 
+            label6.AllowDrop = true;
+            label6.AutoSize = true;
+            label6.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label6.Location = new Point(773, 158);
+            label6.Margin = new Padding(4, 0, 4, 0);
+            label6.Name = "label6";
+            label6.Size = new Size(63, 20);
+            label6.TabIndex = 161;
+            label6.Text = "من تاريخ";
+            // 
+            // btnAddExpense
+            // 
+            btnAddExpense.AllowDrop = true;
+            btnAddExpense.Image = Properties.Resources.add_new;
+            btnAddExpense.Location = new Point(956, 139);
+            btnAddExpense.Name = "btnAddExpense";
+            btnAddExpense.Size = new Size(71, 64);
+            btnAddExpense.TabIndex = 165;
+            btnAddExpense.UseVisualStyleBackColor = true;
+            btnAddExpense.Click += btnAddExpense_Click;
+            // 
+            // panel41
+            // 
+            panel41.BorderStyle = BorderStyle.FixedSingle;
+            panel41.Controls.Add(dgvReport);
+            panel41.Location = new Point(12, 213);
+            panel41.Name = "panel41";
+            panel41.Size = new Size(1111, 441);
+            panel41.TabIndex = 166;
+            // 
+            // dgvReport
+            // 
+            dgvReport.AllowUserToAddRows = false;
+            dgvReport.AllowUserToDeleteRows = false;
+            dgvReport.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvReport.Dock = DockStyle.Fill;
+            dgvReport.Location = new Point(0, 0);
+            dgvReport.Margin = new Padding(4, 3, 4, 3);
+            dgvReport.Name = "dgvReport";
+            dgvReport.ReadOnly = true;
+            dgvReport.Size = new Size(1109, 439);
+            dgvReport.TabIndex = 138;
+            dgvReport.CellFormatting += dgvReport_CellFormatting;
+            dgvReport.DataBindingComplete += dgvReport_DataBindingComplete;
+            // 
+            // btnClose
+            // 
+            btnClose.BackgroundImage = Properties.Resources.Close_32;
+            btnClose.BackgroundImageLayout = ImageLayout.Center;
+            btnClose.Location = new Point(978, 660);
+            btnClose.Margin = new Padding(4, 3, 4, 3);
+            btnClose.Name = "btnClose";
+            btnClose.Size = new Size(133, 54);
+            btnClose.TabIndex = 167;
+            btnClose.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnClose.UseVisualStyleBackColor = true;
+            btnClose.Click += btnClose_Click;
+            // 
+            // btnExportExcel
+            // 
+            btnExportExcel.BackgroundImage = Properties.Resources.excel64;
+            btnExportExcel.BackgroundImageLayout = ImageLayout.Center;
+            btnExportExcel.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnExportExcel.Location = new Point(861, 139);
+            btnExportExcel.Margin = new Padding(4, 3, 4, 3);
+            btnExportExcel.Name = "btnExportExcel";
+            btnExportExcel.Size = new Size(71, 64);
+            btnExportExcel.TabIndex = 168;
+            btnExportExcel.TextAlign = ContentAlignment.MiddleRight;
+            btnExportExcel.UseVisualStyleBackColor = true;
+            btnExportExcel.Click += btnExportExcel_Click;
+            // 
+            // lblCount
+            // 
+            lblCount.AutoSize = true;
+            lblCount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblCount.Location = new Point(124, 676);
+            lblCount.Margin = new Padding(4, 0, 4, 0);
+            lblCount.Name = "lblCount";
+            lblCount.Size = new Size(36, 20);
+            lblCount.TabIndex = 170;
+            lblCount.Text = "???";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label7.Location = new Point(32, 676);
+            label7.Margin = new Padding(4, 0, 4, 0);
+            label7.Name = "label7";
+            label7.Size = new Size(58, 20);
+            label7.TabIndex = 169;
+            label7.Text = "الإجمالي";
+            // 
+            // frmExpensesManagement
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1135, 725);
+            Controls.Add(lblCount);
+            Controls.Add(label7);
+            Controls.Add(btnExportExcel);
+            Controls.Add(btnClose);
+            Controls.Add(panel41);
+            Controls.Add(btnAddExpense);
+            Controls.Add(dtpEnd);
+            Controls.Add(label5);
+            Controls.Add(dtpStart);
+            Controls.Add(label6);
+            Controls.Add(label4);
+            Controls.Add(label3);
+            Controls.Add(cbCategory);
+            Controls.Add(txtFilterValue);
+            Controls.Add(btnRefresh);
+            Controls.Add(label2);
+            Controls.Add(label1);
+            Controls.Add(cbBuildings);
+            Name = "frmExpensesManagement";
+            Text = "frmExpensesManagement";
+            Load += frmExpensesManagement_Load;
+            panel41.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvReport).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+
+        private Button btnRefresh;
+    private Label label2;
+    private Label label1;
+    private ComboBox cbBuildings;
+    private TextBox txtFilterValue;
+    private Label label3;
+    private ComboBox cbCategory;
+    private Label label4;
+    private DateTimePicker dtpEnd;
+    private Label label5;
+    private DateTimePicker dtpStart;
+    private Label label6;
+    private Button btnAddExpense;
+    private Panel panel41;
+    private DataGridView dgvReport;
+    private Button btnClose;
+    private Button btnExportExcel;
+        private Label lblCount;
+        private Label label7;
+    }
+}

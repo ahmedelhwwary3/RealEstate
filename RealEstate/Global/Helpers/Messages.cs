@@ -8,6 +8,12 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string ExpensesReportCategoryText = "نوع المصروف";
+        public const string ExpensesReportExpenseDateText = "تاريخ المصروف";
+        public const string ExpensesReportBuildingNameText = "اسم العمارة";
+        public const string ExpensesReportDescriptionText = "البيان";
+        public const string ExpensesReportAmountText = "المبلغ";
+
         public const string ApartmentStatusReportBuildingNameText = "اسم العمارة";
         public const string ApartmentStatusReportFloorNumberText = "رقم الدور";
         public const string ApartmentStatusReportApartmentNumberText = "رقم الشقة";
@@ -85,8 +91,9 @@ namespace RealEstate.Global.Helpers
         public const string InvalidDateRangeCaption = "نطاق تواريخ غير صحيح";
 
         public const string NotAvailable = "غير متاح";
-        public const string AllBuildings = "كل المباني";
+        public const string AllBuildings = "كل المباني"; 
 
+        public const string AllCategories = "كل أنواع المصروفات";
         public const string ConfirmDeactivateUserText = "هل أنت متأكد من تعطيل هذا المستخدم؟";
         public const string ConfirmDeactivateCaption = "تأكيد تعطيل المستخدم";
 

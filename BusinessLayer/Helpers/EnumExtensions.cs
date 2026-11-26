@@ -7,7 +7,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace RealEstate.Global.Extensions
+namespace BusinessLayer.Helpers
 {
 
     public static class EnumDisplayExtensions

@@ -1557,3 +1557,143 @@ BEGIN CATCH
 
 END CATCH;
 GO
+
+
+
+
+
+
+
+
+SET NOCOUNT ON;
+
+DECLARE @CreatedBy BIGINT;
+
+-- Get an existing user
+SELECT TOP (1) @CreatedBy = UserId
+FROM dbo.Users
+ORDER BY UserId;
+
+IF @CreatedBy IS NULL
+    THROW 50001, 'No users found. Seed Users first.', 1;
+
+-- Prepare buildings
+DECLARE @Buildings TABLE
+(
+    RowNum INT PRIMARY KEY,
+    BuildingId BIGINT
+);
+
+INSERT INTO @Buildings (RowNum, BuildingId)
+SELECT
+    ROW_NUMBER() OVER (ORDER BY BuildingId),
+    BuildingId
+FROM dbo.Buildings;
+
+-- Prepare apartments with their buildings
+DECLARE @Apartments TABLE
+(
+    RowNum INT PRIMARY KEY,
+    ApartmentId BIGINT,
+    BuildingId BIGINT
+);
+
+INSERT INTO @Apartments (RowNum, ApartmentId, BuildingId)
+SELECT
+    ROW_NUMBER() OVER (ORDER BY ApartmentId),
+    ApartmentId,
+    BuildingId
+FROM dbo.Apartments;
+
+-- Sample expenses
+DECLARE @Expenses TABLE
+(
+    ExpenseDate DATE,
+    Category TINYINT,
+    BuildingRow INT,
+    ApartmentRow INT NULL,
+    Amount DECIMAL(18,2),
+    Description NVARCHAR(1000)
+);
+
+INSERT INTO @Expenses
+(
+    ExpenseDate,
+    Category,
+    BuildingRow,
+    ApartmentRow,
+    Amount,
+    Description
+)
+VALUES
+
+-- General building expenses
+(DATEADD(DAY, -170, CAST(GETDATE() AS DATE)), 1, 1, NULL, 3500, N'شراء مواد سباكة لإصلاح شبكة المياه بالمبنى'),
+(DATEADD(DAY, -155, CAST(GETDATE() AS DATE)), 2, 1, NULL, 1200, N'فاتورة كهرباء المرافق المشتركة'),
+(DATEADD(DAY, -140, CAST(GETDATE() AS DATE)), 3, 1, NULL, 2500, N'أجرة عامل نظافة وصيانة للمبنى'),
+(DATEADD(DAY, -125, CAST(GETDATE() AS DATE)), 4, 1, NULL, 4800, N'أعمال إصلاح وصيانة مدخل المبنى'),
+(DATEADD(DAY, -110, CAST(GETDATE() AS DATE)), 5, 1, NULL, 1800, N'شراء أدوات ومستلزمات نظافة'),
+(DATEADD(DAY, -95,  CAST(GETDATE() AS DATE)), 6, 1, NULL, 2200, N'مصروفات إدارية ومصاريف تشغيل'),
+
+-- Apartment-specific expenses
+(DATEADD(DAY, -85, CAST(GETDATE() AS DATE)), 1, 1, 1, 1600, N'إصلاح تسريب مياه داخل الشقة'),
+(DATEADD(DAY, -75, CAST(GETDATE() AS DATE)), 2, 1, 2, 750, N'تكلفة مستلزمات كهربائية للشقة'),
+(DATEADD(DAY, -65, CAST(GETDATE() AS DATE)), 3, 1, 3, 3000, N'أجرة فني محارة وأعمال تشطيب'),
+(DATEADD(DAY, -55, CAST(GETDATE() AS DATE)), 4, 1, 4, 5200, N'صيانة باب وشبابيك الشقة'),
+(DATEADD(DAY, -45, CAST(GETDATE() AS DATE)), 5, 1, 5, 950, N'شراء مستلزمات تنظيف بعد انتهاء التشطيب'),
+(DATEADD(DAY, -35, CAST(GETDATE() AS DATE)), 6, 1, 6, 1400, N'نقل مخلفات وأعمال نظافة للشقة'),
+
+-- More recent expenses
+(DATEADD(DAY, -25, CAST(GETDATE() AS DATE)), 1, 1, NULL, 6800, N'إصلاح جزء من شبكة الصرف الرئيسية'),
+(DATEADD(DAY, -18, CAST(GETDATE() AS DATE)), 2, 1, NULL, 2100, N'فاتورة كهرباء واستهلاك المرافق'),
+(DATEADD(DAY, -12, CAST(GETDATE() AS DATE)), 3, 1, 2, 1750, N'أجرة فني لإصلاح عطل داخلي'),
+(DATEADD(DAY, -7,  CAST(GETDATE() AS DATE)), 4, 1, NULL, 3900, N'صيانة دهانات واجهة المبنى'),
+(DATEADD(DAY, -3,  CAST(GETDATE() AS DATE)), 5, 1, 3, 600, N'شراء مستلزمات تنظيف للشقة'),
+(CAST(GETDATE() AS DATE), 6, 1, NULL, 1100, N'مصاريف تشغيل وإدارة المبنى');
+
+-- Insert expenses with valid relationships
+INSERT INTO dbo.Expenses
+(
+    ExpenseDate,
+    Category,
+    BuildingId,
+    ApartmentId,
+    Amount,
+    Description,
+    CreatedBy
+)
+SELECT
+    E.ExpenseDate,
+    E.Category,
+
+    CASE
+        WHEN E.ApartmentRow IS NOT NULL
+            THEN A.BuildingId
+        ELSE B.BuildingId
+    END,
+
+    A.ApartmentId,
+    E.Amount,
+    E.Description,
+    @CreatedBy
+
+FROM @Expenses E
+
+LEFT JOIN @Buildings B
+    ON B.RowNum = E.BuildingRow
+
+LEFT JOIN @Apartments A
+    ON A.RowNum = E.ApartmentRow
+
+WHERE
+    (
+        E.ApartmentRow IS NOT NULL
+        AND A.ApartmentId IS NOT NULL
+    )
+    OR
+    (
+        E.ApartmentRow IS NULL
+        AND B.BuildingId IS NOT NULL
+    );
+
+PRINT 'Expenses seed data inserted successfully.';

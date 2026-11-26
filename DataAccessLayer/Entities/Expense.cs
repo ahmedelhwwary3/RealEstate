@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DataAccessLayer.Enums;
+using System;
 using System.Collections.Generic;
 
 namespace DataAccessLayer.Entities;
@@ -9,7 +10,7 @@ public partial class Expense
 
     public DateOnly ExpenseDate { get; set; }
 
-    public byte Category { get; set; }
+    public enExpenseCategory Category { get; set; }
 
     public long BuildingId { get; set; }
 

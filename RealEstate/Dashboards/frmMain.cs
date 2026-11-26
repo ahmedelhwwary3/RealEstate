@@ -1,7 +1,8 @@
 ﻿using DataAccessLayer.Enums;
 using PresentationLayer.AddLogin;
 using PresentationLayer.Users;
-using RealEstate.Contracts; 
+using RealEstate.Contracts;
+using RealEstate.Expenses;
 using RealEstate.Global.Helpers;
 using RealEstate.Inventory;
 using RealEstate.Items;

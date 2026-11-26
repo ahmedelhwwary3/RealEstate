@@ -1,12 +1,56 @@
 ﻿using DataAccessLayer;
 using DataAccessLayer.Entities;
+using DataAccessLayer.Repositories.Expenses.DTOs;
+using DataAccessLayer.Repositories.Reports.DTOs;
+using Microsoft.EntityFrameworkCore;
 
 namespace RepositoryLayer.Repositories.Expenses
 {
-    public class ExpenseRepository : Repository<DataAccessLayer.Entities.Expense>, IExpenseRepository
+    public class ExpenseRepository : Repository<Expense>, IExpenseRepository
     {
         public ExpenseRepository(RealEstateDbContext context) : base(context)
         {
+        }
+
+        public async Task<List<ExpensesItemResponse>> GetExpensesInPeriodAsync(GetExpensesInPeriodRequest request)
+        {
+            var query = Context.Expenses.Where(e =>
+                (request.BuildingId == null || e.BuildingId == request.BuildingId) &&
+                (request.Category == null || e.Category == request.Category) &&
+               (string.IsNullOrEmpty(request.SearchText) ||
+               e.Building.BuildingName.Contains(request.SearchText) ||
+               e.Apartment.ApartmentNumber.Contains(request.SearchText)) &&
+               e.ExpenseDate >= request.MinDate && e.ExpenseDate <= request.MaxDate);
+
+            return await query.Select(e => new ExpensesItemResponse
+            {
+                ApartmentId = e.ApartmentId,
+                BuildingId = e.BuildingId,
+                ExpenseId = e.ExpenseId,
+
+                BuildingName = e.Building.BuildingName,
+                ExpenseDate = e.ExpenseDate,
+                ExpenseCategory = e.Category,
+                Amount = e.Amount,
+                Description = e.Description
+
+            }).ToListAsync();
+        }
+
+        public async Task<GetExpensePeriodResponse?> GetPeriodAsync(GetExpensePeriodRequest request)
+        {
+            var query = Context.Expenses
+                .Where(e =>
+                (request.BuildingId == null || e.BuildingId == request.BuildingId) &&
+               (string.IsNullOrEmpty(request.SearchText) ||
+               e.Building.BuildingName.Contains(request.SearchText) ||
+               e.Apartment.ApartmentNumber.Contains(request.SearchText)));
+
+            return await query.Select(e => new GetExpensePeriodResponse
+            {
+                MaxDate = query.Select(e => e.ExpenseDate).Max(),
+                MinDate = query.Select(e => e.ExpenseDate).Min()
+            }).FirstOrDefaultAsync();
         }
     }
 }

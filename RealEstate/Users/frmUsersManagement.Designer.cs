@@ -207,12 +207,12 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(66, 308);
+            label1.Location = new Point(652, 309);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
-            label1.Size = new Size(38, 20);
+            label1.Size = new Size(35, 20);
             label1.TabIndex = 17;
-            label1.Text = "فلترة";
+            label1.Text = "بحث";
             // 
             // cbUserType
             // 
@@ -238,7 +238,7 @@
             // 
             // txtFilterValue
             // 
-            txtFilterValue.Location = new Point(658, 308);
+            txtFilterValue.Location = new Point(695, 308);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
             txtFilterValue.Size = new Size(262, 23);

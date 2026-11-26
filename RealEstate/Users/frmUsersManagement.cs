@@ -90,7 +90,7 @@ namespace PresentationLayer.Users
         }
 
         private void RefressCount()
-            => lblCount.Text = dgvUsers.Rows.Count.ToString();
+            => lblCount.Text = dgvUsers.Rows.Count.ToString("N0");
 
         private enUserTypeFilter GetUserTypeFilter()
         {

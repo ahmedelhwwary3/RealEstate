@@ -1,5 +1,9 @@
-﻿using System;
+﻿using DataAccessLayer.Enums;
+using DataAccessLayer.Repositories.Expenses.DTOs;
+using DataAccessLayer.Repositories.Reports.DTOs;
+using System;
 using System.Collections.Generic;
+using BusinessLayer.Helpers;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,7 +12,7 @@ namespace RealEstate.Global.Extensions
 {
     public static class DataGridViewExtensions
     {
-        public static void SetCountFormat(this DataGridView grid, params string[] columnNames) 
+        public static void SetCountFormat(this DataGridView grid, params string[] columnNames)
         {
             foreach (string columnName in columnNames)
             {
@@ -17,13 +21,73 @@ namespace RealEstate.Global.Extensions
             }
         }
 
-        public static void SetDecimalFormat(this DataGridView grid, params string[] columnNames)  
+        public static void SetDecimalFormat(this DataGridView grid, params string[] columnNames)
         {
             foreach (string columnName in columnNames)
             {
                 grid.Columns[columnName]
                     .DefaultCellStyle.Format = "N2";
             }
+        }
+
+        public static void FormatEnumCells(this DataGridView dgv, DataGridViewCellFormattingEventArgs e)
+        {
+            string columnName = dgv.Columns[e.ColumnIndex].Name;
+
+            // التشطيب اختياري في الداتابيز (NULL = لم يُحدد)
+            if (columnName == nameof(ApartmentStatusReportItemResponse.FinishingType)
+                && (e.Value == null || e.Value == DBNull.Value))
+            {
+                e.Value = "غير محدد";
+                e.FormattingApplied = true;
+                return;
+            }
+
+            if (e.Value == null || e.Value == DBNull.Value)
+                return;
+
+            switch (columnName)
+            {
+                case nameof(ApartmentStatusReportItemResponse.BlockStatus):
+                    SetEnumText(e, typeof(enBlockStatus));
+                    break;
+
+                case nameof(ApartmentStatusReportItemResponse.ConstructionStatus):
+                    SetEnumText(e, typeof(enApartmentConstructionStatus));
+                    break;
+
+                case nameof(ApartmentStatusReportItemResponse.FinishingType):
+                    SetEnumText(e, typeof(enFinishingType));
+                    break;
+
+                case nameof(ItemMovementItemResponse.Category):
+                    SetEnumText(e, typeof(enItemCategory));
+                    break;
+
+                case nameof(ItemMovementItemResponse.Unit):
+                    SetEnumText(e, typeof(enItemUnit));
+                    break;
+
+                case nameof(ItemMovementItemResponse.MovementType):
+                    SetEnumText(e, typeof(enMovementType));
+                    break;
+
+                case nameof(SalesContractBalancesReportItemResponse.PaymentType):
+                    SetEnumText(e, typeof(enSalePaymentType));
+                    break;
+
+                case nameof(ExpensesItemResponse.ExpenseCategory):
+                    SetEnumText(e, typeof(enExpenseCategory));
+                    break;
+
+            }
+
+        }
+
+        public static void SetEnumText(DataGridViewCellFormattingEventArgs e, Type enumType)
+        {
+            e.Value = ((Enum)Enum.ToObject(enumType, Convert.ToByte(e.Value))).GetDisplayName();
+            e.FormattingApplied = true;
         }
     }
 }

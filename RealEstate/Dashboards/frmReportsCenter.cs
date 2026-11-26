@@ -48,7 +48,7 @@ namespace RealEstate.Dashboards
             await RefreshDateTimePickersAsync();
             _isLoading = false;
         }
-
+         
         private async void btnRefresh_Click(object sender, EventArgs e)
         {
             if (dtpEnd.Value.Date < dtpStart.Value.Date)
@@ -121,6 +121,15 @@ namespace RealEstate.Dashboards
         private async Task RefreshDateTimePickersAsync()
         {
             var period = await GetPeriodAsync();
+            if (period == null)
+            {
+                dtpEnd.Enabled = false;
+                dtpStart.Enabled = false;
+                btnRefresh.Enabled = false;
+                btnExportExcel.Enabled = false;
+                return;
+            }
+
             _isReportAvailable = period.MinDate.HasValue && period.MaxDate.HasValue;
             dtpStart.Enabled = _isReportAvailable;
             dtpEnd.Enabled = _isReportAvailable;
@@ -154,6 +163,7 @@ namespace RealEstate.Dashboards
             });
             return period;
         }
+
         private void FillReportTypesInCombobox()
         {
             cbReportType.DataSource = new[]
@@ -175,7 +185,7 @@ namespace RealEstate.Dashboards
         private async Task FillBuildingsInCombobox()
         {
             var buildings = await _buildingService.GetBuildingsLookUpAsync();
-            cbBuildings.FillLookUpItems(buildings);
+            cbBuildings.FillLookUpItems(buildings,Messages.AllBuildings);
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -486,59 +496,9 @@ namespace RealEstate.Dashboards
 
         private void dgvReport_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            string columnName = dgvReport.Columns[e.ColumnIndex].Name;
-
-            // التشطيب اختياري في الداتابيز (NULL = لم يُحدد)
-            if (columnName == nameof(ApartmentStatusReportItemResponse.FinishingType)
-                && (e.Value == null || e.Value == DBNull.Value))
-            {
-                e.Value = "غير محدد";
-                e.FormattingApplied = true;
-                return;
-            }
-
-            if (e.Value == null || e.Value == DBNull.Value)
-                return;
-
-            switch (columnName)
-            {
-                case nameof(ApartmentStatusReportItemResponse.BlockStatus):
-                    SetEnumText(e, typeof(enBlockStatus));
-                    break;
-
-                case nameof(ApartmentStatusReportItemResponse.ConstructionStatus):
-                    SetEnumText(e, typeof(enApartmentConstructionStatus));
-                    break;
-
-                case nameof(ApartmentStatusReportItemResponse.FinishingType):
-                    SetEnumText(e, typeof(enFinishingType));
-                    break;
-
-                case nameof(ItemMovementItemResponse.Category):
-                    SetEnumText(e, typeof(enItemCategory));
-                    break;
-
-                case nameof(ItemMovementItemResponse.Unit):
-                    SetEnumText(e, typeof(enItemUnit));
-                    break;
-
-                case nameof(ItemMovementItemResponse.MovementType):
-                    SetEnumText(e, typeof(enMovementType));
-                    break;
-
-                case nameof(SalesContractBalancesReportItemResponse.PaymentType):
-                    SetEnumText(e, typeof(enSalePaymentType));
-                    break;
-            }
+            dgvReport.FormatEnumCells(e); 
         }
-
-
-        private static void SetEnumText(DataGridViewCellFormattingEventArgs e, Type enumType)
-        {
-            e.Value = ((Enum)Enum.ToObject(enumType, Convert.ToByte(e.Value))).GetDisplayName();
-            e.FormattingApplied = true;
-        }
-
+          
         private void btnExportExcel_Click(object sender, EventArgs e)
         {
             ExportHelper.ExportExcel(dgvReport);

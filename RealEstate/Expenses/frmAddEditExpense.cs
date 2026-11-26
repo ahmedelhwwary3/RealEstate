@@ -9,18 +9,13 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace RealEstate.Dashboards
+namespace RealEstate.Expenses
 {
-    public partial class frmExpensesManagement : frmBase
+    public partial class frmAddEditExpense : frmBase
     {
-        public frmExpensesManagement()
+        public frmAddEditExpense()
         {
             InitializeComponent();
-        }
-
-        private void frmExpensesManagement_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }
