@@ -137,8 +137,8 @@ CREATE TABLE dbo.Buildings
     CreatedBy  BIGINT NOT NULL,
     ModifiedAt DATETIME2(0) NULL,
     ModifiedBy BIGINT NULL,
-    RowVersion ROWVERSION NOT NULL,
-
+    RowVersion ROWVERSION NOT NULL, 
+    ConstructionDate DATE NOT NULL  CONSTRAINT DF_Buildings_ConstructionDate DEFAULT (CAST(GETDATE() AS DATE)),
     CONSTRAINT PK_Buildings PRIMARY KEY CLUSTERED (BuildingId),
     CONSTRAINT UQ_Buildings_Name UNIQUE (BuildingName),
     CONSTRAINT FK_Buildings_CreatedBy FOREIGN KEY (CreatedBy) REFERENCES dbo.Users(UserId),

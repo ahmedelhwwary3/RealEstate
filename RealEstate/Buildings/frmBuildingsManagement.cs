@@ -1,0 +1,160 @@
+﻿using BusinessLayer.Building;
+using DataAccessLayer.Repositories.Buildings.DTOs;
+using Microsoft.Extensions.DependencyInjection;
+using RealEstate.Global.Controls;
+using RealEstate.Global.Extensions;
+using RealEstate.Global.Helpers;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace RealEstate.Buildings
+{
+    public partial class frmBuildingsManagement : frmBase
+    {
+        private bool _isLoading = true;
+        private readonly IBuildingService _buildingService;
+        private GetBuildingsRequest _request = new GetBuildingsRequest();
+        public frmBuildingsManagement()
+        {
+            InitializeComponent();
+            _buildingService = Program.ServiceProvider.GetRequiredService<IBuildingService>();
+            if (_buildingService == null)
+                return;
+        }
+
+        private async void frmBuildingsManagement_Load(object sender, EventArgs e)
+        {
+            _isLoading = true;
+            SetDefaultComboboxValues();
+            await SearchBuildingAsync();
+            _isLoading = false;
+        }
+
+        private async Task SearchBuildingAsync()
+        {
+            var buildings = await _buildingService.GetBuildingsAsync(_request);
+            dgvBuildings.DataSource = buildings;
+            RefreshCount();
+        }
+
+        private void RefreshCount() => lblCount.Text = dgvBuildings.Rows.Count.ToString("N0");
+
+
+        private void SetDefaultComboboxValues()
+        {
+            cbStatus.FillWithActivityStatuses();
+            cbConstructionStatus.FillWithBuildingConstructionStatuses();
+        }
+
+        private async void btnRefresh_Click(object sender, EventArgs e)
+        {
+            await SearchBuildingAsync();
+        }
+
+        private void btnAddExpense_Click(object sender, EventArgs e)
+        {
+            frmAddEditBuilding frm = new frmAddEditBuilding();
+            frm.ShowDialog();
+            frmBuildingsManagement_Load(null, null);
+        }
+
+        private void btnExportExcel_Click(object sender, EventArgs e)
+        {
+            ExportHelper.ExportExcel(dgvBuildings);
+        }
+
+        private async void cbStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_isLoading)
+                return;
+
+            _request.IsActive = cbStatus.MapActivityStatus();
+            await SearchBuildingAsync();
+        }
+
+        private async void cbConstructionStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_isLoading)
+                return;
+
+            _request.ConstructionStatus = cbConstructionStatus.MapBuildingConstructionStatus();
+            await SearchBuildingAsync();
+        }
+
+        private async void txtFilterValue_TextChanged(object sender, EventArgs e)
+        {
+            if (_isLoading)
+                return;
+
+            _request.BuildingName = txtFilterValue.Text.Trim();
+            await SearchBuildingAsync();
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void dgvReport_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            if (dgvBuildings.Columns.Count != 9)
+                throw new Exception();
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.BuildingId)].Visible = false;
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.Address)].HeaderText = Messages.Address;
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.BuildingName)].HeaderText = Messages.BuildingName;
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.BuildingConstructionStatus)].HeaderText = Messages.ConstructionStatus;
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.IsActive)].HeaderText = Messages.IsActive;
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.ApartmentsCount)].HeaderText = Messages.ApartmentsCount;
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.MaterialIssuesCount)].HeaderText = Messages.MaterialIssuesCount;
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.ExpensesAmount)].HeaderText = Messages.ExpensesAmount;
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.ConstructionDate)].HeaderText = Messages.ConstructionDate;
+
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.Address)].Width = 200;
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.BuildingName)].Width = 150;
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.BuildingConstructionStatus)].Width = 120;
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.IsActive)].Width = 70;
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.ApartmentsCount)].Width = 100;
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.MaterialIssuesCount)].Width = 130;
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.ExpensesAmount)].Width = 130;
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.ConstructionDate)].Width = 110;
+
+            dgvBuildings.SetCountFormat(
+                nameof(BuildingItemResponse.ApartmentsCount),
+                nameof(BuildingItemResponse.MaterialIssuesCount),
+                nameof(BuildingItemResponse.ExpensesAmount));
+
+
+            dgvBuildings.AutoSizeColumnsMode =
+                DataGridViewAutoSizeColumnsMode.None;
+        }
+
+        private void dgvBuildings_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            dgvBuildings.FormatEnumCells(e);
+        }
+    }
+}

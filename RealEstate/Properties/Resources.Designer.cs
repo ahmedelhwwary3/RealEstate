@@ -133,6 +133,16 @@ namespace RealEstate.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap building256 {
+            get {
+                object obj = ResourceManager.GetObject("building256", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap building32 {
             get {
                 object obj = ResourceManager.GetObject("building32", resourceCulture);
@@ -256,6 +266,26 @@ namespace RealEstate.Properties {
         internal static System.Drawing.Bitmap excel64 {
             get {
                 object obj = ResourceManager.GetObject("excel64", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap expense256 {
+            get {
+                object obj = ResourceManager.GetObject("expense256", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap expense256_2 {
+            get {
+                object obj = ResourceManager.GetObject("expense256_2", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -556,6 +586,16 @@ namespace RealEstate.Properties {
         internal static System.Drawing.Bitmap report__1_ {
             get {
                 object obj = ResourceManager.GetObject("report (1)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap report256 {
+            get {
+                object obj = ResourceManager.GetObject("report256", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

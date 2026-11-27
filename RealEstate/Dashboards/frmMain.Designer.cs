@@ -153,15 +153,16 @@
             buildingsToolStripMenuItem.Image = Properties.Resources.building32;
             buildingsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             buildingsToolStripMenuItem.Name = "buildingsToolStripMenuItem";
-            buildingsToolStripMenuItem.Size = new Size(155, 38);
+            buildingsToolStripMenuItem.Size = new Size(196, 38);
             buildingsToolStripMenuItem.Text = "المباني";
+            buildingsToolStripMenuItem.Click += buildingsToolStripMenuItem_Click;
             // 
             // apartmentManagementToolStripMenuItem
             // 
             apartmentManagementToolStripMenuItem.Image = Properties.Resources.apartment;
             apartmentManagementToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             apartmentManagementToolStripMenuItem.Name = "apartmentManagementToolStripMenuItem";
-            apartmentManagementToolStripMenuItem.Size = new Size(155, 38);
+            apartmentManagementToolStripMenuItem.Size = new Size(196, 38);
             apartmentManagementToolStripMenuItem.Text = "الشقق";
             // 
             // salesManagementToolStripMenuItem

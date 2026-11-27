@@ -22,7 +22,7 @@ public partial class Apartment
 
     public enFinishingType? FinishingType { get; set; }
 
-    public byte ConstructionStatus { get; set; }
+    public enApartmentConstructionStatus ConstructionStatus { get; set; }
 
     public decimal? SuggestedSalePrice { get; set; }
 

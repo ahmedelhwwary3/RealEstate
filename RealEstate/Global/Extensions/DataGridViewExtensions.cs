@@ -7,6 +7,7 @@ using BusinessLayer.Helpers;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DataAccessLayer.Repositories.Buildings.DTOs;
 
 namespace RealEstate.Global.Extensions
 {
@@ -78,6 +79,10 @@ namespace RealEstate.Global.Extensions
 
                 case nameof(ExpensesItemResponse.ExpenseCategory):
                     SetEnumText(e, typeof(enExpenseCategory));
+                    break;
+
+                case nameof(BuildingItemResponse.BuildingConstructionStatus):
+                    SetEnumText(e, typeof(enBuildingConstructionStatus));
                     break;
 
             }

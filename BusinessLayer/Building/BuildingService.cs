@@ -1,5 +1,6 @@
 ﻿
 using DataAccessLayer.DTOs;
+using DataAccessLayer.Repositories.Buildings.DTOs;
 using DataAccessLayer.Repositories.Reports.DTOs;
 using RepositoryLayer.Repositories.Buildings;
 
@@ -13,7 +14,12 @@ public class BuildingService : IBuildingService
     {
         _repo = repo;
     }
-     
+
+    public async Task<List<BuildingItemResponse>> GetBuildingsAsync(GetBuildingsRequest request)
+    {
+        return await _repo.GetBuildingsAsync(request);
+    }
+
     public async Task<List<LookupDTO>> GetBuildingsLookUpAsync()
     {
         return await _repo.GetBuildingsLookUpAsync();

@@ -8,6 +8,19 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string Address = "العنوان";
+        public const string BuildingName = "اسم العمارة";
+        public const string ConstructionStatus = "حالة الإنشاء";
+        public const string IsActive = "نشطة";
+        public const string ApartmentsCount = "عدد الشقق";
+        public const string MaterialIssuesCount = "عدد أذونات الصرف";
+        public const string ExpensesAmount = "إجمالي المصروفات";
+        public const string ConstructionDate = "تاريخ الإنشاء";
+        public const string Inactive = "غير نشط"; 
+        public const string Active = "نشط";
+        public const string Employee = "الموظف";
+        public const string Admin = "المدير";
+        public const string All = "الكل";
 
         public const string UnDefined = "غير محدد";
         public const string AddExpense = "تسجيل مصروف"; 
@@ -16,8 +29,7 @@ namespace RealEstate.Global.Helpers
         public const string AmountMustBePositive = "المبلغ يجب أن يكون أكبر من صفر";
 
         public const string ExpensesCategory = "نوع المصروف";
-        public const string ExpenseDate = "تاريخ المصروف";
-        public const string BuildingName = "اسم العمارة";
+        public const string ExpenseDate = "تاريخ المصروف"; 
         public const string Description = "البيان";
         public const string Amount = "المبلغ";
         public const string Loss = "الخسارة";

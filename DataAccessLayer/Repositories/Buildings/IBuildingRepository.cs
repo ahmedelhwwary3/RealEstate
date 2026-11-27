@@ -1,11 +1,13 @@
 ﻿using DataAccessLayer;
 using DataAccessLayer.DTOs;
-using DataAccessLayer.Entities; 
+using DataAccessLayer.Entities;
+using DataAccessLayer.Repositories.Buildings.DTOs;
 
 namespace RepositoryLayer.Repositories.Buildings
 {
     public interface IBuildingRepository : IRepository< Building>
     {
-        Task<List<LookupDTO>> GetBuildingsLookUpAsync(); 
+        Task<List<LookupDTO>> GetBuildingsLookUpAsync();
+        Task<List<BuildingItemResponse>> GetBuildingsAsync(GetBuildingsRequest request);
     }
 }

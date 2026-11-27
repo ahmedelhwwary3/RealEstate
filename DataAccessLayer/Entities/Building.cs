@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DataAccessLayer.Enums;
+using System;
 using System.Collections.Generic;
 
 namespace DataAccessLayer.Entities;
@@ -11,7 +12,7 @@ public partial class Building
 
     public string? Address { get; set; }
 
-    public byte ConstructionStatus { get; set; }
+    public enBuildingConstructionStatus ConstructionStatus { get; set; }
 
     public string? Notes { get; set; }
 
@@ -26,6 +27,8 @@ public partial class Building
     public long? ModifiedBy { get; set; }
 
     public byte[] RowVersion { get; set; } = null!;
+
+    public DateOnly ConstructionDate { get; set; }
 
     public virtual ICollection<Apartment> Apartments { get; set; } = new List<Apartment>();
 

@@ -32,7 +32,6 @@
 
   <ItemGroup>
     <Folder Include="Repositories\Apartments\DTOs\" />
-    <Folder Include="Repositories\Buildings\DTOs\" />
     <Folder Include="Repositories\Users\Enums\" />
     <Folder Include="Repositories\Users\Results\" />
   </ItemGroup>

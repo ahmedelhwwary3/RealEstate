@@ -46,22 +46,24 @@
             cmsExpense = new ContextMenuStrip(components);
             addExpenseToolStripMenuItem = new ToolStripMenuItem();
             editExpenseToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuItem1 = new ToolStripSeparator();
+            deleteExpenseToolStripMenuItem = new ToolStripMenuItem();
             btnClose = new Button();
             btnExportExcel = new Button();
             lblCount = new Label();
             label7 = new Label();
-            deleteExpenseToolStripMenuItem = new ToolStripMenuItem();
-            toolStripMenuItem1 = new ToolStripSeparator();
+            pictureBox1 = new PictureBox();
             panel41.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvReport).BeginInit();
             cmsExpense.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // btnRefresh
             // 
             btnRefresh.AllowDrop = true;
             btnRefresh.Image = Properties.Resources.refresh;
-            btnRefresh.Location = new Point(1051, 139);
+            btnRefresh.Location = new Point(1052, 333);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(71, 64);
             btnRefresh.TabIndex = 36;
@@ -74,7 +76,7 @@
             label2.BackColor = Color.White;
             label2.Font = new Font("Microsoft Sans Serif", 26.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.FromArgb(192, 0, 0);
-            label2.Location = new Point(464, 9);
+            label2.Location = new Point(467, 239);
             label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
             label2.Size = new Size(232, 39);
@@ -87,7 +89,7 @@
             label1.AllowDrop = true;
             label1.AutoSize = true;
             label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(698, 104);
+            label1.Location = new Point(699, 298);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new Size(51, 20);
@@ -99,7 +101,7 @@
             cbBuildings.AllowDrop = true;
             cbBuildings.FormattingEnabled = true;
             cbBuildings.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
-            cbBuildings.Location = new Point(402, 104);
+            cbBuildings.Location = new Point(403, 298);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
             cbBuildings.Name = "cbBuildings";
             cbBuildings.Size = new Size(288, 23);
@@ -108,7 +110,7 @@
             // 
             // txtFilterValue
             // 
-            txtFilterValue.Location = new Point(772, 104);
+            txtFilterValue.Location = new Point(773, 298);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
             txtFilterValue.PlaceholderText = "رقم الدور أو رقم الشقة";
@@ -121,7 +123,7 @@
             label3.AllowDrop = true;
             label3.AutoSize = true;
             label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(328, 105);
+            label3.Location = new Point(329, 299);
             label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
             label3.Size = new Size(62, 20);
@@ -133,7 +135,7 @@
             cbCategory.AllowDrop = true;
             cbCategory.FormattingEnabled = true;
             cbCategory.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
-            cbCategory.Location = new Point(32, 104);
+            cbCategory.Location = new Point(33, 298);
             cbCategory.Margin = new Padding(4, 3, 4, 3);
             cbCategory.Name = "cbCategory";
             cbCategory.Size = new Size(288, 23);
@@ -145,7 +147,7 @@
             label4.AllowDrop = true;
             label4.AutoSize = true;
             label4.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(1068, 105);
+            label4.Location = new Point(1069, 299);
             label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
             label4.Size = new Size(35, 20);
@@ -154,7 +156,7 @@
             // 
             // dtpEnd
             // 
-            dtpEnd.Location = new Point(32, 158);
+            dtpEnd.Location = new Point(33, 352);
             dtpEnd.Name = "dtpEnd";
             dtpEnd.Size = new Size(319, 23);
             dtpEnd.TabIndex = 164;
@@ -164,7 +166,7 @@
             label5.AllowDrop = true;
             label5.AutoSize = true;
             label5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(359, 158);
+            label5.Location = new Point(360, 352);
             label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
             label5.Size = new Size(67, 20);
@@ -173,7 +175,7 @@
             // 
             // dtpStart
             // 
-            dtpStart.Location = new Point(446, 158);
+            dtpStart.Location = new Point(447, 352);
             dtpStart.Name = "dtpStart";
             dtpStart.Size = new Size(319, 23);
             dtpStart.TabIndex = 162;
@@ -183,7 +185,7 @@
             label6.AllowDrop = true;
             label6.AutoSize = true;
             label6.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label6.Location = new Point(773, 158);
+            label6.Location = new Point(774, 352);
             label6.Margin = new Padding(4, 0, 4, 0);
             label6.Name = "label6";
             label6.Size = new Size(63, 20);
@@ -194,7 +196,7 @@
             // 
             btnAddExpense.AllowDrop = true;
             btnAddExpense.Image = Properties.Resources.add_new;
-            btnAddExpense.Location = new Point(956, 139);
+            btnAddExpense.Location = new Point(957, 333);
             btnAddExpense.Name = "btnAddExpense";
             btnAddExpense.Size = new Size(71, 64);
             btnAddExpense.TabIndex = 165;
@@ -205,7 +207,7 @@
             // 
             panel41.BorderStyle = BorderStyle.FixedSingle;
             panel41.Controls.Add(dgvReport);
-            panel41.Location = new Point(12, 213);
+            panel41.Location = new Point(13, 407);
             panel41.Name = "panel41";
             panel41.Size = new Size(1111, 441);
             panel41.TabIndex = 166;
@@ -219,7 +221,7 @@
             dgvReport.Dock = DockStyle.Fill;
             dgvReport.Location = new Point(0, 0);
             dgvReport.Margin = new Padding(4, 3, 4, 3);
-            dgvReport.Name = "dgvReport";
+            dgvReport.Name = "dgvBuildings";
             dgvReport.ReadOnly = true;
             dgvReport.Size = new Size(1109, 439);
             dgvReport.TabIndex = 138;
@@ -230,14 +232,14 @@
             // 
             cmsExpense.Items.AddRange(new ToolStripItem[] { addExpenseToolStripMenuItem, editExpenseToolStripMenuItem, toolStripMenuItem1, deleteExpenseToolStripMenuItem });
             cmsExpense.Name = "cmsExpense";
-            cmsExpense.Size = new Size(197, 146);
+            cmsExpense.Size = new Size(166, 124);
             // 
             // addExpenseToolStripMenuItem
             // 
             addExpenseToolStripMenuItem.Image = Properties.Resources.add32_;
             addExpenseToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             addExpenseToolStripMenuItem.Name = "addExpenseToolStripMenuItem";
-            addExpenseToolStripMenuItem.Size = new Size(196, 38);
+            addExpenseToolStripMenuItem.Size = new Size(165, 38);
             addExpenseToolStripMenuItem.Text = "إضافة مصروف";
             addExpenseToolStripMenuItem.Click += addExpenseToolStripMenuItem_Click;
             // 
@@ -246,15 +248,29 @@
             editExpenseToolStripMenuItem.Image = Properties.Resources.edit_32;
             editExpenseToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             editExpenseToolStripMenuItem.Name = "editExpenseToolStripMenuItem";
-            editExpenseToolStripMenuItem.Size = new Size(196, 38);
+            editExpenseToolStripMenuItem.Size = new Size(165, 38);
             editExpenseToolStripMenuItem.Text = "تعديل مصروف";
             editExpenseToolStripMenuItem.Click += editExpenseToolStripMenuItem_Click;
+            // 
+            // toolStripMenuItem1
+            // 
+            toolStripMenuItem1.Name = "toolStripMenuItem1";
+            toolStripMenuItem1.Size = new Size(162, 6);
+            // 
+            // deleteExpenseToolStripMenuItem
+            // 
+            deleteExpenseToolStripMenuItem.Image = Properties.Resources.delete;
+            deleteExpenseToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            deleteExpenseToolStripMenuItem.Name = "deleteExpenseToolStripMenuItem";
+            deleteExpenseToolStripMenuItem.Size = new Size(165, 38);
+            deleteExpenseToolStripMenuItem.Text = "حذف المصروف";
+            deleteExpenseToolStripMenuItem.Click += deleteExpenseToolStripMenuItem_Click;
             // 
             // btnClose
             // 
             btnClose.BackgroundImage = Properties.Resources.Close_32;
             btnClose.BackgroundImageLayout = ImageLayout.Center;
-            btnClose.Location = new Point(978, 660);
+            btnClose.Location = new Point(979, 854);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(133, 54);
@@ -268,7 +284,7 @@
             btnExportExcel.BackgroundImage = Properties.Resources.excel64;
             btnExportExcel.BackgroundImageLayout = ImageLayout.Center;
             btnExportExcel.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnExportExcel.Location = new Point(861, 139);
+            btnExportExcel.Location = new Point(862, 333);
             btnExportExcel.Margin = new Padding(4, 3, 4, 3);
             btnExportExcel.Name = "btnExportExcel";
             btnExportExcel.Size = new Size(71, 64);
@@ -281,7 +297,7 @@
             // 
             lblCount.AutoSize = true;
             lblCount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblCount.Location = new Point(124, 676);
+            lblCount.Location = new Point(125, 870);
             lblCount.Margin = new Padding(4, 0, 4, 0);
             lblCount.Name = "lblCount";
             lblCount.Size = new Size(36, 20);
@@ -292,32 +308,30 @@
             // 
             label7.AutoSize = true;
             label7.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label7.Location = new Point(32, 676);
+            label7.Location = new Point(33, 870);
             label7.Margin = new Padding(4, 0, 4, 0);
             label7.Name = "label7";
             label7.Size = new Size(58, 20);
             label7.TabIndex = 169;
             label7.Text = "الإجمالي";
             // 
-            // deleteExpenseToolStripMenuItem
+            // pictureBox1
             // 
-            deleteExpenseToolStripMenuItem.Image = Properties.Resources.delete;
-            deleteExpenseToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            deleteExpenseToolStripMenuItem.Name = "deleteExpenseToolStripMenuItem";
-            deleteExpenseToolStripMenuItem.Size = new Size(196, 38);
-            deleteExpenseToolStripMenuItem.Text = "حذف المصروف";
-            deleteExpenseToolStripMenuItem.Click += deleteExpenseToolStripMenuItem_Click;
-            // 
-            // toolStripMenuItem1
-            // 
-            toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(193, 6);
+            pictureBox1.Image = Properties.Resources.expense256_2;
+            pictureBox1.Location = new Point(451, 5);
+            pictureBox1.Margin = new Padding(4, 3, 4, 3);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(265, 226);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 171;
+            pictureBox1.TabStop = false;
             // 
             // frmExpensesManagement
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1135, 725);
+            ClientSize = new Size(1135, 912);
+            Controls.Add(pictureBox1);
             Controls.Add(lblCount);
             Controls.Add(label7);
             Controls.Add(btnExportExcel);
@@ -342,6 +356,7 @@
             panel41.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvReport).EndInit();
             cmsExpense.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -372,5 +387,6 @@
         private ToolStripMenuItem editExpenseToolStripMenuItem;
         private ToolStripSeparator toolStripMenuItem1;
         private ToolStripMenuItem deleteExpenseToolStripMenuItem;
+        private PictureBox pictureBox1;
     }
 }

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer.Enums
 {
-    internal enum enBuildingConstructionStatus
+    public enum enBuildingConstructionStatus:byte
     {
         [Display(Name = "تحت الإنشاء")] UnderConstruction = 1,
         [Display(Name = "مكتملة")] Completed = 2,

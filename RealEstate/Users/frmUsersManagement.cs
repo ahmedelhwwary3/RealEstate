@@ -6,6 +6,7 @@ using DataAccessLayer.Repositories.User.DTOs;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate;
 using RealEstate.Global.Controls;
+using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
 using RealEstate.Users; 
 using SmartPOS_UILayer.Global;
@@ -58,7 +59,7 @@ namespace PresentationLayer.Users
             if (_isLoading)
                 return;
 
-            _searchRequest.Status = GetUserStatusFilter();
+            _searchRequest.IsActive = cbStatus.MapActivityStatus();
             await SearchUsersAsync();
         }
 
@@ -73,18 +74,12 @@ namespace PresentationLayer.Users
 
         private void SetComboBoxesToDefault()
         {
-            cbUserType.Items.Clear();
-            cbUserType.Items.AddRange(new string[3] { "الكل", "المدير", "الموظف" });
-            cbUserType.SelectedIndex = 0;
-
-            cbStatus.Items.Clear();
-            cbStatus.Items.AddRange(new string[3] { "الكل", "النشط", "غير النشط" });
-            cbStatus.SelectedIndex = 0;
-
+            cbUserType.FillWithUserTypes();
+            cbStatus.FillWithActivityStatuses();  
             _searchRequest = new SearchUsersRequest()
             {
                 SearchText = string.Empty,
-                Status = enRecordStatusFilter.All,
+                IsActive = null,
                 UserType = enUserTypeFilter.All
             };
         }
@@ -101,16 +96,7 @@ namespace PresentationLayer.Users
                 _ => enUserTypeFilter.Employee,
             };
         }
-
-        private enRecordStatusFilter GetUserStatusFilter()
-        {
-            return cbStatus.SelectedIndex switch
-            {
-                0 => enRecordStatusFilter.All,
-                1 => enRecordStatusFilter.Active,
-                _ => enRecordStatusFilter.Inactive
-            };
-        }
+         
 
         private async void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
         {

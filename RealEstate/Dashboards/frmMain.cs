@@ -1,6 +1,7 @@
 ﻿using DataAccessLayer.Enums;
 using PresentationLayer.AddLogin;
 using PresentationLayer.Users;
+using RealEstate.Buildings;
 using RealEstate.Contracts;
 using RealEstate.Expenses;
 using RealEstate.Global.Helpers;
@@ -177,6 +178,12 @@ namespace RealEstate.Dashboards
         private void buildingProfitabilityReportToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmBuildingProfitability frm = new frmBuildingProfitability();
+            frm.ShowDialog();
+        }
+
+        private void buildingsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmBuildingsManagement frm = new frmBuildingsManagement();
             frm.ShowDialog();
         }
     }

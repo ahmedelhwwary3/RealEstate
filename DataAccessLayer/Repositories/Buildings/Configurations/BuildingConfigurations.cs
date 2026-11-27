@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace DataAccessLayer.Repositories.Building.Configurations
 {
-    internal class BuildingConfigurations : IEntityTypeConfiguration<DataAccessLayer.Entities.Building>
+    internal class BuildingConfigurations : IEntityTypeConfiguration<Entities.Building>
     {
-        public void Configure(EntityTypeBuilder<    DataAccessLayer.Entities.Building> builder)
+        public void Configure(EntityTypeBuilder<Entities.Building> builder)
         {
             builder.HasIndex(e => e.BuildingName, "UQ_Buildings_Name").IsUnique();
 
@@ -30,6 +30,10 @@ namespace DataAccessLayer.Repositories.Building.Configurations
             builder.HasOne(d => d.ModifiedByNavigation).WithMany(p => p.BuildingModifiedByNavigations)
                 .HasForeignKey(d => d.ModifiedBy)
                 .HasConstraintName("FK_Buildings_ModifiedBy");
+
+            builder.Property(b => b.ConstructionDate)
+                   .HasColumnType("date")
+                   .IsRequired();
         }
     }
 }

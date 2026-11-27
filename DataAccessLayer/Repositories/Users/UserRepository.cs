@@ -114,20 +114,13 @@ namespace DataAccessLayer.Repositories.User
                 enUserTypeFilter.Employee => enUserType.Employee,
                 _ => null
             };
-
-            bool? isActive = request.Status switch
-            {
-                enRecordStatusFilter.Active => true,
-                enRecordStatusFilter.Inactive => false, 
-                _ => null
-            };
-
+             
             var query = Context.Users.Where(
                 u => u.FullName.Contains(request.SearchText)
                 || u.Username.Contains(request.SearchText));
 
             query = query
-                .Where(u => isActive == null || u.IsActive == isActive)
+                .Where(u => request.IsActive == null || u.IsActive == request.IsActive)
                 .Where(u => type == null || u.UserType == type);
 
             var result = await query
