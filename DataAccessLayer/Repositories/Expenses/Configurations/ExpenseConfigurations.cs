@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace DataAccessLayer.Repositories.Expense.Configurations
 {
-    internal class ExpenseConfigurations : IEntityTypeConfiguration<DataAccessLayer.Entities.Expense>
+    internal class ExpenseConfigurations : IEntityTypeConfiguration<Entities.Expense>
     {
-        public void Configure(EntityTypeBuilder<DataAccessLayer.Entities.Expense> builder )
+        public void Configure(EntityTypeBuilder<Entities.Expense> builder)
         {
             builder.HasIndex(e => e.ApartmentId, "IX_Expenses_Apartment").HasFilter("([ApartmentId] IS NOT NULL)");
 

@@ -9,5 +9,6 @@ namespace RepositoryLayer.Repositories.Expenses
     {
         Task<GetExpensePeriodResponse?> GetPeriodAsync(GetExpensePeriodRequest request);
         Task<List<ExpensesItemResponse>> GetExpensesInPeriodAsync(GetExpensesInPeriodRequest request);
+        Task<GetExpenseResponse?> GetExpenseByIdAsync(long Id);
     }
 }

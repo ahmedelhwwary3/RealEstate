@@ -127,6 +127,7 @@ namespace RealEstate.Expenses
         {
             frmAddEditExpense frm = new frmAddEditExpense();
             frm.ShowDialog();
+            frmExpensesManagement_Load(null,null);
         }
 
         private async void btnRefresh_Click(object sender, EventArgs e)
@@ -212,6 +213,19 @@ namespace RealEstate.Expenses
         private void btnExportExcel_Click(object sender, EventArgs e)
         {
             ExportHelper.ExportExcel(dgvReport);
+        }
+
+        private void addExpenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            btnAddExpense.PerformClick();
+        }
+
+        private void editExpenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            long expenseId = Convert.ToInt64(dgvReport.CurrentRow.Cells[nameof(ExpensesItemResponse.ExpenseId)].Value);
+            frmAddEditExpense frm = new frmAddEditExpense(expenseId);
+            frm.ShowDialog();
+            frmExpensesManagement_Load(null, null);
         }
     }
 }

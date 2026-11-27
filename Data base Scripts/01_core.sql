@@ -791,8 +791,7 @@ CREATE TABLE dbo.Expenses
     CONSTRAINT FK_Expenses_CreatedBy FOREIGN KEY (CreatedBy) REFERENCES dbo.Users(UserId),
     CONSTRAINT FK_Expenses_ModifiedBy FOREIGN KEY (ModifiedBy) REFERENCES dbo.Users(UserId),
     CONSTRAINT CK_Expenses_Category CHECK (Category BETWEEN 1 AND 6),
-    CONSTRAINT CK_Expenses_Amount CHECK (Amount > 0),
-    CONSTRAINT CK_Expenses_Description CHECK (LEN(LTRIM(RTRIM(Description))) > 0)
+    CONSTRAINT CK_Expenses_Amount CHECK (Amount > 0) 
 );
 GO
 

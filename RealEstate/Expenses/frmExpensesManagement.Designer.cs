@@ -27,6 +27,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             btnRefresh = new Button();
             label2 = new Label();
             label1 = new Label();
@@ -42,12 +43,16 @@
             btnAddExpense = new Button();
             panel41 = new Panel();
             dgvReport = new DataGridView();
+            cmsExpense = new ContextMenuStrip(components);
+            addExpenseToolStripMenuItem = new ToolStripMenuItem();
+            editExpenseToolStripMenuItem = new ToolStripMenuItem();
             btnClose = new Button();
             btnExportExcel = new Button();
             lblCount = new Label();
             label7 = new Label();
             panel41.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvReport).BeginInit();
+            cmsExpense.SuspendLayout();
             SuspendLayout();
             // 
             // btnRefresh
@@ -208,6 +213,7 @@
             dgvReport.AllowUserToAddRows = false;
             dgvReport.AllowUserToDeleteRows = false;
             dgvReport.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvReport.ContextMenuStrip = cmsExpense;
             dgvReport.Dock = DockStyle.Fill;
             dgvReport.Location = new Point(0, 0);
             dgvReport.Margin = new Padding(4, 3, 4, 3);
@@ -217,6 +223,30 @@
             dgvReport.TabIndex = 138;
             dgvReport.CellFormatting += dgvReport_CellFormatting;
             dgvReport.DataBindingComplete += dgvReport_DataBindingComplete;
+            // 
+            // cmsExpense
+            // 
+            cmsExpense.Items.AddRange(new ToolStripItem[] { addExpenseToolStripMenuItem, editExpenseToolStripMenuItem });
+            cmsExpense.Name = "cmsExpense";
+            cmsExpense.Size = new Size(197, 102);
+            // 
+            // addExpenseToolStripMenuItem
+            // 
+            addExpenseToolStripMenuItem.Image = Properties.Resources.add32_;
+            addExpenseToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            addExpenseToolStripMenuItem.Name = "addExpenseToolStripMenuItem";
+            addExpenseToolStripMenuItem.Size = new Size(196, 38);
+            addExpenseToolStripMenuItem.Text = "إضافة مصروف";
+            addExpenseToolStripMenuItem.Click += addExpenseToolStripMenuItem_Click;
+            // 
+            // editExpenseToolStripMenuItem
+            // 
+            editExpenseToolStripMenuItem.Image = Properties.Resources.edit_32;
+            editExpenseToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            editExpenseToolStripMenuItem.Name = "editExpenseToolStripMenuItem";
+            editExpenseToolStripMenuItem.Size = new Size(196, 38);
+            editExpenseToolStripMenuItem.Text = "تعديل مصروف";
+            editExpenseToolStripMenuItem.Click += editExpenseToolStripMenuItem_Click;
             // 
             // btnClose
             // 
@@ -295,6 +325,7 @@
             Load += frmExpensesManagement_Load;
             panel41.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvReport).EndInit();
+            cmsExpense.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -320,5 +351,8 @@
     private Button btnExportExcel;
         private Label lblCount;
         private Label label7;
+        private ContextMenuStrip cmsExpense;
+        private ToolStripMenuItem addExpenseToolStripMenuItem;
+        private ToolStripMenuItem editExpenseToolStripMenuItem;
     }
 }

@@ -29,6 +29,70 @@ public class ExpenseService : IExpenseService
         return categories;
     }
 
+    public async Task<IsSuccessAddResponse> AddAsync(AddExpenseRequest request)
+    {
+        if (request.Amount <= 0)
+            return new IsSuccessAddResponse
+            {
+                IsSuccess = false,
+                Message = "يجب أن يكون المبلغ أكبر من صفر."
+            };
+
+        var expense = new DataAccessLayer.Entities.Expense
+        {
+            Amount = request.Amount,
+            ApartmentId = request.ApartmentId,
+            CreatedAt = DateTime.UtcNow,
+            CreatedBy = request.UserId,
+            Description = request.Description,
+            BuildingId = request.BuidlingId,
+            Category = request.Category,
+            ExpenseDate = request.ExpenseDate
+        };
+
+        await _repo.AddAsync(expense);
+        int rowsAffected =await _repo.SaveChangesAsync();
+        return new IsSuccessAddResponse
+        {
+            Id=expense.ExpenseId,
+            IsSuccess=true,
+            Message="تم تسجيل المصروف بنجاح."
+        };
+    }
+
+    public async Task<IsSuccessAddResponse> UpdateAsync(UpdateExpenseRequest request)
+    {
+        if (request.Amount <= 0)
+            return new IsSuccessAddResponse
+            {
+                IsSuccess = false,
+                Message = "يجب أن يكون المبلغ أكبر من صفر."
+            };
+
+        var expense = await _repo.FindAsync(request.ExpenseId);
+        expense.Amount = request.Amount;
+        expense.ApartmentId = request.ApartmentId;
+        expense.ModifiedAt = DateTime.UtcNow;
+        expense.ModifiedBy = request.UserId;
+        expense.Description = request.Description;
+        expense.BuildingId = request.BuidlingId;
+        expense.Category = request.Category;
+        expense.ExpenseDate = request.ExpenseDate;
+         
+        int rowsAffected = await _repo.SaveChangesAsync();
+        return new IsSuccessAddResponse
+        {
+            Id = expense.ExpenseId,
+            IsSuccess = true,
+            Message = "تم تعديل المصروف بنجاح."
+        }; 
+    }
+
+    public async Task<GetExpenseResponse?> GetExpenseByIdAsync(long Id) 
+    {
+        return await _repo.GetExpenseByIdAsync(Id); 
+    }
+
     public async Task<List<ExpensesItemResponse>> GetExpensesInPeriodAsync(GetExpensesInPeriodRequest request)
     {
         return await _repo.GetExpensesInPeriodAsync(request);
@@ -38,4 +102,5 @@ public class ExpenseService : IExpenseService
     {
         return await _repo.GetPeriodAsync(request);
     }
+     
 }

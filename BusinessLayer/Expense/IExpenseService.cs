@@ -9,4 +9,7 @@ public interface IExpenseService
     Task<GetExpensePeriodResponse?> GetPeriodAsync(GetExpensePeriodRequest request);
     Task<List<ExpensesItemResponse>> GetExpensesInPeriodAsync(GetExpensesInPeriodRequest request);
      List<LookupDTO> GetCategoriesLookUp();
+    Task<GetExpenseResponse?> GetExpenseByIdAsync(long Id);
+    Task<IsSuccessAddResponse> AddAsync(AddExpenseRequest request); 
+    Task<IsSuccessAddResponse> UpdateAsync(UpdateExpenseRequest request);
 }

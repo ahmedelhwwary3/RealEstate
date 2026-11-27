@@ -10,14 +10,16 @@ namespace RealEstate.Global.Extensions
 {
     public static class ComboBoxExtensions
     { 
-        public static void FillLookUpItems (this ComboBox cb,List<LookupDTO>items,string FirstText)
-        {
-
-            items.Insert(0, new LookupDTO
+        public static void FillLookUpItems (this ComboBox cb,List<LookupDTO>items,string? FirstNullText=null)
+        { 
+            if (!string.IsNullOrEmpty(FirstNullText))
             {
-                Id = null,
-                Name = FirstText
-            });
+                items.Insert(0, new LookupDTO
+                {
+                    Id = null,
+                    Name = FirstNullText
+                });
+            }
 
             cb.DataSource = items;
             cb.DisplayMember = nameof(LookupDTO.Name);

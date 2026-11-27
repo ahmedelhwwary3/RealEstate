@@ -8,6 +8,13 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+
+        public const string UnDefined = "غير محدد";
+        public const string AddExpense = "تسجيل مصروف"; 
+        public const string EditExpense = "تعديل مصروف";
+
+        public const string AmountMustBePositive = "المبلغ يجب أن يكون أكبر من صفر";
+
         public const string ExpensesCategory = "نوع المصروف";
         public const string ExpenseDate = "تاريخ المصروف";
         public const string BuildingName = "اسم العمارة";
@@ -115,7 +122,8 @@ namespace RealEstate.Global.Helpers
         public const string ConfirmDeleteUserText = "هل أنت متأكد من حذف هذا المستخدم من النظام؟";
         public const string PasswordPattern = "كلمة السر يجب أن تكون على الأقل 6 أحرف إلى 20 حرف";
         public const string PasswordsNotMatching = "كلمتا السر غير متطابقتان";
-        public const string UserNotFoundText = "هذا المستخدم غير موجود";
+        public const string UserNotFoundText = "هذا المستخدم غير موجود"; 
+        public const string ExpenseNotFoundText = "هذا المصروف غير موجود"; 
         public const string ConfirmExitAppText = "هل أنت متأكد من رغبتك في إغلاق البرنامج؟";
         public const string ConfirmExitAppCaption = "تأكيد إغلاق البرنامج";
         public const string NotPermittedText = "هذا الحساب ليس لديه صلاحية";

@@ -12,6 +12,21 @@ namespace RepositoryLayer.Repositories.Expenses
         {
         }
 
+        public Task<GetExpenseResponse?> GetExpenseByIdAsync(long Id)
+        {
+            return Context.Expenses
+                .Where(e => e.ExpenseId == Id)
+                .Select(e => new GetExpenseResponse
+                {
+                    Amount = e.Amount,
+                    ApartmentId = e.ApartmentId,
+                    BuidlingId = e.BuildingId,
+                    Category = e.Category,
+                    Description = e.Description,
+                    ExpenseDate = e.ExpenseDate
+                }).SingleOrDefaultAsync();
+        }
+
         public async Task<List<ExpensesItemResponse>> GetExpensesInPeriodAsync(GetExpensesInPeriodRequest request)
         {
             var query = Context.Expenses.Where(e =>
