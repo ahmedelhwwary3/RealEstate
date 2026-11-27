@@ -15,6 +15,13 @@ namespace RealEstate.Global.Helpers
         public const string Amount = "المبلغ";
         public const string Loss = "الخسارة";
 
+        public const string BuildingProfitability = "ربحية المباني";
+        public const string ApartmentStatus = "حالة الشقق";
+        public const string ItemMovement = "الأصناف";
+        public const string SalesContractBalances = "أرصدة عقود البيع";
+        public const string RentalInstallmentBalances = "أرصدة أقساط الإيجار";
+        public const string PurchaseInvoiceBalances = "أرصدة فواتير الشراء";
+
 
         public const string ApartmentStatusReportBuildingNameText = "اسم العمارة";
         public const string FloorNumber = "رقم الدور";

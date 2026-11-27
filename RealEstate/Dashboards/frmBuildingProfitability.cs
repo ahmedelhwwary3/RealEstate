@@ -1,6 +1,7 @@
 ﻿using BusinessLayer.Building;
 using BusinessLayer.Report;
 using DataAccessLayer.DTOs;
+using DataAccessLayer.Enums.Filters;
 using DataAccessLayer.Repositories.Reports.DTOs;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Controls;
@@ -20,6 +21,7 @@ namespace RealEstate.Dashboards
 {
     public partial class frmBuildingProfitability : frmBase
     {
+        private bool _isReportAvailable;
         private readonly IReportService _reportService;
         private readonly IBuildingService _buildingService;
         public frmBuildingProfitability()
@@ -41,14 +43,71 @@ namespace RealEstate.Dashboards
             ExportHelper.ExportExcel(dgvReport);
         }
 
+        private async Task RefreshDateTimePickersAsync()
+        {
+            var period = await GetPeriodAsync();
+            if (period == null)
+            {
+                dtpEnd.Enabled = false;
+                dtpStart.Enabled = false;
+                btnRefresh.Enabled = false;
+                btnExportExcel.Enabled = false;
+                return;
+            }
+
+            _isReportAvailable = period.MinDate.HasValue && period.MaxDate.HasValue;
+            dtpStart.Enabled = _isReportAvailable;
+            dtpEnd.Enabled = _isReportAvailable;
+            btnRefresh.Enabled = _isReportAvailable;
+            btnExportExcel.Enabled = _isReportAvailable;
+            if (_isReportAvailable)
+            {
+                dtpEnd.MinDate = DateTimePicker.MinimumDateTime;
+                dtpEnd.MaxDate = DateTimePicker.MaximumDateTime;
+                dtpStart.MinDate = DateTimePicker.MinimumDateTime;
+                dtpStart.MaxDate = DateTimePicker.MaximumDateTime;
+
+                dtpStart.MaxDate = period.MaxDate.Value;
+                dtpEnd.MaxDate = period.MaxDate.Value;
+
+                dtpStart.MinDate = period.MinDate.Value;
+                dtpEnd.MinDate = period.MinDate.Value;
+
+                dtpEnd.Value = period.MaxDate.Value;
+                dtpStart.Value = period.MinDate.Value;
+            }
+        }
+
+        private async Task<GetReportPeriodResponse> GetPeriodAsync()
+        {
+            var period = await _reportService.GetReportPeriodAsync(new GetReportPeriodRequest
+            {
+                BuildingId = ((LookupDTO)cbBuildings.SelectedItem).Id,
+                ReportType = enReportTypeFilter.BuildingProfitability
+            });
+            return period;
+        }
+
         private async void btnRefresh_Click(object sender, EventArgs e)
         {
+            if (dtpEnd.Value.Date < dtpStart.Value.Date)
+            {
+                MessageBox.Show(
+                      Messages.InvalidDateRangeText,
+                      Messages.InvalidDateRangeCaption,
+                      MessageBoxButtons.OK,
+                      MessageBoxIcon.Error);
+                return;
+            }
+            btnRefresh.Enabled = false;
             await SearchBuildingProfitAsync();
+            btnRefresh.Enabled = true;
         }
 
         private async void frmBuildingProfitability_Load(object sender, EventArgs e)
         {
             await FillBuildingsInCombobox();
+            await RefreshDateTimePickersAsync();
             await SearchBuildingProfitAsync();
         }
 
@@ -67,7 +126,9 @@ namespace RealEstate.Dashboards
         {
             var request = new GetReportRequest
             {
-                BuildingId = ((LookupDTO)cbBuildings.SelectedItem).Id
+                BuildingId = ((LookupDTO)cbBuildings.SelectedItem).Id,
+                StartDate=dtpStart.Value,
+                EndDate=dtpEnd.Value
             };
             var profits = await _reportService.GetBuildingProfitabilityReportAsync(request);
             dgvReport.DataSource = profits;

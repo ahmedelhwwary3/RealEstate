@@ -36,6 +36,10 @@
             btnClose = new Button();
             panel41 = new Panel();
             dgvReport = new DataGridView();
+            dtpEnd = new DateTimePicker();
+            label4 = new Label();
+            dtpStart = new DateTimePicker();
+            label3 = new Label();
             panel41.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvReport).BeginInit();
             SuspendLayout();
@@ -60,17 +64,17 @@
             label2.Location = new Point(432, 9);
             label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
-            label2.Size = new Size(251, 39);
+            label2.Size = new Size(260, 39);
             label2.TabIndex = 35;
             label2.Tag = "";
-            label2.Text = "تقرير ربحية المبنى";
+            label2.Text = "تقرير ربحية المباني";
             // 
             // label1
             // 
             label1.AllowDrop = true;
             label1.AutoSize = true;
             label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(749, 104);
+            label1.Location = new Point(828, 81);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new Size(51, 20);
@@ -82,10 +86,10 @@
             cbBuildings.AllowDrop = true;
             cbBuildings.FormattingEnabled = true;
             cbBuildings.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
-            cbBuildings.Location = new Point(437, 102);
+            cbBuildings.Location = new Point(485, 79);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
             cbBuildings.Name = "cbBuildings";
-            cbBuildings.Size = new Size(288, 23);
+            cbBuildings.Size = new Size(319, 23);
             cbBuildings.TabIndex = 33;
             cbBuildings.SelectedIndexChanged += cbBuildings_SelectedIndexChanged;
             // 
@@ -139,11 +143,53 @@
             dgvReport.TabIndex = 138;
             dgvReport.DataBindingComplete += dgvReport_DataBindingComplete;
             // 
+            // dtpEnd
+            // 
+            dtpEnd.Location = new Point(77, 112);
+            dtpEnd.Name = "dtpEnd";
+            dtpEnd.Size = new Size(319, 23);
+            dtpEnd.TabIndex = 170;
+            // 
+            // label4
+            // 
+            label4.AllowDrop = true;
+            label4.AutoSize = true;
+            label4.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label4.Location = new Point(404, 112);
+            label4.Margin = new Padding(4, 0, 4, 0);
+            label4.Name = "label4";
+            label4.Size = new Size(67, 20);
+            label4.TabIndex = 169;
+            label4.Text = "إلى تاريخ";
+            // 
+            // dtpStart
+            // 
+            dtpStart.Location = new Point(485, 112);
+            dtpStart.Name = "dtpStart";
+            dtpStart.Size = new Size(319, 23);
+            dtpStart.TabIndex = 168;
+            // 
+            // label3
+            // 
+            label3.AllowDrop = true;
+            label3.AutoSize = true;
+            label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label3.Location = new Point(812, 112);
+            label3.Margin = new Padding(4, 0, 4, 0);
+            label3.Name = "label3";
+            label3.Size = new Size(63, 20);
+            label3.TabIndex = 167;
+            label3.Text = "من تاريخ";
+            // 
             // frmBuildingProfitability
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1092, 683);
+            Controls.Add(dtpEnd);
+            Controls.Add(label4);
+            Controls.Add(dtpStart);
+            Controls.Add(label3);
             Controls.Add(panel41);
             Controls.Add(btnExportExcel);
             Controls.Add(btnClose);
@@ -170,5 +216,9 @@
         private Button btnClose;
         private Panel panel41;
         private DataGridView dgvReport;
+        private DateTimePicker dtpEnd;
+        private Label label4;
+        private DateTimePicker dtpStart;
+        private Label label3;
     }
 }

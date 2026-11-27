@@ -168,12 +168,12 @@ namespace RealEstate.Dashboards
         {
             cbReportType.DataSource = new[]
              {
-             new { Value = enReportTypeFilter.BuildingProfitability, Text = "ربحية المباني" },
-             new { Value = enReportTypeFilter.ApartmentStatus, Text = "حالة الشقق" },
-             new { Value = enReportTypeFilter.ItemMovement, Text = "الأصناف" },
-             new { Value = enReportTypeFilter.SalesContractBalances, Text = "أرصدة عقود البيع" },
-             new { Value = enReportTypeFilter.RentalInstallmentBalances, Text = "أرصدة أقساط الإيجار" },
-             new { Value = enReportTypeFilter.PurchaseInvoiceBalances, Text = "أرصدة فواتير الشراء" }
+                 new { Value = enReportTypeFilter.BuildingProfitability, Text = Messages.BuildingProfitability },
+                 new { Value = enReportTypeFilter.ApartmentStatus, Text = Messages.ApartmentStatus },
+                 new { Value = enReportTypeFilter.ItemMovement, Text = Messages.ItemMovement },
+                 new { Value = enReportTypeFilter.SalesContractBalances, Text = Messages.SalesContractBalances },
+                 new { Value = enReportTypeFilter.RentalInstallmentBalances, Text = Messages.RentalInstallmentBalances },
+                 new { Value = enReportTypeFilter.PurchaseInvoiceBalances, Text = Messages.PurchaseInvoiceBalances }
              };
 
             cbReportType.DisplayMember = "Text";
