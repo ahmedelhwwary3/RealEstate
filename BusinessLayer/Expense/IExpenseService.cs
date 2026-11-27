@@ -12,4 +12,5 @@ public interface IExpenseService
     Task<GetExpenseResponse?> GetExpenseByIdAsync(long Id);
     Task<IsSuccessAddResponse> AddAsync(AddExpenseRequest request); 
     Task<IsSuccessAddResponse> UpdateAsync(UpdateExpenseRequest request);
+    Task<IsSuccessResponse> DeleteByIdAsync(long Id);
 }

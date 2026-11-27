@@ -5,10 +5,12 @@ using DataAccessLayer.Enums;
 using DataAccessLayer.Enums.Filters;
 using DataAccessLayer.Repositories.Expenses.DTOs;
 using DataAccessLayer.Repositories.Reports.DTOs;
+using DataAccessLayer.Repositories.User.DTOs;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
+using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -127,7 +129,7 @@ namespace RealEstate.Expenses
         {
             frmAddEditExpense frm = new frmAddEditExpense();
             frm.ShowDialog();
-            frmExpensesManagement_Load(null,null);
+            frmExpensesManagement_Load(null, null);
         }
 
         private async void btnRefresh_Click(object sender, EventArgs e)
@@ -226,6 +228,36 @@ namespace RealEstate.Expenses
             frmAddEditExpense frm = new frmAddEditExpense(expenseId);
             frm.ShowDialog();
             frmExpensesManagement_Load(null, null);
+        }
+
+        private async void deleteExpenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            long expenseId = (long)dgvReport.CurrentRow.Cells[nameof(ExpensesItemResponse.ExpenseId)].Value;
+
+            if (MessageBox.Show(
+                 Messages.ConfirmDeleteExpenseText,
+                 Messages.ConfirmDeleteCaption,
+                 MessageBoxButtons.YesNo,
+                 MessageBoxIcon.Warning) == DialogResult.No)
+                return;
+
+            var response = await _expenseService.DeleteByIdAsync(expenseId);
+
+            if (!response.IsSuccess)
+            {
+                MessageBox.Show(response.Message,
+                Messages.FailCaption,
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
+                return;
+            }
+
+            MessageBox.Show(response.Message,
+                    Messages.SuccessCaption,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+            btnRefresh.PerformClick();
         }
     }
 }

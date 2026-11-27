@@ -119,6 +119,7 @@ namespace RealEstate.Global.Helpers
         public const string Activate = "تنشيط";
         public const string UpdateUser = "تعديل مستخدم";
         public const string AddUser = "إضافة مستخدم";
+        public const string ConfirmDeleteExpenseText = "هل أنت متأكد من حذف هذا المصروف؟"; 
         public const string ConfirmDeleteUserText = "هل أنت متأكد من حذف هذا المستخدم من النظام؟";
         public const string PasswordPattern = "كلمة السر يجب أن تكون على الأقل 6 أحرف إلى 20 حرف";
         public const string PasswordsNotMatching = "كلمتا السر غير متطابقتان";

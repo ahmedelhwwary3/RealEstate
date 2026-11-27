@@ -1,4 +1,5 @@
 ﻿
+using Azure.Core;
 using BusinessLayer.Helpers;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Enums;
@@ -102,5 +103,26 @@ public class ExpenseService : IExpenseService
     {
         return await _repo.GetPeriodAsync(request);
     }
-     
+
+    public async Task<IsSuccessResponse> DeleteByIdAsync(long Id)
+    {
+        try
+        {
+            await _repo.DeleteAsync(Id);
+            int rowsAffected = await _repo.SaveChangesAsync();
+            return new IsSuccessResponse
+            {
+                IsSuccess = true,
+                Message = "تم حذف المصروف بنجاح"
+            };
+        }
+        catch
+        {
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "فشل الحذف لأن المصروف مرتبط ببيانات أخرى في النظام."
+            };
+        } 
+    }
 }

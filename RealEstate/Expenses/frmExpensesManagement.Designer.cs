@@ -50,6 +50,8 @@
             btnExportExcel = new Button();
             lblCount = new Label();
             label7 = new Label();
+            deleteExpenseToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuItem1 = new ToolStripSeparator();
             panel41.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvReport).BeginInit();
             cmsExpense.SuspendLayout();
@@ -226,9 +228,9 @@
             // 
             // cmsExpense
             // 
-            cmsExpense.Items.AddRange(new ToolStripItem[] { addExpenseToolStripMenuItem, editExpenseToolStripMenuItem });
+            cmsExpense.Items.AddRange(new ToolStripItem[] { addExpenseToolStripMenuItem, editExpenseToolStripMenuItem, toolStripMenuItem1, deleteExpenseToolStripMenuItem });
             cmsExpense.Name = "cmsExpense";
-            cmsExpense.Size = new Size(197, 102);
+            cmsExpense.Size = new Size(197, 146);
             // 
             // addExpenseToolStripMenuItem
             // 
@@ -297,6 +299,20 @@
             label7.TabIndex = 169;
             label7.Text = "الإجمالي";
             // 
+            // deleteExpenseToolStripMenuItem
+            // 
+            deleteExpenseToolStripMenuItem.Image = Properties.Resources.delete;
+            deleteExpenseToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            deleteExpenseToolStripMenuItem.Name = "deleteExpenseToolStripMenuItem";
+            deleteExpenseToolStripMenuItem.Size = new Size(196, 38);
+            deleteExpenseToolStripMenuItem.Text = "حذف المصروف";
+            deleteExpenseToolStripMenuItem.Click += deleteExpenseToolStripMenuItem_Click;
+            // 
+            // toolStripMenuItem1
+            // 
+            toolStripMenuItem1.Name = "toolStripMenuItem1";
+            toolStripMenuItem1.Size = new Size(193, 6);
+            // 
             // frmExpensesManagement
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -354,5 +370,7 @@
         private ContextMenuStrip cmsExpense;
         private ToolStripMenuItem addExpenseToolStripMenuItem;
         private ToolStripMenuItem editExpenseToolStripMenuItem;
+        private ToolStripSeparator toolStripMenuItem1;
+        private ToolStripMenuItem deleteExpenseToolStripMenuItem;
     }
 }
