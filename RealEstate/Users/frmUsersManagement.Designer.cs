@@ -241,6 +241,7 @@
             txtFilterValue.Location = new Point(695, 308);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
+            txtFilterValue.PlaceholderText = "الاسم الشخصي أو اسم المستخدم";
             txtFilterValue.Size = new Size(262, 23);
             txtFilterValue.TabIndex = 14;
             txtFilterValue.TextChanged += txtFilterValue_TextChanged;

@@ -168,12 +168,12 @@ namespace RealEstate.Dashboards
         {
             cbReportType.DataSource = new[]
              {
-             new { Value = enReportTypeFilter.BuildingProfitability, Text = "تقرير ربحية المباني" },
-             new { Value = enReportTypeFilter.ApartmentStatus, Text = "تقرير حالة الشقق" },
-             new { Value = enReportTypeFilter.ItemMovement, Text = "تقرير الأصناف" },
-             new { Value = enReportTypeFilter.SalesContractBalances, Text = "تقرير أرصدة عقود البيع" },
-             new { Value = enReportTypeFilter.RentalInstallmentBalances, Text = "تقرير أرصدة أقساط الإيجار" },
-             new { Value = enReportTypeFilter.PurchaseInvoiceBalances, Text = "تقرير أرصدة فواتير الشراء" }
+             new { Value = enReportTypeFilter.BuildingProfitability, Text = "ربحية المباني" },
+             new { Value = enReportTypeFilter.ApartmentStatus, Text = "حالة الشقق" },
+             new { Value = enReportTypeFilter.ItemMovement, Text = "الأصناف" },
+             new { Value = enReportTypeFilter.SalesContractBalances, Text = "أرصدة عقود البيع" },
+             new { Value = enReportTypeFilter.RentalInstallmentBalances, Text = "أرصدة أقساط الإيجار" },
+             new { Value = enReportTypeFilter.PurchaseInvoiceBalances, Text = "أرصدة فواتير الشراء" }
              };
 
             cbReportType.DisplayMember = "Text";
@@ -216,8 +216,8 @@ namespace RealEstate.Dashboards
                         dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.BuildingId)].Visible = false;
 
                         dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.BuildingName)].HeaderText = Messages.ApartmentStatusReportBuildingNameText;
-                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.FloorNumber)].HeaderText = Messages.ApartmentStatusReportFloorNumberText;
-                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.ApartmentNumber)].HeaderText = Messages.ApartmentStatusReportApartmentNumberText;
+                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.FloorNumber)].HeaderText = Messages.FloorNumber;
+                        dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.ApartmentNumber)].HeaderText = Messages.ApartmentNumber;
                         dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.BlockStatus)].HeaderText = Messages.ApartmentStatusReportBlockStatusText;
                         dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.ConstructionStatus)].HeaderText = Messages.ApartmentStatusReportConstructionStatusText;
                         dgvReport.Columns[nameof(ApartmentStatusReportItemResponse.IsActive)].HeaderText = Messages.ApartmentStatusReportIsActiveText;
@@ -255,7 +255,7 @@ namespace RealEstate.Dashboards
 
                 case enReportTypeFilter.BuildingProfitability:
                     {
-                        if (dgvReport.Columns.Count != 8)
+                        if (dgvReport.Columns.Count != 9)
                             throw new Exception();
 
                         dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.BuildingId)].Visible = false;
@@ -270,18 +270,20 @@ namespace RealEstate.Dashboards
                         dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.ExpensesTotal)].HeaderText = Messages.BuildingProfitabilityReportExpensesTotalText;
 
                         dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.Profit)].HeaderText = Messages.BuildingProfitabilityReportProfitText;
+                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.Loss)].HeaderText = Messages.Loss;
 
                         // Column Widths
-                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.BuildingName)].Width = 180;
-                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.TransactionDate)].Width = 130;
+                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.BuildingName)].Width = 160;
+                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.TransactionDate)].Width = 110;
 
-                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.SalesCollected)].Width = 150;
-                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.RentCollected)].Width = 150;
+                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.SalesCollected)].Width = 120;
+                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.RentCollected)].Width = 120;
+                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.Loss)].Width = 120;
 
-                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.MaterialsCost)].Width = 130;
-                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.ExpensesTotal)].Width = 150;
+                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.MaterialsCost)].Width = 120;
+                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.ExpensesTotal)].Width = 120;
 
-                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.Profit)].Width = 130;
+                        dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.Profit)].Width = 120;
 
                         // Numeric Format
                         dgvReport.SetCountFormat(
@@ -289,7 +291,8 @@ namespace RealEstate.Dashboards
                             nameof(BuildingProfitabilityReportItemResponse.RentCollected),
                             nameof(BuildingProfitabilityReportItemResponse.MaterialsCost),
                             nameof(BuildingProfitabilityReportItemResponse.ExpensesTotal),
-                            nameof(BuildingProfitabilityReportItemResponse.Profit)
+                            nameof(BuildingProfitabilityReportItemResponse.Profit),
+                             nameof(BuildingProfitabilityReportItemResponse.Loss)
                         );
 
                         break;

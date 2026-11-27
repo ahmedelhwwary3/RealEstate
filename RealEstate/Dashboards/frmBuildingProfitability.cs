@@ -75,7 +75,7 @@ namespace RealEstate.Dashboards
 
         private void dgvReport_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
-            if (dgvReport.Columns.Count != 8)
+            if (dgvReport.Columns.Count != 9)
                 throw new Exception();
 
             dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.BuildingId)].Visible = false;
@@ -90,18 +90,20 @@ namespace RealEstate.Dashboards
             dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.ExpensesTotal)].HeaderText = Messages.BuildingProfitabilityReportExpensesTotalText;
 
             dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.Profit)].HeaderText = Messages.BuildingProfitabilityReportProfitText;
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.Loss)].HeaderText = Messages.Loss;
 
             // Column Widths
-            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.BuildingName)].Width = 180;
-            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.TransactionDate)].Width = 130;
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.BuildingName)].Width = 160;
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.TransactionDate)].Width = 110;
 
-            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.SalesCollected)].Width = 150;
-            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.RentCollected)].Width = 150;
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.SalesCollected)].Width = 120;
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.RentCollected)].Width = 120;
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.Loss)].Width = 120;
 
-            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.MaterialsCost)].Width = 130;
-            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.ExpensesTotal)].Width = 150;
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.MaterialsCost)].Width = 120;
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.ExpensesTotal)].Width = 120;
 
-            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.Profit)].Width = 130;
+            dgvReport.Columns[nameof(BuildingProfitabilityReportItemResponse.Profit)].Width = 120;
 
             // Numeric Format
             dgvReport.SetCountFormat(
@@ -109,8 +111,10 @@ namespace RealEstate.Dashboards
                 nameof(BuildingProfitabilityReportItemResponse.RentCollected),
                 nameof(BuildingProfitabilityReportItemResponse.MaterialsCost),
                 nameof(BuildingProfitabilityReportItemResponse.ExpensesTotal),
-                nameof(BuildingProfitabilityReportItemResponse.Profit)
+                nameof(BuildingProfitabilityReportItemResponse.Profit),
+                 nameof(BuildingProfitabilityReportItemResponse.Loss)
             );
+
         }
     }
 }

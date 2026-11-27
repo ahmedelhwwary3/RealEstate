@@ -18,8 +18,8 @@ namespace RepositoryLayer.Repositories.Expenses
                 (request.BuildingId == null || e.BuildingId == request.BuildingId) &&
                 (request.Category == null || e.Category == request.Category) &&
                (string.IsNullOrEmpty(request.SearchText) ||
-               e.Building.BuildingName.Contains(request.SearchText) ||
-               e.Apartment.ApartmentNumber.Contains(request.SearchText)) &&
+               e.Apartment.ApartmentNumber.Contains(request.SearchText)||
+               e.Apartment.FloorNumber.ToString().Contains(request.SearchText)) &&
                e.ExpenseDate >= request.MinDate && e.ExpenseDate <= request.MaxDate);
 
             return await query.Select(e => new ExpensesItemResponse
@@ -29,6 +29,8 @@ namespace RepositoryLayer.Repositories.Expenses
                 ExpenseId = e.ExpenseId,
 
                 BuildingName = e.Building.BuildingName,
+                ApartmentNumber=e.Apartment.ApartmentNumber,
+                FloorNumber=e.Apartment.FloorNumber,
                 ExpenseDate = e.ExpenseDate,
                 ExpenseCategory = e.Category,
                 Amount = e.Amount,

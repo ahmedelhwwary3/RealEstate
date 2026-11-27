@@ -12,6 +12,8 @@ namespace DataAccessLayer.Repositories.Expenses.DTOs
         public long? ApartmentId { get; set; }
         public long BuildingId { get; set; }
         public long ExpenseId { get; set; }
+        public string? ApartmentNumber { get; set; }
+        public int? FloorNumber { get; set; } 
         public decimal Amount { get; set; }
         public enExpenseCategory ExpenseCategory { get; set; }
         public DateOnly ExpenseDate { get; set; } 

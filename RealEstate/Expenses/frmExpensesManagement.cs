@@ -159,7 +159,7 @@ namespace RealEstate.Expenses
 
         private void dgvReport_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
-            if (dgvReport.Columns.Count != 8)
+            if (dgvReport.Columns.Count != 10)
                 throw new Exception();
 
             // Hidden Columns
@@ -168,24 +168,31 @@ namespace RealEstate.Expenses
             dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseId)].Visible = false;
 
             // Header Text
-            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseCategory)].HeaderText = Messages.ExpensesReportCategoryText;
-            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseDate)].HeaderText = Messages.ExpensesReportExpenseDateText;
-            dgvReport.Columns[nameof(ExpensesItemResponse.BuildingName)].HeaderText = Messages.ExpensesReportBuildingNameText;
-            dgvReport.Columns[nameof(ExpensesItemResponse.Description)].HeaderText = Messages.ExpensesReportDescriptionText;
-            dgvReport.Columns[nameof(ExpensesItemResponse.Amount)].HeaderText = Messages.ExpensesReportAmountText;
+            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseCategory)].HeaderText = Messages.ExpensesCategory;
+            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseDate)].HeaderText = Messages.ExpenseDate;
+            dgvReport.Columns[nameof(ExpensesItemResponse.BuildingName)].HeaderText = Messages.BuildingName;
+            dgvReport.Columns[nameof(ExpensesItemResponse.Description)].HeaderText = Messages.Description;
+            dgvReport.Columns[nameof(ExpensesItemResponse.Amount)].HeaderText = Messages.Amount;
+            dgvReport.Columns[nameof(ExpensesItemResponse.FloorNumber)].HeaderText = Messages.FloorNumber;
+            dgvReport.Columns[nameof(ExpensesItemResponse.ApartmentNumber)].HeaderText = Messages.ApartmentNumber;
 
             dgvReport.Columns[nameof(ExpensesItemResponse.BuildingName)].DisplayIndex = 0;
-            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseDate)].DisplayIndex = 1;
-            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseCategory)].DisplayIndex = 2;
+            dgvReport.Columns[nameof(ExpensesItemResponse.ApartmentNumber)].DisplayIndex = 1;
+            dgvReport.Columns[nameof(ExpensesItemResponse.FloorNumber)].DisplayIndex = 2;
+            dgvReport.Columns[nameof(ExpensesItemResponse.Description)].DisplayIndex = 3;
+            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseDate)].DisplayIndex = 4;
+            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseCategory)].DisplayIndex = 5;
             dgvReport.Columns[nameof(ExpensesItemResponse.Amount)].DisplayIndex = 3;
-            dgvReport.Columns[nameof(ExpensesItemResponse.Description)].DisplayIndex = 4;
+            dgvReport.Columns[nameof(ExpensesItemResponse.Description)].DisplayIndex = 6;
 
             // Column Widths
-            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseCategory)].Width = 120;
-            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseDate)].Width = 120;
-            dgvReport.Columns[nameof(ExpensesItemResponse.BuildingName)].Width = 170;
+            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseCategory)].Width = 110;
+            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseDate)].Width = 100;
+            dgvReport.Columns[nameof(ExpensesItemResponse.BuildingName)].Width = 120;
             dgvReport.Columns[nameof(ExpensesItemResponse.Amount)].Width = 120;
-            dgvReport.Columns[nameof(ExpensesItemResponse.Description)].Width = 460;
+            dgvReport.Columns[nameof(ExpensesItemResponse.Description)].Width = 430;
+            dgvReport.Columns[nameof(ExpensesItemResponse.ApartmentNumber)].Width = 80;
+            dgvReport.Columns[nameof(ExpensesItemResponse.FloorNumber)].Width = 60;
 
             // Date Format
             dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseDate)]

@@ -19,6 +19,14 @@ namespace DataAccessLayer.Repositories.Reports.DTOs
         public decimal MaterialsCost { get; set; }
         public decimal ExpensesTotal { get; set; }
 
-        public decimal Profit { get; set; }
+        private decimal _profit;
+
+        public decimal Profit
+        {
+            get => _profit > 0 ? _profit : 0;
+            set => _profit = value;
+        }
+
+        public decimal Loss => _profit < 0 ? Math.Abs(_profit) : 0;
     }
 }

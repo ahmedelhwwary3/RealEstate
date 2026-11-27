@@ -8,15 +8,17 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
-        public const string ExpensesReportCategoryText = "نوع المصروف";
-        public const string ExpensesReportExpenseDateText = "تاريخ المصروف";
-        public const string ExpensesReportBuildingNameText = "اسم العمارة";
-        public const string ExpensesReportDescriptionText = "البيان";
-        public const string ExpensesReportAmountText = "المبلغ";
+        public const string ExpensesCategory = "نوع المصروف";
+        public const string ExpenseDate = "تاريخ المصروف";
+        public const string BuildingName = "اسم العمارة";
+        public const string Description = "البيان";
+        public const string Amount = "المبلغ";
+        public const string Loss = "الخسارة";
+
 
         public const string ApartmentStatusReportBuildingNameText = "اسم العمارة";
-        public const string ApartmentStatusReportFloorNumberText = "رقم الدور";
-        public const string ApartmentStatusReportApartmentNumberText = "رقم الشقة";
+        public const string FloorNumber = "رقم الدور";
+        public const string ApartmentNumber = "رقم الشقة";
         public const string ApartmentStatusReportBlockStatusText = "حالة الحظر";
         public const string ApartmentStatusReportConstructionStatusText = "حالة الإنشاء";
         public const string ApartmentStatusReportIsActiveText = "نشطة";

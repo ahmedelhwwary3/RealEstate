@@ -104,6 +104,7 @@
             txtFilterValue.Location = new Point(772, 104);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
+            txtFilterValue.PlaceholderText = "رقم الدور أو رقم الشقة";
             txtFilterValue.Size = new Size(288, 23);
             txtFilterValue.TabIndex = 37;
             txtFilterValue.TextChanged += txtFilterValue_TextChanged;
