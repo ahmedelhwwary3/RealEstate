@@ -1,11 +1,13 @@
 ﻿using DataAccessLayer;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
+using DataAccessLayer.Repositories.Apartments.DTOs;
 
 namespace RepositoryLayer.Repositories.Apartments
 {
     public interface IApartmentRepository : IRepository< Apartment>
     {
         Task<List<LookupDTO>>  GetBuildingApartmentsLookUpItemsAsync(long buildingId);
+        Task<List<ApartmentItemResponse>> SearchApartmentsAsync(SearchApartmentsRequest request); 
     }
 }

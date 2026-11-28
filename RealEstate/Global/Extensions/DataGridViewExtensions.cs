@@ -1,13 +1,15 @@
-﻿using DataAccessLayer.Enums;
+﻿using BusinessLayer.Helpers;
+using DataAccessLayer.Enums;
+using DataAccessLayer.Repositories.Apartments.DTOs;
+using DataAccessLayer.Repositories.Buildings.DTOs;
 using DataAccessLayer.Repositories.Expenses.DTOs;
 using DataAccessLayer.Repositories.Reports.DTOs;
+using RealEstate.Global.Helpers;
 using System;
 using System.Collections.Generic;
-using BusinessLayer.Helpers;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using DataAccessLayer.Repositories.Buildings.DTOs;
 
 namespace RealEstate.Global.Extensions
 {
@@ -85,6 +87,17 @@ namespace RealEstate.Global.Extensions
                     SetEnumText(e, typeof(enBuildingConstructionStatus));
                     break;
 
+                case nameof(ApartmentItemResponse.ApartmentBlockStatus):
+                    SetEnumText(e, typeof(enBlockStatus));
+                    break;
+
+                case nameof(ApartmentItemResponse.ApartmentFinishingType):
+                    SetEnumText(e, typeof(enFinishingType));
+                    break;
+
+                case nameof(ApartmentItemResponse.ApartmentConstructionStatus):
+                    SetEnumText(e, typeof(enApartmentConstructionStatus));
+                    break; 
             }
 
         }

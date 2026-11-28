@@ -1,4 +1,4 @@
-﻿namespace RealEstate.Dashboards
+﻿namespace RealEstate.Core
 {
     partial class frmMain
     {
@@ -164,6 +164,7 @@
             apartmentManagementToolStripMenuItem.Name = "apartmentManagementToolStripMenuItem";
             apartmentManagementToolStripMenuItem.Size = new Size(196, 38);
             apartmentManagementToolStripMenuItem.Text = "الشقق";
+            apartmentManagementToolStripMenuItem.Click += apartmentManagementToolStripMenuItem_Click;
             // 
             // salesManagementToolStripMenuItem
             // 

@@ -27,7 +27,7 @@ namespace RepositoryLayer.Repositories.Expenses
                 }).SingleOrDefaultAsync();
         }
 
-        public async Task<List<ExpensesItemResponse>> GetExpensesInPeriodAsync(GetExpensesInPeriodRequest request)
+        public async Task<List<ExpensesItemResponse>> SearchExpensesInPeriodAsync(SearchExpensesInPeriodRequest request)
         {
             var query = Context.Expenses.Where(e =>
                 (request.BuildingId == null || e.BuildingId == request.BuildingId) &&
@@ -51,7 +51,11 @@ namespace RepositoryLayer.Repositories.Expenses
                 Amount = e.Amount,
                 Description = e.Description
 
-            }).ToListAsync();
+            })
+                .OrderBy(e=>e.BuildingName)
+                .ThenBy(e=>e.ExpenseCategory)
+                .ThenBy(e=>e.ExpenseDate)
+                .ToListAsync();
         }
 
         public async Task<GetExpensePeriodResponse?> GetPeriodAsync(GetExpensePeriodRequest request)

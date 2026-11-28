@@ -40,15 +40,15 @@
             btnRefresh = new Button();
             panel41 = new Panel();
             dgvBuildings = new DataGridView();
-            lblCount = new Label();
-            label7 = new Label();
-            btnClose = new Button();
             cmsBuildings = new ContextMenuStrip(components);
             addBuildingToolStripMenuItem = new ToolStripMenuItem();
             editBuildingToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem1 = new ToolStripSeparator();
             changeBuildingStatusToolStripMenuItem = new ToolStripMenuItem();
             deleteBuildingToolStripMenuItem = new ToolStripMenuItem();
+            lblCount = new Label();
+            label7 = new Label();
+            btnClose = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel41.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvBuildings).BeginInit();
@@ -82,6 +82,7 @@
             // 
             // cbStatus
             // 
+            cbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cbStatus.FormattingEnabled = true;
             cbStatus.Items.AddRange(new object[] { "All", "Yes", "No" });
             cbStatus.Location = new Point(358, 304);
@@ -114,6 +115,7 @@
             // 
             // cbConstructionStatus
             // 
+            cbConstructionStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cbConstructionStatus.FormattingEnabled = true;
             cbConstructionStatus.Items.AddRange(new object[] { "All", "Yes", "No" });
             cbConstructionStatus.Location = new Point(75, 304);
@@ -184,6 +186,54 @@
             dgvBuildings.CellFormatting += dgvBuildings_CellFormatting;
             dgvBuildings.DataBindingComplete += dgvReport_DataBindingComplete;
             // 
+            // cmsBuildings
+            // 
+            cmsBuildings.Items.AddRange(new ToolStripItem[] { addBuildingToolStripMenuItem, editBuildingToolStripMenuItem, toolStripMenuItem1, changeBuildingStatusToolStripMenuItem, deleteBuildingToolStripMenuItem });
+            cmsBuildings.Name = "cmsBuildings";
+            cmsBuildings.Size = new Size(197, 184);
+            cmsBuildings.Opening += cmsBuildings_Opening;
+            // 
+            // addBuildingToolStripMenuItem
+            // 
+            addBuildingToolStripMenuItem.Image = Properties.Resources.add32_;
+            addBuildingToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            addBuildingToolStripMenuItem.Name = "addBuildingToolStripMenuItem";
+            addBuildingToolStripMenuItem.Size = new Size(196, 38);
+            addBuildingToolStripMenuItem.Text = "إضافة مبنى";
+            addBuildingToolStripMenuItem.Click += addBuildingToolStripMenuItem_Click;
+            // 
+            // editBuildingToolStripMenuItem
+            // 
+            editBuildingToolStripMenuItem.Image = Properties.Resources.edit_32;
+            editBuildingToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            editBuildingToolStripMenuItem.Name = "editBuildingToolStripMenuItem";
+            editBuildingToolStripMenuItem.Size = new Size(196, 38);
+            editBuildingToolStripMenuItem.Text = "تعديل مبنى";
+            editBuildingToolStripMenuItem.Click += editBuildingToolStripMenuItem_Click;
+            // 
+            // toolStripMenuItem1
+            // 
+            toolStripMenuItem1.Name = "toolStripMenuItem1";
+            toolStripMenuItem1.Size = new Size(193, 6);
+            // 
+            // changeBuildingStatusToolStripMenuItem
+            // 
+            changeBuildingStatusToolStripMenuItem.Image = Properties.Resources.deactivate;
+            changeBuildingStatusToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            changeBuildingStatusToolStripMenuItem.Name = "changeBuildingStatusToolStripMenuItem";
+            changeBuildingStatusToolStripMenuItem.Size = new Size(196, 38);
+            changeBuildingStatusToolStripMenuItem.Text = "تعطيل مبنى";
+            changeBuildingStatusToolStripMenuItem.Click += changeBuildingStatusToolStripMenuItem_Click;
+            // 
+            // deleteBuildingToolStripMenuItem
+            // 
+            deleteBuildingToolStripMenuItem.Image = Properties.Resources.delete;
+            deleteBuildingToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            deleteBuildingToolStripMenuItem.Name = "deleteBuildingToolStripMenuItem";
+            deleteBuildingToolStripMenuItem.Size = new Size(196, 38);
+            deleteBuildingToolStripMenuItem.Text = "حذف مبنى";
+            deleteBuildingToolStripMenuItem.Click += deleteBuildingToolStripMenuItem_Click;
+            // 
             // lblCount
             // 
             lblCount.AutoSize = true;
@@ -218,53 +268,6 @@
             btnClose.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnClose.UseVisualStyleBackColor = true;
             btnClose.Click += btnClose_Click;
-            // 
-            // cmsBuildings
-            // 
-            cmsBuildings.Items.AddRange(new ToolStripItem[] { addBuildingToolStripMenuItem, editBuildingToolStripMenuItem, toolStripMenuItem1, changeBuildingStatusToolStripMenuItem, deleteBuildingToolStripMenuItem });
-            cmsBuildings.Name = "cmsBuildings";
-            cmsBuildings.Size = new Size(152, 162);
-            // 
-            // addBuildingToolStripMenuItem
-            // 
-            addBuildingToolStripMenuItem.Image = Properties.Resources.add32_;
-            addBuildingToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            addBuildingToolStripMenuItem.Name = "addBuildingToolStripMenuItem";
-            addBuildingToolStripMenuItem.Size = new Size(151, 38);
-            addBuildingToolStripMenuItem.Text = "إضافة مبنى";
-            addBuildingToolStripMenuItem.Click += addBuildingToolStripMenuItem_Click;
-            // 
-            // editBuildingToolStripMenuItem
-            // 
-            editBuildingToolStripMenuItem.Image = Properties.Resources.edit_32;
-            editBuildingToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            editBuildingToolStripMenuItem.Name = "editBuildingToolStripMenuItem";
-            editBuildingToolStripMenuItem.Size = new Size(151, 38);
-            editBuildingToolStripMenuItem.Text = "تعديل مبنى";
-            editBuildingToolStripMenuItem.Click += editBuildingToolStripMenuItem_Click;
-            // 
-            // toolStripMenuItem1
-            // 
-            toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(148, 6);
-            // 
-            // changeBuildingStatusToolStripMenuItem
-            // 
-            changeBuildingStatusToolStripMenuItem.Image = Properties.Resources.deactivate;
-            changeBuildingStatusToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            changeBuildingStatusToolStripMenuItem.Name = "changeBuildingStatusToolStripMenuItem";
-            changeBuildingStatusToolStripMenuItem.Size = new Size(151, 38);
-            changeBuildingStatusToolStripMenuItem.Text = "تعطيل مبنى";
-            changeBuildingStatusToolStripMenuItem.Click += changeBuildingStatusToolStripMenuItem_Click;
-            // 
-            // deleteBuildingToolStripMenuItem
-            // 
-            deleteBuildingToolStripMenuItem.Image = Properties.Resources.delete;
-            deleteBuildingToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            deleteBuildingToolStripMenuItem.Name = "deleteBuildingToolStripMenuItem";
-            deleteBuildingToolStripMenuItem.Size = new Size(151, 38);
-            deleteBuildingToolStripMenuItem.Text = "حذف مبنى";
-            deleteBuildingToolStripMenuItem.Click += deleteBuildingToolStripMenuItem_Click;
             // 
             // frmBuildingsManagement
             // 

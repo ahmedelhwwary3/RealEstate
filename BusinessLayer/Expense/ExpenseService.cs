@@ -94,9 +94,9 @@ public class ExpenseService : IExpenseService
         return await _repo.GetExpenseByIdAsync(Id); 
     }
 
-    public async Task<List<ExpensesItemResponse>> GetExpensesInPeriodAsync(GetExpensesInPeriodRequest request)
+    public async Task<List<ExpensesItemResponse>> SearchExpensesInPeriodAsync(SearchExpensesInPeriodRequest request)
     {
-        return await _repo.GetExpensesInPeriodAsync(request);
+        return await _repo.SearchExpensesInPeriodAsync(request);
     }
 
     public async Task<GetExpensePeriodResponse?> GetPeriodAsync(GetExpensePeriodRequest request)

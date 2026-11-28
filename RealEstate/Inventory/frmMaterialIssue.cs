@@ -9,11 +9,12 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace RealEstate.Items
+namespace RealEstate.Inventory
+
 {
-    public partial class frmItemsManagement : frmBase
+    public partial class frmMaterialIssue : frmBase
     {
-        public frmItemsManagement()
+        public frmMaterialIssue()
         {
             InitializeComponent();
         }

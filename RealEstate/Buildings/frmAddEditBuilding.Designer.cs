@@ -44,6 +44,7 @@
             txtAddress = new TextBox();
             label5 = new Label();
             txtNotes = new TextBox();
+            llAddApartment = new LinkLabel();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             SuspendLayout();
             // 
@@ -65,7 +66,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(366, 158);
+            label1.Location = new Point(366, 165);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new Size(72, 20);
@@ -76,7 +77,7 @@
             // 
             cbConstructionStatus.FormattingEnabled = true;
             cbConstructionStatus.Items.AddRange(new object[] { "All", "Yes", "No" });
-            cbConstructionStatus.Location = new Point(91, 157);
+            cbConstructionStatus.Location = new Point(91, 164);
             cbConstructionStatus.Margin = new Padding(4, 3, 4, 3);
             cbConstructionStatus.Name = "cbConstructionStatus";
             cbConstructionStatus.Size = new Size(262, 23);
@@ -84,7 +85,7 @@
             // 
             // txtBuildingName
             // 
-            txtBuildingName.Location = new Point(93, 99);
+            txtBuildingName.Location = new Point(93, 110);
             txtBuildingName.Margin = new Padding(4, 3, 4, 3);
             txtBuildingName.Name = "txtBuildingName";
             txtBuildingName.Size = new Size(262, 23);
@@ -95,7 +96,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(366, 100);
+            label3.Location = new Point(366, 111);
             label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
             label3.Size = new Size(70, 20);
@@ -104,7 +105,7 @@
             // 
             // dtpConstructinDate
             // 
-            dtpConstructinDate.Location = new Point(91, 215);
+            dtpConstructinDate.Location = new Point(91, 218);
             dtpConstructinDate.Name = "dtpConstructinDate";
             dtpConstructinDate.Size = new Size(262, 23);
             dtpConstructinDate.TabIndex = 180;
@@ -113,7 +114,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(366, 216);
+            label4.Location = new Point(366, 219);
             label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
             label4.Size = new Size(91, 20);
@@ -203,11 +204,26 @@
             txtNotes.Size = new Size(371, 86);
             txtNotes.TabIndex = 187;
             // 
+            // llAddApartment
+            // 
+            llAddApartment.AutoSize = true;
+            llAddApartment.Font = new Font("Microsoft Sans Serif", 12F);
+            llAddApartment.LinkBehavior = LinkBehavior.AlwaysUnderline;
+            llAddApartment.Location = new Point(372, 74);
+            llAddApartment.Margin = new Padding(4, 0, 4, 0);
+            llAddApartment.Name = "llAddApartment";
+            llAddApartment.Size = new Size(67, 20);
+            llAddApartment.TabIndex = 189;
+            llAddApartment.TabStop = true;
+            llAddApartment.Text = "إضافة شقة";
+            llAddApartment.LinkClicked += llAddApartment_LinkClicked;
+            // 
             // frmAddEditBuilding
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(511, 580);
+            Controls.Add(llAddApartment);
             Controls.Add(label5);
             Controls.Add(txtNotes);
             Controls.Add(label2);
@@ -246,5 +262,6 @@
         private TextBox txtAddress;
         private Label label5;
         private TextBox txtNotes;
+        private LinkLabel llAddApartment;
     }
 }

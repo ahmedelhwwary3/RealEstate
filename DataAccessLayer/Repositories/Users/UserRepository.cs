@@ -133,6 +133,8 @@ namespace DataAccessLayer.Repositories.User
                 Username = u.Username,
                 UserType = u.UserType 
             })
+            .OrderBy(u=>u.FullName)
+            .ThenBy(u=>u.CreatedDate)
             .ToListAsync();
             return result;
         }

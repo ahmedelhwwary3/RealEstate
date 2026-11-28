@@ -154,11 +154,11 @@ GO
    Floor is a number (0 = ground). Availability (available / sold /
    rented) is computed in vw_ApartmentStatus.
    ============================================================ */
-CREATE TABLE dbo.Apartments
+ CREATE TABLE dbo.Apartments
 (
     ApartmentId     BIGINT IDENTITY(1,1) NOT NULL,
     BuildingId      BIGINT NOT NULL,
-    FloorNumber     INT NOT NULL,                -- 0 = ground floor
+    FloorNumber     INT NOT NULL,                -- 0 = Ground floor
     ApartmentNumber NVARCHAR(30) NOT NULL,
 
     Area            DECIMAL(10,2) NOT NULL,
@@ -166,45 +166,84 @@ CREATE TABLE dbo.Apartments
     BathroomsCount  TINYINT NOT NULL,
 
     FinishingType      TINYINT NULL,             -- 1 RedBrick, 2 HalfFinished, 3 FullyFinished, 4 Luxury
-    ConstructionStatus TINYINT NOT NULL,         -- 1 UnderConstruction, 2 Completed, 3 NeedsMaintenance
+
+    ConstructionStatus TINYINT NOT NULL
+        CONSTRAINT DF_Apartments_ConstructionStatus DEFAULT (0),
+        -- 0 NotStarted, 1 UnderConstruction, 2 StructureCompleted,
+        -- 3 BrickworkCompleted, 4 PlasteringCompleted,
+        -- 5 FinishingInProgress, 6 Completed
 
     SuggestedSalePrice DECIMAL(18,2) NULL,
     SuggestedRentPrice DECIMAL(18,2) NULL,
 
-    BlockStatus TINYINT NOT NULL CONSTRAINT DF_Apartments_BlockStatus DEFAULT (0), -- Flags: 1 Sale, 2 Rent, 4 Owner
+    BlockStatus TINYINT NOT NULL
+        CONSTRAINT DF_Apartments_BlockStatus DEFAULT (0),
+        -- 0 None, 1 Sale, 2 Rent, 3 Owner
+
     BlockReason NVARCHAR(500) NULL,
 
     Notes    NVARCHAR(1000) NULL,
-    IsActive BIT NOT NULL CONSTRAINT DF_Apartments_IsActive DEFAULT (1),
+    IsActive BIT NOT NULL
+        CONSTRAINT DF_Apartments_IsActive DEFAULT (1),
 
-    CreatedAt  DATETIME2(0) NOT NULL CONSTRAINT DF_Apartments_CreatedAt DEFAULT (SYSDATETIME()),
+    CreatedAt DATETIME2(0) NOT NULL
+        CONSTRAINT DF_Apartments_CreatedAt DEFAULT (SYSDATETIME()),
+
     CreatedBy  BIGINT NOT NULL,
     ModifiedAt DATETIME2(0) NULL,
     ModifiedBy BIGINT NULL,
+
     RowVersion ROWVERSION NOT NULL,
 
-    CONSTRAINT PK_Apartments PRIMARY KEY CLUSTERED (ApartmentId),
-    CONSTRAINT UQ_Apartments_Building_Number UNIQUE (BuildingId, ApartmentNumber),
+    CONSTRAINT PK_Apartments
+        PRIMARY KEY CLUSTERED (ApartmentId),
+
+    CONSTRAINT UQ_Apartments_Building_Number
+        UNIQUE (BuildingId, ApartmentNumber),
+
     -- Needed so Expenses / MaterialIssues can verify apartment belongs to the building
-    CONSTRAINT UQ_Apartments_Id_Building UNIQUE (ApartmentId, BuildingId),
+    CONSTRAINT UQ_Apartments_Id_Building
+        UNIQUE (ApartmentId, BuildingId),
 
-    CONSTRAINT FK_Apartments_Buildings FOREIGN KEY (BuildingId) REFERENCES dbo.Buildings(BuildingId),
-    CONSTRAINT FK_Apartments_CreatedBy FOREIGN KEY (CreatedBy) REFERENCES dbo.Users(UserId),
-    CONSTRAINT FK_Apartments_ModifiedBy FOREIGN KEY (ModifiedBy) REFERENCES dbo.Users(UserId),
+    CONSTRAINT FK_Apartments_Buildings
+        FOREIGN KEY (BuildingId) REFERENCES dbo.Buildings(BuildingId),
 
-    CONSTRAINT CK_Apartments_Number CHECK (LEN(LTRIM(RTRIM(ApartmentNumber))) > 0),
-    CONSTRAINT CK_Apartments_Area CHECK (Area > 0),
-    CONSTRAINT CK_Apartments_Rooms CHECK (RoomsCount >= 0 AND BathroomsCount >= 0),
-    CONSTRAINT CK_Apartments_Finishing CHECK (FinishingType IS NULL OR FinishingType BETWEEN 1 AND 4),
-    CONSTRAINT CK_Apartments_ConstructionStatus CHECK (ConstructionStatus IN (1,2,3)),
-    CONSTRAINT CK_Apartments_SalePrice CHECK (SuggestedSalePrice IS NULL OR SuggestedSalePrice >= 0),
-    CONSTRAINT CK_Apartments_RentPrice CHECK (SuggestedRentPrice IS NULL OR SuggestedRentPrice >= 0),
-    CONSTRAINT CK_Apartments_BlockStatus CHECK (BlockStatus BETWEEN 0 AND 7),
-    CONSTRAINT CK_Apartments_BlockReason CHECK
-    (
-        BlockStatus = 0
-        OR (BlockReason IS NOT NULL AND LEN(LTRIM(RTRIM(BlockReason))) > 0)
-    )
+    CONSTRAINT FK_Apartments_CreatedBy
+        FOREIGN KEY (CreatedBy) REFERENCES dbo.Users(UserId),
+
+    CONSTRAINT FK_Apartments_ModifiedBy
+        FOREIGN KEY (ModifiedBy) REFERENCES dbo.Users(UserId),
+
+    CONSTRAINT CK_Apartments_Number
+        CHECK (LEN(LTRIM(RTRIM(ApartmentNumber))) > 0),
+
+    CONSTRAINT CK_Apartments_Area
+        CHECK (Area > 0),
+
+    CONSTRAINT CK_Apartments_Rooms
+        CHECK (RoomsCount >= 0 AND BathroomsCount >= 0),
+
+    CONSTRAINT CK_Apartments_Finishing
+        CHECK (FinishingType IS NULL OR FinishingType BETWEEN 1 AND 4),
+
+    CONSTRAINT CK_Apartments_ConstructionStatus
+        CHECK (ConstructionStatus BETWEEN 0 AND 6),
+
+    CONSTRAINT CK_Apartments_SalePrice
+        CHECK (SuggestedSalePrice IS NULL OR SuggestedSalePrice >= 0),
+
+    CONSTRAINT CK_Apartments_RentPrice
+        CHECK (SuggestedRentPrice IS NULL OR SuggestedRentPrice >= 0),
+
+    CONSTRAINT CK_Apartments_BlockStatus
+        CHECK (BlockStatus IN (0, 1, 2, 3)),
+
+    CONSTRAINT CK_Apartments_BlockReason
+        CHECK
+        (
+            BlockStatus = 0
+            OR (BlockReason IS NOT NULL AND LEN(LTRIM(RTRIM(BlockReason))) > 0)
+        )
 );
 GO
 

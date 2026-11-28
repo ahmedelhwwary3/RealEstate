@@ -50,7 +50,7 @@ namespace RealEstate.Expenses
 
         private async Task RefreshExpesnesAsync()
         {
-            var period = new GetExpensesInPeriodRequest
+            var period = new SearchExpensesInPeriodRequest
             {
                 BuildingId = ((LookupDTO)cbBuildings.SelectedItem).Id,
                 SearchText = txtFilterValue.Text.Trim(),
@@ -59,7 +59,7 @@ namespace RealEstate.Expenses
                 MaxDate = DateOnly.FromDateTime(dtpEnd.Value),
                 MinDate = DateOnly.FromDateTime(dtpStart.Value)
             };
-            var expenses = await _expenseService.GetExpensesInPeriodAsync(period);
+            var expenses = await _expenseService.SearchExpensesInPeriodAsync(period);
             dgvReport.DataSource = expenses;
             RefreshCount();
         }
@@ -258,6 +258,11 @@ namespace RealEstate.Expenses
                     MessageBoxIcon.Information);
 
             btnRefresh.PerformClick();
+        }
+
+        private void cmsExpense_Opening(object sender, CancelEventArgs e)
+        {
+
         }
     }
 }

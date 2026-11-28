@@ -8,7 +8,7 @@ namespace RepositoryLayer.Repositories.Expenses
     public interface IExpenseRepository : IRepository< Expense>
     {
         Task<GetExpensePeriodResponse?> GetPeriodAsync(GetExpensePeriodRequest request);
-        Task<List<ExpensesItemResponse>> GetExpensesInPeriodAsync(GetExpensesInPeriodRequest request);
+        Task<List<ExpensesItemResponse>> SearchExpensesInPeriodAsync(SearchExpensesInPeriodRequest request);
         Task<GetExpenseResponse?> GetExpenseByIdAsync(long Id);
     }
 }

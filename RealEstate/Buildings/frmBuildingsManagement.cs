@@ -22,7 +22,7 @@ namespace RealEstate.Buildings
     {
         private bool _isLoading = true;
         private readonly IBuildingService _buildingService;
-        private GetBuildingsRequest _request = new GetBuildingsRequest();
+        private SearchBuildingsRequest _request = new SearchBuildingsRequest();
         public frmBuildingsManagement()
         {
             InitializeComponent();
@@ -41,7 +41,7 @@ namespace RealEstate.Buildings
 
         private async Task SearchBuildingAsync()
         {
-            var buildings = await _buildingService.GetBuildingsAsync(_request);
+            var buildings = await _buildingService.SearchBuildingsAsync(_request);
             dgvBuildings.DataSource = buildings;
             RefreshCount();
         }
@@ -52,19 +52,19 @@ namespace RealEstate.Buildings
         private void SetDefaultComboboxValues()
         {
             cbStatus.FillWithActivityStatuses();
-            cbConstructionStatus.FillWithBuildingConstructionStatuses(true);
+            cbConstructionStatus.FillWithBuildingConstructionStatuses(Messages.AllConstructionStatuses);
         }
 
         private async void btnRefresh_Click(object sender, EventArgs e)
         {
-            await SearchBuildingAsync();
+            frmBuildingsManagement_Load(null, null);
         }
 
         private void btnAddExpense_Click(object sender, EventArgs e)
         {
             frmAddEditBuilding frm = new frmAddEditBuilding();
             frm.ShowDialog();
-            frmBuildingsManagement_Load(null, null);
+            btnRefresh.PerformClick();
         }
 
         private void btnExportExcel_Click(object sender, EventArgs e)
@@ -170,7 +170,7 @@ namespace RealEstate.Buildings
             long buildingId = (long)cell[nameof(BuildingItemResponse.BuildingId)].Value;
             frmAddEditBuilding frm = new frmAddEditBuilding(buildingId);
             frm.ShowDialog();
-            frmBuildingsManagement_Load(null, null);
+            btnRefresh.PerformClick();
         }
 
         private async void changeBuildingStatusToolStripMenuItem_Click(object sender, EventArgs e)
@@ -229,9 +229,14 @@ namespace RealEstate.Buildings
             MessageBox.Show(response.Message,
                     Messages.SuccessCaption,
                     MessageBoxButtons.OK,
-                    MessageBoxIcon.Information); 
+                    MessageBoxIcon.Information);
 
             await SearchBuildingAsync();
+        }
+
+        private void cmsBuildings_Opening(object sender, CancelEventArgs e)
+        {
+
         }
     }
 }

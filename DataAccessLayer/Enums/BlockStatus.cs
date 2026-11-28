@@ -12,6 +12,6 @@ namespace DataAccessLayer.Enums
         [Display(Name = "غير محجوبة")] None = 0,
         [Display(Name = "محجوبة للبيع")] Sale = 1,
         [Display(Name = "محجوبة للإيجار")] Rent = 2,
-        [Display(Name = "استخدام المالك")] Owner = 4
+        [Display(Name = "محجوبة للمالك")] Owner =3
     }
 }

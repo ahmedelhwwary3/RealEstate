@@ -25,7 +25,7 @@ namespace RepositoryLayer.Repositories.Buildings
                 }).SingleOrDefaultAsync();
         }
 
-        public async Task<List<BuildingItemResponse>> GetBuildingsAsync(GetBuildingsRequest request)
+        public async Task<List<BuildingItemResponse>> SearchBuildingsAsync(SearchBuildingsRequest request)
         {
             var query = Context.Buildings.Where(b =>
                     (request.IsActive == null || b.IsActive == request.IsActive) &&
@@ -43,7 +43,9 @@ namespace RepositoryLayer.Repositories.Buildings
                 MaterialIssuesCount = b.MaterialIssues.Count(),
                 ExpensesAmount = b.Expenses.Select(e => e.Amount).Sum(),
                 ConstructionDate = b.ConstructionDate
-            }).ToListAsync();
+            })
+                .OrderBy(b=>b.ConstructionDate).ThenBy(b=>b.BuildingName)
+                .ToListAsync();
         }
 
         public async Task<List<LookupDTO>> GetBuildingsLookUpAsync()
@@ -52,7 +54,9 @@ namespace RepositoryLayer.Repositories.Buildings
             {
                 Id = b.BuildingId,
                 Name = b.BuildingName
-            }).ToListAsync();
+            })
+                .OrderBy(b=>b.Name)
+                .ToListAsync();
         }
     }
 }

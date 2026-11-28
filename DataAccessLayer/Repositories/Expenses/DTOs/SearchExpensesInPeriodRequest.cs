@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer.Repositories.Expenses.DTOs
 {
-    public class GetExpensesInPeriodRequest
+    public class SearchExpensesInPeriodRequest
     {
         public DateOnly MinDate { get; set; }
         public DateOnly MaxDate { get; set; }

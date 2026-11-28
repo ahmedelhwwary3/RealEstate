@@ -74,7 +74,7 @@ namespace PresentationLayer.Users
 
         private void SetComboBoxesToDefault()
         {
-            cbUserType.FillWithUserTypes(true);
+            cbUserType.FillWithUserTypes(Messages.AllUserTypes);
             cbStatus.FillWithActivityStatuses();
             _searchRequest = new SearchUsersRequest()
             {
@@ -131,11 +131,11 @@ namespace PresentationLayer.Users
 
             dgvUsers.Columns[nameof(SearchUsersResponse.UserId)].Visible = false;
 
-            dgvUsers.Columns[nameof(SearchUsersResponse.CreatedDate)].HeaderText = "تاريخ الإنشاء";
-            dgvUsers.Columns[nameof(SearchUsersResponse.FullName)].HeaderText = "الاسم بالكامل";
-            dgvUsers.Columns[nameof(SearchUsersResponse.IsActive)].HeaderText = "الحالة";
-            dgvUsers.Columns[nameof(SearchUsersResponse.UserType)].HeaderText = "نوعية المستخدم";
-            dgvUsers.Columns[nameof(SearchUsersResponse.Username)].HeaderText = "اسم الحساب";
+            dgvUsers.Columns[nameof(SearchUsersResponse.CreatedDate)].HeaderText = Messages.CreatedDate;
+            dgvUsers.Columns[nameof(SearchUsersResponse.FullName)].HeaderText = Messages.FullName;
+            dgvUsers.Columns[nameof(SearchUsersResponse.IsActive)].HeaderText = Messages.Status;
+            dgvUsers.Columns[nameof(SearchUsersResponse.UserType)].HeaderText = Messages.UserType;
+            dgvUsers.Columns[nameof(SearchUsersResponse.Username)].HeaderText = Messages.Username;
 
             // Column Widths
             dgvUsers.Columns[nameof(SearchUsersResponse.CreatedDate)].Width = 120;
@@ -149,7 +149,7 @@ namespace PresentationLayer.Users
         {
             frmAddEditUser frm = new frmAddEditUser();
             frm.ShowDialogIfAdmin();
-            frmUsersManagement_Load(null, null);
+            btnRefresh.PerformClick();
         }
 
         private void AddUserToolStripMenuItem1_Click(object sender, EventArgs e)
@@ -163,7 +163,7 @@ namespace PresentationLayer.Users
 
             var frm = new frmAddEditUser(userId);
             frm.ShowDialogIfAdmin();
-            frmUsersManagement_Load(null, null);
+            btnRefresh.PerformClick();
         }
 
         private void ChangePasswordToolStripMenuItem_Click(object sender, EventArgs e)
@@ -172,7 +172,7 @@ namespace PresentationLayer.Users
 
             var frm = new frmChangePassword(userId);
             frm.ShowDialogIfAdmin();
-            frmUsersManagement_Load(null, null);
+            btnRefresh.PerformClick();
         }
 
         private async void DeleteUserToolStripMenuItem_Click(object sender, EventArgs e)
@@ -206,7 +206,7 @@ namespace PresentationLayer.Users
 
         }
 
-        private async void ActivateOrDeactivateUserToolStripMenuItem_Click(object sender, EventArgs e)
+        private async void ChangeUserStatusToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var cells = dgvUsers.CurrentRow.Cells;
             long userId = (long)cells[nameof(SearchUsersResponse.UserId)].Value; 

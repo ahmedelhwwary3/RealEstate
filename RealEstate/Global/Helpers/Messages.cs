@@ -8,9 +8,28 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+         public const string AllUserTypes = "كل أنواع المستخدمين";
+        public const string Area = "المساحة";
+        public const string RoomsCount = "عدد الغرف";
+        public const string BathroomsCount = "عدد الحمامات";
+        public const string FinishingType = "نوع التشطيب";
+        public const string BlockStatus = "حالة الحجب";
+        public const string BlockReason = "سبب الحجب";
+        public const string CreatedAt = "تاريخ الإضافة";
+
+        public const string AllConstructionStatuses = "كل حالات البناء";
+        public const string AllBlockStatuses = "كل حالات الحجب";
+        public const string AllApartments = "كل الشقق";
+        public const string AllStatuses = "كل حالات النشاط";
+        public const string CreatedDate = "تاريخ الإنشاء";
+        public const string FullName = "الاسم بالكامل";
+        public const string Status = "الحالة";
+        public const string UserType = "نوعية المستخدم";
+        public const string Username = "اسم الحساب";
+
         public const string Address = "العنوان";
         public const string BuildingName = "اسم العمارة";
-        public const string ConstructionStatus = "حالة الإنشاء";
+        public const string ConstructionStatus = "حالة البناء";
         public const string IsActive = "نشطة";
         public const string ApartmentsCount = "عدد الشقق";
         public const string MaterialIssuesCount = "عدد أذونات الصرف";
@@ -124,7 +143,9 @@ namespace RealEstate.Global.Helpers
         public const string AllBuildings = "كل المباني"; 
 
         public const string AllCategories = "كل أنواع المصروفات";
-        public const string ConfirmDeactivateUserText = "هل أنت متأكد من تعطيل هذا المستخدم؟";  
+        public const string ConfirmDeactivateUserText = "هل أنت متأكد من تعطيل هذا المستخدم؟";
+        public const string ConfirmDeactivateApartmentText = "هل أنت متأكد من تعطيل هذه الشقة؟";
+        public const string ConfirmActivateApartmentText = "هل أنت متأكد من تعطيل هذه الشقة؟";
         public const string ConfirmDeactivateCaption = "تأكيد التعطيل";
         public const string ConfirmDeactivateBuildingText = "هل أنت متأكد من تعطيل هذا المبنى؟";   
 

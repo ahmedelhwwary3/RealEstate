@@ -1,15 +1,14 @@
-﻿using DataAccessLayer.Enums;
-using PresentationLayer.AddLogin;
+﻿using DataAccessLayer.Enums; 
+using PresentationLayer.Core;
 using PresentationLayer.Users;
 using RealEstate.Buildings;
 using RealEstate.Contracts;
+using RealEstate.Dashboards;
 using RealEstate.Expenses;
 using RealEstate.Global.Helpers;
-using RealEstate.Inventory;
-using RealEstate.Items;
+using RealEstate.Inventory; 
 using RealEstate.PurchaseInvoices;
-using RealEstate.Reciepts; 
-using RealEstate.Settings;
+using RealEstate.Reciepts;  
 using RealEstate.SupplierPayments;
 using RealEstate.Users;
 using SmartPOS_UILayer.Global;
@@ -23,7 +22,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace RealEstate.Dashboards
+namespace RealEstate.Core
 {
     public partial class frmMain : Form
     {
@@ -184,6 +183,12 @@ namespace RealEstate.Dashboards
         private void buildingsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmBuildingsManagement frm = new frmBuildingsManagement();
+            frm.ShowDialog();
+        }
+
+        private void apartmentManagementToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmApartmentsManagement frm = new frmApartmentsManagement();
             frm.ShowDialog();
         }
     }

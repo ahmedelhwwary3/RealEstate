@@ -1,0 +1,18 @@
+﻿using DataAccessLayer.Enums;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DataAccessLayer.Repositories.Apartments.DTOs
+{
+    public class SearchApartmentsRequest
+    {
+        public enApartmentConstructionStatus? ApartmentConstructionStatus { get; set; }
+        public enBlockStatus? BlockStatus { get; set; }
+        public string Search { get; set; }
+        public long? BuildingId { get; set; }  
+        public bool? IsActive { get; set; }
+    }
+}

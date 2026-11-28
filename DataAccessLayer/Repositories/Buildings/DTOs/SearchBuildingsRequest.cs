@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer.Repositories.Buildings.DTOs
 {
-    public class GetBuildingsRequest
+    public class SearchBuildingsRequest
     {
         public string BuildingName { get; set; } = string.Empty;
         /// <summary>

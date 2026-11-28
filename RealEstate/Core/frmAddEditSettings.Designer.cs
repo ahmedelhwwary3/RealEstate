@@ -1,4 +1,4 @@
-﻿namespace RealEstate.Settings
+﻿namespace RealEstate.Core
 {
     partial class frmAddEditSettings
     {

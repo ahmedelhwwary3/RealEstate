@@ -34,12 +34,48 @@ namespace RealEstate.Global.Extensions
             cb.DropDownStyle = ComboBoxStyle.DropDownList;
         }
 
-        public static void FillWithUserTypes(this ComboBox cb,bool withAll)
+        public static void FillWithBuildingConstructionStatuses(this ComboBox cb, string? FirstNullText = null)
         {
             cb.Items.Clear();
-            if (withAll)
+
+            foreach (var e in Enum.GetValues<enBuildingConstructionStatus>())
             {
-                cb.Items.Insert(0,new { Messages.All });
+                cb.Items.Add(new KeyValuePair<int, string>(
+                    (int)e, e.GetDisplayName()));
+            }
+            SetKeyValueSettings(cb, FirstNullText);
+        }
+
+        public static void FillWithBlockStatuses(this ComboBox cb, string? FirstNullText = null)
+        {
+            cb.Items.Clear();
+
+            foreach (var e in Enum.GetValues<enBlockStatus>())
+            {
+                cb.Items.Add(new KeyValuePair<int, string>(
+                    (int)e, e.GetDisplayName()));
+            }
+            SetKeyValueSettings(cb, FirstNullText);
+        }
+
+        public static void FillWithApartmentConstructionStatuses(this ComboBox cb, string? FirstNullText = null)
+        {
+            cb.Items.Clear();
+
+            foreach (var e in Enum.GetValues<enApartmentConstructionStatus>())
+            {
+                cb.Items.Add(new KeyValuePair<int, string>(
+                    (int)e, e.GetDisplayName()));
+            }
+            SetKeyValueSettings(cb, FirstNullText);
+        }
+
+        public static void FillWithUserTypes(this ComboBox cb,string? FirstNullText = null)
+        {
+            cb.Items.Clear();
+            if (!string.IsNullOrEmpty(FirstNullText))
+            {
+                cb.Items.Insert(0,new { FirstNullText });
             }
             cb.Items.AddRange(new string[2] { Messages.Admin, Messages.Employee });
             cb.SelectedIndex = 0;
@@ -53,52 +89,33 @@ namespace RealEstate.Global.Extensions
                 cb.Items.Add(new KeyValuePair<int, string>(
                     (int)e, e.GetDisplayName()));
             }
-            SetKeyValueSettings(cb ,false );
+            SetKeyValueSettings(cb ,Messages.AllStatuses );
         }
 
-        private static void SetKeyValueSettings(ComboBox cb,bool withAll)
+        private static void SetKeyValueSettings(ComboBox cb,string? FirstNullText=null)
         {
-            if (withAll)
+            if (!string.IsNullOrEmpty(FirstNullText))
             {
                 cb.Items.Insert(0, new KeyValuePair<int, string>(
-                -1, Messages.All));
+                _default, FirstNullText));
             }
             cb.DisplayMember = "Value";
             cb.ValueMember = "Key";
             cb.SelectedIndex = 0;
         }
-
-        public static void FillWithBuildingConstructionStatuses(this ComboBox cb,bool withAll)
+         
+        public static enBlockStatus? MapBlockStatus(this ComboBox cb)
         {
-            cb.Items.Clear();
-
-            foreach (var e in Enum.GetValues<enBuildingConstructionStatus>())
-            {
-                cb.Items.Add(new KeyValuePair<int, string>(
-                    (int)e, e.GetDisplayName()));
-            }
-            SetKeyValueSettings(cb, withAll);
-        }
-
-        public static void FillWithApartmentConstructionStatuses(this ComboBox cb,bool withAll)
-        {
-            cb.Items.Clear();
-
-            foreach (var e in Enum.GetValues<enApartmentConstructionStatus>())
-            {
-                cb.Items.Add(new KeyValuePair<int, string>(
-                    (int)e, e.GetDisplayName()));
-            }
-            SetKeyValueSettings(cb, withAll);
+            return IsAllSelected(cb) ? null : (enBlockStatus)((KeyValuePair<int, string>)cb.SelectedItem).Key;
         }
 
         public static bool? MapActivityStatus(this ComboBox cb)
         {
             return ((KeyValuePair<int, string>)cb.SelectedItem).Key switch
             {
-                (int)enActivityStatus.All => null,
+                (int)enActivityStatus.Inactive => false,
                 (int)enActivityStatus.Active => true,
-                _ => false
+                _ => null
             };
         }
 

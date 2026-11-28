@@ -6,7 +6,7 @@ namespace BusinessLayer.Building;
 public interface IBuildingService
 {
     Task<List<LookupDTO>> GetBuildingsLookUpAsync();
-    Task<List<BuildingItemResponse>> GetBuildingsAsync(GetBuildingsRequest request);
+    Task<List<BuildingItemResponse>> SearchBuildingsAsync(SearchBuildingsRequest request);
     Task<GetBuildingByIdResponse?> GetBuildingByIdAsync(long Id);
     Task<IsSuccessAddResponse> AddAsync(AddBuildingRequest request);
     Task<IsSuccessResponse> UpdateAsync(UpdateBuildingRequest request);

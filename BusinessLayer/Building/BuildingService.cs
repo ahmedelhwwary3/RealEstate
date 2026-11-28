@@ -101,9 +101,9 @@ public class BuildingService : IBuildingService
         return await _repo.GetBuildingByIdAsync(Id);
     }
 
-    public async Task<List<BuildingItemResponse>> GetBuildingsAsync(GetBuildingsRequest request)
+    public async Task<List<BuildingItemResponse>> SearchBuildingsAsync(SearchBuildingsRequest request)
     {
-        return await _repo.GetBuildingsAsync(request);
+        return await _repo.SearchBuildingsAsync(request);
     }
 
     public async Task<List<LookupDTO>> GetBuildingsLookUpAsync()

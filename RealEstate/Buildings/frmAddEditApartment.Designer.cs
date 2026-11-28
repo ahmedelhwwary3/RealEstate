@@ -1,6 +1,6 @@
-﻿namespace RealEstate.Items
+﻿namespace RealEstate.Buildings
 {
-    partial class frmMaterialIssue
+    partial class frmAddEditApartment
     {
         /// <summary>
         /// Required designer variable.
@@ -31,7 +31,7 @@
             this.components = new System.ComponentModel.Container();
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "frmMaterialIssue";
+            this.Text = "frmAddEditApartment";
         }
 
         #endregion

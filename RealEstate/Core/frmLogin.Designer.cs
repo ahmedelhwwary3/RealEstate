@@ -1,4 +1,4 @@
-﻿namespace PresentationLayer.AddLogin
+﻿namespace PresentationLayer.Core
 {
     partial class frmLogin
     {

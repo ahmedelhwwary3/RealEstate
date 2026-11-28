@@ -69,7 +69,7 @@ namespace RealEstate.Buildings
                     IsActive = chkIsActive.Checked,
                     BuildingName = txtBuildingName.Text.Trim(),
                     ConstructionDate = DateOnly.FromDateTime(dtpConstructinDate.Value),
-                    ConstructionStatus =(enBuildingConstructionStatus)((KeyValuePair<int,string>)cbConstructionStatus.SelectedItem).Key,
+                    ConstructionStatus = (enBuildingConstructionStatus)((KeyValuePair<int, string>)cbConstructionStatus.SelectedItem).Key,
                     Notes = txtNotes.Text.Trim(),
                     UserId = Session.User.UserId
                 };
@@ -95,7 +95,7 @@ namespace RealEstate.Buildings
 
             var editRequest = new UpdateBuildingRequest
             {
-                BuildingId=_buildingId,
+                BuildingId = _buildingId,
                 Address = txtAddress.Text.Trim(),
                 IsActive = chkIsActive.Checked,
                 BuildingName = txtBuildingName.Text.Trim(),
@@ -155,7 +155,7 @@ namespace RealEstate.Buildings
 
             txtBuildingName.Clear();
             SetTitle();
-            cbConstructionStatus.FillWithBuildingConstructionStatuses(false);
+            cbConstructionStatus.FillWithBuildingConstructionStatuses(Messages.AllConstructionStatuses);
             chkIsActive.Checked = true;
         }
 
@@ -196,6 +196,12 @@ namespace RealEstate.Buildings
                 e.Cancel = false;
                 errorProvider1.SetError(txtAddress, string.Empty);
             }
+        }
+
+        private void llAddApartment_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            frmAddEditApartment frm = new frmAddEditApartment();
+            frm.ShowDialog();
         }
     }
 }

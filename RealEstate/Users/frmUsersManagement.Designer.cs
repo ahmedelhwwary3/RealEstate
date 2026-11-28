@@ -64,7 +64,7 @@
             label2.BackColor = Color.White;
             label2.Font = new Font("Microsoft Sans Serif", 26.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.FromArgb(192, 0, 0);
-            label2.Location = new Point(615, 241);
+            label2.Location = new Point(485, 241);
             label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
             label2.Size = new Size(231, 39);
@@ -82,7 +82,7 @@
             dgvUsers.Margin = new Padding(4, 3, 4, 3);
             dgvUsers.Name = "dgvUsers";
             dgvUsers.ReadOnly = true;
-            dgvUsers.Size = new Size(1352, 370);
+            dgvUsers.Size = new Size(1178, 439);
             dgvUsers.TabIndex = 21;
             dgvUsers.DataBindingComplete += dgvUsers_DataBindingComplete;
             // 
@@ -137,7 +137,7 @@
             ActivateOrDeactivateToolStripMenuItem.Name = "ActivateOrDeactivateToolStripMenuItem";
             ActivateOrDeactivateToolStripMenuItem.Size = new Size(218, 38);
             ActivateOrDeactivateToolStripMenuItem.Text = "تعطيل المستخدم";
-            ActivateOrDeactivateToolStripMenuItem.Click += ActivateOrDeactivateUserToolStripMenuItem_Click;
+            ActivateOrDeactivateToolStripMenuItem.Click += ChangeUserStatusToolStripMenuItem_Click;
             // 
             // DeleteUserToolStripMenuItem
             // 
@@ -185,7 +185,7 @@
             // 
             lblCount.AutoSize = true;
             lblCount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblCount.Location = new Point(138, 741);
+            lblCount.Location = new Point(150, 823);
             lblCount.Margin = new Padding(4, 0, 4, 0);
             lblCount.Name = "lblCount";
             lblCount.Size = new Size(36, 20);
@@ -196,7 +196,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(46, 741);
+            label3.Location = new Point(58, 823);
             label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
             label3.Size = new Size(58, 20);
@@ -207,7 +207,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(652, 309);
+            label1.Location = new Point(613, 314);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new Size(35, 20);
@@ -218,7 +218,7 @@
             // 
             cbUserType.FormattingEnabled = true;
             cbUserType.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
-            cbUserType.Location = new Point(150, 308);
+            cbUserType.Location = new Point(111, 313);
             cbUserType.Margin = new Padding(4, 3, 4, 3);
             cbUserType.Name = "cbUserType";
             cbUserType.Size = new Size(195, 23);
@@ -229,16 +229,16 @@
             // 
             cbStatus.FormattingEnabled = true;
             cbStatus.Items.AddRange(new object[] { "All", "Yes", "No" });
-            cbStatus.Location = new Point(404, 308);
+            cbStatus.Location = new Point(365, 313);
             cbStatus.Margin = new Padding(4, 3, 4, 3);
-            cbStatus.Name = "cbConstructionStatus";
+            cbStatus.Name = "cbStatus";
             cbStatus.Size = new Size(195, 23);
             cbStatus.TabIndex = 15;
             cbStatus.SelectedIndexChanged += cbStatus_SelectedIndexChanged;
             // 
             // txtFilterValue
             // 
-            txtFilterValue.Location = new Point(695, 308);
+            txtFilterValue.Location = new Point(656, 313);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
             txtFilterValue.PlaceholderText = "الاسم الشخصي أو اسم المستخدم";
@@ -249,7 +249,7 @@
             // pictureBox1
             // 
             pictureBox1.Image = RealEstate.Properties.Resources.Users_2_400;
-            pictureBox1.Location = new Point(598, 12);
+            pictureBox1.Location = new Point(468, 12);
             pictureBox1.Margin = new Padding(4, 3, 4, 3);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(265, 226);
@@ -260,7 +260,7 @@
             // btnAddNewUser
             // 
             btnAddNewUser.Image = RealEstate.Properties.Resources.Add_New_User_321;
-            btnAddNewUser.Location = new Point(1286, 261);
+            btnAddNewUser.Location = new Point(1114, 261);
             btnAddNewUser.Name = "btnAddNewUser";
             btnAddNewUser.Size = new Size(78, 75);
             btnAddNewUser.TabIndex = 23;
@@ -270,7 +270,7 @@
             // btnRefresh
             // 
             btnRefresh.Image = RealEstate.Properties.Resources.refresh;
-            btnRefresh.Location = new Point(1186, 262);
+            btnRefresh.Location = new Point(1014, 262);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(78, 74);
             btnRefresh.TabIndex = 24;
@@ -283,7 +283,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             CancelButton = btnClose;
-            ClientSize = new Size(1378, 787);
+            ClientSize = new Size(1204, 852);
             Controls.Add(btnRefresh);
             Controls.Add(btnAddNewUser);
             Controls.Add(label2);

@@ -8,9 +8,7 @@ using System.Threading.Tasks;
 namespace DataAccessLayer.Enums.Filters
 {
     public enum enActivityStatus
-    {
-        [Display(Name = "الكل")]
-        All =-1,
+    { 
         [Display(Name = "نشط")]
         Active =1,
         [Display(Name = "غير نشط")]
