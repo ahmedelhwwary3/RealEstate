@@ -1,9 +1,11 @@
 ﻿using BusinessLayer.Building;
 using DataAccessLayer.Repositories.Buildings.DTOs;
+using DataAccessLayer.Repositories.User.DTOs;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
+using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -50,7 +52,7 @@ namespace RealEstate.Buildings
         private void SetDefaultComboboxValues()
         {
             cbStatus.FillWithActivityStatuses();
-            cbConstructionStatus.FillWithBuildingConstructionStatuses();
+            cbConstructionStatus.FillWithBuildingConstructionStatuses(true);
         }
 
         private async void btnRefresh_Click(object sender, EventArgs e)
@@ -155,6 +157,81 @@ namespace RealEstate.Buildings
         private void dgvBuildings_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
             dgvBuildings.FormatEnumCells(e);
+        }
+
+        private void addBuildingToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            btnAddExpense.PerformClick();
+        }
+
+        private void editBuildingToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var cell = dgvBuildings.CurrentRow.Cells;
+            long buildingId = (long)cell[nameof(BuildingItemResponse.BuildingId)].Value;
+            frmAddEditBuilding frm = new frmAddEditBuilding(buildingId);
+            frm.ShowDialog();
+            frmBuildingsManagement_Load(null, null);
+        }
+
+        private async void changeBuildingStatusToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var cells = dgvBuildings.CurrentRow.Cells;
+            long buildingId = (long)cells[nameof(BuildingItemResponse.BuildingId)].Value;
+            bool isActive = (bool)cells[nameof(SearchUsersResponse.IsActive)].Value;
+            if (MessageBox.Show(
+                 isActive ? Messages.ConfirmDeactivateBuildingText : Messages.ConfirmActivateBuildingText,
+                 isActive ? Messages.ConfirmDeactivateCaption : Messages.ConfirmActivateCaption,
+                 MessageBoxButtons.YesNo,
+                 MessageBoxIcon.Warning) == DialogResult.No)
+                return;
+
+            var response = await _buildingService.ChangeActivityStatusByIdAsync(buildingId);
+
+            if (!response.IsSuccess)
+            {
+                MessageBox.Show(response.Message,
+                  Messages.FailCaption,
+              MessageBoxButtons.OK,
+              MessageBoxIcon.Error);
+                return;
+            }
+
+            MessageBox.Show(response.Message,
+                    Messages.SuccessCaption,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+            await SearchBuildingAsync();
+        }
+
+        private async void deleteBuildingToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var cells = dgvBuildings.CurrentRow.Cells;
+            long buildingId = (long)cells[nameof(BuildingItemResponse.BuildingId)].Value;
+            if (MessageBox.Show(
+                Messages.ConfirmDeleteUserText,
+                Messages.ConfirmDeleteCaption,
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning) == DialogResult.No)
+                return;
+
+            var response = await _buildingService.DeleteByIdAsync(buildingId);
+
+            if (!response.IsSuccess)
+            {
+                MessageBox.Show(response.Message,
+                Messages.FailCaption,
+              MessageBoxButtons.OK,
+              MessageBoxIcon.Error);
+                return;
+            }
+
+            MessageBox.Show(response.Message,
+                    Messages.SuccessCaption,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information); 
+
+            await SearchBuildingAsync();
         }
     }
 }

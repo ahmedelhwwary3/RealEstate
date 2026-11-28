@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.Repositories.Users
 {
-    public interface IUserRepository : IRepository<DataAccessLayer.Entities.User>
+    public interface IUserRepository : IRepository< Entities.User>
     {
-        Task<DataAccessLayer.Entities.User?> GetByUserNameAsync(string userName );
+        Task< Entities.User?> GetByUserNameAsync(string userName );
         Entities.User? GetByUserName(string userName);
         Task<LoginSessionResponse?> GetLoginSessionAsync(long userId);
         LoginSessionResponse? GetLoginSession(long userId);

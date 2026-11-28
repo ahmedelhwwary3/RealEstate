@@ -7,4 +7,9 @@ public interface IBuildingService
 {
     Task<List<LookupDTO>> GetBuildingsLookUpAsync();
     Task<List<BuildingItemResponse>> GetBuildingsAsync(GetBuildingsRequest request);
+    Task<GetBuildingByIdResponse?> GetBuildingByIdAsync(long Id);
+    Task<IsSuccessAddResponse> AddAsync(AddBuildingRequest request);
+    Task<IsSuccessResponse> UpdateAsync(UpdateBuildingRequest request);
+    Task<IsSuccessResponse> DeleteByIdAsync(long Id);
+    Task<IsSuccessResponse> ChangeActivityStatusByIdAsync(long Id);
 }

@@ -231,7 +231,7 @@
             cbStatus.Items.AddRange(new object[] { "All", "Yes", "No" });
             cbStatus.Location = new Point(404, 308);
             cbStatus.Margin = new Padding(4, 3, 4, 3);
-            cbStatus.Name = "cbStatus";
+            cbStatus.Name = "cbConstructionStatus";
             cbStatus.Size = new Size(195, 23);
             cbStatus.TabIndex = 15;
             cbStatus.SelectedIndexChanged += cbStatus_SelectedIndexChanged;

@@ -45,7 +45,7 @@ public class UserService : IUserService
             };
         }
 
-        bool isValidPassword = Regex.IsMatch(request.Password, @"^.{6,}$");
+        bool isValidPassword = Regex.IsMatch(request.Password, GlobalFormats.Password);
         if (!isValidPassword)
 
             return new IsSuccessAddResponse

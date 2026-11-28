@@ -57,7 +57,7 @@ public class ExpenseService : IExpenseService
         {
             Id=expense.ExpenseId,
             IsSuccess=true,
-            Message="تم تسجيل المصروف بنجاح."
+            Message="تم إضافة المصروف بنجاح."
         };
     }
 

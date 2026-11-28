@@ -74,8 +74,8 @@ namespace PresentationLayer.Users
 
         private void SetComboBoxesToDefault()
         {
-            cbUserType.FillWithUserTypes();
-            cbStatus.FillWithActivityStatuses();  
+            cbUserType.FillWithUserTypes(true);
+            cbStatus.FillWithActivityStatuses();
             _searchRequest = new SearchUsersRequest()
             {
                 SearchText = string.Empty,
@@ -177,7 +177,8 @@ namespace PresentationLayer.Users
 
         private async void DeleteUserToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            long userId = (long)dgvUsers.CurrentRow.Cells[nameof(SearchUsersResponse.UserId)].Value;
+            var cells = dgvUsers.CurrentRow.Cells;
+            long userId = (long)cells[nameof(SearchUsersResponse.UserId)].Value;
 
             if (MessageBox.Show(
                  Messages.ConfirmDeleteUserText, 
@@ -200,16 +201,15 @@ namespace PresentationLayer.Users
             MessageBox.Show(response.Message,
                     Messages.SuccessCaption,
                     MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-
+                    MessageBoxIcon.Information); 
             await SearchUsersAsync();
 
         }
 
         private async void ActivateOrDeactivateUserToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            long userId = (long)dgvUsers.CurrentRow.Cells[nameof(SearchUsersResponse.UserId)].Value;
             var cells = dgvUsers.CurrentRow.Cells;
+            long userId = (long)cells[nameof(SearchUsersResponse.UserId)].Value; 
             bool isActive = (bool)cells[nameof(SearchUsersResponse.IsActive)].Value;
             if (MessageBox.Show(
                  isActive? Messages.ConfirmDeactivateUserText : Messages.ConfirmActivateUserText,  

@@ -55,13 +55,13 @@
             lblTitle.BackColor = Color.White;
             lblTitle.Font = new Font("Microsoft Sans Serif", 26.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitle.ForeColor = Color.FromArgb(192, 0, 0);
-            lblTitle.Location = new Point(140, 12);
+            lblTitle.Location = new Point(99, 9);
             lblTitle.Margin = new Padding(4, 0, 4, 0);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(235, 39);
+            lblTitle.Size = new Size(313, 39);
             lblTitle.TabIndex = 33;
             lblTitle.Tag = "MainTitle";
-            lblTitle.Text = "تسجيل المصروف";
+            lblTitle.Text = "إضافة و تعديل مصروف";
             // 
             // label1
             // 

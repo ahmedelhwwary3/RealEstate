@@ -10,6 +10,21 @@ namespace RepositoryLayer.Repositories.Buildings
     {
         public BuildingRepository(RealEstateDbContext context) : base(context) { }
 
+        public async Task<GetBuildingByIdResponse?> GetBuildingByIdAsync(long Id)
+        {
+            return await Context.Buildings
+                .Where(b => b.BuildingId == Id)
+                .Select(b => new GetBuildingByIdResponse
+                {
+                    Address = b.Address,
+                    IsActive = b.IsActive,
+                    BuildingName = b.BuildingName,
+                    ConstructionStatus = b.ConstructionStatus,
+                    ConstructionDate=b.ConstructionDate,
+                    Notes=b.Notes
+                }).SingleOrDefaultAsync();
+        }
+
         public async Task<List<BuildingItemResponse>> GetBuildingsAsync(GetBuildingsRequest request)
         {
             var query = Context.Buildings.Where(b =>

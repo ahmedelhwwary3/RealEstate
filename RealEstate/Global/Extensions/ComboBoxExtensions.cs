@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 
 namespace RealEstate.Global.Extensions
 {
-    public static class ComboBoxExtensions
+    public static class ComboBoxExtensions 
     {
         private const int _default = -1;
         public static void FillLookUpItems(this ComboBox cb, List<LookupDTO> items, string? FirstNullText = null)
@@ -34,14 +34,18 @@ namespace RealEstate.Global.Extensions
             cb.DropDownStyle = ComboBoxStyle.DropDownList;
         }
 
-        public static void FillWithUserTypes(this ComboBox cb)
+        public static void FillWithUserTypes(this ComboBox cb,bool withAll)
         {
             cb.Items.Clear();
-            cb.Items.AddRange(new string[3] { Messages.All, Messages.Admin, Messages.Employee });
+            if (withAll)
+            {
+                cb.Items.Insert(0,new { Messages.All });
+            }
+            cb.Items.AddRange(new string[2] { Messages.Admin, Messages.Employee });
             cb.SelectedIndex = 0;
         }
 
-        public static void FillWithActivityStatuses(this ComboBox cb)
+        public static void FillWithActivityStatuses(this ComboBox cb )
         {
             cb.Items.Clear();
             foreach (var e in Enum.GetValues<enActivityStatus>())
@@ -49,19 +53,22 @@ namespace RealEstate.Global.Extensions
                 cb.Items.Add(new KeyValuePair<int, string>(
                     (int)e, e.GetDisplayName()));
             }
-            SetKeyValueSettings(cb);
+            SetKeyValueSettings(cb ,false );
         }
 
-        private static void SetKeyValueSettings(ComboBox cb)
+        private static void SetKeyValueSettings(ComboBox cb,bool withAll)
         {
-            cb.Items.Insert(0, new KeyValuePair<int, string>(
+            if (withAll)
+            {
+                cb.Items.Insert(0, new KeyValuePair<int, string>(
                 -1, Messages.All));
+            }
             cb.DisplayMember = "Value";
             cb.ValueMember = "Key";
             cb.SelectedIndex = 0;
         }
 
-        public static void FillWithBuildingConstructionStatuses(this ComboBox cb)
+        public static void FillWithBuildingConstructionStatuses(this ComboBox cb,bool withAll)
         {
             cb.Items.Clear();
 
@@ -70,10 +77,10 @@ namespace RealEstate.Global.Extensions
                 cb.Items.Add(new KeyValuePair<int, string>(
                     (int)e, e.GetDisplayName()));
             }
-            SetKeyValueSettings(cb);
+            SetKeyValueSettings(cb, withAll);
         }
 
-        public static void FillWithApartmentConstructionStatuses(this ComboBox cb)
+        public static void FillWithApartmentConstructionStatuses(this ComboBox cb,bool withAll)
         {
             cb.Items.Clear();
 
@@ -82,7 +89,7 @@ namespace RealEstate.Global.Extensions
                 cb.Items.Add(new KeyValuePair<int, string>(
                     (int)e, e.GetDisplayName()));
             }
-            SetKeyValueSettings(cb);
+            SetKeyValueSettings(cb, withAll);
         }
 
         public static bool? MapActivityStatus(this ComboBox cb)

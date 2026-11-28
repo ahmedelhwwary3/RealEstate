@@ -23,8 +23,10 @@ namespace RealEstate.Global.Helpers
         public const string All = "الكل";
 
         public const string UnDefined = "غير محدد";
-        public const string AddExpense = "تسجيل مصروف"; 
+        public const string AddExpense = "إضافة مصروف"; 
         public const string EditExpense = "تعديل مصروف";
+        public const string AddBuilding = "إضافة مبنى";
+        public const string EditBuilding = "تعديل مبنى";
 
         public const string AmountMustBePositive = "المبلغ يجب أن يكون أكبر من صفر";
 
@@ -122,11 +124,14 @@ namespace RealEstate.Global.Helpers
         public const string AllBuildings = "كل المباني"; 
 
         public const string AllCategories = "كل أنواع المصروفات";
-        public const string ConfirmDeactivateUserText = "هل أنت متأكد من تعطيل هذا المستخدم؟";
-        public const string ConfirmDeactivateCaption = "تأكيد تعطيل المستخدم";
+        public const string ConfirmDeactivateUserText = "هل أنت متأكد من تعطيل هذا المستخدم؟";  
+        public const string ConfirmDeactivateCaption = "تأكيد التعطيل";
+        public const string ConfirmDeactivateBuildingText = "هل أنت متأكد من تعطيل هذا المبنى؟";   
 
         public const string ConfirmActivateUserText = "هل أنت متأكد من تفعيل هذا المستخدم؟";
-        public const string ConfirmActivateCaption = "تأكيد تفعيل المستخدم";
+        public const string ConfirmActivateBuildingText = "هل أنت متأكد من تفعيل هذا المبنى؟";
+        public const string ConfirmActivateCaption = "تأكيد تفعيل المستخدم"; 
+
         public const string Deactivate = "تعطيل";
         public const string Activate = "تنشيط";
         public const string UpdateUser = "تعديل مستخدم";
@@ -136,7 +141,8 @@ namespace RealEstate.Global.Helpers
         public const string PasswordPattern = "كلمة السر يجب أن تكون على الأقل 6 أحرف إلى 20 حرف";
         public const string PasswordsNotMatching = "كلمتا السر غير متطابقتان";
         public const string UserNotFoundText = "هذا المستخدم غير موجود"; 
-        public const string ExpenseNotFoundText = "هذا المصروف غير موجود"; 
+        public const string ExpenseNotFoundText = "هذا المصروف غير موجود";  
+        public const string BuildingNotFoundText = "هذا المبنى غير موجود";
         public const string ConfirmExitAppText = "هل أنت متأكد من رغبتك في إغلاق البرنامج؟";
         public const string ConfirmExitAppCaption = "تأكيد إغلاق البرنامج";
         public const string NotPermittedText = "هذا الحساب ليس لديه صلاحية";

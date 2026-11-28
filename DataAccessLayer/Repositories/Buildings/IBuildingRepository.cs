@@ -9,5 +9,6 @@ namespace RepositoryLayer.Repositories.Buildings
     {
         Task<List<LookupDTO>> GetBuildingsLookUpAsync();
         Task<List<BuildingItemResponse>> GetBuildingsAsync(GetBuildingsRequest request);
+        Task<GetBuildingByIdResponse?> GetBuildingByIdAsync(long Id);
     }
 }
