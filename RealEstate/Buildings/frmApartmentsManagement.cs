@@ -53,10 +53,12 @@ namespace RealEstate.Buildings
         private async Task SetDefaultComboboxValues()
         {
             cbApartmentConstructionStatus.FillWithApartmentConstructionStatuses(Messages.AllConstructionStatuses);
+            cbFinishingTypes.FillWithFinishingTypes(Messages.AllFinishingTypes);
             cbBlockStatus.FillWithBlockStatuses(Messages.AllBlockStatuses);
             cbIsActive.FillWithActivityStatuses();
-            var building = await _buildingService.GetBuildingsLookUpAsync();
-            cbBuildings.FillLookUpItems(building, Messages.AllBuildings);
+            var buildings = await _buildingService.GetBuildingsLookUpAsync();
+            cbBuildings.FillLookUpItems(buildings, Messages.AllBuildings);
+            cbBuildings.Enabled = buildings.Count > 0;
         }
 
         private async Task SearchApartmentsAsync()
@@ -288,9 +290,18 @@ namespace RealEstate.Buildings
             }
 
             e.Cancel = false;
-            var cells = dgvApartments.CurrentRow.Cells; 
-            bool isActive = (bool)cells[nameof(ApartmentItemResponse.IsActive)].Value;   
+            var cells = dgvApartments.CurrentRow.Cells;
+            bool isActive = (bool)cells[nameof(ApartmentItemResponse.IsActive)].Value;
             changeApartmentStatusToolStripMenuItem.Text = isActive ? Messages.Deactivate : Messages.Activate;
+        }
+
+        private async void cbFinishingTypes_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_isLoading)
+                return;
+
+            _request.FinishingType = cbFinishingTypes.MapFinishingType();
+            await SearchApartmentsAsync();
         }
     }
 }

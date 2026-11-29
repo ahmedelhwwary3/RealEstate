@@ -1,6 +1,7 @@
 ﻿
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
+using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Apartments.DTOs;
 using DataAccessLayer.Repositories.Expenses.DTOs; 
 using RepositoryLayer.Repositories.Apartments;
@@ -14,6 +15,41 @@ public class ApartmentService : IApartmentService
     public ApartmentService(IApartmentRepository repo)
     {
         _repo = repo;
+    }
+
+    public async Task<IsSuccessAddResponse> AddAsync(AddApartmentRequest request)
+    {
+        if (string.IsNullOrEmpty(request.ApartmentNumber) ||request.Area<50 || request.BathroomCounts<1 || request.RoomsCount<2)
+            return new IsSuccessAddResponse
+            {
+                IsSuccess = false,
+                Message = "بيانات الإدخال غير صحيحة."
+            };
+
+        var apartment = new DataAccessLayer.Entities.Apartment
+        { 
+            ConstructionStatus = request.ConstructionStatus, 
+            CreatedAt = DateTime.UtcNow,
+            ApartmentNumber=request.ApartmentNumber,
+            Area=request.Area,
+            IsActive=request.IsActive,
+            BathroomsCount=request.BathroomCounts,
+            RoomsCount =request.RoomsCount, 
+            CreatedBy=request.UserId,
+            FinishingType=request.FinishingType,
+            FloorNumber=request.FloorNumber,
+            Notes=request.Notes,
+            BuildingId=request.BuildingId 
+        };
+
+        await _repo.AddAsync(apartment);
+        int rowsAffected = await _repo.SaveChangesAsync();
+        return new IsSuccessAddResponse
+        {
+            Id = apartment.ApartmentId,
+            IsSuccess = true,
+            Message = "تم إضافة الشقة بنجاح."
+        };
     }
 
     public async Task<IsSuccessResponse> ChangeActivityStatusByIdAsync(long Id)
@@ -64,6 +100,31 @@ public class ApartmentService : IApartmentService
         };
     }
 
+    public IsSuccessResponse IsUniqueByApartmentNumber(string apartmentNumber, long buildingId, long? apartmentId = null)
+    {
+        if (apartmentId != null)
+        {
+            var apartment = _repo.Find(apartmentId.Value);
+            if (apartment.ApartmentNumber == apartmentNumber)
+                return new IsSuccessResponse
+                {
+                    IsSuccess = true,
+                    Message = "لا توجد شقة بهذا الرقم."
+                };
+        }
+        bool exists = _repo.IsUniqueByApartmentNumber(apartmentNumber, buildingId);
+        return new IsSuccessResponse
+        {
+            IsSuccess = exists,
+            Message = exists ? "توجد شقة بهذا الرقم بالفعل." : "لا توجد شقة بهذا الرقم."
+        };
+    }
+
+    public async Task<GetApartmentByIdResponse?> GetApartmentByIdAsync(long Id)
+    {
+        return await _repo.GetApartmentByIdAsync(Id);
+    }
+
     public async Task<List<LookupDTO>> GetBuildingApartmentsLookUpItemsAsync(long buildingId)
     {
         return await _repo.GetBuildingApartmentsLookUpItemsAsync(buildingId);
@@ -72,5 +133,37 @@ public class ApartmentService : IApartmentService
     public async Task<List<ApartmentItemResponse>> SearchApartmentsAsync(SearchApartmentsRequest request)
     {
         return await _repo.SearchApartmentsAsync(request);
+    }
+
+    public async Task<IsSuccessResponse> UpdateAsync(UpdateApartmentRequest request)
+    {
+        if (string.IsNullOrEmpty(request.ApartmentNumber) || request.Area < 50 || request.BathroomCounts < 1 || request.RoomsCount < 2)
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "بيانات الإدخال غير صحيحة."
+            };
+
+        var apartment = await _repo.FindAsync(request.ApartmentId);
+        apartment.ConstructionStatus = request.ConstructionStatus; 
+        apartment.ApartmentNumber = request.ApartmentNumber;
+        apartment.Area = request.Area;
+        apartment.IsActive = request.IsActive;
+        apartment.BathroomsCount = request.BathroomCounts;
+        apartment.RoomsCount = request.RoomsCount;
+        apartment.CreatedBy = request.UserId;
+        apartment.FinishingType = request.FinishingType;
+        apartment.FloorNumber = request.FloorNumber;
+        apartment.Notes = request.Notes; 
+        apartment.ModifiedAt = DateTime.UtcNow;
+        apartment.ModifiedBy = request.UserId; 
+
+
+        int rowsAffected = await _repo.SaveChangesAsync();
+        return new IsSuccessResponse
+        {
+            IsSuccess = true,
+            Message = "تم تعديل الشقة بنجاح."
+        };
     }
 }

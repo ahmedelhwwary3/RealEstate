@@ -9,6 +9,7 @@ namespace DataAccessLayer.Repositories.Apartments.DTOs
 {
     public class SearchApartmentsRequest
     {
+        public enFinishingType? FinishingType { get; set; }
         public enApartmentConstructionStatus? ApartmentConstructionStatus { get; set; }
         public enBlockStatus? BlockStatus { get; set; }
         public string Search { get; set; }

@@ -44,14 +44,7 @@ namespace DataAccessLayer
         {
             Context.ChangeTracker.AutoDetectChangesEnabled = enabled;
         }
-
-        public async Task DeleteAsync(int Id)
-        {
-            var entity = await FindAsync(Id);
-            if (entity != null)
-                Context.Remove(entity);
-        }
-
+         
         public async Task DeleteAsync(long Id)
         {
             var entity = await FindAsync(Id);
@@ -64,22 +57,17 @@ namespace DataAccessLayer
             if (entity != null)
                 Context.Remove(entity);
         }
-
-        public async Task<bool> ExistsAsync(int Id)
-        {
-            return await Context.Set<T>()
-                .AnyAsync(e => EF.Property<int>(e, "Id") == Id);
-        }
-
-        public async Task<T?> FindAsync(int Id)
-        {
-            return await Context.FindAsync<T>(Id);
-        }
-
+         
         public async Task<T?> FindAsync(long Id)
         {
             return await Context.FindAsync<T>(Id);
         }
+
+        public T? Find(long Id)
+        {
+            return Context.Find<T>(Id);
+        }
+         
 
         public EntityState GetEntityState(T entity)
         {
@@ -89,6 +77,6 @@ namespace DataAccessLayer
         public async Task<int> SaveChangesAsync()
         {
             return await Context.SaveChangesAsync();
-        }
+        } 
     }
 }

@@ -10,7 +10,7 @@ public partial class Apartment
 
     public long BuildingId { get; set; }
 
-    public int FloorNumber { get; set; }
+    public byte FloorNumber { get; set; }
 
     public string ApartmentNumber { get; set; } = null!;
 
@@ -20,7 +20,7 @@ public partial class Apartment
 
     public byte BathroomsCount { get; set; }
 
-    public enFinishingType? FinishingType { get; set; }
+    public enFinishingType  FinishingType { get; set; }
 
     public enApartmentConstructionStatus ConstructionStatus { get; set; }
 

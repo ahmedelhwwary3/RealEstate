@@ -114,7 +114,17 @@ namespace RealEstate.Dashboards
         private async Task FillBuildingsInCombobox()
         {
             var buildings = await _buildingService.GetBuildingsLookUpAsync();
+            if (buildings.Count==0)
+            {
+                MessageBox.Show(
+                    Messages.BuildingsNotFoundText,
+                    Messages.NotFoundCaption,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
             cbBuildings.FillLookUpItems(buildings,Messages.AllBuildings);
+            cbBuildings.Enabled = buildings.Count > 0;
         }
 
         private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)

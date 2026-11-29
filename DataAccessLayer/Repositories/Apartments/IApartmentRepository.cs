@@ -8,6 +8,8 @@ namespace RepositoryLayer.Repositories.Apartments
     public interface IApartmentRepository : IRepository< Apartment>
     {
         Task<List<LookupDTO>>  GetBuildingApartmentsLookUpItemsAsync(long buildingId);
-        Task<List<ApartmentItemResponse>> SearchApartmentsAsync(SearchApartmentsRequest request); 
+        Task<List<ApartmentItemResponse>> SearchApartmentsAsync(SearchApartmentsRequest request);
+        bool IsUniqueByApartmentNumber(string ApartmentNumber,long buildingId );
+        Task<GetApartmentByIdResponse?> GetApartmentByIdAsync(long Id);
     }
 }

@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace DataAccessLayer.Repositories.Apartment.Configurations
 {
-    internal class ApartmentConfigurations : IEntityTypeConfiguration<DataAccessLayer.Entities.Apartment>
+    internal class ApartmentConfigurations : IEntityTypeConfiguration< Entities.Apartment>
     {
-        public void Configure(EntityTypeBuilder<DataAccessLayer.Entities.Apartment> builder)
+        public void Configure(EntityTypeBuilder< Entities.Apartment> builder)
         {
             builder.HasIndex(e => new { e.BuildingId, e.ApartmentNumber }, "UQ_Apartments_Building_Number").IsUnique();
 

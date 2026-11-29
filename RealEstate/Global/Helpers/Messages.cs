@@ -8,7 +8,12 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
-         public const string AllUserTypes = "كل أنواع المستخدمين";
+        public const string ApartmentNotFoundText = "الشقة غير موجودة";
+        public const string EditApartment = "تعديل شقة";
+        public const string AddApartment = "إضافة شقة";
+        public const string AllFinishingTypes = "كل أنواع التشطيب";
+        public const string BuildingsNotFoundText = "لا يوجد مباني في النظام";
+        public const string AllUserTypes = "كل أنواع المستخدمين";
         public const string Area = "المساحة";
         public const string RoomsCount = "عدد الغرف";
         public const string BathroomsCount = "عدد الحمامات";
@@ -17,7 +22,7 @@ namespace RealEstate.Global.Helpers
         public const string BlockReason = "سبب الحجب";
         public const string CreatedAt = "تاريخ الإضافة";
 
-        public const string AllConstructionStatuses = "كل حالات البناء";
+        public const string AllConstructionStatuses = "كل حالات الإنشاء";
         public const string AllBlockStatuses = "كل حالات الحجب";
         public const string AllApartments = "كل الشقق";
         public const string AllStatuses = "كل حالات النشاط";

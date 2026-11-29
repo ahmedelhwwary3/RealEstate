@@ -140,7 +140,16 @@ namespace RealEstate.Expenses
 
         private async Task FillBuildingsInCombobox()
         {
-            var buildings = await _buildingService.GetBuildingsLookUpAsync();
+            var buildings = await _buildingService.GetBuildingsLookUpAsync(); 
+            if (buildings.Count==0)
+            {
+                MessageBox.Show(
+                    Messages.BuildingsNotFoundText,
+                    Messages.NotFoundCaption,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                btnSave.Enabled = false;
+            }
             cbBuildings.FillLookUpItems(buildings);
         }
 

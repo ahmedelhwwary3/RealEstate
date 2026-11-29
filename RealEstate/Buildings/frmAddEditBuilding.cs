@@ -69,7 +69,7 @@ namespace RealEstate.Buildings
                     IsActive = chkIsActive.Checked,
                     BuildingName = txtBuildingName.Text.Trim(),
                     ConstructionDate = DateOnly.FromDateTime(dtpConstructinDate.Value),
-                    ConstructionStatus = (enBuildingConstructionStatus)((KeyValuePair<int, string>)cbConstructionStatus.SelectedItem).Key,
+                    ConstructionStatus = cbConstructionStatus.MapBuildingConstructionStatus().Value,
                     Notes = txtNotes.Text.Trim(),
                     UserId = Session.User.UserId
                 };
@@ -100,7 +100,7 @@ namespace RealEstate.Buildings
                 IsActive = chkIsActive.Checked,
                 BuildingName = txtBuildingName.Text.Trim(),
                 ConstructionDate = DateOnly.FromDateTime(dtpConstructinDate.Value),
-                ConstructionStatus = (enBuildingConstructionStatus)((KeyValuePair<int, string>)cbConstructionStatus.SelectedItem).Key,
+                ConstructionStatus = cbConstructionStatus.MapBuildingConstructionStatus().Value,
                 Notes = txtNotes.Text.Trim(),
                 UserId = Session.User.UserId
             };
@@ -132,6 +132,7 @@ namespace RealEstate.Buildings
                     Messages.NotFoundCaption,
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+                btnSave.Enabled = false;
                 return;
             }
 

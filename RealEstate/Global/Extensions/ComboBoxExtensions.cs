@@ -57,12 +57,24 @@ namespace RealEstate.Global.Extensions
             }
             SetKeyValueSettings(cb, FirstNullText);
         }
-
+        
         public static void FillWithApartmentConstructionStatuses(this ComboBox cb, string? FirstNullText = null)
         {
             cb.Items.Clear();
 
             foreach (var e in Enum.GetValues<enApartmentConstructionStatus>())
+            {
+                cb.Items.Add(new KeyValuePair<int, string>(
+                    (int)e, e.GetDisplayName()));
+            }
+            SetKeyValueSettings(cb, FirstNullText);
+        }
+
+        public static void FillWithFinishingTypes(this ComboBox cb, string? FirstNullText = null)
+        {
+            cb.Items.Clear();
+
+            foreach (var e in Enum.GetValues<enFinishingType>())
             {
                 cb.Items.Add(new KeyValuePair<int, string>(
                     (int)e, e.GetDisplayName()));
@@ -123,6 +135,11 @@ namespace RealEstate.Global.Extensions
         public static enBuildingConstructionStatus? MapBuildingConstructionStatus(this ComboBox cb)
         {
             return IsAllSelected(cb) ? null : (enBuildingConstructionStatus)((KeyValuePair<int, string>)cb.SelectedItem).Key;
+        }
+
+        public static enFinishingType? MapFinishingType(this ComboBox cb)
+        {
+            return IsAllSelected(cb) ? null : (enFinishingType)((KeyValuePair<int, string>)cb.SelectedItem).Key;
         }
 
         public static enApartmentConstructionStatus? MapApartmentConstructionStatus(this ComboBox cb)

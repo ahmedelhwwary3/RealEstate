@@ -51,6 +51,7 @@
             changeApartmentStatusToolStripMenuItem = new ToolStripMenuItem();
             deleteApartmentToolStripMenuItem = new ToolStripMenuItem();
             cbIsActive = new ComboBox();
+            cbFinishingTypes = new ComboBox();
             panel41.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvApartments).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -182,7 +183,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(547, 300);
+            label1.Location = new Point(601, 300);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new Size(35, 20);
@@ -194,7 +195,7 @@
             cbApartmentConstructionStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cbApartmentConstructionStatus.FormattingEnabled = true;
             cbApartmentConstructionStatus.Items.AddRange(new object[] { "All", "Yes", "No" });
-            cbApartmentConstructionStatus.Location = new Point(206, 297);
+            cbApartmentConstructionStatus.Location = new Point(353, 297);
             cbApartmentConstructionStatus.Margin = new Padding(4, 3, 4, 3);
             cbApartmentConstructionStatus.Name = "cbApartmentConstructionStatus";
             cbApartmentConstructionStatus.Size = new Size(226, 23);
@@ -203,11 +204,11 @@
             // 
             // txtFilterValue
             // 
-            txtFilterValue.Location = new Point(590, 297);
+            txtFilterValue.Location = new Point(644, 297);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
             txtFilterValue.PlaceholderText = "اسم المبني أو رقم الشقة أو رقم الدور";
-            txtFilterValue.Size = new Size(283, 23);
+            txtFilterValue.Size = new Size(226, 23);
             txtFilterValue.TabIndex = 177;
             txtFilterValue.TextChanged += txtFilterValue_TextChanged;
             // 
@@ -227,7 +228,7 @@
             cbBuildings.DropDownStyle = ComboBoxStyle.DropDownList;
             cbBuildings.FormattingEnabled = true;
             cbBuildings.Items.AddRange(new object[] { "All", "Yes", "No" });
-            cbBuildings.Location = new Point(647, 340);
+            cbBuildings.Location = new Point(644, 340);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
             cbBuildings.Name = "cbBuildings";
             cbBuildings.Size = new Size(226, 23);
@@ -238,7 +239,7 @@
             // 
             cmsApartments.Items.AddRange(new ToolStripItem[] { addApartmentToolStripMenuItem, editApartmentToolStripMenuItem, toolStripMenuItem1, changeApartmentStatusToolStripMenuItem, deleteApartmentToolStripMenuItem });
             cmsApartments.Name = "cmsApartments";
-            cmsApartments.Size = new Size(197, 184);
+            cmsApartments.Size = new Size(149, 162);
             cmsApartments.Opening += cmsApartments_Opening;
             // 
             // addApartmentToolStripMenuItem
@@ -246,7 +247,7 @@
             addApartmentToolStripMenuItem.Image = Properties.Resources.add32_;
             addApartmentToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             addApartmentToolStripMenuItem.Name = "addApartmentToolStripMenuItem";
-            addApartmentToolStripMenuItem.Size = new Size(196, 38);
+            addApartmentToolStripMenuItem.Size = new Size(148, 38);
             addApartmentToolStripMenuItem.Text = "إضافة شقة";
             addApartmentToolStripMenuItem.Click += addApartmentToolStripMenuItem_Click;
             // 
@@ -255,21 +256,21 @@
             editApartmentToolStripMenuItem.Image = Properties.Resources.edit_32;
             editApartmentToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             editApartmentToolStripMenuItem.Name = "editApartmentToolStripMenuItem";
-            editApartmentToolStripMenuItem.Size = new Size(196, 38);
+            editApartmentToolStripMenuItem.Size = new Size(148, 38);
             editApartmentToolStripMenuItem.Text = "تعديل شقة";
             editApartmentToolStripMenuItem.Click += editApartmentToolStripMenuItem_Click;
             // 
             // toolStripMenuItem1
             // 
             toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(193, 6);
+            toolStripMenuItem1.Size = new Size(145, 6);
             // 
             // changeApartmentStatusToolStripMenuItem
             // 
             changeApartmentStatusToolStripMenuItem.Image = Properties.Resources.deactivate;
             changeApartmentStatusToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             changeApartmentStatusToolStripMenuItem.Name = "changeApartmentStatusToolStripMenuItem";
-            changeApartmentStatusToolStripMenuItem.Size = new Size(196, 38);
+            changeApartmentStatusToolStripMenuItem.Size = new Size(148, 38);
             changeApartmentStatusToolStripMenuItem.Text = "تعطيل شقة";
             changeApartmentStatusToolStripMenuItem.Click += changeApartmentStatusToolStripMenuItem_Click;
             // 
@@ -278,7 +279,7 @@
             deleteApartmentToolStripMenuItem.Image = Properties.Resources.delete;
             deleteApartmentToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             deleteApartmentToolStripMenuItem.Name = "deleteApartmentToolStripMenuItem";
-            deleteApartmentToolStripMenuItem.Size = new Size(196, 38);
+            deleteApartmentToolStripMenuItem.Size = new Size(148, 38);
             deleteApartmentToolStripMenuItem.Text = "حذف شقة";
             deleteApartmentToolStripMenuItem.Click += deleteApartmentToolStripMenuItem_Click;
             // 
@@ -287,12 +288,24 @@
             cbIsActive.DropDownStyle = ComboBoxStyle.DropDownList;
             cbIsActive.FormattingEnabled = true;
             cbIsActive.Items.AddRange(new object[] { "All", "Yes", "No" });
-            cbIsActive.Location = new Point(356, 340);
+            cbIsActive.Location = new Point(353, 340);
             cbIsActive.Margin = new Padding(4, 3, 4, 3);
             cbIsActive.Name = "cbIsActive";
             cbIsActive.Size = new Size(226, 23);
             cbIsActive.TabIndex = 190;
             cbIsActive.SelectedIndexChanged += cbIsActive_SelectedIndexChanged;
+            // 
+            // cbFinishingTypes
+            // 
+            cbFinishingTypes.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbFinishingTypes.FormattingEnabled = true;
+            cbFinishingTypes.Items.AddRange(new object[] { "All", "Yes", "No" });
+            cbFinishingTypes.Location = new Point(65, 297);
+            cbFinishingTypes.Margin = new Padding(4, 3, 4, 3);
+            cbFinishingTypes.Name = "cbFinishingTypes";
+            cbFinishingTypes.Size = new Size(226, 23);
+            cbFinishingTypes.TabIndex = 191;
+            cbFinishingTypes.SelectedIndexChanged += cbFinishingTypes_SelectedIndexChanged;
             // 
             // frmApartmentsManagement
             // 
@@ -300,6 +313,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1204, 880);
             ContextMenuStrip = cmsApartments;
+            Controls.Add(cbFinishingTypes);
             Controls.Add(cbIsActive);
             Controls.Add(cbBuildings);
             Controls.Add(lblCount);
@@ -350,5 +364,6 @@
         private ToolStripMenuItem changeApartmentStatusToolStripMenuItem;
         private ToolStripMenuItem deleteApartmentToolStripMenuItem;
         private ComboBox cbIsActive;
+        private ComboBox cbFinishingTypes;
     }
 }

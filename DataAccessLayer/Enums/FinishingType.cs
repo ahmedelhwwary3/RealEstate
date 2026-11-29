@@ -9,7 +9,7 @@ namespace DataAccessLayer.Enums
 {
     public enum enFinishingType : byte
     {
-        [Display(Name = "بدون تشطيب (طوب أحمر)")] Unfinished = 7,
+        [Display(Name = "بدون تشطيب (طوب أحمر)")] Unfinished = 0,
         [Display(Name = "نصف تشطيب (على المحارة)")] SemiFinished = 1,
         [Display(Name = "تشطيب كامل")] FullyFinished = 2,
         [Display(Name = "لوكس")] Lux = 3,
