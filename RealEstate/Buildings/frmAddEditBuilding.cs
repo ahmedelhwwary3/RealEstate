@@ -32,7 +32,8 @@ namespace RealEstate.Buildings
         {
             InitializeComponent();
             _mode = enFormMode.Add;
-            _buildingService = Program.ServiceProvider.GetRequiredService<IBuildingService>();
+            _buildingService
+            = Program.ServiceProvider.GetRequiredService<IBuildingService>();
             if (_buildingService == null)
                 return;
         }
@@ -41,8 +42,9 @@ namespace RealEstate.Buildings
         {
             InitializeComponent();
             _buildingId = buildingId;
-            _mode = enFormMode.Edit;
-            _buildingService = Program.ServiceProvider.GetRequiredService<IBuildingService>();
+            _buildingService
+            = Program.ServiceProvider.GetRequiredService<IBuildingService>();
+            _mode = enFormMode.Edit; 
             if (_buildingService == null)
                 return;
         }

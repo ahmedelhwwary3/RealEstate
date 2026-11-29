@@ -27,7 +27,8 @@ namespace RealEstate.Buildings
         public frmBuildingsManagement()
         {
             InitializeComponent();
-            _buildingService = Program.ServiceProvider.GetRequiredService<IBuildingService>();
+            _buildingService
+           = Program.ServiceProvider.GetRequiredService<IBuildingService>();
             if (_buildingService == null)
                 return;
         }

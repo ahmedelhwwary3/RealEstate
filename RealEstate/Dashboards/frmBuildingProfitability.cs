@@ -29,7 +29,7 @@ namespace RealEstate.Dashboards
             InitializeComponent();
             _reportService = Program.ServiceProvider.GetRequiredService<IReportService>();
             _buildingService = Program.ServiceProvider.GetRequiredService<IBuildingService>();
-            if (_reportService == null || _buildingService==null)
+            if (_buildingService == null || _reportService == null)
                 return;
         }
 

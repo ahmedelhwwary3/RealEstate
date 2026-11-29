@@ -14,4 +14,5 @@ public interface IApartmentService
     Task<IsSuccessAddResponse> AddAsync(AddApartmentRequest request);
     Task<IsSuccessResponse> UpdateAsync(UpdateApartmentRequest request);
     IsSuccessResponse IsUniqueByApartmentNumber(string ApartmentNumber,long buildingId,long? _apartmentId=null);
+    Task<GetDetailsResponse?> GetDetailsAsync(long Id);
 }

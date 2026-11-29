@@ -11,5 +11,6 @@ namespace RepositoryLayer.Repositories.Apartments
         Task<List<ApartmentItemResponse>> SearchApartmentsAsync(SearchApartmentsRequest request);
         bool IsUniqueByApartmentNumber(string ApartmentNumber,long buildingId );
         Task<GetApartmentByIdResponse?> GetApartmentByIdAsync(long Id);
+        Task<GetDetailsResponse?> GetDetailsAsync(long Id);
     }
 }

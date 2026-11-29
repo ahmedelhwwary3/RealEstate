@@ -33,9 +33,11 @@ namespace RealEstate.Buildings
         public frmAddEditApartment()
         {
             InitializeComponent();
-            _mode = enFormMode.Add;
-            _apartmentService = Program.ServiceProvider.GetRequiredService<IApartmentService>();
-            _buildingService = Program.ServiceProvider.GetRequiredService<IBuildingService>();
+            _buildingService
+            = Program.ServiceProvider.GetRequiredService<IBuildingService>();
+            _apartmentService
+           = Program.ServiceProvider.GetRequiredService<IApartmentService>();
+            _mode = enFormMode.Add; 
             if (_apartmentService == null || _buildingService == null)
                 return;
         }
@@ -45,8 +47,10 @@ namespace RealEstate.Buildings
             InitializeComponent();
             _mode = enFormMode.Edit;
             _apartmentId = apartmentId;
-            _apartmentService = Program.ServiceProvider.GetRequiredService<IApartmentService>();
-            _buildingService = Program.ServiceProvider.GetRequiredService<IBuildingService>();
+            _buildingService
+           = Program.ServiceProvider.GetRequiredService<IBuildingService>();
+            _apartmentService
+           = Program.ServiceProvider.GetRequiredService<IApartmentService>();
             if (_apartmentService == null || _buildingService == null)
                 return;
         }

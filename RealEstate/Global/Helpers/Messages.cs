@@ -7,7 +7,10 @@ using System.Threading.Tasks;
 namespace RealEstate.Global.Helpers
 {
     public class Messages
-    {
+    { 
+        public const string ContractType = "نوع العقد";
+        public const string Notes = "الملاحظات";
+        public const string ContractDate = "تاريخ العقد";
         public const string ApartmentNotFoundText = "الشقة غير موجودة";
         public const string EditApartment = "تعديل شقة";
         public const string AddApartment = "إضافة شقة";

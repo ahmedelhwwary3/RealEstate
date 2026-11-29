@@ -94,5 +94,80 @@ namespace RepositoryLayer.Repositories.Apartments
                 .OrderBy(a => a.CreatedAt)
                 .ToListAsync();
         }
+
+        public async Task<GetDetailsResponse?> GetDetailsAsync(long Id)
+        {
+            var query = Context.Apartments
+                .Where(a => a.ApartmentId == Id);
+
+
+
+            var apartment = await query
+                .Select(a => new
+                {
+                    a.ApartmentNumber,
+                    a.BathroomsCount,
+                    a.Area,
+                    a.IsActive,
+                    a.RoomsCount,
+                    a.BlockStatus,
+                    a.BlockReason,
+                    a.BuildingId,
+                    BuildingName = a.Building.BuildingName,
+                    a.ConstructionStatus,
+                    a.FinishingType,
+
+                    RentalContracts = a.RentalContracts
+                        .Select(c => new ApartmentContractItemResponse
+                        {
+                            ContractDate = c.ContractDate,
+                            ContractAmount = c.RentAmount,
+                            Notes = c.Notes,
+                            ContractId = c.RentalContractId,
+                            ContractType = enContractType.Rental
+                        })
+                        .ToList(),
+
+                    SalesContract = a.SalesContract == null
+                        ? null
+                        : new ApartmentContractItemResponse
+                        {
+                            ContractDate = a.SalesContract.ContractDate,
+                            ContractAmount = a.SalesContract.ContractPrice,
+                            Notes = a.SalesContract.Notes,
+                            ContractId = a.SalesContract.SalesContractId,
+                            ContractType = enContractType.Sale
+                        }
+                })
+                .SingleOrDefaultAsync();
+
+            if (apartment == null)
+                return null;
+
+            return new GetDetailsResponse
+            {
+                ApartmentNumber = apartment.ApartmentNumber,
+                BathroomsCount = apartment.BathroomsCount,
+                Area = apartment.Area,
+                IsActive = apartment.IsActive,
+                RoomsCount = apartment.RoomsCount,
+                BlockStatus = apartment.BlockStatus,
+                BlockReason = apartment.BlockReason,
+                BuildingId = apartment.BuildingId,
+                BuildingName = apartment.BuildingName,
+                ConstructionStatus = apartment.ConstructionStatus,
+                FinishingType = apartment.FinishingType,
+
+                Contracts = apartment.RentalContracts
+                    .Concat(
+                        apartment.SalesContract == null
+                            ? Enumerable.Empty<ApartmentContractItemResponse>()
+                            : new[] { apartment.SalesContract }
+                    )
+                    .ToList()
+            };
+
+
+        }
     }
 }

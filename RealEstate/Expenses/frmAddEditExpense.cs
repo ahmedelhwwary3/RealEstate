@@ -35,24 +35,30 @@ namespace RealEstate.Expenses
         public frmAddEditExpense()
         {
             InitializeComponent();
-            _mode = enFormMode.Add;
-            _buildingService = Program.ServiceProvider.GetRequiredService<IBuildingService>();
-            _expenseService = Program.ServiceProvider.GetRequiredService<IExpenseService>();
-            _apartmentService = Program.ServiceProvider.GetRequiredService<IApartmentService>();
-            if (_buildingService == null || _expenseService == null || _apartmentService == null)
+            _expenseService
+            = Program.ServiceProvider.GetRequiredService<IExpenseService>();
+            _buildingService
+            = Program.ServiceProvider.GetRequiredService<IBuildingService>();
+            _apartmentService
+            = Program.ServiceProvider.GetRequiredService<IApartmentService>();
+            if (_apartmentService == null || _buildingService == null||_expenseService==null)
                 return;
+            _mode = enFormMode.Add;  
         }
 
         public frmAddEditExpense(long expenseId)
         {
             InitializeComponent();
-            _expenseId = expenseId;
-            _mode = enFormMode.Edit;
-            _buildingService = Program.ServiceProvider.GetRequiredService<IBuildingService>();
-            _expenseService = Program.ServiceProvider.GetRequiredService<IExpenseService>();
-            _apartmentService = Program.ServiceProvider.GetRequiredService<IApartmentService>();
-            if (_buildingService == null || _expenseService == null || _apartmentService == null)
+            _expenseService
+          = Program.ServiceProvider.GetRequiredService<IExpenseService>();
+            _buildingService
+            = Program.ServiceProvider.GetRequiredService<IBuildingService>();
+            _apartmentService
+            = Program.ServiceProvider.GetRequiredService<IApartmentService>();
+            if (_apartmentService == null || _buildingService == null || _expenseService == null)
                 return;
+            _expenseId = expenseId;
+            _mode = enFormMode.Edit;  
         }
 
         private async void frmAddEditExpense_Load(object sender, EventArgs e)

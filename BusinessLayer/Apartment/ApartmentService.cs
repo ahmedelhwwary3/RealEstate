@@ -166,4 +166,9 @@ public class ApartmentService : IApartmentService
             Message = "تم تعديل الشقة بنجاح."
         };
     }
+
+    public async Task<GetDetailsResponse?> GetDetailsAsync(long Id)
+    {
+        return await _repo.GetDetailsAsync(Id);
+    }
 }

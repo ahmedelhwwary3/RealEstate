@@ -31,8 +31,10 @@ namespace RealEstate.Buildings
         public frmApartmentsManagement()
         {
             InitializeComponent();
-            _apartmentService = Program.ServiceProvider.GetRequiredService<IApartmentService>();
-            _buildingService = Program.ServiceProvider.GetRequiredService<IBuildingService>();
+            _buildingService
+            = Program.ServiceProvider.GetRequiredService<IBuildingService>();
+            _apartmentService
+            = Program.ServiceProvider.GetRequiredService<IApartmentService>();
             if (_apartmentService == null || _buildingService == null)
                 return;
         }
@@ -302,6 +304,15 @@ namespace RealEstate.Buildings
 
             _request.FinishingType = cbFinishingTypes.MapFinishingType();
             await SearchApartmentsAsync();
+        }
+
+        private void detailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var cells = dgvApartments.CurrentRow.Cells;
+            long apartmentId = (long)cells[nameof(ApartmentItemResponse.ApartmentId)].Value;
+            frmApartmentDetails frm = new frmApartmentDetails(apartmentId);
+            frm.ShowDialog();
+            btnRefresh.PerformClick( );
         }
     }
 }

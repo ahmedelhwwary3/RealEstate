@@ -28,16 +28,12 @@ namespace RealEstate.Dashboards
     {
         private bool _isReportAvailable;
         private bool _isLoading = true;
-        private readonly IBuildingService _buildingService;
-        private readonly IReportService _reportService;
+        private readonly IBuildingService _buildingService = Program.ServiceProvider.GetRequiredService<IBuildingService>();  
+        private readonly IReportService _reportService = Program.ServiceProvider.GetRequiredService<IReportService>();
         private enReportTypeFilter _reportType = enReportTypeFilter.BuildingProfitability;
         public frmReportsCenter()
         {
-            InitializeComponent();
-            _buildingService = Program.ServiceProvider.GetRequiredService<IBuildingService>();
-            _reportService = Program.ServiceProvider.GetRequiredService<IReportService>();
-            if (_buildingService == null || _reportService == null)
-                return;
+            InitializeComponent(); 
         }
 
         private async void frmReportsCenter_Load(object sender, EventArgs e)

@@ -21,13 +21,10 @@ namespace RealEstate.Dashboards
 {
     public partial class frmPurchasesDashboard : frmBase
     {
-        private readonly IPurchaseService _purchaseService;
+        private readonly IPurchaseService _purchaseService= Program.ServiceProvider.GetRequiredService<IPurchaseService>();
         public frmPurchasesDashboard( )
         { 
-            InitializeComponent();
-            _purchaseService = Program.ServiceProvider.GetRequiredService<IPurchaseService>();
-            if (_purchaseService == null)
-                return;
+            InitializeComponent(); 
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)

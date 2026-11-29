@@ -96,8 +96,12 @@ namespace RealEstate.Global.Extensions
                     break;
 
                 case nameof(ApartmentItemResponse.ApartmentConstructionStatus):
-                    SetEnumText(e, typeof(enApartmentConstructionStatus));
-                    break; 
+                    SetEnumText(e, typeof(enApartmentConstructionStatus));  
+                    break;
+
+                case nameof(ApartmentContractItemResponse.ContractType):
+                    SetEnumText(e, typeof(enContractType)); 
+                    break;
             }
 
         }

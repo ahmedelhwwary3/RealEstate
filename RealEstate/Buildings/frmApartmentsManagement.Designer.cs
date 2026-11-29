@@ -50,6 +50,7 @@
             toolStripMenuItem1 = new ToolStripSeparator();
             changeApartmentStatusToolStripMenuItem = new ToolStripMenuItem();
             deleteApartmentToolStripMenuItem = new ToolStripMenuItem();
+            detailsToolStripMenuItem = new ToolStripMenuItem();
             cbIsActive = new ComboBox();
             cbFinishingTypes = new ComboBox();
             panel41.SuspendLayout();
@@ -237,9 +238,9 @@
             // 
             // cmsApartments
             // 
-            cmsApartments.Items.AddRange(new ToolStripItem[] { addApartmentToolStripMenuItem, editApartmentToolStripMenuItem, toolStripMenuItem1, changeApartmentStatusToolStripMenuItem, deleteApartmentToolStripMenuItem });
+            cmsApartments.Items.AddRange(new ToolStripItem[] { detailsToolStripMenuItem, addApartmentToolStripMenuItem, editApartmentToolStripMenuItem, toolStripMenuItem1, changeApartmentStatusToolStripMenuItem, deleteApartmentToolStripMenuItem });
             cmsApartments.Name = "cmsApartments";
-            cmsApartments.Size = new Size(149, 162);
+            cmsApartments.Size = new Size(197, 222);
             cmsApartments.Opening += cmsApartments_Opening;
             // 
             // addApartmentToolStripMenuItem
@@ -247,7 +248,7 @@
             addApartmentToolStripMenuItem.Image = Properties.Resources.add32_;
             addApartmentToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             addApartmentToolStripMenuItem.Name = "addApartmentToolStripMenuItem";
-            addApartmentToolStripMenuItem.Size = new Size(148, 38);
+            addApartmentToolStripMenuItem.Size = new Size(196, 38);
             addApartmentToolStripMenuItem.Text = "إضافة شقة";
             addApartmentToolStripMenuItem.Click += addApartmentToolStripMenuItem_Click;
             // 
@@ -256,22 +257,22 @@
             editApartmentToolStripMenuItem.Image = Properties.Resources.edit_32;
             editApartmentToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             editApartmentToolStripMenuItem.Name = "editApartmentToolStripMenuItem";
-            editApartmentToolStripMenuItem.Size = new Size(148, 38);
-            editApartmentToolStripMenuItem.Text = "تعديل شقة";
+            editApartmentToolStripMenuItem.Size = new Size(196, 38);
+            editApartmentToolStripMenuItem.Text = "تعديل الشقة";
             editApartmentToolStripMenuItem.Click += editApartmentToolStripMenuItem_Click;
             // 
             // toolStripMenuItem1
             // 
             toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(145, 6);
+            toolStripMenuItem1.Size = new Size(193, 6);
             // 
             // changeApartmentStatusToolStripMenuItem
             // 
             changeApartmentStatusToolStripMenuItem.Image = Properties.Resources.deactivate;
             changeApartmentStatusToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             changeApartmentStatusToolStripMenuItem.Name = "changeApartmentStatusToolStripMenuItem";
-            changeApartmentStatusToolStripMenuItem.Size = new Size(148, 38);
-            changeApartmentStatusToolStripMenuItem.Text = "تعطيل شقة";
+            changeApartmentStatusToolStripMenuItem.Size = new Size(196, 38);
+            changeApartmentStatusToolStripMenuItem.Text = "تعطيل الشقة";
             changeApartmentStatusToolStripMenuItem.Click += changeApartmentStatusToolStripMenuItem_Click;
             // 
             // deleteApartmentToolStripMenuItem
@@ -279,9 +280,18 @@
             deleteApartmentToolStripMenuItem.Image = Properties.Resources.delete;
             deleteApartmentToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             deleteApartmentToolStripMenuItem.Name = "deleteApartmentToolStripMenuItem";
-            deleteApartmentToolStripMenuItem.Size = new Size(148, 38);
-            deleteApartmentToolStripMenuItem.Text = "حذف شقة";
+            deleteApartmentToolStripMenuItem.Size = new Size(196, 38);
+            deleteApartmentToolStripMenuItem.Text = "حذف الشقة";
             deleteApartmentToolStripMenuItem.Click += deleteApartmentToolStripMenuItem_Click;
+            // 
+            // detailsToolStripMenuItem
+            // 
+            detailsToolStripMenuItem.Image = Properties.Resources.details32;
+            detailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            detailsToolStripMenuItem.Name = "detailsToolStripMenuItem";
+            detailsToolStripMenuItem.Size = new Size(196, 38);
+            detailsToolStripMenuItem.Text = "تفاصيل الشقة";
+            detailsToolStripMenuItem.Click += detailsToolStripMenuItem_Click;
             // 
             // cbIsActive
             // 
@@ -365,5 +375,6 @@
         private ToolStripMenuItem deleteApartmentToolStripMenuItem;
         private ComboBox cbIsActive;
         private ComboBox cbFinishingTypes;
+        private ToolStripMenuItem detailsToolStripMenuItem;
     }
 }

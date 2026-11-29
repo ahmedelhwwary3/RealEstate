@@ -32,9 +32,9 @@ namespace RealEstate.Expenses
         public frmExpensesManagement()
         {
             InitializeComponent();
-            _expenseService = Program.ServiceProvider.GetRequiredService<IExpenseService>();
             _buildingService = Program.ServiceProvider.GetRequiredService<IBuildingService>();
-            if (_expenseService == null || _buildingService == null)
+            _expenseService = Program.ServiceProvider.GetRequiredService<IExpenseService>();
+            if (_buildingService == null|| _expenseService==null)
                 return;
         }
 
