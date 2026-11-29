@@ -111,9 +111,9 @@ namespace PresentationLayer.Users
             long userId = (long)cells[nameof(SearchUsersResponse.UserId)].Value;
             bool isActive = (bool)cells[nameof(SearchUsersResponse.IsActive)].Value;
             bool isLoggedAdmin = Session.User.UserId == userId;
-            ActivateOrDeactivateToolStripMenuItem.Enabled = !isLoggedAdmin;
-            DeleteUserToolStripMenuItem.Enabled = !isLoggedAdmin;
-            ActivateOrDeactivateToolStripMenuItem.Text = isActive ? Messages.Deactivate :Messages.Activate ;  
+            changeStatusToolStripMenuItem.Enabled = !isLoggedAdmin;
+            deleteToolStripMenuItem.Enabled = !isLoggedAdmin;
+            changeStatusToolStripMenuItem.Text = isActive ? Messages.Deactivate :Messages.Activate ;  
 
         }
 

@@ -44,7 +44,7 @@
             addBuildingToolStripMenuItem = new ToolStripMenuItem();
             editBuildingToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem1 = new ToolStripSeparator();
-            changeBuildingStatusToolStripMenuItem = new ToolStripMenuItem();
+            changeStatusToolStripMenuItem = new ToolStripMenuItem();
             deleteBuildingToolStripMenuItem = new ToolStripMenuItem();
             lblCount = new Label();
             label7 = new Label();
@@ -188,7 +188,7 @@
             // 
             // cmsBuildings
             // 
-            cmsBuildings.Items.AddRange(new ToolStripItem[] { addBuildingToolStripMenuItem, editBuildingToolStripMenuItem, toolStripMenuItem1, changeBuildingStatusToolStripMenuItem, deleteBuildingToolStripMenuItem });
+            cmsBuildings.Items.AddRange(new ToolStripItem[] { addBuildingToolStripMenuItem, editBuildingToolStripMenuItem, toolStripMenuItem1, changeStatusToolStripMenuItem, deleteBuildingToolStripMenuItem });
             cmsBuildings.Name = "cmsBuildings";
             cmsBuildings.Size = new Size(197, 184);
             cmsBuildings.Opening += cmsBuildings_Opening;
@@ -218,12 +218,12 @@
             // 
             // changeBuildingStatusToolStripMenuItem
             // 
-            changeBuildingStatusToolStripMenuItem.Image = Properties.Resources.deactivate;
-            changeBuildingStatusToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            changeBuildingStatusToolStripMenuItem.Name = "changeBuildingStatusToolStripMenuItem";
-            changeBuildingStatusToolStripMenuItem.Size = new Size(196, 38);
-            changeBuildingStatusToolStripMenuItem.Text = "تعطيل مبنى";
-            changeBuildingStatusToolStripMenuItem.Click += changeBuildingStatusToolStripMenuItem_Click;
+            changeStatusToolStripMenuItem.Image = Properties.Resources.deactivate;
+            changeStatusToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            changeStatusToolStripMenuItem.Name = "changeStatusToolStripMenuItem";
+            changeStatusToolStripMenuItem.Size = new Size(196, 38);
+            changeStatusToolStripMenuItem.Text = "تعطيل مبنى";
+            changeStatusToolStripMenuItem.Click += changeBuildingStatusToolStripMenuItem_Click;
             // 
             // deleteBuildingToolStripMenuItem
             // 
@@ -318,7 +318,7 @@
         private ToolStripMenuItem addBuildingToolStripMenuItem;
         private ToolStripMenuItem editBuildingToolStripMenuItem;
         private ToolStripSeparator toolStripMenuItem1;
-        private ToolStripMenuItem changeBuildingStatusToolStripMenuItem;
+        private ToolStripMenuItem changeStatusToolStripMenuItem;
         private ToolStripMenuItem deleteBuildingToolStripMenuItem;
     }
 }

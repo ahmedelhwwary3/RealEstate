@@ -281,7 +281,16 @@ namespace RealEstate.Buildings
 
         private void cmsApartments_Opening(object sender, CancelEventArgs e)
         {
+            if (dgvApartments.CurrentRow == null || dgvApartments.Rows.Count == 0)
+            {
+                e.Cancel = true;
+                return;
+            }
 
+            e.Cancel = false;
+            var cells = dgvApartments.CurrentRow.Cells; 
+            bool isActive = (bool)cells[nameof(ApartmentItemResponse.IsActive)].Value;   
+            changeApartmentStatusToolStripMenuItem.Text = isActive ? Messages.Deactivate : Messages.Activate;
         }
     }
 }

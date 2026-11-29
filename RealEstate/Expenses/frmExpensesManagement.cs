@@ -60,11 +60,11 @@ namespace RealEstate.Expenses
                 MinDate = DateOnly.FromDateTime(dtpStart.Value)
             };
             var expenses = await _expenseService.SearchExpensesInPeriodAsync(period);
-            dgvReport.DataSource = expenses;
+            dgvExports.DataSource = expenses;
             RefreshCount();
         }
 
-        private void RefreshCount() => lblCount.Text = dgvReport.Rows.Count.ToString("N0");
+        private void RefreshCount() => lblCount.Text = dgvExports.Rows.Count.ToString("N0");
 
         private async Task FillBuildingsInCombobox()
         {
@@ -162,59 +162,59 @@ namespace RealEstate.Expenses
 
         private void dgvReport_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
-            if (dgvReport.Columns.Count != 10)
+            if (dgvExports.Columns.Count != 10)
                 throw new Exception();
 
             // Hidden Columns
-            dgvReport.Columns[nameof(ExpensesItemResponse.ApartmentId)].Visible = false;
-            dgvReport.Columns[nameof(ExpensesItemResponse.BuildingId)].Visible = false;
-            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseId)].Visible = false;
+            dgvExports.Columns[nameof(ExpensesItemResponse.ApartmentId)].Visible = false;
+            dgvExports.Columns[nameof(ExpensesItemResponse.BuildingId)].Visible = false;
+            dgvExports.Columns[nameof(ExpensesItemResponse.ExpenseId)].Visible = false;
 
             // Header Text
-            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseCategory)].HeaderText = Messages.ExpensesCategory;
-            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseDate)].HeaderText = Messages.ExpenseDate;
-            dgvReport.Columns[nameof(ExpensesItemResponse.BuildingName)].HeaderText = Messages.BuildingName;
-            dgvReport.Columns[nameof(ExpensesItemResponse.Description)].HeaderText = Messages.Description;
-            dgvReport.Columns[nameof(ExpensesItemResponse.Amount)].HeaderText = Messages.Amount;
-            dgvReport.Columns[nameof(ExpensesItemResponse.FloorNumber)].HeaderText = Messages.FloorNumber;
-            dgvReport.Columns[nameof(ExpensesItemResponse.ApartmentNumber)].HeaderText = Messages.ApartmentNumber;
+            dgvExports.Columns[nameof(ExpensesItemResponse.ExpenseCategory)].HeaderText = Messages.ExpensesCategory;
+            dgvExports.Columns[nameof(ExpensesItemResponse.ExpenseDate)].HeaderText = Messages.ExpenseDate;
+            dgvExports.Columns[nameof(ExpensesItemResponse.BuildingName)].HeaderText = Messages.BuildingName;
+            dgvExports.Columns[nameof(ExpensesItemResponse.Description)].HeaderText = Messages.Description;
+            dgvExports.Columns[nameof(ExpensesItemResponse.Amount)].HeaderText = Messages.Amount;
+            dgvExports.Columns[nameof(ExpensesItemResponse.FloorNumber)].HeaderText = Messages.FloorNumber;
+            dgvExports.Columns[nameof(ExpensesItemResponse.ApartmentNumber)].HeaderText = Messages.ApartmentNumber;
 
-            dgvReport.Columns[nameof(ExpensesItemResponse.BuildingName)].DisplayIndex = 0;
-            dgvReport.Columns[nameof(ExpensesItemResponse.ApartmentNumber)].DisplayIndex = 1;
-            dgvReport.Columns[nameof(ExpensesItemResponse.FloorNumber)].DisplayIndex = 2;
-            dgvReport.Columns[nameof(ExpensesItemResponse.Description)].DisplayIndex = 3;
-            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseDate)].DisplayIndex = 4;
-            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseCategory)].DisplayIndex = 5;
-            dgvReport.Columns[nameof(ExpensesItemResponse.Amount)].DisplayIndex = 3;
-            dgvReport.Columns[nameof(ExpensesItemResponse.Description)].DisplayIndex = 6;
+            dgvExports.Columns[nameof(ExpensesItemResponse.BuildingName)].DisplayIndex = 0;
+            dgvExports.Columns[nameof(ExpensesItemResponse.ApartmentNumber)].DisplayIndex = 1;
+            dgvExports.Columns[nameof(ExpensesItemResponse.FloorNumber)].DisplayIndex = 2;
+            dgvExports.Columns[nameof(ExpensesItemResponse.Description)].DisplayIndex = 3;
+            dgvExports.Columns[nameof(ExpensesItemResponse.ExpenseDate)].DisplayIndex = 4;
+            dgvExports.Columns[nameof(ExpensesItemResponse.ExpenseCategory)].DisplayIndex = 5;
+            dgvExports.Columns[nameof(ExpensesItemResponse.Amount)].DisplayIndex = 3;
+            dgvExports.Columns[nameof(ExpensesItemResponse.Description)].DisplayIndex = 6;
 
             // Column Widths
-            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseCategory)].Width = 110;
-            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseDate)].Width = 100;
-            dgvReport.Columns[nameof(ExpensesItemResponse.BuildingName)].Width = 120;
-            dgvReport.Columns[nameof(ExpensesItemResponse.Amount)].Width = 120;
-            dgvReport.Columns[nameof(ExpensesItemResponse.Description)].Width = 430;
-            dgvReport.Columns[nameof(ExpensesItemResponse.ApartmentNumber)].Width = 80;
-            dgvReport.Columns[nameof(ExpensesItemResponse.FloorNumber)].Width = 60;
+            dgvExports.Columns[nameof(ExpensesItemResponse.ExpenseCategory)].Width = 110;
+            dgvExports.Columns[nameof(ExpensesItemResponse.ExpenseDate)].Width = 100;
+            dgvExports.Columns[nameof(ExpensesItemResponse.BuildingName)].Width = 120;
+            dgvExports.Columns[nameof(ExpensesItemResponse.Amount)].Width = 120;
+            dgvExports.Columns[nameof(ExpensesItemResponse.Description)].Width = 430;
+            dgvExports.Columns[nameof(ExpensesItemResponse.ApartmentNumber)].Width = 80;
+            dgvExports.Columns[nameof(ExpensesItemResponse.FloorNumber)].Width = 60;
 
             // Date Format
-            dgvReport.Columns[nameof(ExpensesItemResponse.ExpenseDate)]
+            dgvExports.Columns[nameof(ExpensesItemResponse.ExpenseDate)]
                 .DefaultCellStyle.Format = "yyyy/MM/dd";
 
             // Numeric Format
-            dgvReport.SetCountFormat(
+            dgvExports.SetCountFormat(
                 nameof(ExpensesItemResponse.Amount)
             );
         }
 
         private void dgvReport_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            dgvReport.FormatEnumCells(e);
+            dgvExports.FormatEnumCells(e);
         }
 
         private void btnExportExcel_Click(object sender, EventArgs e)
         {
-            ExportHelper.ExportExcel(dgvReport);
+            ExportHelper.ExportExcel(dgvExports);
         }
 
         private void addExpenseToolStripMenuItem_Click(object sender, EventArgs e)
@@ -224,7 +224,7 @@ namespace RealEstate.Expenses
 
         private void editExpenseToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            long expenseId = Convert.ToInt64(dgvReport.CurrentRow.Cells[nameof(ExpensesItemResponse.ExpenseId)].Value);
+            long expenseId = Convert.ToInt64(dgvExports.CurrentRow.Cells[nameof(ExpensesItemResponse.ExpenseId)].Value);
             frmAddEditExpense frm = new frmAddEditExpense(expenseId);
             frm.ShowDialog();
             frmExpensesManagement_Load(null, null);
@@ -232,7 +232,7 @@ namespace RealEstate.Expenses
 
         private async void deleteExpenseToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            long expenseId = (long)dgvReport.CurrentRow.Cells[nameof(ExpensesItemResponse.ExpenseId)].Value;
+            long expenseId = (long)dgvExports.CurrentRow.Cells[nameof(ExpensesItemResponse.ExpenseId)].Value;
 
             if (MessageBox.Show(
                  Messages.ConfirmDeleteExpenseText,
@@ -262,7 +262,13 @@ namespace RealEstate.Expenses
 
         private void cmsExpense_Opening(object sender, CancelEventArgs e)
         {
+            if (dgvExports.CurrentRow == null || dgvExports.Rows.Count == 0)
+            {
+                e.Cancel = true;
+                return;
+            }
 
+            e.Cancel = false; 
         }
     }
 }

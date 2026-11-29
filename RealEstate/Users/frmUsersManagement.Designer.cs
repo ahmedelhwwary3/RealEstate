@@ -37,8 +37,8 @@
             EditUserToolStripMenuItem = new ToolStripMenuItem();
             تغييرالباسووردToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem2 = new ToolStripSeparator();
-            ActivateOrDeactivateToolStripMenuItem = new ToolStripMenuItem();
-            DeleteUserToolStripMenuItem = new ToolStripMenuItem();
+            changeStatusToolStripMenuItem = new ToolStripMenuItem();
+            deleteToolStripMenuItem = new ToolStripMenuItem();
             addNewUserToolStripMenuItem = new ToolStripSeparator();
             toolStripMenuItem1 = new ToolStripSeparator();
             sendEmailToolStripMenuItem = new ToolStripMenuItem();
@@ -88,7 +88,7 @@
             // 
             // cmsModifyUser
             // 
-            cmsModifyUser.Items.AddRange(new ToolStripItem[] { AddUserToolStripMenuItem, toolStripMenuItem3, EditUserToolStripMenuItem, تغييرالباسووردToolStripMenuItem, toolStripMenuItem2, ActivateOrDeactivateToolStripMenuItem, DeleteUserToolStripMenuItem });
+            cmsModifyUser.Items.AddRange(new ToolStripItem[] { AddUserToolStripMenuItem, toolStripMenuItem3, EditUserToolStripMenuItem, تغييرالباسووردToolStripMenuItem, toolStripMenuItem2, changeStatusToolStripMenuItem, deleteToolStripMenuItem });
             cmsModifyUser.Name = "cmsModifyUser";
             cmsModifyUser.Size = new Size(219, 206);
             cmsModifyUser.Opening += contextMenuStrip1_Opening;
@@ -132,21 +132,21 @@
             // 
             // ActivateOrDeactivateToolStripMenuItem
             // 
-            ActivateOrDeactivateToolStripMenuItem.Image = RealEstate.Properties.Resources.deactivate;
-            ActivateOrDeactivateToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            ActivateOrDeactivateToolStripMenuItem.Name = "ActivateOrDeactivateToolStripMenuItem";
-            ActivateOrDeactivateToolStripMenuItem.Size = new Size(218, 38);
-            ActivateOrDeactivateToolStripMenuItem.Text = "تعطيل المستخدم";
-            ActivateOrDeactivateToolStripMenuItem.Click += ChangeUserStatusToolStripMenuItem_Click;
+            changeStatusToolStripMenuItem.Image = RealEstate.Properties.Resources.deactivate;
+            changeStatusToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            changeStatusToolStripMenuItem.Name = "changeStatusToolStripMenuItem";
+            changeStatusToolStripMenuItem.Size = new Size(218, 38);
+            changeStatusToolStripMenuItem.Text = "تعطيل المستخدم";
+            changeStatusToolStripMenuItem.Click += ChangeUserStatusToolStripMenuItem_Click;
             // 
             // DeleteUserToolStripMenuItem
             // 
-            DeleteUserToolStripMenuItem.Image = RealEstate.Properties.Resources.delete;
-            DeleteUserToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            DeleteUserToolStripMenuItem.Name = "DeleteUserToolStripMenuItem";
-            DeleteUserToolStripMenuItem.Size = new Size(218, 38);
-            DeleteUserToolStripMenuItem.Text = "حذف المستخدم من النظام";
-            DeleteUserToolStripMenuItem.Click += DeleteUserToolStripMenuItem_Click;
+            deleteToolStripMenuItem.Image = RealEstate.Properties.Resources.delete;
+            deleteToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
+            deleteToolStripMenuItem.Size = new Size(218, 38);
+            deleteToolStripMenuItem.Text = "حذف المستخدم من النظام";
+            deleteToolStripMenuItem.Click += DeleteUserToolStripMenuItem_Click;
             // 
             // addNewUserToolStripMenuItem
             // 
@@ -331,11 +331,11 @@
         private Button btnAddNewUser;
         private ToolStripMenuItem AddUserToolStripMenuItem;
         private ToolStripMenuItem EditUserToolStripMenuItem;
-        private ToolStripMenuItem ActivateOrDeactivateToolStripMenuItem;
+        private ToolStripMenuItem changeStatusToolStripMenuItem;
         private ToolStripSeparator toolStripMenuItem2;
         private ToolStripSeparator toolStripMenuItem3;
         private ToolStripMenuItem تغييرالباسووردToolStripMenuItem;
-        private ToolStripMenuItem DeleteUserToolStripMenuItem;
+        private ToolStripMenuItem deleteToolStripMenuItem;
         private Button btnRefresh;
     }
 }

@@ -42,7 +42,7 @@
             label6 = new Label();
             btnAddExpense = new Button();
             panel41 = new Panel();
-            dgvReport = new DataGridView();
+            dgvExports = new DataGridView();
             cmsExpense = new ContextMenuStrip(components);
             addExpenseToolStripMenuItem = new ToolStripMenuItem();
             editExpenseToolStripMenuItem = new ToolStripMenuItem();
@@ -54,7 +54,7 @@
             label7 = new Label();
             pictureBox1 = new PictureBox();
             panel41.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvReport).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvExports).BeginInit();
             cmsExpense.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
@@ -206,7 +206,7 @@
             // panel41
             // 
             panel41.BorderStyle = BorderStyle.FixedSingle;
-            panel41.Controls.Add(dgvReport);
+            panel41.Controls.Add(dgvExports);
             panel41.Location = new Point(13, 407);
             panel41.Name = "panel41";
             panel41.Size = new Size(1111, 441);
@@ -214,19 +214,19 @@
             // 
             // dgvReport
             // 
-            dgvReport.AllowUserToAddRows = false;
-            dgvReport.AllowUserToDeleteRows = false;
-            dgvReport.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvReport.ContextMenuStrip = cmsExpense;
-            dgvReport.Dock = DockStyle.Fill;
-            dgvReport.Location = new Point(0, 0);
-            dgvReport.Margin = new Padding(4, 3, 4, 3);
-            dgvReport.Name = "dgvReport";
-            dgvReport.ReadOnly = true;
-            dgvReport.Size = new Size(1109, 439);
-            dgvReport.TabIndex = 138;
-            dgvReport.CellFormatting += dgvReport_CellFormatting;
-            dgvReport.DataBindingComplete += dgvReport_DataBindingComplete;
+            dgvExports.AllowUserToAddRows = false;
+            dgvExports.AllowUserToDeleteRows = false;
+            dgvExports.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvExports.ContextMenuStrip = cmsExpense;
+            dgvExports.Dock = DockStyle.Fill;
+            dgvExports.Location = new Point(0, 0);
+            dgvExports.Margin = new Padding(4, 3, 4, 3);
+            dgvExports.Name = "dgvExports";
+            dgvExports.ReadOnly = true;
+            dgvExports.Size = new Size(1109, 439);
+            dgvExports.TabIndex = 138;
+            dgvExports.CellFormatting += dgvReport_CellFormatting;
+            dgvExports.DataBindingComplete += dgvReport_DataBindingComplete;
             // 
             // cmsExpense
             // 
@@ -355,7 +355,7 @@
             Text = "frmExpensesManagement";
             Load += frmExpensesManagement_Load;
             panel41.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dgvReport).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvExports).EndInit();
             cmsExpense.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
@@ -378,7 +378,7 @@
     private Label label6;
     private Button btnAddExpense;
     private Panel panel41;
-    private DataGridView dgvReport;
+    private DataGridView dgvExports;
     private Button btnClose;
     private Button btnExportExcel;
         private Label lblCount;

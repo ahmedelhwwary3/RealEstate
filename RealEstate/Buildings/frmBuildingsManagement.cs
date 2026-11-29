@@ -1,4 +1,5 @@
 ﻿using BusinessLayer.Building;
+using DataAccessLayer.Repositories.Apartments.DTOs;
 using DataAccessLayer.Repositories.Buildings.DTOs;
 using DataAccessLayer.Repositories.User.DTOs;
 using Microsoft.Extensions.DependencyInjection;
@@ -236,7 +237,16 @@ namespace RealEstate.Buildings
 
         private void cmsBuildings_Opening(object sender, CancelEventArgs e)
         {
+            if (dgvBuildings.CurrentRow == null || dgvBuildings.Rows.Count == 0)
+            {
+                e.Cancel = true;
+                return;
+            }
 
+            e.Cancel = false;
+            var cells = dgvBuildings.CurrentRow.Cells;
+            bool isActive = (bool)cells[nameof(BuildingItemResponse.IsActive)].Value;
+            changeStatusToolStripMenuItem.Text = isActive ? Messages.Deactivate : Messages.Activate;
         }
     }
 }
