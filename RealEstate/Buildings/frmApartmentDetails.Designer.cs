@@ -57,8 +57,10 @@
             llBuilding = new LinkLabel();
             lblCount = new Label();
             label1 = new Label();
+            panel1 = new Panel();
             panel41.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvContracts).BeginInit();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // btnClose
@@ -78,7 +80,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(610, 87);
+            label3.Location = new Point(596, 15);
             label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
             label3.Size = new Size(70, 20);
@@ -104,7 +106,7 @@
             lblBuildingName.AutoSize = true;
             lblBuildingName.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblBuildingName.ForeColor = Color.Green;
-            lblBuildingName.Location = new Point(448, 87);
+            lblBuildingName.Location = new Point(402, 15);
             lblBuildingName.Margin = new Padding(4, 0, 4, 0);
             lblBuildingName.Name = "lblBuildingName";
             lblBuildingName.Size = new Size(70, 20);
@@ -115,7 +117,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(610, 132);
+            label2.Location = new Point(599, 60);
             label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
             label2.Size = new Size(67, 20);
@@ -126,7 +128,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(610, 177);
+            label4.Location = new Point(610, 105);
             label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
             label4.Size = new Size(56, 20);
@@ -137,7 +139,7 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(274, 87);
+            label5.Location = new Point(263, 15);
             label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
             label5.Size = new Size(83, 20);
@@ -148,7 +150,7 @@
             // 
             label6.AutoSize = true;
             label6.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label6.Location = new Point(274, 132);
+            label6.Location = new Point(286, 60);
             label6.Margin = new Padding(4, 0, 4, 0);
             label6.Name = "label6";
             label6.Size = new Size(60, 20);
@@ -159,7 +161,7 @@
             // 
             label7.AutoSize = true;
             label7.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label7.Location = new Point(274, 222);
+            label7.Location = new Point(267, 150);
             label7.Margin = new Padding(4, 0, 4, 0);
             label7.Name = "label7";
             label7.Size = new Size(79, 20);
@@ -171,7 +173,7 @@
             lblBlockStatus.AutoSize = true;
             lblBlockStatus.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblBlockStatus.ForeColor = Color.Green;
-            lblBlockStatus.Location = new Point(92, 222);
+            lblBlockStatus.Location = new Point(64, 150);
             lblBlockStatus.Margin = new Padding(4, 0, 4, 0);
             lblBlockStatus.Name = "lblBlockStatus";
             lblBlockStatus.Size = new Size(70, 20);
@@ -183,7 +185,7 @@
             lblFinishingType.AutoSize = true;
             lblFinishingType.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblFinishingType.ForeColor = Color.Green;
-            lblFinishingType.Location = new Point(92, 132);
+            lblFinishingType.Location = new Point(64, 60);
             lblFinishingType.Margin = new Padding(4, 0, 4, 0);
             lblFinishingType.Name = "lblFinishingType";
             lblFinishingType.Size = new Size(70, 20);
@@ -195,7 +197,7 @@
             lblConstructionStatus.AutoSize = true;
             lblConstructionStatus.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblConstructionStatus.ForeColor = Color.Green;
-            lblConstructionStatus.Location = new Point(92, 87);
+            lblConstructionStatus.Location = new Point(64, 15);
             lblConstructionStatus.Margin = new Padding(4, 0, 4, 0);
             lblConstructionStatus.Name = "lblConstructionStatus";
             lblConstructionStatus.Size = new Size(70, 20);
@@ -207,7 +209,7 @@
             lblArea.AutoSize = true;
             lblArea.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblArea.ForeColor = Color.Green;
-            lblArea.Location = new Point(448, 177);
+            lblArea.Location = new Point(402, 105);
             lblArea.Margin = new Padding(4, 0, 4, 0);
             lblArea.Name = "lblArea";
             lblArea.Size = new Size(70, 20);
@@ -219,7 +221,7 @@
             lblApartmentNumber.AutoSize = true;
             lblApartmentNumber.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblApartmentNumber.ForeColor = Color.Green;
-            lblApartmentNumber.Location = new Point(448, 132);
+            lblApartmentNumber.Location = new Point(402, 60);
             lblApartmentNumber.Margin = new Padding(4, 0, 4, 0);
             lblApartmentNumber.Name = "lblApartmentNumber";
             lblApartmentNumber.Size = new Size(70, 20);
@@ -280,7 +282,7 @@
             lblBlockReason.AutoSize = true;
             lblBlockReason.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblBlockReason.ForeColor = Color.Green;
-            lblBlockReason.Location = new Point(92, 267);
+            lblBlockReason.Location = new Point(64, 195);
             lblBlockReason.Margin = new Padding(4, 0, 4, 0);
             lblBlockReason.Name = "lblBlockReason";
             lblBlockReason.Size = new Size(70, 20);
@@ -292,7 +294,7 @@
             lblIsActive.AutoSize = true;
             lblIsActive.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblIsActive.ForeColor = Color.Green;
-            lblIsActive.Location = new Point(92, 177);
+            lblIsActive.Location = new Point(64, 105);
             lblIsActive.Margin = new Padding(4, 0, 4, 0);
             lblIsActive.Name = "lblIsActive";
             lblIsActive.Size = new Size(70, 20);
@@ -303,7 +305,7 @@
             // 
             label9.AutoSize = true;
             label9.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label9.Location = new Point(274, 267);
+            label9.Location = new Point(266, 195);
             label9.Margin = new Padding(4, 0, 4, 0);
             label9.Name = "label9";
             label9.Size = new Size(80, 20);
@@ -314,7 +316,7 @@
             // 
             label10.AutoSize = true;
             label10.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label10.Location = new Point(274, 177);
+            label10.Location = new Point(267, 105);
             label10.Margin = new Padding(4, 0, 4, 0);
             label10.Name = "label10";
             label10.Size = new Size(79, 20);
@@ -326,7 +328,7 @@
             lblbathroomsCount.AutoSize = true;
             lblbathroomsCount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblbathroomsCount.ForeColor = Color.Green;
-            lblbathroomsCount.Location = new Point(448, 222);
+            lblbathroomsCount.Location = new Point(402, 150);
             lblbathroomsCount.Margin = new Padding(4, 0, 4, 0);
             lblbathroomsCount.Name = "lblbathroomsCount";
             lblbathroomsCount.Size = new Size(70, 20);
@@ -338,7 +340,7 @@
             lblRoomsCount.AutoSize = true;
             lblRoomsCount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblRoomsCount.ForeColor = Color.Green;
-            lblRoomsCount.Location = new Point(448, 267);
+            lblRoomsCount.Location = new Point(402, 195);
             lblRoomsCount.Margin = new Padding(4, 0, 4, 0);
             lblRoomsCount.Name = "lblRoomsCount";
             lblRoomsCount.Size = new Size(70, 20);
@@ -349,7 +351,7 @@
             // 
             label13.AutoSize = true;
             label13.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label13.Location = new Point(610, 222);
+            label13.Location = new Point(579, 150);
             label13.Margin = new Padding(4, 0, 4, 0);
             label13.Name = "label13";
             label13.Size = new Size(87, 20);
@@ -360,7 +362,7 @@
             // 
             label14.AutoSize = true;
             label14.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label14.Location = new Point(610, 267);
+            label14.Location = new Point(592, 195);
             label14.Margin = new Padding(4, 0, 4, 0);
             label14.Name = "label14";
             label14.Size = new Size(74, 20);
@@ -403,44 +405,56 @@
             label1.TabIndex = 211;
             label1.Text = "الإجمالي";
             // 
+            // panel1
+            // 
+            panel1.BackColor = Color.WhiteSmoke;
+            panel1.BorderStyle = BorderStyle.FixedSingle;
+            panel1.Controls.Add(lblbathroomsCount);
+            panel1.Controls.Add(lblRoomsCount);
+            panel1.Controls.Add(label13);
+            panel1.Controls.Add(label14);
+            panel1.Controls.Add(lblBlockReason);
+            panel1.Controls.Add(lblIsActive);
+            panel1.Controls.Add(label9);
+            panel1.Controls.Add(label10);
+            panel1.Controls.Add(lblBlockStatus);
+            panel1.Controls.Add(lblFinishingType);
+            panel1.Controls.Add(lblConstructionStatus);
+            panel1.Controls.Add(lblArea);
+            panel1.Controls.Add(lblApartmentNumber);
+            panel1.Controls.Add(label7);
+            panel1.Controls.Add(label6);
+            panel1.Controls.Add(label5);
+            panel1.Controls.Add(label4);
+            panel1.Controls.Add(label2);
+            panel1.Controls.Add(lblBuildingName);
+            panel1.Controls.Add(label3);
+            panel1.Location = new Point(12, 77);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(736, 233);
+            panel1.TabIndex = 213;
+            // 
             // frmApartmentDetails
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(760, 792);
+            Controls.Add(panel1);
             Controls.Add(lblCount);
             Controls.Add(label1);
             Controls.Add(llBuilding);
-            Controls.Add(lblbathroomsCount);
-            Controls.Add(lblRoomsCount);
-            Controls.Add(label13);
-            Controls.Add(label14);
-            Controls.Add(lblBlockReason);
-            Controls.Add(lblIsActive);
-            Controls.Add(label9);
-            Controls.Add(label10);
             Controls.Add(btnExportExcel);
             Controls.Add(btnRefresh);
             Controls.Add(panel41);
-            Controls.Add(lblBlockStatus);
-            Controls.Add(lblFinishingType);
-            Controls.Add(lblConstructionStatus);
-            Controls.Add(lblArea);
-            Controls.Add(lblApartmentNumber);
-            Controls.Add(label7);
-            Controls.Add(label6);
-            Controls.Add(label5);
-            Controls.Add(label4);
-            Controls.Add(label2);
-            Controls.Add(lblBuildingName);
             Controls.Add(btnClose);
-            Controls.Add(label3);
             Controls.Add(lblTitle);
             Name = "frmApartmentDetails";
             Text = "frmApartmentDetails";
             Load += frmApartmentDetails_Load;
             panel41.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvContracts).EndInit();
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -475,5 +489,6 @@
         private LinkLabel llBuilding;
         private Label lblCount;
         private Label label1;
+        private Panel panel1;
     }
 }

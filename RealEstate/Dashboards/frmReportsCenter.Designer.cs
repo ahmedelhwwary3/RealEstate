@@ -65,7 +65,7 @@
             dgvReport.Dock = DockStyle.Fill;
             dgvReport.Location = new Point(0, 0);
             dgvReport.Margin = new Padding(4, 3, 4, 3);
-            dgvReport.Name = "dgvContracts";
+            dgvReport.Name = "dgvApartments";
             dgvReport.ReadOnly = true;
             dgvReport.Size = new Size(1168, 590);
             dgvReport.TabIndex = 138;

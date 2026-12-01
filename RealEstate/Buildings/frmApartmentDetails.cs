@@ -23,6 +23,7 @@ namespace RealEstate.Buildings
     {
         private readonly IApartmentService _apartmentService;
         private long _apartmentId;
+        private long _buildingId;
         public frmApartmentDetails(long apartmentId)
         {
             InitializeComponent();
@@ -62,6 +63,7 @@ namespace RealEstate.Buildings
             lblFinishingType.Text = details.FinishingType.GetDisplayName();
             lblRoomsCount.Text = details.RoomsCount.ToString("N0");
 
+            _buildingId = details.BuildingId;
             dgvContracts.DataSource = details.Contracts;
             RefreshCount();
         }
@@ -84,9 +86,10 @@ namespace RealEstate.Buildings
         }
 
         private void llBuilding_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            frmBuildingDetails frm = new frmBuildingDetails();
+        { 
+            frmBuildingDetails frm = new frmBuildingDetails(_buildingId);
             frm.ShowDialog();
+            btnRefresh.PerformClick();
         }
 
         private void dgvContracts_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)

@@ -68,7 +68,7 @@
             label1.AllowDrop = true;
             label1.AutoSize = true;
             label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(371, 100);
+            label1.Location = new Point(418, 100);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new Size(51, 20);
@@ -78,6 +78,7 @@
             // cbBuildings
             // 
             cbBuildings.AllowDrop = true;
+            cbBuildings.DropDownStyle = ComboBoxStyle.DropDownList;
             cbBuildings.FormattingEnabled = true;
             cbBuildings.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
             cbBuildings.Location = new Point(67, 97);
@@ -105,7 +106,7 @@
             label3.AllowDrop = true;
             label3.AutoSize = true;
             label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(371, 210);
+            label3.Location = new Point(407, 210);
             label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
             label3.Size = new Size(62, 20);
@@ -115,6 +116,7 @@
             // cbCategories
             // 
             cbCategories.AllowDrop = true;
+            cbCategories.DropDownStyle = ComboBoxStyle.DropDownList;
             cbCategories.FormattingEnabled = true;
             cbCategories.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
             cbCategories.Location = new Point(67, 207);
@@ -135,7 +137,7 @@
             label4.AllowDrop = true;
             label4.AutoSize = true;
             label4.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(371, 265);
+            label4.Location = new Point(417, 265);
             label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
             label4.Size = new Size(52, 20);
@@ -155,7 +157,7 @@
             label5.AllowDrop = true;
             label5.AutoSize = true;
             label5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(371, 320);
+            label5.Location = new Point(428, 320);
             label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
             label5.Size = new Size(41, 20);
@@ -164,10 +166,10 @@
             // 
             // txtDescription
             // 
-            txtDescription.Location = new Point(49, 393);
+            txtDescription.Location = new Point(24, 393);
             txtDescription.Multiline = true;
             txtDescription.Name = "txtDescription";
-            txtDescription.Size = new Size(401, 126);
+            txtDescription.Size = new Size(445, 126);
             txtDescription.TabIndex = 5;
             // 
             // label6
@@ -175,7 +177,7 @@
             label6.AllowDrop = true;
             label6.AutoSize = true;
             label6.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label6.Location = new Point(408, 370);
+            label6.Location = new Point(427, 361);
             label6.Margin = new Padding(4, 0, 4, 0);
             label6.Name = "label6";
             label6.Size = new Size(42, 20);
@@ -203,7 +205,7 @@
             label2.AllowDrop = true;
             label2.AutoSize = true;
             label2.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(371, 155);
+            label2.Location = new Point(361, 155);
             label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
             label2.Size = new Size(108, 20);
@@ -213,6 +215,7 @@
             // cbApartments
             // 
             cbApartments.AllowDrop = true;
+            cbApartments.DropDownStyle = ComboBoxStyle.DropDownList;
             cbApartments.FormattingEnabled = true;
             cbApartments.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
             cbApartments.Location = new Point(67, 152);

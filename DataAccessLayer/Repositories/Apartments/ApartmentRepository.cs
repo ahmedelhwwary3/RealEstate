@@ -126,6 +126,7 @@ namespace RepositoryLayer.Repositories.Apartments
                             ContractId = c.RentalContractId,
                             ContractType = enContractType.Rental
                         })
+                        .OrderBy(c=>c.ContractDate)
                         .ToList(),
 
                     SalesContract = a.SalesContract == null

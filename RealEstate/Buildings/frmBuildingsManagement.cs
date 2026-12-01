@@ -249,5 +249,13 @@ namespace RealEstate.Buildings
             bool isActive = (bool)cells[nameof(BuildingItemResponse.IsActive)].Value;
             changeStatusToolStripMenuItem.Text = isActive ? Messages.Deactivate : Messages.Activate;
         }
+
+        private void detailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var cells = dgvBuildings.CurrentRow.Cells;
+            long buildingId = (long)cells[nameof(BuildingItemResponse.BuildingId)].Value;
+            frmBuildingDetails frm = new frmBuildingDetails(buildingId); 
+            frm.ShowDialog();
+        }
     }
 }

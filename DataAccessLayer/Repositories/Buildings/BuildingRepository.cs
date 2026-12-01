@@ -58,5 +58,40 @@ namespace RepositoryLayer.Repositories.Buildings
                 .OrderBy(b=>b.Name)
                 .ToListAsync();
         }
+
+        public async Task<GetBuildingDetailsResponse?> GetDetailsAsync(long Id)
+        {
+            var query = Context.Buildings.Where(b => b.BuildingId == Id);
+            return await query.Select(b => new GetBuildingDetailsResponse
+            {
+                Address = b.Address, 
+                Notes = b.Notes,
+                TotalExpenses = b.Expenses.Sum(e => (decimal?)e.Amount) ?? 0,
+                ConstructionStatus = b.ConstructionStatus,
+                ConstructionDate = b.ConstructionDate,
+                BuildingName = b.BuildingName,
+                IsActive = b.IsActive,
+                MaterialIssuesCount = b.MaterialIssues.Count(),
+
+                FloorsCount = (byte)b.Apartments
+                    .Select(a => a.FloorNumber)
+                    .Distinct()
+                    .Count(),
+
+                Apartments=b.Apartments.Select(a=>new BuildingApartementItemResponse
+                {
+                    Area=a.Area,
+                    ApartmentNumber=a.ApartmentNumber,  
+                    IsActive=a.IsActive,
+                    ApartmentId=a.ApartmentId,
+                    BathroomsCount=a.BathroomsCount,
+                    BlockReason=a.BlockReason,
+                    BlockStatus=a.BlockStatus, 
+                    ConstructionStatus=a.ConstructionStatus,
+                    FinishingType=a.FinishingType,
+                    RoomsCount=a.RoomsCount 
+                }).ToList()
+            }).SingleOrDefaultAsync();
+        }
     }
 }

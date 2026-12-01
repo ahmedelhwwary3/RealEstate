@@ -12,4 +12,5 @@ public interface IBuildingService
     Task<IsSuccessResponse> UpdateAsync(UpdateBuildingRequest request);
     Task<IsSuccessResponse> DeleteByIdAsync(long Id);
     Task<IsSuccessResponse> ChangeActivityStatusByIdAsync(long Id);
+    Task<GetBuildingDetailsResponse?> GetDetailsAsync(long Id);
 }

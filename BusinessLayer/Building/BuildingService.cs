@@ -137,4 +137,9 @@ public class BuildingService : IBuildingService
             Message = "تم تعديل المبنى بنجاح."
         };
     }
+
+    public async Task<GetBuildingDetailsResponse?> GetDetailsAsync(long Id)
+    {
+        return await _repo.GetDetailsAsync(Id);
+    }
 }

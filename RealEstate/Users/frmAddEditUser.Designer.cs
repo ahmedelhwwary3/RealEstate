@@ -60,7 +60,7 @@
             // 
             // txtConfirmPassword
             // 
-            txtConfirmPassword.Location = new Point(271, 344);
+            txtConfirmPassword.Location = new Point(57, 311);
             txtConfirmPassword.Margin = new Padding(4, 3, 4, 3);
             txtConfirmPassword.Name = "txtConfirmPassword";
             txtConfirmPassword.PasswordChar = '*';
@@ -70,7 +70,7 @@
             // 
             // txtPassword
             // 
-            txtPassword.Location = new Point(270, 286);
+            txtPassword.Location = new Point(56, 253);
             txtPassword.Margin = new Padding(4, 3, 4, 3);
             txtPassword.Name = "txtPassword";
             txtPassword.PasswordChar = '*';
@@ -82,7 +82,7 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(74, 344);
+            label5.Location = new Point(420, 314);
             label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
             label5.Size = new Size(100, 20);
@@ -93,7 +93,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(107, 286);
+            label4.Location = new Point(453, 256);
             label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
             label4.Size = new Size(67, 20);
@@ -103,7 +103,7 @@
             // pictureBox4
             // 
             pictureBox4.Image = Properties.Resources.Password_32;
-            pictureBox4.Location = new Point(208, 335);
+            pictureBox4.Location = new Point(365, 305);
             pictureBox4.Margin = new Padding(4, 3, 4, 3);
             pictureBox4.Name = "pictureBox4";
             pictureBox4.Size = new Size(32, 32);
@@ -114,7 +114,7 @@
             // pictureBox3
             // 
             pictureBox3.Image = Properties.Resources.Password_32;
-            pictureBox3.Location = new Point(208, 279);
+            pictureBox3.Location = new Point(365, 249);
             pictureBox3.Margin = new Padding(4, 3, 4, 3);
             pictureBox3.Name = "pictureBox3";
             pictureBox3.Size = new Size(32, 32);
@@ -126,7 +126,7 @@
             // 
             label7.AutoSize = true;
             label7.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label7.Location = new Point(108, 433);
+            label7.Location = new Point(454, 378);
             label7.Margin = new Padding(4, 0, 4, 0);
             label7.Name = "label7";
             label7.Size = new Size(66, 20);
@@ -136,7 +136,7 @@
             // pictureBox6
             // 
             pictureBox6.Image = Properties.Resources.userrrrr;
-            pictureBox6.Location = new Point(208, 426);
+            pictureBox6.Location = new Point(366, 373);
             pictureBox6.Margin = new Padding(4, 3, 4, 3);
             pictureBox6.Name = "pictureBox6";
             pictureBox6.Size = new Size(32, 32);
@@ -149,7 +149,7 @@
             chkIsActive.AutoSize = true;
             chkIsActive.Checked = true;
             chkIsActive.CheckState = CheckState.Checked;
-            chkIsActive.Location = new Point(215, 496);
+            chkIsActive.Location = new Point(77, 386);
             chkIsActive.Margin = new Padding(4, 3, 4, 3);
             chkIsActive.Name = "chkIsActive";
             chkIsActive.Size = new Size(50, 19);
@@ -159,7 +159,7 @@
             // 
             // txtUserName
             // 
-            txtUserName.Location = new Point(271, 170);
+            txtUserName.Location = new Point(57, 137);
             txtUserName.Margin = new Padding(4, 3, 4, 3);
             txtUserName.Name = "txtUserName";
             txtUserName.Size = new Size(301, 23);
@@ -169,7 +169,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(88, 170);
+            label3.Location = new Point(434, 140);
             label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
             label3.Size = new Size(86, 20);
@@ -179,7 +179,7 @@
             // pictureBox2
             // 
             pictureBox2.Image = Properties.Resources.User_32__2;
-            pictureBox2.Location = new Point(209, 167);
+            pictureBox2.Location = new Point(366, 137);
             pictureBox2.Margin = new Padding(4, 3, 4, 3);
             pictureBox2.Name = "pictureBox2";
             pictureBox2.Size = new Size(32, 32);
@@ -192,7 +192,7 @@
             lblTitle.AutoSize = true;
             lblTitle.Font = new Font("Microsoft Sans Serif", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitle.ForeColor = Color.FromArgb(192, 0, 0);
-            lblTitle.Location = new Point(163, 19);
+            lblTitle.Location = new Point(135, 19);
             lblTitle.Margin = new Padding(4, 0, 4, 0);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(291, 37);
@@ -204,7 +204,7 @@
             // 
             rbEmployee.AutoSize = true;
             rbEmployee.Checked = true;
-            rbEmployee.Location = new Point(294, 433);
+            rbEmployee.Location = new Point(281, 380);
             rbEmployee.Name = "rbEmployee";
             rbEmployee.Size = new Size(60, 19);
             rbEmployee.TabIndex = 4;
@@ -215,7 +215,7 @@
             // rbAdmin
             // 
             rbAdmin.AutoSize = true;
-            rbAdmin.Location = new Point(396, 433);
+            rbAdmin.Location = new Point(211, 380);
             rbAdmin.Name = "rbAdmin";
             rbAdmin.Size = new Size(47, 19);
             rbAdmin.TabIndex = 5;
@@ -226,7 +226,7 @@
             // btnClose
             // 
             btnClose.DialogResult = DialogResult.Cancel;
-            btnClose.Location = new Point(215, 558);
+            btnClose.Location = new Point(156, 447);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(161, 48);
@@ -238,7 +238,7 @@
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(396, 558);
+            btnSave.Location = new Point(337, 447);
             btnSave.Margin = new Padding(4, 3, 4, 3);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(161, 48);
@@ -250,7 +250,7 @@
             // 
             // txtFullName
             // 
-            txtFullName.Location = new Point(271, 228);
+            txtFullName.Location = new Point(57, 195);
             txtFullName.Margin = new Padding(4, 3, 4, 3);
             txtFullName.Name = "txtFullName";
             txtFullName.Size = new Size(301, 23);
@@ -260,7 +260,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(88, 228);
+            label1.Location = new Point(434, 198);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new Size(86, 20);
@@ -270,7 +270,7 @@
             // pictureBox1
             // 
             pictureBox1.Image = Properties.Resources.Id;
-            pictureBox1.Location = new Point(209, 223);
+            pictureBox1.Location = new Point(366, 193);
             pictureBox1.Margin = new Padding(4, 3, 4, 3);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(32, 32);
@@ -289,7 +289,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             CancelButton = btnClose;
-            ClientSize = new Size(622, 631);
+            ClientSize = new Size(551, 509);
             Controls.Add(txtFullName);
             Controls.Add(label1);
             Controls.Add(pictureBox1);
