@@ -85,15 +85,26 @@ namespace RealEstate.Global.Extensions
         public static void FillWithUserTypes(this ComboBox cb,string? FirstNullText = null)
         {
             cb.Items.Clear();
-            if (!string.IsNullOrEmpty(FirstNullText))
+            foreach (var e in Enum.GetValues<enUserType>())
             {
-                cb.Items.Insert(0,new { FirstNullText });
+                cb.Items.Add(new KeyValuePair<int, string>(
+                    (int)e, e.GetDisplayName()));
             }
-            cb.Items.AddRange(new string[2] { Messages.Admin, Messages.Employee });
-            cb.SelectedIndex = 0;
+            SetKeyValueSettings(cb, FirstNullText);
         }
 
-        public static void FillWithActivityStatuses(this ComboBox cb )
+        public static void FillWithPersonTypes( this ComboBox cb,string? FirstNullText = null)
+        {
+            cb.Items.Clear();
+            foreach (var e in Enum.GetValues<enPersonType>())
+            {
+                cb.Items.Add(new KeyValuePair<int, string>(
+                    (int)e, e.GetDisplayName()));
+            }
+            SetKeyValueSettings(cb, FirstNullText);
+        }
+
+        public static void FillWithActivityStatuses(this ComboBox cb ,string? FirstNullText = null)
         {
             cb.Items.Clear();
             foreach (var e in Enum.GetValues<enActivityStatus>())
@@ -101,7 +112,7 @@ namespace RealEstate.Global.Extensions
                 cb.Items.Add(new KeyValuePair<int, string>(
                     (int)e, e.GetDisplayName()));
             }
-            SetKeyValueSettings(cb ,Messages.AllStatuses );
+            SetKeyValueSettings(cb ,FirstNullText);
         }
 
         private static void SetKeyValueSettings(ComboBox cb,string? FirstNullText=null)
@@ -121,6 +132,11 @@ namespace RealEstate.Global.Extensions
             return IsAllSelected(cb) ? null : (enBlockStatus)((KeyValuePair<int, string>)cb.SelectedItem).Key;
         }
 
+        public static enExpenseCategory? MapExpenseCategory(this ComboBox cb)
+        {
+            return ((LookupDTO)cb.SelectedItem).Id==null ? null : (enExpenseCategory)((LookupDTO )cb.SelectedItem).Id;
+        }
+        
         public static bool? MapActivityStatus(this ComboBox cb)
         {
             return ((KeyValuePair<int, string>)cb.SelectedItem).Key switch
@@ -129,6 +145,16 @@ namespace RealEstate.Global.Extensions
                 (int)enActivityStatus.Active => true,
                 _ => null
             };
+        }
+
+        public static enPersonType? MapPersonType(this ComboBox cb)
+        {
+           return IsAllSelected(cb) ? null : (enPersonType)((KeyValuePair<int, string>)cb.SelectedItem).Key;
+        }
+          
+        public static enUserType? MapUserType(this ComboBox cb)
+        {
+            return IsAllSelected(cb) ? null : (enUserType)((KeyValuePair<int, string>)cb.SelectedItem).Key;
         }
 
         private static bool IsAllSelected(ComboBox cb) => ((KeyValuePair<int, string>)cb.SelectedItem).Key == _default;

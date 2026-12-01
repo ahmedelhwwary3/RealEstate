@@ -30,11 +30,11 @@ namespace BusinessLayer.Authentication
         {
             var user = _repo.GetByUserName(request.UserName);
             if (user == null)
-                return new LoginUserResponse { IsSuccess = false, Message = "اسم المستخدم أو كلمة المرور غير صحيحة" };
+                return new LoginUserResponse { IsSuccess = false, Message = "اسم الشخص أو كلمة المرور غير صحيحة" };
 
             bool isPasswordValid = BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash);
             if (!isPasswordValid)
-                return new LoginUserResponse { IsSuccess = false, Message = "اسم المستخدم أو كلمة المرور غير صحيحة" };
+                return new LoginUserResponse { IsSuccess = false, Message = "اسم الشخص أو كلمة المرور غير صحيحة" };
 
             // deleted user will be not found, so we only need to check if the user is active or not
             if (!user.IsActive)

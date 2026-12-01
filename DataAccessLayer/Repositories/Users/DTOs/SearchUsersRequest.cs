@@ -10,8 +10,8 @@ namespace DataAccessLayer.Repositories.User.DTOs
 {
     public sealed class SearchUsersRequest
     {
-        public enUserTypeFilter UserType { get; set; }
-        public bool? IsActive { get; set; }
-        public string SearchText { get; set; }
+        public enUserType? UserType { get; set; } = null;
+        public bool? IsActive { get; set; } = null;
+        public string SearchText { get; set; } = string.Empty;
     }
 }

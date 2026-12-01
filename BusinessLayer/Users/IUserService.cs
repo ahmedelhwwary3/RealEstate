@@ -5,7 +5,7 @@ namespace BusinessLayer.Users;
 
 public interface IUserService
 {
-    Task<List<SearchUsersResponse>> SearchUsersAsync(SearchUsersRequest request);
+    Task<List<SearchUsersItemResponse>> SearchUsersAsync(SearchUsersRequest request);
     Task<IsSuccessResponse> DeleteIfNotLoggedAdminAsync(long userId,long adminId);
     Task<IsSuccessResponse> ChangeActivityStatusAsync(long userId); 
     Task<GetUserById?> GetByIdAsync(long userId);

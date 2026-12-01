@@ -1,0 +1,20 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DataAccessLayer.Enums
+{
+    public enum enPersonType
+    {
+        [Display(Name ="عميل")]
+        Customer = 1,
+        [Display(Name ="مورد")]
+        Supplier = 2,
+
+        [Display(Name ="عميل و مورد")]
+        Both = 3
+    }
+}

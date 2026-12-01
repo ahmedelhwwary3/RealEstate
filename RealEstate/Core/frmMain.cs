@@ -6,7 +6,8 @@ using RealEstate.Contracts;
 using RealEstate.Dashboards;
 using RealEstate.Expenses;
 using RealEstate.Global.Helpers;
-using RealEstate.Inventory; 
+using RealEstate.Inventory;
+using RealEstate.People;
 using RealEstate.PurchaseInvoices;
 using RealEstate.Reciepts;  
 using RealEstate.SupplierPayments;
@@ -189,6 +190,12 @@ namespace RealEstate.Core
         private void apartmentManagementToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmApartmentsManagement frm = new frmApartmentsManagement();
+            frm.ShowDialog();
+        }
+
+        private void peopleManagementToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmPeopleManagement frm = new frmPeopleManagement();
             frm.ShowDialog();
         }
     }

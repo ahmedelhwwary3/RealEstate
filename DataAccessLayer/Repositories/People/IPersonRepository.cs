@@ -1,6 +1,10 @@
-﻿ namespace DataAccessLayer.Repositories.People
+﻿using DataAccessLayer.Entities;
+using DataAccessLayer.Repositories.People.DTOs;
+
+namespace DataAccessLayer.Repositories.People
 {
-    public interface IPersonRepository : IRepository<DataAccessLayer.Entities.Person>
+    public interface IPersonRepository : IRepository< Person>
     {
+        Task<List<SearchPeopleItemResponse>> SearchPeopleAsync(SearchPeopleRequest request);
     }
 }

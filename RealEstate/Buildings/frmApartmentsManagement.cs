@@ -45,29 +45,32 @@ namespace RealEstate.Buildings
         }
 
         private async void frmApartmentsManagement_Load(object sender, EventArgs e)
-        {
-            _isLoading = true;
+        { 
             await SetDefaultComboboxValues();
-            await SearchApartmentsAsync();
-            _isLoading = false;
+            await SearchApartmentsAsync(); 
         }
 
         private async Task SetDefaultComboboxValues()
         {
+            _isLoading = true;
             cbApartmentConstructionStatus.FillWithApartmentConstructionStatuses(Messages.AllConstructionStatuses);
             cbFinishingTypes.FillWithFinishingTypes(Messages.AllFinishingTypes);
             cbBlockStatus.FillWithBlockStatuses(Messages.AllBlockStatuses);
-            cbIsActive.FillWithActivityStatuses();
+            cbIsActive.FillWithActivityStatuses(Messages.AllStatuses);
             var buildings = await _buildingService.GetBuildingsLookUpAsync();
             cbBuildings.FillLookUpItems(buildings, Messages.AllBuildings);
             cbBuildings.Enabled = buildings.Count > 0;
+            _isLoading = false;
         }
 
         private async Task SearchApartmentsAsync()
         {
+            if (_isLoading)
+                return;
+
             var apartments = await _apartmentService.SearchApartmentsAsync(_request);
             dgvApartments.DataSource = apartments;
-            RefreshCountAsync();
+            RefreshCountAsync(); 
         }
 
         private void RefreshCountAsync() => lblCount.Text = dgvApartments.Rows.Count.ToString("N0");
@@ -108,7 +111,7 @@ namespace RealEstate.Buildings
         {
             var cells = dgvApartments.CurrentRow.Cells;
             long apartmentId = (long)cells[nameof(ApartmentItemResponse.ApartmentId)].Value;
-            bool isActive = (bool)cells[nameof(SearchUsersResponse.IsActive)].Value;
+            bool isActive = (bool)cells[nameof(SearchUsersItemResponse.IsActive)].Value;
             if (MessageBox.Show(
                  isActive ? Messages.ConfirmDeactivateApartmentText : Messages.ConfirmActivateApartmentText,
                  isActive ? Messages.ConfirmDeactivateCaption : Messages.ConfirmActivateCaption,
@@ -238,47 +241,32 @@ namespace RealEstate.Buildings
         }
 
         private async void txtFilterValue_TextChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             _request.Search = txtFilterValue.Text.Trim();
             await SearchApartmentsAsync();
         }
 
         private async void cbApartmentConstructionStatus_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             _request.ApartmentConstructionStatus = cbApartmentConstructionStatus.MapApartmentConstructionStatus();
             await SearchApartmentsAsync();
         }
 
         private async void cbIsActive_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             _request.IsActive = cbIsActive.MapActivityStatus();
             await SearchApartmentsAsync();
         }
 
 
         private async void cbBlockStatus_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             _request.BlockStatus = cbBlockStatus.MapBlockStatus();
             await SearchApartmentsAsync();
         }
 
         private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             _request.BuildingId = (long?)((LookupDTO)cbBuildings.SelectedItem).Id;
             await SearchApartmentsAsync();
         }

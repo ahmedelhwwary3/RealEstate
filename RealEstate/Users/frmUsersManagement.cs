@@ -19,7 +19,7 @@ namespace PresentationLayer.Users
     {
         private bool _isLoading = true;
         protected readonly IUserService _userService;
-        private SearchUsersRequest _searchRequest;
+        private SearchUsersRequest _searchRequest=new SearchUsersRequest();
 
         public frmUsersManagement()
         {
@@ -31,71 +31,53 @@ namespace PresentationLayer.Users
 
 
         private async void frmUsersManagement_Load(object sender, EventArgs e)
-        {
-            _isLoading = true;
-            SetComboBoxesToDefault();
+        { 
+            SetComboBoxesToDefault(); 
             await SearchUsersAsync();
-            _isLoading = false;
+         
         }
 
         private async Task SearchUsersAsync()
         {
+            if (_isLoading)
+                return;
+
+            _isLoading = true;
             var response = await _userService.SearchUsersAsync(_searchRequest);
             dgvUsers.DataSource = response;
             RefressCount();
+            _isLoading = false;
         }
 
         private async void cbUserType_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
-            _searchRequest.UserType = GetUserTypeFilter();
-            await SearchUsersAsync();
+        { 
+            _searchRequest.UserType = cbUserType.MapUserType();
+            await SearchUsersAsync(); 
         }
 
         private async void cbStatus_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             _searchRequest.IsActive = cbStatus.MapActivityStatus();
-            await SearchUsersAsync();
+            await SearchUsersAsync(); 
         }
 
         private async void txtFilterValue_TextChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             _searchRequest.SearchText = txtFilterValue.Text.Trim();
-            await SearchUsersAsync();
+            await SearchUsersAsync(); 
         }
 
         private void SetComboBoxesToDefault()
         {
+            _isLoading = true;
             cbUserType.FillWithUserTypes(Messages.AllUserTypes);
-            cbStatus.FillWithActivityStatuses();
-            _searchRequest = new SearchUsersRequest()
-            {
-                SearchText = string.Empty,
-                IsActive = null,
-                UserType = enUserTypeFilter.All
-            };
+            cbStatus.FillWithActivityStatuses(Messages.AllStatuses);
+            _isLoading = false;
         }
 
         private void RefressCount()
             => lblCount.Text = dgvUsers.Rows.Count.ToString("N0");
-
-        private enUserTypeFilter GetUserTypeFilter()
-        {
-            return cbUserType.SelectedIndex switch
-            {
-                0 => enUserTypeFilter.All,
-                1 => enUserTypeFilter.Administrator,
-                _ => enUserTypeFilter.Employee,
-            };
-        }
+         
          
 
         private async void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
@@ -108,8 +90,8 @@ namespace PresentationLayer.Users
 
             e.Cancel = false;
             var cells = dgvUsers.CurrentRow.Cells;
-            long userId = (long)cells[nameof(SearchUsersResponse.UserId)].Value;
-            bool isActive = (bool)cells[nameof(SearchUsersResponse.IsActive)].Value;
+            long userId = (long)cells[nameof(SearchUsersItemResponse.UserId)].Value;
+            bool isActive = (bool)cells[nameof(SearchUsersItemResponse.IsActive)].Value;
             bool isLoggedAdmin = Session.User.UserId == userId;
             changeStatusToolStripMenuItem.Enabled = !isLoggedAdmin;
             deleteToolStripMenuItem.Enabled = !isLoggedAdmin;
@@ -129,20 +111,20 @@ namespace PresentationLayer.Users
 
             dgvUsers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
 
-            dgvUsers.Columns[nameof(SearchUsersResponse.UserId)].Visible = false;
+            dgvUsers.Columns[nameof(SearchUsersItemResponse.UserId)].Visible = false;
 
-            dgvUsers.Columns[nameof(SearchUsersResponse.CreatedDate)].HeaderText = Messages.CreatedDate;
-            dgvUsers.Columns[nameof(SearchUsersResponse.FullName)].HeaderText = Messages.FullName;
-            dgvUsers.Columns[nameof(SearchUsersResponse.IsActive)].HeaderText = Messages.Status;
-            dgvUsers.Columns[nameof(SearchUsersResponse.UserType)].HeaderText = Messages.UserType;
-            dgvUsers.Columns[nameof(SearchUsersResponse.Username)].HeaderText = Messages.Username;
+            dgvUsers.Columns[nameof(SearchUsersItemResponse.CreatedDate)].HeaderText = Messages.CreatedDate;
+            dgvUsers.Columns[nameof(SearchUsersItemResponse.FullName)].HeaderText = Messages.FullName;
+            dgvUsers.Columns[nameof(SearchUsersItemResponse.IsActive)].HeaderText = Messages.Status;
+            dgvUsers.Columns[nameof(SearchUsersItemResponse.UserType)].HeaderText = Messages.UserType;
+            dgvUsers.Columns[nameof(SearchUsersItemResponse.Username)].HeaderText = Messages.Username;
 
             // Column Widths
-            dgvUsers.Columns[nameof(SearchUsersResponse.CreatedDate)].Width = 120;
-            dgvUsers.Columns[nameof(SearchUsersResponse.FullName)].Width = 200;
-            dgvUsers.Columns[nameof(SearchUsersResponse.IsActive)].Width = 80;
-            dgvUsers.Columns[nameof(SearchUsersResponse.UserType)].Width = 120;
-            dgvUsers.Columns[nameof(SearchUsersResponse.Username)].Width = 130;
+            dgvUsers.Columns[nameof(SearchUsersItemResponse.CreatedDate)].Width = 120;
+            dgvUsers.Columns[nameof(SearchUsersItemResponse.FullName)].Width = 200;
+            dgvUsers.Columns[nameof(SearchUsersItemResponse.IsActive)].Width = 80;
+            dgvUsers.Columns[nameof(SearchUsersItemResponse.UserType)].Width = 120;
+            dgvUsers.Columns[nameof(SearchUsersItemResponse.Username)].Width = 130;
         }
 
         private void btnAddUser_Click(object sender, EventArgs e)
@@ -159,7 +141,7 @@ namespace PresentationLayer.Users
 
         private void EditUserToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            long userId = (long)dgvUsers.CurrentRow.Cells[nameof(SearchUsersResponse.UserId)].Value;
+            long userId = (long)dgvUsers.CurrentRow.Cells[nameof(SearchUsersItemResponse.UserId)].Value;
 
             var frm = new frmAddEditUser(userId);
             frm.ShowDialogIfAdmin();
@@ -168,7 +150,7 @@ namespace PresentationLayer.Users
 
         private void ChangePasswordToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            long userId = (long)dgvUsers.CurrentRow.Cells[nameof(SearchUsersResponse.UserId)].Value;
+            long userId = (long)dgvUsers.CurrentRow.Cells[nameof(SearchUsersItemResponse.UserId)].Value;
 
             var frm = new frmChangePassword(userId);
             frm.ShowDialogIfAdmin();
@@ -178,7 +160,7 @@ namespace PresentationLayer.Users
         private async void DeleteUserToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var cells = dgvUsers.CurrentRow.Cells;
-            long userId = (long)cells[nameof(SearchUsersResponse.UserId)].Value;
+            long userId = (long)cells[nameof(SearchUsersItemResponse.UserId)].Value;
 
             if (MessageBox.Show(
                  Messages.ConfirmDeleteUserText, 
@@ -209,8 +191,8 @@ namespace PresentationLayer.Users
         private async void ChangeUserStatusToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var cells = dgvUsers.CurrentRow.Cells;
-            long userId = (long)cells[nameof(SearchUsersResponse.UserId)].Value; 
-            bool isActive = (bool)cells[nameof(SearchUsersResponse.IsActive)].Value;
+            long userId = (long)cells[nameof(SearchUsersItemResponse.UserId)].Value; 
+            bool isActive = (bool)cells[nameof(SearchUsersItemResponse.IsActive)].Value;
             if (MessageBox.Show(
                  isActive? Messages.ConfirmDeactivateUserText : Messages.ConfirmActivateUserText,  
                  isActive ? Messages.ConfirmDeactivateCaption : Messages.ConfirmActivateCaption,  

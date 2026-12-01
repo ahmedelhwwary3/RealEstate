@@ -106,25 +106,18 @@ namespace DataAccessLayer.Repositories.User
                 }).SingleOrDefaultAsync();
         }
           
-        public async Task<List<SearchUsersResponse>> SearchUsersAsync(SearchUsersRequest request)
-        {
-            enUserType? type = request.UserType switch
-            {
-                enUserTypeFilter.Administrator => enUserType.Admin,
-                enUserTypeFilter.Employee => enUserType.Employee,
-                _ => null
-            };
-             
+        public async Task<List<SearchUsersItemResponse>> SearchUsersAsync(SearchUsersRequest request)
+        {  
             var query = Context.Users.Where(
                 u => u.FullName.Contains(request.SearchText)
                 || u.Username.Contains(request.SearchText));
 
             query = query
                 .Where(u => request.IsActive == null || u.IsActive == request.IsActive)
-                .Where(u => type == null || u.UserType == type);
+                .Where(u => request.UserType == null || u.UserType == request.UserType);
 
             var result = await query
-            .Select(u => new SearchUsersResponse
+            .Select(u => new SearchUsersItemResponse
             {
                 CreatedDate = u.CreatedAt,
                 FullName = u.FullName,

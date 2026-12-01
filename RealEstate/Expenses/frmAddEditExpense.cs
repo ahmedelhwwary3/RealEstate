@@ -62,14 +62,12 @@ namespace RealEstate.Expenses
         }
 
         private async void frmAddEditExpense_Load(object sender, EventArgs e)
-        {
-            _isLoading = true;
+        { 
             await SetDefaultValues();
             if (_mode == enFormMode.Edit)
             {
                 await LoadData();
-            }
-            _isLoading = false;
+            } 
         }
 
         private async Task LoadData()
@@ -103,7 +101,7 @@ namespace RealEstate.Expenses
         }
 
         private async Task SetDefaultValues()
-        {
+        { _isLoading = true;
             string? startDate = Program.Configuration.GetSection("Application").GetSection("StartDate").Value;
             if (string.IsNullOrEmpty(startDate))
                 throw new Exception("Application StartDate not found in appsettings.json");
@@ -118,11 +116,11 @@ namespace RealEstate.Expenses
             nudAmount.Value = 0;
 
             txtDescription.Clear();
-            SetTitle();
-
+            SetTitle(); 
             await FillBuildingsInCombobox();
             await FillApartmentsInCombobox();
             await FillCategoriesInCombobox();
+            _isLoading = false;
         }
 
         private void SetTitle()

@@ -33,7 +33,7 @@ public class UserService : IUserService
             return new IsSuccessAddResponse
             {
                 IsSuccess = false,
-                Message = "اسم المستخدم موجود بالفعل."
+                Message = "اسم الشخص موجود بالفعل."
             };
 
         if (string.IsNullOrEmpty(request.Password) || string.IsNullOrEmpty(request.ConfirmPassword))
@@ -69,7 +69,7 @@ public class UserService : IUserService
         return new IsSuccessAddResponse
         {
             IsSuccess = true,
-            Message = "تم إضافة المستخدم بنجاح.",
+            Message = "تم إضافة الشخص بنجاح.",
             Id=user.UserId
         };
 
@@ -82,14 +82,14 @@ public class UserService : IUserService
             return new IsSuccessResponse
             {
                 IsSuccess = false,
-                Message = "المستخدم غير موجود أو ربما تم حذفه بالفعل."
+                Message = "الشخص غير موجود أو ربما تم حذفه بالفعل."
             };
           
         bool isActive = user.IsActive; 
         string newStatus = isActive ? "تعطيل" : "تنشيط";
         user.IsActive = !isActive;
         int rowsAffected = await _repo.SaveChangesAsync();
-        return new IsSuccessResponse { IsSuccess = true, Message = $"تم {newStatus} المستخدم بنجاح." };
+        return new IsSuccessResponse { IsSuccess = true, Message = $"تم {newStatus} الشخص بنجاح." };
     }
 
     public async Task<IsSuccessResponse> ChangePasswordAsync(ChangeUserPasswordRequest request)
@@ -104,7 +104,7 @@ public class UserService : IUserService
                 return new IsSuccessResponse
                 {
                     IsSuccess = false,
-                    Message = "المستخدم غير المدير يجب أن يدخل كلمة السر الحالية."
+                    Message = "الشخص غير المدير يجب أن يدخل كلمة السر الحالية."
                 };
             }
 
@@ -130,7 +130,7 @@ public class UserService : IUserService
             return new IsSuccessResponse
             {
                 IsSuccess = false,
-                Message = "المستخدم غير موجود أو ربما تم حذفه بالفعل."
+                Message = "الشخص غير موجود أو ربما تم حذفه بالفعل."
             };
 
         if (request.NewPassword != request.ConfirmPassword)
@@ -183,7 +183,7 @@ public class UserService : IUserService
             return new IsSuccessResponse
             {
                 IsSuccess = false,
-                Message = "المستخدم غير موجود أو ربما تم حذفه بالفعل."
+                Message = "الشخص غير موجود أو ربما تم حذفه بالفعل."
             }; 
          
         _repo.DeleteAsync(user); 
@@ -196,13 +196,13 @@ public class UserService : IUserService
             return new IsSuccessResponse
             {
                 IsSuccess = false,
-                Message = "فشل الحذف.المستخدم مرتبط بسجلات بالفعل."
+                Message = "فشل الحذف.الشخص مرتبط بسجلات بالفعل."
             };
         }
         return new IsSuccessResponse
         {
             IsSuccess = true,
-            Message = "تم حذف المستخدم بنجاح."
+            Message = "تم حذف الشخص بنجاح."
         };
     }
 
@@ -217,7 +217,7 @@ public class UserService : IUserService
     }
      
 
-    public async Task<List<SearchUsersResponse>> SearchUsersAsync(SearchUsersRequest request)
+    public async Task<List<SearchUsersItemResponse>> SearchUsersAsync(SearchUsersRequest request)
     {
         return await _repo.SearchUsersAsync(request);
     }
@@ -229,7 +229,7 @@ public class UserService : IUserService
             return new IsSuccessResponse
             {
                 IsSuccess = false,
-                Message = "المستخدم غير موجود."
+                Message = "الشخص غير موجود."
             }; 
           
         user.IsActive = request.IsActive;
@@ -239,7 +239,7 @@ public class UserService : IUserService
         return new IsSuccessResponse
         {
             IsSuccess = true,
-            Message = "تم تعديل المستخدم بنجاح."
+            Message = "تم تعديل الشخص بنجاح."
         };
     }
 }

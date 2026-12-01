@@ -80,7 +80,7 @@
             dgvUsers.ContextMenuStrip = cmsModifyUser;
             dgvUsers.Location = new Point(12, 342);
             dgvUsers.Margin = new Padding(4, 3, 4, 3);
-            dgvUsers.Name = "dgvUsers";
+            dgvUsers.Name = "dgvPeople";
             dgvUsers.ReadOnly = true;
             dgvUsers.Size = new Size(1178, 439);
             dgvUsers.TabIndex = 21;
@@ -130,7 +130,7 @@
             toolStripMenuItem2.Name = "toolStripMenuItem2";
             toolStripMenuItem2.Size = new Size(215, 6);
             // 
-            // ActivateOrDeactivateToolStripMenuItem
+            // changeStatusToolStripMenuItem
             // 
             changeStatusToolStripMenuItem.Image = RealEstate.Properties.Resources.deactivate;
             changeStatusToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
@@ -139,7 +139,7 @@
             changeStatusToolStripMenuItem.Text = "تعطيل المستخدم";
             changeStatusToolStripMenuItem.Click += ChangeUserStatusToolStripMenuItem_Click;
             // 
-            // DeleteUserToolStripMenuItem
+            // deleteToolStripMenuItem
             // 
             deleteToolStripMenuItem.Image = RealEstate.Properties.Resources.delete;
             deleteToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
@@ -171,7 +171,7 @@
             // btnClose
             // 
             btnClose.DialogResult = DialogResult.Cancel;
-            btnClose.Location = new Point(1226, 730);
+            btnClose.Location = new Point(1002, 793);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(138, 47);
@@ -220,7 +220,7 @@
             cbUserType.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
             cbUserType.Location = new Point(111, 313);
             cbUserType.Margin = new Padding(4, 3, 4, 3);
-            cbUserType.Name = "cbUserType";
+            cbUserType.Name = "cbPersonType";
             cbUserType.Size = new Size(195, 23);
             cbUserType.TabIndex = 16;
             cbUserType.SelectedIndexChanged += cbUserType_SelectedIndexChanged;

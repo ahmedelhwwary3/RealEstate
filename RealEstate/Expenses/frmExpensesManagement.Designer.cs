@@ -106,7 +106,8 @@
             cbBuildings.Name = "cbBuildings";
             cbBuildings.Size = new Size(288, 23);
             cbBuildings.TabIndex = 33;
-            cbBuildings.SelectedValueChanged += cbBuildings_SelectedValueChanged;
+            cbBuildings.SelectedIndexChanged += cbBuildings_SelectedIndexChanged;
+            //cbBuildings.SelectedValueChanged += cbBuildings_SelectedValueChanged;
             // 
             // txtFilterValue
             // 
@@ -140,7 +141,8 @@
             cbCategory.Name = "cbCategory";
             cbCategory.Size = new Size(288, 23);
             cbCategory.TabIndex = 38;
-            cbCategory.SelectedValueChanged += cbBuildings_SelectedValueChanged;
+            cbCategory.SelectedIndexChanged += cbCategory_SelectedIndexChanged;
+            //cbCategory.SelectedValueChanged += cbBuildings_SelectedValueChanged;
             // 
             // label4
             // 
@@ -160,6 +162,7 @@
             dtpEnd.Name = "dtpEnd";
             dtpEnd.Size = new Size(319, 23);
             dtpEnd.TabIndex = 164;
+            dtpEnd.ValueChanged += dtpEnd_ValueChanged;
             // 
             // label5
             // 
@@ -179,6 +182,7 @@
             dtpStart.Name = "dtpStart";
             dtpStart.Size = new Size(319, 23);
             dtpStart.TabIndex = 162;
+            dtpStart.ValueChanged += dtpStart_ValueChanged;
             // 
             // label6
             // 
@@ -212,7 +216,7 @@
             panel41.Size = new Size(1111, 441);
             panel41.TabIndex = 166;
             // 
-            // dgvReport
+            // dgvExports
             // 
             dgvExports.AllowUserToAddRows = false;
             dgvExports.AllowUserToDeleteRows = false;
@@ -232,7 +236,7 @@
             // 
             cmsExpense.Items.AddRange(new ToolStripItem[] { addExpenseToolStripMenuItem, editExpenseToolStripMenuItem, toolStripMenuItem1, deleteExpenseToolStripMenuItem });
             cmsExpense.Name = "cmsExpense";
-            cmsExpense.Size = new Size(197, 146);
+            cmsExpense.Size = new Size(166, 124);
             cmsExpense.Opening += cmsExpense_Opening;
             // 
             // addExpenseToolStripMenuItem
@@ -240,7 +244,7 @@
             addExpenseToolStripMenuItem.Image = Properties.Resources.add32_;
             addExpenseToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             addExpenseToolStripMenuItem.Name = "addExpenseToolStripMenuItem";
-            addExpenseToolStripMenuItem.Size = new Size(196, 38);
+            addExpenseToolStripMenuItem.Size = new Size(165, 38);
             addExpenseToolStripMenuItem.Text = "إضافة مصروف";
             addExpenseToolStripMenuItem.Click += addExpenseToolStripMenuItem_Click;
             // 
@@ -249,21 +253,21 @@
             editExpenseToolStripMenuItem.Image = Properties.Resources.edit_32;
             editExpenseToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             editExpenseToolStripMenuItem.Name = "editExpenseToolStripMenuItem";
-            editExpenseToolStripMenuItem.Size = new Size(196, 38);
+            editExpenseToolStripMenuItem.Size = new Size(165, 38);
             editExpenseToolStripMenuItem.Text = "تعديل مصروف";
             editExpenseToolStripMenuItem.Click += editExpenseToolStripMenuItem_Click;
             // 
             // toolStripMenuItem1
             // 
             toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(193, 6);
+            toolStripMenuItem1.Size = new Size(162, 6);
             // 
             // deleteExpenseToolStripMenuItem
             // 
             deleteExpenseToolStripMenuItem.Image = Properties.Resources.delete;
             deleteExpenseToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             deleteExpenseToolStripMenuItem.Name = "deleteExpenseToolStripMenuItem";
-            deleteExpenseToolStripMenuItem.Size = new Size(196, 38);
+            deleteExpenseToolStripMenuItem.Size = new Size(165, 38);
             deleteExpenseToolStripMenuItem.Text = "حذف المصروف";
             deleteExpenseToolStripMenuItem.Click += deleteExpenseToolStripMenuItem_Click;
             // 

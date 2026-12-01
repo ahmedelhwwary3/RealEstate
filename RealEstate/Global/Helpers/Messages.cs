@@ -8,6 +8,11 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     { 
+        public const string PersonType = "نوع الشخص";
+        public const string AlternatePhone = "رقم الهاتف البديل";
+        public const string NationalId = "الرقم القومي";
+        public const string Phone = "رقم الهاتف";
+        public const string AllPersonTypes = "كل أنواع الأشخاص";
         public const string ContractType = "نوع العقد";
         public const string Notes = "الملاحظات";
         public const string ContractDate = "تاريخ العقد";
@@ -177,6 +182,7 @@ namespace RealEstate.Global.Helpers
         public const string NotPermittedText = "هذا الحساب ليس لديه صلاحية";
         public const string NotPermittedCaption = "غير مسموح";
         public const string ConfirmDeleteCaption = "تأكيد حذف";
+        public const string ConfirmDeletePersonText = "هل أنت متأكد من حذف هذا الشخص من النظام؟";
         public const string Login = "تسجيل دخول";
         public const string NotFoundCaption = "غير موجود"; 
         public const string RequiredField = "هذا الحقل مطلوب";  

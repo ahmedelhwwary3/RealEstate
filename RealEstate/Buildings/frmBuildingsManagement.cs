@@ -34,18 +34,21 @@ namespace RealEstate.Buildings
         }
 
         private async void frmBuildingsManagement_Load(object sender, EventArgs e)
-        {
-            _isLoading = true;
+        { 
             SetDefaultComboboxValues();
-            await SearchBuildingAsync();
-            _isLoading = false;
+            await SearchBuildingAsync(); 
         }
 
         private async Task SearchBuildingAsync()
         {
+            if (_isLoading)
+                return;
+
+            _isLoading = true;
             var buildings = await _buildingService.SearchBuildingsAsync(_request);
             dgvBuildings.DataSource = buildings;
             RefreshCount();
+            _isLoading = false;
         }
 
         private void RefreshCount() => lblCount.Text = dgvBuildings.Rows.Count.ToString("N0");
@@ -53,8 +56,10 @@ namespace RealEstate.Buildings
 
         private void SetDefaultComboboxValues()
         {
-            cbStatus.FillWithActivityStatuses();
+            _isLoading = true;
+            cbStatus.FillWithActivityStatuses(Messages.AllStatuses);
             cbConstructionStatus.FillWithBuildingConstructionStatuses(Messages.AllConstructionStatuses);
+            _isLoading = false;
         }
 
         private async void btnRefresh_Click(object sender, EventArgs e)
@@ -75,30 +80,21 @@ namespace RealEstate.Buildings
         }
 
         private async void cbStatus_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             _request.IsActive = cbStatus.MapActivityStatus();
             await SearchBuildingAsync();
         }
 
         private async void cbConstructionStatus_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             _request.ConstructionStatus = cbConstructionStatus.MapBuildingConstructionStatus();
             await SearchBuildingAsync();
         }
 
         private async void txtFilterValue_TextChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             _request.BuildingName = txtFilterValue.Text.Trim();
-            await SearchBuildingAsync();
+            await SearchBuildingAsync(); 
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -179,7 +175,7 @@ namespace RealEstate.Buildings
         {
             var cells = dgvBuildings.CurrentRow.Cells;
             long buildingId = (long)cells[nameof(BuildingItemResponse.BuildingId)].Value;
-            bool isActive = (bool)cells[nameof(SearchUsersResponse.IsActive)].Value;
+            bool isActive = (bool)cells[nameof(SearchUsersItemResponse.IsActive)].Value;
             if (MessageBox.Show(
                  isActive ? Messages.ConfirmDeactivateBuildingText : Messages.ConfirmActivateBuildingText,
                  isActive ? Messages.ConfirmDeactivateCaption : Messages.ConfirmActivateCaption,

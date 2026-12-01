@@ -3,6 +3,7 @@ using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Apartments.DTOs;
 using DataAccessLayer.Repositories.Buildings.DTOs;
 using DataAccessLayer.Repositories.Expenses.DTOs;
+using DataAccessLayer.Repositories.People.DTOs;
 using DataAccessLayer.Repositories.Reports.DTOs;
 using RealEstate.Global.Helpers;
 using System;
@@ -101,6 +102,10 @@ namespace RealEstate.Global.Extensions
 
                 case nameof(ApartmentContractItemResponse.ContractType):
                     SetEnumText(e, typeof(enContractType)); 
+                    break;
+
+                case nameof(SearchPeopleItemResponse.PersonType):
+                    SetEnumText(e, typeof(enPersonType));
                     break;
             }
 

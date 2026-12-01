@@ -41,8 +41,9 @@ namespace RealEstate.Dashboards
             _isLoading = true;
             FillReportTypesInCombobox();
             await FillBuildingsInCombobox();
-            await RefreshDateTimePickersAsync();
             _isLoading = false;
+            await RefreshDateTimePickersAsync(); 
+            
         }
          
         private async void btnRefresh_Click(object sender, EventArgs e)
@@ -116,6 +117,10 @@ namespace RealEstate.Dashboards
 
         private async Task RefreshDateTimePickersAsync()
         {
+            if (_isLoading)
+                return;
+
+            _isLoading = true;
             var period = await GetPeriodAsync();
             if (period == null)
             {
@@ -123,6 +128,7 @@ namespace RealEstate.Dashboards
                 dtpStart.Enabled = false;
                 btnRefresh.Enabled = false;
                 btnExportExcel.Enabled = false;
+                _isLoading = false;
                 return;
             }
 
@@ -147,6 +153,7 @@ namespace RealEstate.Dashboards
                 dtpEnd.Value = period.MaxDate.Value;
                 dtpStart.Value = period.MinDate.Value;
             }
+            _isLoading = false;
         }
 
 
@@ -200,11 +207,8 @@ namespace RealEstate.Dashboards
         }
 
         private async void cbFilters_SelectedValueChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
-            await RefreshDateTimePickersAsync();
+        { 
+            await RefreshDateTimePickersAsync(); 
         }
 
         private void dgvReport_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
