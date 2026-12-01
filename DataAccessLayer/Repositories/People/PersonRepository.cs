@@ -11,54 +11,76 @@ namespace DataAccessLayer.Repositories.People
         {
         }
 
-        public async Task<List<SearchPeopleItemResponse>> SearchPeopleAsync(SearchPeopleRequest request)
+        public bool ExistsByNationalId(string nationalId)
         {
-            var query=   Context.People.Where(p =>
-            (string.IsNullOrEmpty(request.SearchText)
-            || p.FullName.Contains(request.SearchText)
-            || p.NationalId.Contains(request.SearchText)
-            || p.Phone.Contains(request.SearchText)
-            || p.AlternatePhone.Contains(request.SearchText))
-            &&
-            (request.IsActive == null || p.IsActive == request.IsActive)
+            return Context.People.Any(p => p.NationalId == nationalId);
+        }
+
+        public async Task<GetPersonByIdResponse?> GetByIdAsync(long personId)
+        {
+            return await Context.People.Where(p => p.PersonId == personId)
+                .Select(p => new GetPersonByIdResponse
+                {
+                    PersonId = p.PersonId,
+                    FullName = p.FullName,
+                    Phone = p.Phone,
+                    AlternatePhone = p.AlternatePhone,
+                    Address = p.Address,
+                    IsActive = p.IsActive,
+                    NationalId = p.NationalId,
+                    Notes = p.Notes
+                })
+                .SingleOrDefaultAsync();
+        }
+        public async Task<List<SearchPeopleItemResponse>> SearchPeopleAsync(
+            SearchPeopleRequest request)
+        {
+            var query = Context.People.Where(p =>
+                (
+                    string.IsNullOrEmpty(request.SearchText)
+                    || p.FullName.Contains(request.SearchText)
+                    || (p.NationalId != null && p.NationalId.Contains(request.SearchText))
+                    || p.Phone.Contains(request.SearchText)
+                    || (p.AlternatePhone != null && p.AlternatePhone.Contains(request.SearchText))
+                )
+                &&
+                (request.IsActive == null || p.IsActive == request.IsActive)
             );
 
-            var customerQuery= query
-                .Where(p => p.SalesContracts.Count() > 0 || p.RentalContracts.Count() > 0)
-                .Select(p => new SearchPeopleItemResponse
-                {
-                    FullName = p.FullName,
-                    Address = p.Address,
-                    NationalId = p.NationalId,
-                    Phone = p.Phone,
-                    AlternatePhone = p.AlternatePhone,
-                    IsActive = p.IsActive,
-                    PersonId = p.PersonId,
-                    PersonType = enPersonType.Customer
-                });
-
-            var supplierQuery = query 
-                .Where(p => p.PurchaseInvoices.Count() > 0 || p.SupplierPayments.Count() > 0)
-                .Select(p=>new SearchPeopleItemResponse
-                {
-                    FullName = p.FullName,
-                    Address = p.Address,
-                    NationalId = p.NationalId,
-                    Phone = p.Phone,
-                    AlternatePhone = p.AlternatePhone,
-                    IsActive = p.IsActive,
-                    PersonId = p.PersonId,
-                    PersonType = enPersonType.Supplier
-                });
-
-            var filteredQuery = request.PersonType switch
+            var classifiedQuery = query.Select(p => new SearchPeopleItemResponse
             {
-                enPersonType.Customer => customerQuery,
-                enPersonType.Supplier => supplierQuery,
-                _ => customerQuery.Concat(supplierQuery)
-            };
+                FullName = p.FullName,
+                Address = p.Address,
+                NationalId = p.NationalId,
+                Phone = p.Phone,
+                AlternatePhone = p.AlternatePhone,
+                IsActive = p.IsActive,
+                PersonId = p.PersonId,
 
-            return await filteredQuery.ToListAsync();
+                PersonType =
+                    (p.SalesContracts.Any() || p.RentalContracts.Any())
+                    &&
+                    (p.PurchaseInvoices.Any() || p.SupplierPayments.Any())
+                        ? enPersonType.CustomerAndSupplier
+
+                    : (p.SalesContracts.Any() || p.RentalContracts.Any())
+                        ? enPersonType.Customer
+
+                    : (p.PurchaseInvoices.Any() || p.SupplierPayments.Any())
+                        ? enPersonType.Supplier
+
+                    : enPersonType.NotDefined
+            });
+
+            if (request.PersonType !=null)
+            {
+                classifiedQuery = classifiedQuery.Where(
+                    p => p.PersonType == request.PersonType
+                );
+            }
+
+            return await classifiedQuery.ToListAsync();
         }
+
     }
 }

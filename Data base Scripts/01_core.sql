@@ -286,8 +286,7 @@ CREATE TABLE dbo.People
     FullName       NVARCHAR(200) NOT NULL,
     Phone          NVARCHAR(30)  NOT NULL,
     AlternatePhone NVARCHAR(30)  NULL,
-    NationalId     NVARCHAR(30)  NULL,
-    TaxNumber      NVARCHAR(50)  NULL,
+    NationalId     NVARCHAR(30)  NULL, 
     Address        NVARCHAR(500) NULL,
     Notes          NVARCHAR(1000) NULL,
     IsActive       BIT NOT NULL CONSTRAINT DF_People_IsActive DEFAULT (1),
@@ -302,8 +301,7 @@ CREATE TABLE dbo.People
     CONSTRAINT FK_People_CreatedBy FOREIGN KEY (CreatedBy) REFERENCES dbo.Users(UserId),
     CONSTRAINT FK_People_ModifiedBy FOREIGN KEY (ModifiedBy) REFERENCES dbo.Users(UserId),
     CONSTRAINT CK_People_Name CHECK (LEN(LTRIM(RTRIM(FullName))) > 0),
-    CONSTRAINT CK_People_Phone CHECK (LEN(LTRIM(RTRIM(Phone))) > 0),
-    CONSTRAINT CK_People_NationalId CHECK (NationalId IS NULL OR LEN(LTRIM(RTRIM(NationalId))) > 0)
+    CONSTRAINT CK_People_Phone CHECK (LEN(LTRIM(RTRIM(Phone))) > 0) 
 );
 GO
 

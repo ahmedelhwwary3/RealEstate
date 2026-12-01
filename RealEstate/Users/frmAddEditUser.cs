@@ -146,6 +146,15 @@ namespace RealEstate.Users
         private async Task LoadDataAsync()
         {
             var user = await _userService.GetByIdAsync(_userId);
+            if (user == null)
+            {
+                MessageBox.Show(Messages.UserNotFoundText,
+                    Messages.NotFoundCaption,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                btnSave.Enabled = false;
+                return;
+            }
             txtFullName.Text = user.FullName;
             txtUserName.Text = user.UserName;
             chkIsActive.Checked = user.IsActive;

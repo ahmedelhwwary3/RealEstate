@@ -13,9 +13,7 @@ public partial class Person
 
     public string? AlternatePhone { get; set; }
 
-    public string? NationalId { get; set; }
-
-    public string? TaxNumber { get; set; }
+    public string? NationalId { get; set; } 
 
     public string? Address { get; set; }
 

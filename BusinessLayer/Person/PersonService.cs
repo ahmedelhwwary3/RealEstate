@@ -1,5 +1,6 @@
 ﻿using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
+using DataAccessLayer.Helpers;
 using DataAccessLayer.Repositories.People;
 using DataAccessLayer.Repositories.People.DTOs;
 
@@ -13,6 +14,53 @@ public class PersonService : IPersonService
     public PersonService(IPersonRepository repo)
     {
         _repo = repo;
+    }
+
+    public async Task<IsSuccessAddResponse> AddAsync(AddPersonRequest request)
+    {    
+        if (string.IsNullOrEmpty(request.FullName) || string.IsNullOrEmpty(request.Phone))
+        {
+            return new IsSuccessAddResponse
+            {
+                IsSuccess = false,
+                Message = "الاسم أو رقم الهاتف غير صحيح."
+            };
+        }
+         
+        if (!string.IsNullOrEmpty(request.NationalId))
+        {
+            var nationalIdCheck = IsNationalIdUnique(request.NationalId);
+            if (!nationalIdCheck.IsSuccess)
+            {
+                return new IsSuccessAddResponse
+                {
+                    IsSuccess = false,
+                    Message = nationalIdCheck.Message
+                };
+            }
+        }
+
+        var person = new DataAccessLayer.Entities.Person
+        {
+            CreatedAt = DateTime.UtcNow,
+            FullName = request.FullName, 
+            IsActive = true, 
+            Address=request.Address,
+            AlternatePhone=request.AlternatePhone,
+            CreatedBy = request.CreatedByUserId,
+            NationalId= request.NationalId,
+            Notes= request.Notes,
+            Phone = request.Phone 
+        };
+
+        await _repo.AddAsync(person);
+        int rowsAffected = await _repo.SaveChangesAsync();
+        return new IsSuccessAddResponse
+        {
+            IsSuccess = true,
+            Message = "تم إضافة الشخص بنجاح.",
+            Id = person.PersonId
+        };
     }
 
     public async Task<IsSuccessResponse> ChangeActivityStatusAsync(long personId)
@@ -63,8 +111,85 @@ public class PersonService : IPersonService
         };
     }
 
+    public async Task<GetPersonByIdResponse?> GetByIdAsync(long personId)
+    {
+        return await _repo.GetByIdAsync(personId);
+    }
+
+    public IsSuccessResponse IsNationalIdUnique(string nationalId, long? personId = null)
+    {
+        string uniqueMessage = "رقم الهوية الوطنية فريد.";
+        string notUniqueMessage = "رقم الهوية الوطنية مستخدم بالفعل.";
+        if (personId != null)
+        {
+            var person = _repo.Find(personId.Value);
+            if (person.NationalId == nationalId)
+                return new IsSuccessResponse
+                {
+                    IsSuccess = true,
+                    Message = uniqueMessage
+                };
+        }
+        bool unique = !_repo.ExistsByNationalId(nationalId);
+        return new IsSuccessResponse
+        {
+            IsSuccess = unique,
+            Message = unique ? uniqueMessage : notUniqueMessage
+        };
+
+    }
+
     public async Task<List<SearchPeopleItemResponse>> SearchPeopleAsync(SearchPeopleRequest request)
     {
         return await _repo.SearchPeopleAsync(request);
+    }
+
+    public async Task<IsSuccessResponse> UpdateAsync(UpdatePersonRequest request)
+    {
+        if (string.IsNullOrEmpty(request.FullName) || string.IsNullOrEmpty(request.Phone))
+        {
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "الاسم أو رقم الهاتف غير صحيح."
+            };
+        }
+
+        if(!string.IsNullOrEmpty(request.NationalId))
+        {
+            var nationalIdCheck = IsNationalIdUnique(request.NationalId, request.PersonId);
+            if (!nationalIdCheck.IsSuccess)
+            {
+                return new IsSuccessResponse
+                {
+                    IsSuccess = false,
+                    Message = nationalIdCheck.Message
+                };
+            }
+        }
+
+        var person = await _repo.FindAsync(request.PersonId);
+        if (person == null)
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "الشخص غير موجود."
+            };
+
+        person.ModifiedBy = request.CreatedByUserId;
+        person.ModifiedAt = DateTime.UtcNow;
+        person.FullName = request.FullName;
+        person.IsActive = true;
+        person.Address = request.Address;
+        person.AlternatePhone = request.AlternatePhone;  
+        person.Notes = request.Notes;
+        person.Phone = request.Phone;
+        person.NationalId = request.NationalId;
+        int rowsAffected = await _repo.SaveChangesAsync();
+        return new IsSuccessResponse
+        {
+            IsSuccess = true,
+            Message = "تم تعديل الشخص بنجاح."
+        };
     }
 }

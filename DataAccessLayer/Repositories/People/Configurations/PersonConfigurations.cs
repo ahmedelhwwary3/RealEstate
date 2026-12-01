@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static Dapper.SqlMapper;
 
 namespace DataAccessLayer.Repositories.People.Configurations
 {
@@ -18,8 +19,7 @@ namespace DataAccessLayer.Repositories.People.Configurations
             builder.HasIndex(e => e.Phone, "IX_People_Phone");
 
             builder.HasIndex(e => e.NationalId, "UX_People_NationalId")
-                .IsUnique()
-                .HasFilter("([NationalId] IS NOT NULL)");
+                .IsUnique();
 
             builder.Property(e => e.Address).HasMaxLength(500);
             builder.Property(e => e.AlternatePhone).HasMaxLength(30);
@@ -35,7 +35,6 @@ namespace DataAccessLayer.Repositories.People.Configurations
             builder.Property(e => e.RowVersion)
                 .IsRowVersion()
                 .IsConcurrencyToken();
-            builder.Property(e => e.TaxNumber).HasMaxLength(50);
 
             builder.HasOne(d => d.CreatedByNavigation).WithMany(p => p.PersonCreatedByNavigations)
                 .HasForeignKey(d => d.CreatedBy)

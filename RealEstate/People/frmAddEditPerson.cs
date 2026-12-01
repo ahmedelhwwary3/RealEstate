@@ -1,5 +1,12 @@
-﻿using DataAccessLayer.Enums;
+﻿using BusinessLayer.Person;
+using BusinessLayer.Users;
+using DataAccessLayer.Enums;
+using DataAccessLayer.Repositories.People.DTOs;
+using DataAccessLayer.Repositories.User.DTOs;
+using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Controls;
+using RealEstate.Global.Helpers;
+using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,11 +22,17 @@ namespace RealEstate.People
     public partial class frmAddEditPerson : frmBase
     {
         private enFormMode _mode;
-        private long _personId;
+        private long? _personId=null;
+
+        private readonly IPersonService _personService;
         public frmAddEditPerson()
         {
             InitializeComponent();
             _mode = enFormMode.Add;
+            _personService =
+                Program.ServiceProvider.GetRequiredService<IPersonService>();
+            if (_personService == null)
+                return;
         }
 
         public frmAddEditPerson(long personId)
@@ -27,11 +40,173 @@ namespace RealEstate.People
             InitializeComponent();
             _personId = personId;
             _mode = enFormMode.Edit;
+            _personService =
+                Program.ServiceProvider.GetRequiredService<IPersonService>();
+            if (_personService == null)
+                return;
         }
 
-        private void frmAddEditPerson_Load(object sender, EventArgs e)
+        private async void frmAddEditPerson_Load(object sender, EventArgs e)
         {
+            SetDefaultData();
+            if (_mode == enFormMode.Edit)
+            {
+                await LoadDataAsync();
+            }
+        }
 
+        private void SetDefaultData()
+        {
+            SetTitle();
+            txtAlternatePhone.Clear();
+            txtFullName.Clear();
+            txtPhone.Clear();
+            txtNotes.Clear();
+            txtAddress.Clear();
+            txtNationalId.Clear();
+            chkIsActive.Checked = true;
+        }
+
+        private async Task LoadDataAsync()
+        {
+            var person = await _personService.GetByIdAsync(_personId.Value);
+            if (person == null)
+            {
+                MessageBox.Show(Messages.PersonNotFoundText,
+                    Messages.NotFoundCaption,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                btnSave.Enabled = false;
+                return;
+            } 
+            txtAlternatePhone.Text = person.AlternatePhone;
+            txtFullName.Text = person.FullName;
+            txtPhone.Text = person.Phone;
+            txtNotes.Text = person.Notes;
+            chkIsActive.Checked = person.IsActive;
+            txtNationalId.Text = person.NationalId;
+            txtAddress.Text = person.Address;
+        }
+
+        private void SetTitle()
+        {
+            lblTitle.Text = _mode == enFormMode.Add ?
+                Messages.AddPerson : Messages.UpdatePerson;
+        }
+
+        private async void btnSave_Click(object sender, EventArgs e)
+        {
+            if (_mode == enFormMode.Edit)
+            {
+                var editRequest = new UpdatePersonRequest
+                {
+                    PersonId = _personId.Value,
+                    IsActive = chkIsActive.Checked,
+                    FullName = txtFullName.Text.Trim(),
+                    AlternatePhone = txtAlternatePhone.Text.Trim(),
+                    Phone = txtPhone.Text.Trim(),
+                    Address = txtNotes.Text.Trim(),
+                    CreatedByUserId = Session.User.UserId, 
+                    Notes= txtNotes.Text.Trim(),
+                    NationalId = txtNationalId.Text.Trim()
+
+                };
+                var editResponse = await _personService.UpdateAsync(editRequest);
+                if (!editResponse.IsSuccess)
+                {
+                    MessageBox.Show(editResponse.Message,
+                    Messages.FailCaption,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                    return;
+                }
+
+                MessageBox.Show(editResponse.Message,
+                Messages.SuccessCaption,
+                      MessageBoxButtons.OK,
+                      MessageBoxIcon.Information);
+                frmAddEditPerson_Load(null, null);
+                return;
+            }
+
+
+            var addRequest = new AddPersonRequest
+            {
+                IsActive = chkIsActive.Checked,
+                FullName = txtFullName.Text.Trim(),
+                AlternatePhone = txtAlternatePhone.Text.Trim(),
+                Phone = txtPhone.Text.Trim(),
+                Address = txtNotes.Text.Trim(),
+                CreatedByUserId = Session.User.UserId,
+                NationalId=txtNationalId.Text.Trim(),
+                Notes=txtNotes.Text.Trim()
+            };
+            var response = await _personService.AddAsync(addRequest);
+            if (!response.IsSuccess)
+            {
+                MessageBox.Show(response.Message,
+                Messages.FailCaption,
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
+                return;
+            }
+
+            MessageBox.Show(response.Message,
+            Messages.SuccessCaption,
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Information);
+            _mode = enFormMode.Edit;
+            _personId = response.Id;
+            frmAddEditPerson_Load(null, null);
+        }
+
+        private void txtFullName_Validating(object sender, CancelEventArgs e)
+        {
+            if (!string.Equals(txtFullName.Text, txtFullName.Text))
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(txtFullName, Messages.RequiredField);
+            }
+            else
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(txtFullName, string.Empty);
+            }
+        }
+
+        private void txtPhone_Validating(object sender, CancelEventArgs e)
+        {
+            if (!string.Equals(txtPhone.Text, txtPhone.Text))
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(txtPhone, Messages.RequiredField);
+            }
+            else
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(txtPhone, string.Empty);
+            }
+        }
+
+        private void txtNationalId_Validating(object sender, CancelEventArgs e)
+        {
+            if(string.IsNullOrEmpty(txtNationalId.Text.Trim()) )
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(txtNationalId, string.Empty);
+            }
+
+            var response = _personService.IsNationalIdUnique(txtNationalId.Text.Trim(), _personId);
+            if (!response.IsSuccess)
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(txtNationalId, Messages.NationalIdNotUnique);
+            }
+            else
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(txtNationalId, string.Empty);
+            }
         }
     }
 }

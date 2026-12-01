@@ -6,5 +6,7 @@ namespace DataAccessLayer.Repositories.People
     public interface IPersonRepository : IRepository< Person>
     {
         Task<List<SearchPeopleItemResponse>> SearchPeopleAsync(SearchPeopleRequest request);
+        Task<GetPersonByIdResponse?> GetByIdAsync(long personId);
+        bool ExistsByNationalId(string nationalId);
     }
 }

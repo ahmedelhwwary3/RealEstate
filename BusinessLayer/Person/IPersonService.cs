@@ -8,4 +8,8 @@ public interface IPersonService
     Task<List<SearchPeopleItemResponse>> SearchPeopleAsync(SearchPeopleRequest request);
     Task<IsSuccessResponse> DeleteByIdAsync(long personId);
     Task<IsSuccessResponse> ChangeActivityStatusAsync(long personId );
+    Task<GetPersonByIdResponse?> GetByIdAsync(long personId);
+    Task<IsSuccessResponse> UpdateAsync(UpdatePersonRequest request);
+    Task<IsSuccessAddResponse> AddAsync(AddPersonRequest request);
+    IsSuccessResponse IsNationalIdUnique(string nationalId, long?  personId=null);
 }

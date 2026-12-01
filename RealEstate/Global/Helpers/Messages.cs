@@ -8,6 +8,10 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     { 
+        public const string AddPerson = "إضافة شخص";
+        public const string UpdatePerson = "تعديل شخص";
+        public const string NationalIdNotUnique = "يوجد شخص بالفعل يحمل نفس الرقم القومي";
+        public const string PersonNotFoundText = "هذا الشخص غير موجود";
         public const string PersonType = "نوع الشخص";
         public const string AlternatePhone = "رقم الهاتف البديل";
         public const string NationalId = "الرقم القومي";

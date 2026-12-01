@@ -82,10 +82,10 @@
             label2.Location = new Point(446, 240);
             label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
-            label2.Size = new Size(309, 39);
+            label2.Size = new Size(319, 39);
             label2.TabIndex = 34;
             label2.Tag = "MainTitle";
-            label2.Text = "إدارةالعملاء و الموردين";
+            label2.Text = "إدارة العملاء و الموردين";
             // 
             // dgvPeople
             // 
@@ -106,7 +106,7 @@
             // 
             cmsModifyUser.Items.AddRange(new ToolStripItem[] { AddToolStripMenuItem, toolStripMenuItem3, EditToolStripMenuItem, toolStripMenuItem2, changeStatusToolStripMenuItem, deleteToolStripMenuItem });
             cmsModifyUser.Name = "cmsModifyUser";
-            cmsModifyUser.Size = new Size(211, 190);
+            cmsModifyUser.Size = new Size(211, 168);
             cmsModifyUser.Opening += cmsModifyUser_Opening;
             // 
             // AddToolStripMenuItem
