@@ -146,7 +146,7 @@
             // dtpEnd
             // 
             dtpEnd.Location = new Point(77, 112);
-            dtpEnd.Name = "dtpEnd";
+            dtpEnd.Name = "dtpMax";
             dtpEnd.Size = new Size(319, 23);
             dtpEnd.TabIndex = 170;
             // 
@@ -165,7 +165,7 @@
             // dtpStart
             // 
             dtpStart.Location = new Point(485, 112);
-            dtpStart.Name = "dtpStart";
+            dtpStart.Name = "dtpMin";
             dtpStart.Size = new Size(319, 23);
             dtpStart.TabIndex = 168;
             // 

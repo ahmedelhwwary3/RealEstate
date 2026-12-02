@@ -33,8 +33,6 @@
             label1 = new Label();
             cbBuildings = new ComboBox();
             txtFilterValue = new TextBox();
-            label3 = new Label();
-            cbCategory = new ComboBox();
             label4 = new Label();
             dtpEnd = new DateTimePicker();
             label5 = new Label();
@@ -53,6 +51,8 @@
             lblCount = new Label();
             label7 = new Label();
             pictureBox1 = new PictureBox();
+            label3 = new Label();
+            cbCategory = new ComboBox();
             panel41.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvExports).BeginInit();
             cmsExpense.SuspendLayout();
@@ -107,7 +107,6 @@
             cbBuildings.Size = new Size(288, 23);
             cbBuildings.TabIndex = 33;
             cbBuildings.SelectedIndexChanged += cbBuildings_SelectedIndexChanged;
-            //cbBuildings.SelectedValueChanged += cbBuildings_SelectedValueChanged;
             // 
             // txtFilterValue
             // 
@@ -118,31 +117,6 @@
             txtFilterValue.Size = new Size(288, 23);
             txtFilterValue.TabIndex = 37;
             txtFilterValue.TextChanged += txtFilterValue_TextChanged;
-            // 
-            // label3
-            // 
-            label3.AllowDrop = true;
-            label3.AutoSize = true;
-            label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(329, 299);
-            label3.Margin = new Padding(4, 0, 4, 0);
-            label3.Name = "label3";
-            label3.Size = new Size(62, 20);
-            label3.TabIndex = 39;
-            label3.Text = "التصنيف";
-            // 
-            // cbCategory
-            // 
-            cbCategory.AllowDrop = true;
-            cbCategory.FormattingEnabled = true;
-            cbCategory.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
-            cbCategory.Location = new Point(33, 298);
-            cbCategory.Margin = new Padding(4, 3, 4, 3);
-            cbCategory.Name = "cbCategory";
-            cbCategory.Size = new Size(288, 23);
-            cbCategory.TabIndex = 38;
-            cbCategory.SelectedIndexChanged += cbCategory_SelectedIndexChanged;
-            //cbCategory.SelectedValueChanged += cbBuildings_SelectedValueChanged;
             // 
             // label4
             // 
@@ -159,7 +133,7 @@
             // dtpEnd
             // 
             dtpEnd.Location = new Point(33, 352);
-            dtpEnd.Name = "dtpEnd";
+            dtpEnd.Name = "dtpMax";
             dtpEnd.Size = new Size(319, 23);
             dtpEnd.TabIndex = 164;
             dtpEnd.ValueChanged += dtpEnd_ValueChanged;
@@ -179,7 +153,7 @@
             // dtpStart
             // 
             dtpStart.Location = new Point(447, 352);
-            dtpStart.Name = "dtpStart";
+            dtpStart.Name = "dtpMin";
             dtpStart.Size = new Size(319, 23);
             dtpStart.TabIndex = 162;
             dtpStart.ValueChanged += dtpStart_ValueChanged;
@@ -236,7 +210,7 @@
             // 
             cmsExpense.Items.AddRange(new ToolStripItem[] { addExpenseToolStripMenuItem, editExpenseToolStripMenuItem, toolStripMenuItem1, deleteExpenseToolStripMenuItem });
             cmsExpense.Name = "cmsExpense";
-            cmsExpense.Size = new Size(166, 124);
+            cmsExpense.Size = new Size(170, 124);
             cmsExpense.Opening += cmsExpense_Opening;
             // 
             // addExpenseToolStripMenuItem
@@ -244,7 +218,7 @@
             addExpenseToolStripMenuItem.Image = Properties.Resources.add32_;
             addExpenseToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             addExpenseToolStripMenuItem.Name = "addExpenseToolStripMenuItem";
-            addExpenseToolStripMenuItem.Size = new Size(165, 38);
+            addExpenseToolStripMenuItem.Size = new Size(169, 38);
             addExpenseToolStripMenuItem.Text = "إضافة مصروف";
             addExpenseToolStripMenuItem.Click += addExpenseToolStripMenuItem_Click;
             // 
@@ -253,21 +227,21 @@
             editExpenseToolStripMenuItem.Image = Properties.Resources.edit_32;
             editExpenseToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             editExpenseToolStripMenuItem.Name = "editExpenseToolStripMenuItem";
-            editExpenseToolStripMenuItem.Size = new Size(165, 38);
-            editExpenseToolStripMenuItem.Text = "تعديل مصروف";
+            editExpenseToolStripMenuItem.Size = new Size(169, 38);
+            editExpenseToolStripMenuItem.Text = "تعديل المصروف";
             editExpenseToolStripMenuItem.Click += editExpenseToolStripMenuItem_Click;
             // 
             // toolStripMenuItem1
             // 
             toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(162, 6);
+            toolStripMenuItem1.Size = new Size(166, 6);
             // 
             // deleteExpenseToolStripMenuItem
             // 
             deleteExpenseToolStripMenuItem.Image = Properties.Resources.delete;
             deleteExpenseToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             deleteExpenseToolStripMenuItem.Name = "deleteExpenseToolStripMenuItem";
-            deleteExpenseToolStripMenuItem.Size = new Size(165, 38);
+            deleteExpenseToolStripMenuItem.Size = new Size(169, 38);
             deleteExpenseToolStripMenuItem.Text = "حذف المصروف";
             deleteExpenseToolStripMenuItem.Click += deleteExpenseToolStripMenuItem_Click;
             // 
@@ -331,11 +305,37 @@
             pictureBox1.TabIndex = 171;
             pictureBox1.TabStop = false;
             // 
+            // label3
+            // 
+            label3.AllowDrop = true;
+            label3.AutoSize = true;
+            label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label3.Location = new Point(329, 299);
+            label3.Margin = new Padding(4, 0, 4, 0);
+            label3.Name = "label3";
+            label3.Size = new Size(62, 20);
+            label3.TabIndex = 180;
+            label3.Text = "التصنيف";
+            // 
+            // cbCategory
+            // 
+            cbCategory.AllowDrop = true;
+            cbCategory.FormattingEnabled = true;
+            cbCategory.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
+            cbCategory.Location = new Point(33, 298);
+            cbCategory.Margin = new Padding(4, 3, 4, 3);
+            cbCategory.Name = "cbCategory";
+            cbCategory.Size = new Size(288, 23);
+            cbCategory.TabIndex = 179;
+            cbCategory.SelectedIndexChanged += cbCategory_SelectedIndexChanged;
+            // 
             // frmExpensesManagement
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1135, 912);
+            Controls.Add(label3);
+            Controls.Add(cbCategory);
             Controls.Add(pictureBox1);
             Controls.Add(lblCount);
             Controls.Add(label7);
@@ -348,8 +348,6 @@
             Controls.Add(dtpStart);
             Controls.Add(label6);
             Controls.Add(label4);
-            Controls.Add(label3);
-            Controls.Add(cbCategory);
             Controls.Add(txtFilterValue);
             Controls.Add(btnRefresh);
             Controls.Add(label2);
@@ -373,8 +371,6 @@
     private Label label1;
     private ComboBox cbBuildings;
     private TextBox txtFilterValue;
-    private Label label3;
-    private ComboBox cbCategory;
     private Label label4;
     private DateTimePicker dtpEnd;
     private Label label5;
@@ -393,5 +389,7 @@
         private ToolStripSeparator toolStripMenuItem1;
         private ToolStripMenuItem deleteExpenseToolStripMenuItem;
         private PictureBox pictureBox1;
+        private Label label3;
+        private ComboBox cbCategory;
     }
 }

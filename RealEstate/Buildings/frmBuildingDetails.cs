@@ -82,7 +82,7 @@ namespace RealEstate.Buildings
 
         private void dgvContracts_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            dgvApartments.FormatEnumCells(e);
+            dgvApartments.SetEnumFormatting(e);
         }
 
         private void dgvApartments_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)

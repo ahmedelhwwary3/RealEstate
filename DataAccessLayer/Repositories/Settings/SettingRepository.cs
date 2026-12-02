@@ -18,6 +18,7 @@ namespace DataAccessLayer.Repositories.Settings
         public async Task<GetSettingsResponse?> GetSettingsAsync()
         {
             return await Context.Settings
+                .AsNoTracking()
                 .Select(s=>new GetSettingsResponse
             {
                     AdminAutoLockMinutes=s.AdminAutoLockMinutes,

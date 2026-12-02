@@ -341,7 +341,7 @@ namespace RealEstate.Dashboards
 
                         // Date Format
                         dgvReport.Columns[nameof(ItemMovementItemResponse.TransactionDate)]
-                            .DefaultCellStyle.Format = "yyyy/MM/dd";
+                            .DefaultCellStyle.Format = RealEstate.Global.Helpers.GlobalFormats.DataGridViewDate; ;
 
                         // Numeric Format
                         dgvReport.SetCountFormat(
@@ -509,7 +509,7 @@ namespace RealEstate.Dashboards
 
         private void dgvReport_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            dgvReport.FormatEnumCells(e); 
+            dgvReport.SetEnumFormatting(e); 
         }
           
         private void btnExportExcel_Click(object sender, EventArgs e)

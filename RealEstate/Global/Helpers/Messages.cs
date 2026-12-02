@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DataAccessLayer.Enums;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,6 +9,13 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     { 
+        public const string AllSalePaymentTypes = "كل أنواع السداد";
+        public const string ConfirmDeleteSaleContractText = "هل أنت متأكد من حذف هذا العقد؟";
+        public const string RemainingAmount = "المبلغ المتبقي";
+        public const string PaidAmount = "المبلغ المدفوع";
+        public const string SalePaymentType = "نوع السداد";
+        public const string CustomerName = "اسم العميل";
+        public const string ContractPrice = "قيمة العقد";
         public const string AddPerson = "إضافة شخص";
         public const string UpdatePerson = "تعديل شخص";
         public const string NationalIdNotUnique = "يوجد شخص بالفعل يحمل نفس الرقم القومي";

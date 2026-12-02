@@ -9,7 +9,7 @@ namespace RepositoryLayer.Repositories.Apartments
     {
         Task<List<LookupDTO>>  GetBuildingApartmentsLookUpItemsAsync(long buildingId);
         Task<List<ApartmentItemResponse>> SearchApartmentsAsync(SearchApartmentsRequest request);
-        bool IsUniqueByApartmentNumber(string ApartmentNumber,long buildingId );
+        bool ExistsByApartmentNumber(string ApartmentNumber,long buildingId );
         Task<GetApartmentByIdResponse?> GetApartmentByIdAsync(long Id);
         Task<GetDetailsResponse?> GetDetailsAsync(long Id);
     }

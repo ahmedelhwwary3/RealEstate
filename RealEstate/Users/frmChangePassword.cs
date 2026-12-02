@@ -14,8 +14,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using BusinessLayer.Users;
-using SmartPOS_UILayer.Global.Helpers;
+using BusinessLayer.Users; 
 
 namespace RealEstate.Users
 {

@@ -148,9 +148,9 @@ namespace RealEstate.Buildings
 
         private async Task SetDefaultValues()
         {
-            string? startDate = Program.Configuration.GetSection("Application").GetSection("StartDate").Value;
+            string? startDate = Program.Configuration.GetSection("Application").GetSection("MinDate").Value;
             if (string.IsNullOrEmpty(startDate))
-                throw new Exception("Application StartDate not found in appsettings.json");
+                throw new Exception("Application MinDate not found in appsettings.json");
 
             dtpConstructinDate.MinDate = Convert.ToDateTime(startDate);
             dtpConstructinDate.Value = DateTime.UtcNow;

@@ -5,6 +5,7 @@ using DataAccessLayer.Repositories.Buildings.DTOs;
 using DataAccessLayer.Repositories.Expenses.DTOs;
 using DataAccessLayer.Repositories.People.DTOs;
 using DataAccessLayer.Repositories.Reports.DTOs;
+using DataAccessLayer.Repositories.SalesContracts.DTOs;
 using RealEstate.Global.Helpers;
 using System;
 using System.Collections.Generic;
@@ -34,7 +35,7 @@ namespace RealEstate.Global.Extensions
             }
         }
 
-        public static void FormatEnumCells(this DataGridView dgv, DataGridViewCellFormattingEventArgs e)
+        public static void SetEnumFormatting(this DataGridView dgv, DataGridViewCellFormattingEventArgs e)
         {
             string columnName = dgv.Columns[e.ColumnIndex].Name;
 
@@ -106,6 +107,10 @@ namespace RealEstate.Global.Extensions
 
                 case nameof(SearchPeopleItemResponse.PersonType):
                     SetEnumText(e, typeof(enPersonType));
+                    break;
+
+                case nameof(SaleContractItemResponse.SalePaymentType):
+                    SetEnumText(e, typeof(enSalePaymentType));
                     break;
             }
 

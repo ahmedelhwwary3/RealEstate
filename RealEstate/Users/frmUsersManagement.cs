@@ -131,7 +131,7 @@ namespace PresentationLayer.Users
         {
             frmAddEditUser frm = new frmAddEditUser();
             frm.ShowDialogIfAdmin();
-            btnRefresh.PerformClick();
+            frmUsersManagement_Load(sender, e);
         }
 
         private void AddUserToolStripMenuItem1_Click(object sender, EventArgs e)
@@ -145,7 +145,7 @@ namespace PresentationLayer.Users
 
             var frm = new frmAddEditUser(userId);
             frm.ShowDialogIfAdmin();
-            btnRefresh.PerformClick();
+            frmUsersManagement_Load(sender, e);
         }
 
         private void ChangePasswordToolStripMenuItem_Click(object sender, EventArgs e)
@@ -154,7 +154,7 @@ namespace PresentationLayer.Users
 
             var frm = new frmChangePassword(userId);
             frm.ShowDialogIfAdmin();
-            btnRefresh.PerformClick();
+            frmUsersManagement_Load(sender, e);
         }
 
         private async void DeleteUserToolStripMenuItem_Click(object sender, EventArgs e)
@@ -219,9 +219,9 @@ namespace PresentationLayer.Users
             await SearchUsersAsync();
         }
 
-        private void btnRefresh_Click(object sender, EventArgs e)
+        private async void btnRefresh_Click(object sender, EventArgs e)
         {
-            frmUsersManagement_Load(null, null);
+            await SearchUsersAsync();
         }
 
         private void AddUserToolStripMenuItem_Click(object sender, EventArgs e)

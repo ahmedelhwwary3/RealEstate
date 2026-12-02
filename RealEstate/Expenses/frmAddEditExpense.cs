@@ -102,15 +102,15 @@ namespace RealEstate.Expenses
 
         private async Task SetDefaultValues()
         { _isLoading = true;
-            string? startDate = Program.Configuration.GetSection("Application").GetSection("StartDate").Value;
+            string? startDate = Program.Configuration.GetSection("Application").GetSection("MinDate").Value;
             if (string.IsNullOrEmpty(startDate))
-                throw new Exception("Application StartDate not found in appsettings.json");
+                throw new Exception("Application MinDate not found in appsettings.json");
 
             dtpExpenseDate.MinDate = Convert.ToDateTime(startDate);
             dtpExpenseDate.Value = DateTime.UtcNow;
             dtpExpenseDate.MaxDate = DateTimePicker.MaximumDateTime;
 
-            nudAmount.Increment = 50;
+            nudAmount.Increment = 100;
             nudAmount.Minimum = 0;
             nudAmount.Maximum = decimal.MaxValue;
             nudAmount.Value = 0;

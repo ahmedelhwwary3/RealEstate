@@ -67,12 +67,12 @@ namespace RealEstate.People
         {
             frmAddEditPerson frm = new frmAddEditPerson();
             frm.ShowDialog();
-            btnRefresh.PerformClick();
+            frmPeopleManagement_Load(sender, e);
         }
 
-        private void btnRefresh_Click(object sender, EventArgs e)
+        private async void btnRefresh_Click(object sender, EventArgs e)
         {
-            frmPeopleManagement_Load(null, null);
+            await SearchPeopleAsync();
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -183,7 +183,7 @@ namespace RealEstate.People
             long personId = (long)cells[nameof(SearchPeopleItemResponse.PersonId)].Value;
             frmAddEditPerson frm = new frmAddEditPerson(personId);
             frm.ShowDialog();
-            btnRefresh.PerformClick();
+            frmPeopleManagement_Load(sender, e);
         }
 
         private async void changeStatusToolStripMenuItem_Click(object sender, EventArgs e)
@@ -219,7 +219,7 @@ namespace RealEstate.People
 
         private void dgvPeople_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            dgvPeople.FormatEnumCells(e);
+            dgvPeople.SetEnumFormatting(e);
         }
     }
 }

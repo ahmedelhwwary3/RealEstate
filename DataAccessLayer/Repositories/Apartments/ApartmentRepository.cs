@@ -13,9 +13,9 @@ namespace RepositoryLayer.Repositories.Apartments
         {
         }
 
-        public bool IsUniqueByApartmentNumber(string ApartmentNumber, long buildingId)
+        public bool ExistsByApartmentNumber(string ApartmentNumber, long buildingId)
         {
-            var exists = !Context.Apartments
+            var exists = Context.Apartments
                 .Where(a => a.ApartmentNumber == ApartmentNumber && a.BuildingId == buildingId)
                 .Any();
             return exists;
@@ -24,6 +24,7 @@ namespace RepositoryLayer.Repositories.Apartments
         public async Task<GetApartmentByIdResponse?> GetApartmentByIdAsync(long Id)
         {
             return await Context.Apartments
+                   .AsNoTracking()
                 .Where(a => a.ApartmentId == Id)
                 .Select(a => new GetApartmentByIdResponse
                 {
@@ -44,13 +45,14 @@ namespace RepositoryLayer.Repositories.Apartments
         public async Task<List<LookupDTO>> GetBuildingApartmentsLookUpItemsAsync(long buildingId)
         {
             return await Context.Apartments
-                .Where(a => a.BuildingId == buildingId)
+                .AsNoTracking()
+                .Where(a => a.BuildingId == buildingId) 
+                .OrderBy(a => a.Building.BuildingName)
                 .Select(a => new LookupDTO
                 {
                     Id = a.ApartmentId,
                     Name = $"الدور {a.FloorNumber} - الشقة {a.ApartmentNumber}"
                 })
-                .OrderBy(a=>a.Name)
                 .ToListAsync();
         }
 
@@ -74,7 +76,9 @@ namespace RepositoryLayer.Repositories.Apartments
             (request.FinishingType == null || a.FinishingType == request.FinishingType)
             );
 
-            return await query.Select(a => new ApartmentItemResponse
+            return await query
+                   .AsNoTracking()
+                   .Select(a => new ApartmentItemResponse
             {
                 ApartmentNumber = a.ApartmentNumber,
                 Area = a.Area,
@@ -98,6 +102,7 @@ namespace RepositoryLayer.Repositories.Apartments
         public async Task<GetDetailsResponse?> GetDetailsAsync(long Id)
         {
             var query = Context.Apartments
+                .AsNoTracking()
                 .Where(a => a.ApartmentId == Id);
 
 

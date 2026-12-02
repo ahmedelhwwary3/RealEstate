@@ -112,11 +112,11 @@ public class ApartmentService : IApartmentService
                     Message = "لا توجد شقة بهذا الرقم."
                 };
         }
-        bool exists = _repo.IsUniqueByApartmentNumber(apartmentNumber, buildingId);
+        bool unique = !_repo.ExistsByApartmentNumber(apartmentNumber, buildingId);
         return new IsSuccessResponse
         {
-            IsSuccess = exists,
-            Message = exists ? "توجد شقة بهذا الرقم بالفعل." : "لا توجد شقة بهذا الرقم."
+            IsSuccess = unique,
+            Message = unique ? "توجد شقة بهذا الرقم بالفعل." : "لا توجد شقة بهذا الرقم."
         };
     }
 

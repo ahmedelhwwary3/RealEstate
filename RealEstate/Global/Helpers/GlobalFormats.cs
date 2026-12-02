@@ -1,15 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using System; 
 using System.Threading.Tasks;
 
-namespace SmartPOS_UILayer.Global.Helpers
+namespace RealEstate.Global.Helpers
 {
     public class GlobalFormats
-    {
-        public const string DashboardDateTime = "dd MMMM yyyy • HH:mm";  
-           public const string CashSessionDuration = @"hh\:mm\:ss";
+    {  
         public const string Password = DataAccessLayer.Helpers.GlobalFormats.Password;
+        public const string DataGridViewDate = "yyyy/MM/dd";
     }
 }

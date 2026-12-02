@@ -89,7 +89,7 @@ namespace RealEstate.Buildings
         { 
             frmBuildingDetails frm = new frmBuildingDetails(_buildingId);
             frm.ShowDialog();
-            btnRefresh.PerformClick();
+            frmApartmentDetails_Load(sender, e);
         }
 
         private void dgvContracts_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
@@ -120,7 +120,7 @@ namespace RealEstate.Buildings
 
         private void dgvContracts_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            dgvContracts.FormatEnumCells(e);
+            dgvContracts.SetEnumFormatting(e);
         }
     }
 }

@@ -71,7 +71,7 @@ namespace RealEstate.Buildings
         {
             frmAddEditBuilding frm = new frmAddEditBuilding();
             frm.ShowDialog();
-            btnRefresh.PerformClick();
+            frmBuildingsManagement_Load(sender, e);
         }
 
         private void btnExportExcel_Click(object sender, EventArgs e)
@@ -154,7 +154,7 @@ namespace RealEstate.Buildings
 
         private void dgvBuildings_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            dgvBuildings.FormatEnumCells(e);
+            dgvBuildings.SetEnumFormatting(e);
         }
 
         private void addBuildingToolStripMenuItem_Click(object sender, EventArgs e)
@@ -168,7 +168,7 @@ namespace RealEstate.Buildings
             long buildingId = (long)cell[nameof(BuildingItemResponse.BuildingId)].Value;
             frmAddEditBuilding frm = new frmAddEditBuilding(buildingId);
             frm.ShowDialog();
-            btnRefresh.PerformClick();
+            frmBuildingsManagement_Load(sender, e);
         }
 
         private async void changeBuildingStatusToolStripMenuItem_Click(object sender, EventArgs e)

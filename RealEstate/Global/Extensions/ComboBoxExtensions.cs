@@ -32,6 +32,18 @@ namespace RealEstate.Global.Extensions
             cb.ValueMember = nameof(LookupDTO.Id);
             cb.SelectedIndex = 0;
             cb.DropDownStyle = ComboBoxStyle.DropDownList;
+        } 
+
+        public static void FillWithSaleContractPaymentTypes(this ComboBox cb, string? FirstNullText = null)
+        {
+            cb.Items.Clear();
+
+            foreach (var e in Enum.GetValues<enSalePaymentType>())
+            {
+                cb.Items.Add(new KeyValuePair<int, string>(
+                    (int)e, e.GetDisplayName()));
+            }
+            SetKeyValueSettings(cb, FirstNullText);
         }
 
         public static void FillWithBuildingConstructionStatuses(this ComboBox cb, string? FirstNullText = null)
@@ -145,6 +157,11 @@ namespace RealEstate.Global.Extensions
                 (int)enActivityStatus.Active => true,
                 _ => null
             };
+        }
+     
+        public static enSalePaymentType? MapSaleContractPaymentType(this ComboBox cb)
+        {
+            return IsAllSelected(cb) ? null : (enSalePaymentType)((KeyValuePair<int, string>)cb.SelectedItem).Key;
         }
 
         public static enPersonType? MapPersonType(this ComboBox cb)

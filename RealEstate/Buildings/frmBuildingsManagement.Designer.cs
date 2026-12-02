@@ -145,7 +145,7 @@
             btnAddExpense.AllowDrop = true;
             btnAddExpense.Image = Properties.Resources.add_new;
             btnAddExpense.Location = new Point(1026, 263);
-            btnAddExpense.Name = "btnAddExpense";
+            btnAddExpense.Name = "btnAddSaleContract";
             btnAddExpense.Size = new Size(71, 64);
             btnAddExpense.TabIndex = 170;
             btnAddExpense.UseVisualStyleBackColor = true;

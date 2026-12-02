@@ -15,6 +15,7 @@ namespace RepositoryLayer.Repositories.Expenses
         public Task<GetExpenseResponse?> GetExpenseByIdAsync(long Id)
         {
             return Context.Expenses
+                .AsNoTracking()
                 .Where(e => e.ExpenseId == Id)
                 .Select(e => new GetExpenseResponse
                 {
@@ -29,7 +30,9 @@ namespace RepositoryLayer.Repositories.Expenses
 
         public async Task<List<ExpensesItemResponse>> SearchExpensesInPeriodAsync(SearchExpensesInPeriodRequest request)
         {
-            var query = Context.Expenses.Where(e =>
+            var query = Context.Expenses
+                .AsNoTracking()
+                .Where(e =>
                 (request.BuildingId == null || e.BuildingId == request.BuildingId) &&
                 (request.Category == null || e.Category == request.Category) &&
                (string.IsNullOrEmpty(request.SearchText) ||
@@ -61,6 +64,7 @@ namespace RepositoryLayer.Repositories.Expenses
         public async Task<GetExpensePeriodResponse?> GetPeriodAsync(GetExpensePeriodRequest request)
         {
             var query = Context.Expenses
+                .AsNoTracking()
                 .Where(e =>
                 (request.BuildingId == null || e.BuildingId == request.BuildingId) &&
                (string.IsNullOrEmpty(request.SearchText) ||

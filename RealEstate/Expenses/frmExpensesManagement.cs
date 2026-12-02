@@ -43,8 +43,7 @@ namespace RealEstate.Expenses
         {
             await SetComboboxesToDefault();
             await RefreshDateTimePickersAsync();
-            await RefreshExpesnesAsync();
-
+            await SearchExpesnesAsync(); 
         }
 
         private async Task SetComboboxesToDefault()
@@ -55,7 +54,7 @@ namespace RealEstate.Expenses
             _isLoading = false;
         }
 
-        private async Task RefreshExpesnesAsync()
+        private async Task SearchExpesnesAsync()
         {
             if (_isLoading)
                 return;
@@ -70,7 +69,7 @@ namespace RealEstate.Expenses
         private void RefreshCount() => lblCount.Text = dgvExports.Rows.Count.ToString("N0");
 
         private async Task FillBuildingsInCombobox()
-        {
+        { 
             var buildings = await _buildingService.GetBuildingsLookUpAsync();
             if (buildings.Count == 0)
             {
@@ -82,7 +81,7 @@ namespace RealEstate.Expenses
                 cbBuildings.Enabled = false;
                 return;
             }
-            cbBuildings.FillLookUpItems(buildings, Messages.AllBuildings);
+            cbBuildings.FillLookUpItems(buildings, Messages.AllBuildings); 
         }
 
         private async Task FillCategoriesInCombobox()
@@ -117,7 +116,7 @@ namespace RealEstate.Expenses
                 _isLoading = false;
                 return;
             }
-            _isReportAvailable = period != null; 
+            _isReportAvailable = period != null;
             dtpStart.Enabled = _isReportAvailable;
             dtpEnd.Enabled = _isReportAvailable;
             btnRefresh.Enabled = _isReportAvailable;
@@ -153,7 +152,7 @@ namespace RealEstate.Expenses
 
         private async void btnRefresh_Click(object sender, EventArgs e)
         {
-            frmExpensesManagement_Load(null, null);
+            await SearchExpesnesAsync();
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -164,9 +163,9 @@ namespace RealEstate.Expenses
         private async void txtFilterValue_TextChanged(object sender, EventArgs e)
         {
             _searchRequest.SearchText = txtFilterValue.Text.Trim();
-            await RefreshExpesnesAsync();
+            await SearchExpesnesAsync();
         }
-         
+
 
         private void dgvReport_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
@@ -207,7 +206,7 @@ namespace RealEstate.Expenses
 
             // Date Format
             dgvExports.Columns[nameof(ExpensesItemResponse.ExpenseDate)]
-                .DefaultCellStyle.Format = "yyyy/MM/dd";
+                .DefaultCellStyle.Format = RealEstate.Global.Helpers.GlobalFormats.DataGridViewDate; ;
 
             // Numeric Format
             dgvExports.SetCountFormat(
@@ -217,7 +216,7 @@ namespace RealEstate.Expenses
 
         private void dgvReport_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            dgvExports.FormatEnumCells(e);
+            dgvExports.SetEnumFormatting(e);
         }
 
         private void btnExportExcel_Click(object sender, EventArgs e)
@@ -226,7 +225,7 @@ namespace RealEstate.Expenses
         }
 
         private void addExpenseToolStripMenuItem_Click(object sender, EventArgs e)
-        { 
+        {
             btnAddExpense.PerformClick();
         }
 
@@ -265,7 +264,7 @@ namespace RealEstate.Expenses
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 
-            btnRefresh.PerformClick();
+            frmExpensesManagement_Load(sender, e);
         }
 
         private void cmsExpense_Opening(object sender, CancelEventArgs e)
@@ -282,26 +281,27 @@ namespace RealEstate.Expenses
         private async void dtpStart_ValueChanged(object sender, EventArgs e)
         {
             _searchRequest.MinDate = DateOnly.FromDateTime(dtpStart.Value);
-            await RefreshExpesnesAsync();
+            await SearchExpesnesAsync();
         }
 
         private async void dtpEnd_ValueChanged(object sender, EventArgs e)
         {
             _searchRequest.MaxDate = DateOnly.FromDateTime(dtpEnd.Value);
-            await RefreshExpesnesAsync();
+            await SearchExpesnesAsync();
         }
-
-        private async void cbCategory_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            _searchRequest.Category = cbCategory.MapExpenseCategory();
-            await RefreshExpesnesAsync();
-        }
+         
 
         private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
             _searchRequest.BuildingId = ((LookupDTO)cbBuildings.SelectedItem).Id;
             await RefreshDateTimePickersAsync();
-            await RefreshExpesnesAsync();
+            await SearchExpesnesAsync();
+        }
+
+        private async void cbCategory_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            _searchRequest.Category = cbCategory.MapExpenseCategory();
+            await SearchExpesnesAsync();
         }
     }
 }

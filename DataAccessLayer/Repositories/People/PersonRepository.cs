@@ -18,7 +18,9 @@ namespace DataAccessLayer.Repositories.People
 
         public async Task<GetPersonByIdResponse?> GetByIdAsync(long personId)
         {
-            return await Context.People.Where(p => p.PersonId == personId)
+            return await Context.People
+                .AsNoTracking()
+                .Where(p => p.PersonId == personId)
                 .Select(p => new GetPersonByIdResponse
                 {
                     PersonId = p.PersonId,
@@ -35,7 +37,9 @@ namespace DataAccessLayer.Repositories.People
         public async Task<List<SearchPeopleItemResponse>> SearchPeopleAsync(
             SearchPeopleRequest request)
         {
-            var query = Context.People.Where(p =>
+            var query = Context.People
+                .AsNoTracking()
+                .Where(p =>
                 (
                     string.IsNullOrEmpty(request.SearchText)
                     || p.FullName.Contains(request.SearchText)

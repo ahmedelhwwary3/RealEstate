@@ -164,7 +164,7 @@ namespace RealEstate.Users
 
         private void txtPassword_Validating(object sender, CancelEventArgs e)
         {
-            if(Regex.IsMatch(txtPassword.Text,GlobalFormats.Password))
+            if(Regex.IsMatch(txtPassword.Text,RealEstate.Global.Helpers.GlobalFormats.Password))
             {
                 e.Cancel = false;
                 errorProvider1.SetError(txtPassword,string.Empty);

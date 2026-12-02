@@ -13,6 +13,7 @@ namespace RepositoryLayer.Repositories.Buildings
         public async Task<GetBuildingByIdResponse?> GetBuildingByIdAsync(long Id)
         {
             return await Context.Buildings
+                .AsNoTracking()
                 .Where(b => b.BuildingId == Id)
                 .Select(b => new GetBuildingByIdResponse
                 {
@@ -27,7 +28,9 @@ namespace RepositoryLayer.Repositories.Buildings
 
         public async Task<List<BuildingItemResponse>> SearchBuildingsAsync(SearchBuildingsRequest request)
         {
-            var query = Context.Buildings.Where(b =>
+            var query = Context.Buildings
+                   .AsNoTracking()
+                   .Where(b =>
                     (request.IsActive == null || b.IsActive == request.IsActive) &&
                     (string.IsNullOrEmpty(request.BuildingName) || b.BuildingName.Contains(request.BuildingName)) &&
                      (request.ConstructionStatus == null || b.ConstructionStatus == request.ConstructionStatus));
@@ -50,18 +53,22 @@ namespace RepositoryLayer.Repositories.Buildings
 
         public async Task<List<LookupDTO>> GetBuildingsLookUpAsync()
         {
-            return await Context.Buildings.Select(b => new LookupDTO
-            {
-                Id = b.BuildingId,
-                Name = b.BuildingName
-            })
-                .OrderBy(b=>b.Name)
+            return await Context.Buildings
+                .AsNoTracking()
+                .OrderBy(b => b.BuildingName)
+                .Select(b => new LookupDTO
+                {
+                    Id = b.BuildingId,
+                    Name = b.BuildingName
+                }) 
                 .ToListAsync();
         }
 
         public async Task<GetBuildingDetailsResponse?> GetDetailsAsync(long Id)
         {
-            var query = Context.Buildings.Where(b => b.BuildingId == Id);
+            var query = Context.Buildings
+                .AsNoTracking()
+                .Where(b => b.BuildingId == Id);
             return await query.Select(b => new GetBuildingDetailsResponse
             {
                 Address = b.Address, 

@@ -84,7 +84,7 @@ namespace RealEstate.Buildings
         {
             frmAddEditApartment frm = new frmAddEditApartment();
             frm.ShowDialog();
-            btnRefresh.PerformClick();
+            frmApartmentsManagement_Load(sender, e);
         }
 
         private async void btnRefresh_Click(object sender, EventArgs e)
@@ -104,7 +104,7 @@ namespace RealEstate.Buildings
             long apartmentId = (long)cells[nameof(ApartmentItemResponse.ApartmentId)].Value;
             frmAddEditApartment frm = new frmAddEditApartment(apartmentId);
             frm.ShowDialog();
-            btnRefresh.PerformClick();
+            frmApartmentsManagement_Load(sender, e);
         }
 
         private async void changeApartmentStatusToolStripMenuItem_Click(object sender, EventArgs e)
@@ -237,7 +237,7 @@ namespace RealEstate.Buildings
 
         private void dgvApartments_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            dgvApartments.FormatEnumCells(e);
+            dgvApartments.SetEnumFormatting(e);
         }
 
         private async void txtFilterValue_TextChanged(object sender, EventArgs e)
@@ -300,7 +300,7 @@ namespace RealEstate.Buildings
             long apartmentId = (long)cells[nameof(ApartmentItemResponse.ApartmentId)].Value;
             frmApartmentDetails frm = new frmApartmentDetails(apartmentId);
             frm.ShowDialog();
-            btnRefresh.PerformClick( );
+            frmApartmentsManagement_Load(sender, e);
         }
     }
 }
