@@ -10,7 +10,8 @@ namespace RealEstate.Global.Helpers
     public class Messages
     { 
         public const string AllSalePaymentTypes = "كل أنواع السداد";
-        public const string ConfirmDeleteSaleContractText = "هل أنت متأكد من حذف هذا العقد؟";
+        public const string ConfirmDeleteSaleContractText =
+      "هل أنت متأكد من حذف عقد البيع؟ سيتم حذف جميع الأقساط ووصولات الدفع المرتبطة بهذا العقد، ولا يمكن التراجع عن هذا الإجراء.";
         public const string RemainingAmount = "المبلغ المتبقي";
         public const string PaidAmount = "المبلغ المدفوع";
         public const string SalePaymentType = "نوع السداد";

@@ -68,6 +68,14 @@ namespace RepositoryLayer.Repositories.SalesContracts
                 MaxDate = query.Max(c => c.ContractDate)
             }).FirstOrDefaultAsync();
         }
-         
+
+        public async Task<SalesContract?> GetWithRecieptAndInstallmentsAsync(long Id)
+        {
+            return await Context.SalesContracts
+                .Include(c => c.ReceiptAllocations)
+                .Include(c => c.SaleInstallments)
+                .ThenInclude(i => i.ReceiptAllocations)
+                .SingleOrDefaultAsync(c => c.SalesContractId == Id);
+        }
     }
 }

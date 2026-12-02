@@ -186,7 +186,7 @@ public class UserService : IUserService
                 Message = "المستخدم غير موجود أو ربما تم حذفه بالفعل."
             }; 
          
-        _repo.DeleteAsync(user); 
+        _repo.Delete(user); 
         try
         {
             int rowsAffected = await _repo.SaveChangesAsync();

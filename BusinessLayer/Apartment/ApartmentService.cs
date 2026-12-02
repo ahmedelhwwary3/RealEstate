@@ -80,7 +80,7 @@ public class ApartmentService : IApartmentService
                 Message = "الشقة غير موجودة أو ربما تم حذفها بالفعل."
             };
 
-        _repo.DeleteAsync(building);
+        _repo.Delete(building);
         try
         {
             int rowsAffected = await _repo.SaveChangesAsync();

@@ -1,8 +1,13 @@
 ﻿
 
 using Azure.Core;
+using BusinessLayer.Receipt;
+using BusinessLayer.ReceiptAllocation;
+using BusinessLayer.SaleInstallment;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
+using RepositoryLayer.Repositories.ReceiptAllocations;
+using RepositoryLayer.Repositories.SaleInstallments;
 using RepositoryLayer.Repositories.SalesContracts;
 
 namespace BusinessLayer.SalesContract;
@@ -10,10 +15,17 @@ namespace BusinessLayer.SalesContract;
 public class SalesContractService : ISalesContractService
 {
     private readonly ISalesContractRepository _repo;
+    private readonly IReceiptAllocationRepository _receiptAllocationService;
+    private readonly ISaleInstallmentRepository _saleInstallmentService;
 
-    public SalesContractService(ISalesContractRepository repo)
+    public SalesContractService(
+        ISalesContractRepository repo,
+        IReceiptAllocationRepository receiptAllocationService,
+        ISaleInstallmentRepository saleInstallmentService)
     {
         _repo = repo;
+        _receiptAllocationService = receiptAllocationService;
+        _saleInstallmentService = saleInstallmentService;
     }
 
     public async Task<IsSuccessAddResponse> AddAsync(AddSaleContractRequest request)
@@ -40,12 +52,37 @@ public class SalesContractService : ISalesContractService
         return null;
     }
 
-    public async Task<IsSuccessResponse> DeleteByIdAsync(long Id)
-    {
+    public async Task<IsSuccessResponse> DeleteWithRecieptsAndInstalllmentsAsync(long Id)
+    { 
         try
         {
-            await _repo.DeleteAsync(Id);
-            int rowsAffected = await _repo.SaveChangesAsync();
+            var contract = await _repo.GetWithRecieptAndInstallmentsAsync(Id);
+            if(contract == null)
+            {
+                return new IsSuccessResponse
+                {
+                    IsSuccess = false,
+                    Message = "عقد البيع غير موجود."
+                };
+            }
+
+            _repo.ChangeAutoDetectChangesStatus(false);
+            foreach (var receipt in contract.ReceiptAllocations)
+            {
+                _receiptAllocationService.Delete(receipt);
+            }
+
+            foreach (var installment in contract.SaleInstallments)
+            {
+                foreach (var receipt in installment.ReceiptAllocations)
+                {
+                    _receiptAllocationService.Delete(receipt);
+                }
+                _saleInstallmentService.Delete(installment);
+            }
+            _repo.ChangeAutoDetectChangesStatus(true);
+            _repo.Delete(contract);
+            await _repo.SaveChangesAsync();
             return new IsSuccessResponse
             {
                 IsSuccess = true,

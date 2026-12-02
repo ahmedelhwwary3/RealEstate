@@ -1,6 +1,6 @@
 ﻿
 
-using RepositoryLayer.Repositories.ReceiptAllocations;
+using RepositoryLayer.Repositories.ReceiptAllocations; 
 
 namespace BusinessLayer.ReceiptAllocation;
 
@@ -12,4 +12,5 @@ public class ReceiptAllocationService : IReceiptAllocationService
     {
         _repo = repo;
     }
+     
 }

@@ -76,7 +76,7 @@ public class BuildingService : IBuildingService
                 Message = "المبنى غير موجود أو ربما تم حذفه بالفعل."
             };
 
-        _repo.DeleteAsync(building);
+        _repo.Delete(building);
         try
         {
             int rowsAffected = await _repo.SaveChangesAsync();

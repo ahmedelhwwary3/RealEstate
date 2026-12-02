@@ -7,7 +7,7 @@ public interface ISalesContractService
 {
     Task<List<SaleContractItemResponse>> SearchSalesContractsInPeriodAsync(SearchSalesContractsRequest request);
     Task<GetSaleContractsPeriodResponse?> GetPeriodAsync(GetSaleContractsPeriondRequest request);
-    Task<IsSuccessResponse> DeleteByIdAsync(long Id);
+    Task<IsSuccessResponse> DeleteWithRecieptsAndInstalllmentsAsync(long Id);
     Task<IsSuccessAddResponse>AddAsync(AddSaleContractRequest request);
     Task<IsSuccessResponse> UpdateAsync(UpdateSaleContractRequest request);
 }

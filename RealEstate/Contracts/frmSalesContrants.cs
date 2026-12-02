@@ -254,8 +254,7 @@ namespace RealEstate.Contracts
         {
             dgvContracts.SetEnumFormatting(e);
         }
-
-        // الحذف يجب ان يكون لكل السجلات المرتبطة و تحديث الرصيد
+         
         private async void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
             long saleContractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.SaleContractId)].Value);
@@ -266,7 +265,7 @@ namespace RealEstate.Contracts
                  MessageBoxIcon.Warning) == DialogResult.No)
                 return;
 
-            var response = await _saleContractService.DeleteByIdAsync(saleContractId);
+            var response = await _saleContractService.DeleteWithRecieptsAndInstalllmentsAsync(saleContractId);
 
             if (!response.IsSuccess)
             {

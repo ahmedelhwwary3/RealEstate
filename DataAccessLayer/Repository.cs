@@ -52,7 +52,7 @@ namespace DataAccessLayer
                 Context.Remove(entity);
         }
 
-        public void DeleteAsync(T entity)
+        public void Delete(T entity)
         {
             if (entity != null)
                 Context.Remove(entity);

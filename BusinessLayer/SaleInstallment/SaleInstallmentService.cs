@@ -12,4 +12,5 @@ public class SaleInstallmentService : ISaleInstallmentService
     {
         _repo = repo;
     }
+     
 }

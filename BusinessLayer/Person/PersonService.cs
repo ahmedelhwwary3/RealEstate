@@ -91,7 +91,7 @@ public class PersonService : IPersonService
                 Message = "الشخص غير موجود أو ربما تم حذفه بالفعل."
             };
 
-        _repo.DeleteAsync(person);
+        _repo.Delete(person);
         try
         {
             int rowsAffected = await _repo.SaveChangesAsync();
