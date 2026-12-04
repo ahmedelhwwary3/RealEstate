@@ -16,23 +16,60 @@ namespace RealEstate.Global.Extensions
     public static class ComboBoxExtensions 
     {
         private const int _default = -1;
-        public static void FillLookUpItems(this ComboBox cb, List<LookupDTO> items, string? FirstNullText = null)
+        public static void FillLookUpItems(
+     this ComboBox cb,
+     List<LookupDTO> items,
+     string? FirstNullText = null)
         {
-            if (!string.IsNullOrEmpty(FirstNullText))
-            {
-                items.Insert(0, new LookupDTO
-                {
-                    Id = null,
-                    Name = FirstNullText
-                });
-            }
+            // Prevent selection events during binding
+            cb.BeginUpdate();
 
-            cb.DataSource = items;
-            cb.DisplayMember = nameof(LookupDTO.Name);
-            cb.ValueMember = nameof(LookupDTO.Id);
-            cb.SelectedIndex = 0;
-            cb.DropDownStyle = ComboBoxStyle.DropDownList;
-        }  
+            try
+            {
+                cb.DataSource = null;
+                cb.Items.Clear();
+
+                cb.DisplayMember = nameof(LookupDTO.Name);
+                cb.ValueMember = nameof(LookupDTO.Id);
+                cb.DropDownStyle = ComboBoxStyle.DropDownList;
+
+                if (items == null)
+                {
+                    cb.SelectedIndex = -1;
+                    return;
+                }
+
+                // Work on a copy to avoid modifying the original list
+                var lookupItems = new List<LookupDTO>(items);
+
+                if (!string.IsNullOrWhiteSpace(FirstNullText))
+                {
+                    lookupItems.Insert(0, new LookupDTO
+                    {
+                        Id = null,
+                        Name = FirstNullText
+                    });
+                }
+
+                if (lookupItems.Count == 0)
+                {
+                    cb.SelectedIndex = -1;
+                    return;
+                }
+
+                cb.DataSource = lookupItems;
+
+                // Select first item only if binding succeeded
+                if (cb.Items.Count > 0)
+                    cb.SelectedIndex = 0;
+                else
+                    cb.SelectedIndex = -1;
+            }
+            finally
+            {
+                cb.EndUpdate();
+            }
+        }
 
         public static void FillComboBox<T>(
          this ComboBox cb,
@@ -81,9 +118,12 @@ namespace RealEstate.Global.Extensions
                     typeof(T), ((KeyValuePair<int, string>)cb.SelectedItem).Key);
         }
 
-        public static long? MapLookUpValue (this ComboBox cb) 
+        public static long? MapLookUpValue(this ComboBox cb)
         {
-            return ((LookupDTO)cb.SelectedItem).Id;
+            if (cb.SelectedItem is not LookupDTO selectedItem)
+                return null;
+
+            return selectedItem.Id;
         }
     }
 }

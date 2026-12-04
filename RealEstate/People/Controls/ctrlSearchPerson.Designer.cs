@@ -29,12 +29,12 @@
         private void InitializeComponent()
         {
             ctrlPersonDetails1 = new ctrlPersonDetails();
-            panel1 = new Panel();
+            pnlSearch = new Panel();
             btnSearch = new Button();
             pbSearch = new PictureBox();
             cbSearchFilter = new ComboBox();
             txtSearchText = new TextBox();
-            panel1.SuspendLayout();
+            pnlSearch.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbSearch).BeginInit();
             SuspendLayout();
             // 
@@ -45,18 +45,18 @@
             ctrlPersonDetails1.Size = new Size(921, 341);
             ctrlPersonDetails1.TabIndex = 0;
             // 
-            // panel1
+            // pnlSearch
             // 
-            panel1.BorderStyle = BorderStyle.FixedSingle;
-            panel1.Controls.Add(btnSearch);
-            panel1.Controls.Add(pbSearch);
-            panel1.Controls.Add(cbSearchFilter);
-            panel1.Controls.Add(txtSearchText);
-            panel1.ForeColor = SystemColors.ActiveBorder;
-            panel1.Location = new Point(0, 0);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(751, 63);
-            panel1.TabIndex = 1;
+            pnlSearch.BorderStyle = BorderStyle.FixedSingle;
+            pnlSearch.Controls.Add(btnSearch);
+            pnlSearch.Controls.Add(pbSearch);
+            pnlSearch.Controls.Add(cbSearchFilter);
+            pnlSearch.Controls.Add(txtSearchText);
+            pnlSearch.ForeColor = SystemColors.ActiveBorder;
+            pnlSearch.Location = new Point(0, 0);
+            pnlSearch.Name = "pnlSearch";
+            pnlSearch.Size = new Size(751, 63);
+            pnlSearch.TabIndex = 1;
             // 
             // btnSearch
             // 
@@ -97,13 +97,13 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            Controls.Add(panel1);
+            Controls.Add(pnlSearch);
             Controls.Add(ctrlPersonDetails1);
             Name = "ctrlSearchPerson";
             Size = new Size(924, 409);
             Load += ctrlSearchPerson_Load;
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
+            pnlSearch.ResumeLayout(false);
+            pnlSearch.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pbSearch).EndInit();
             ResumeLayout(false);
         }
@@ -111,7 +111,7 @@
         #endregion
 
         private ctrlPersonDetails ctrlPersonDetails1;
-        private Panel panel1;
+        private Panel pnlSearch;
         private PictureBox pbSearch;
         private ComboBox cbSearchFilter;
         private TextBox txtSearchText;

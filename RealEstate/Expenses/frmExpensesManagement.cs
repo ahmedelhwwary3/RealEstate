@@ -103,16 +103,16 @@ namespace RealEstate.Expenses
             var period = await GetPeriodAsync();
             if (period == null)
             {
-                dtpEnd.Enabled = false;
-                dtpStart.Enabled = false;
+                dtpMax.Enabled = false;
+                dtpMin.Enabled = false;
                 btnRefresh.Enabled = false;
                 btnExportExcel.Enabled = false;
                 _isLoading = false;
                 return;
             }
             _isReportAvailable = period != null;
-            dtpStart.Enabled = _isReportAvailable;
-            dtpEnd.Enabled = _isReportAvailable;
+            dtpMin.Enabled = _isReportAvailable;
+            dtpMax.Enabled = _isReportAvailable;
             btnRefresh.Enabled = _isReportAvailable;
             btnExportExcel.Enabled = _isReportAvailable;
             if (_isReportAvailable)
@@ -120,19 +120,22 @@ namespace RealEstate.Expenses
                 DateTime maxDate = period.MaxDate.Value.ToDateTime(TimeOnly.MinValue);
                 DateTime minDate = period.MinDate.Value.ToDateTime(TimeOnly.MinValue);
 
-                dtpEnd.MinDate = DateTimePicker.MinimumDateTime;
-                dtpEnd.MaxDate = DateTimePicker.MaximumDateTime;
-                dtpStart.MinDate = DateTimePicker.MinimumDateTime;
-                dtpStart.MaxDate = DateTimePicker.MaximumDateTime;
+                dtpMin.MinDate = DateTimePicker.MinimumDateTime;
+                dtpMin.MaxDate = DateTimePicker.MaximumDateTime;
 
-                dtpStart.MaxDate = maxDate;
-                dtpEnd.MaxDate = maxDate;
+                dtpMax.MinDate = DateTimePicker.MinimumDateTime;
+                dtpMax.MaxDate = DateTimePicker.MaximumDateTime;
 
-                dtpStart.MinDate = minDate;
-                dtpEnd.MinDate = minDate;
+                // Set minimum and maximum limits
+                dtpMin.MinDate = minDate;
+                dtpMin.MaxDate = maxDate;
 
-                dtpEnd.Value = maxDate;
-                dtpStart.Value = minDate;
+                dtpMax.MinDate = minDate;
+                dtpMax.MaxDate = maxDate;
+
+                // Set selected values
+                dtpMin.Value = minDate;
+                dtpMax.Value = maxDate;
             }
             _isLoading = false;
         }
@@ -274,13 +277,13 @@ namespace RealEstate.Expenses
 
         private async void dtpStart_ValueChanged(object sender, EventArgs e)
         {
-            _searchRequest.MinDate = DateOnly.FromDateTime(dtpStart.Value);
+            _searchRequest.MinDate = DateOnly.FromDateTime(dtpMin.Value);
             await SearchExpesnesAsync();
         }
 
         private async void dtpEnd_ValueChanged(object sender, EventArgs e)
         {
-            _searchRequest.MaxDate = DateOnly.FromDateTime(dtpEnd.Value);
+            _searchRequest.MaxDate = DateOnly.FromDateTime(dtpMax.Value);
             await SearchExpesnesAsync();
         }
          

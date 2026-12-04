@@ -1,6 +1,7 @@
 ﻿using DataAccessLayer;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
+using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Buildings.DTOs;
 using Microsoft.EntityFrameworkCore;
 
@@ -91,10 +92,11 @@ namespace RepositoryLayer.Repositories.Buildings
                     ApartmentNumber=a.ApartmentNumber,  
                     IsActive=a.IsActive,
                     ApartmentId=a.ApartmentId,
-                    BathroomsCount=a.BathroomsCount,
-                    BlockReason=a.BlockReason,
-                    BlockStatus=a.BlockStatus, 
-                    ConstructionStatus=a.ConstructionStatus,
+                    BathroomsCount=a.BathroomsCount, 
+                    BlockStatus= a.IsActive ? enBlockStatus.Inactive
+                                          : a.RentalContracts.Any(r => r.ReturnDate != null) ? enBlockStatus.Rent
+                                          : a.SalesContract != null ? enBlockStatus.Sale : enBlockStatus.None,
+                    ConstructionStatus =a.ConstructionStatus,
                     FinishingType=a.FinishingType,
                     RoomsCount=a.RoomsCount 
                 }).ToList()

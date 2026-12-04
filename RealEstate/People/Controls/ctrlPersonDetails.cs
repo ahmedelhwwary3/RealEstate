@@ -1,4 +1,6 @@
-﻿using DataAccessLayer.Repositories.People.DTOs;
+﻿using BusinessLayer.Person;
+using DataAccessLayer.Repositories.People.DTOs;
+using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Helpers;
 using System;
 using System.Collections.Generic;
@@ -15,9 +17,14 @@ namespace RealEstate.People.Controls
     public partial class ctrlPersonDetails : UserControl
     {
         private GetPersonByIdResponse? _person;
+        protected IPersonService _personService;
         public ctrlPersonDetails()
         {
             InitializeComponent();
+            if (Program.ServiceProvider == null)
+                return;
+
+            _personService = Program.ServiceProvider.GetRequiredService<IPersonService>();
         }
 
         public void SetDefaultValues()
@@ -29,10 +36,38 @@ namespace RealEstate.People.Controls
             lblNationalId.Text = Messages.NotAvailable;
             lblPhone.Text = Messages.NotAvailable;
             lblNotes.Text = Messages.NotAvailable;
+            lblPersonId.Text = Messages.NotAvailable;
+            llEditPerson.Enabled = false;
         }
 
         public void LoadData(GetPersonByIdResponse? person)
         {
+            if (person == null)
+            {
+                MessageBox.Show(Messages.PersonNotFoundText,
+                    Messages.NotFoundCaption,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                this.Enabled = false;
+                return;
+            }
+
+            this.Enabled = true;
+            lblPersonId.Text = person.PersonId.ToString("N0");
+            lblFullName.Text = person.FullName;
+            lblPhone.Text = person.Phone;
+            lblAlternatePhone.Text = person.AlternatePhone;
+            lblNationalId.Text = person.NationalId;
+            lblAddress.Text = person.Address;
+            lblNotes.Text = person.Notes;
+            lblIsActive.Text = person.IsActive ? Messages.Active : Messages.Inactive;
+            _person = person;
+            llEditPerson.Enabled = true;
+        }
+
+        public async Task LoadData(long personId)
+        {
+            var person = await _personService.GetByIdAsync(personId);
             if (person == null)
             {
                 MessageBox.Show(Messages.PersonNotFoundText,
@@ -51,13 +86,21 @@ namespace RealEstate.People.Controls
             lblAddress.Text = person.Address;
             lblNotes.Text = person.Notes;
             lblIsActive.Text = person.IsActive ? Messages.Active : Messages.Inactive;
+            _person = person;
+            llEditPerson.Enabled = true;
         }
 
         private void llEditPerson_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             frmAddEditPerson frm = new frmAddEditPerson(_person.PersonId);
+            frm.OnPersonDataSaved += async (sender, e) => {await LoadData(e.PersonId); };
             frm.ShowDialog();
             LoadData(_person);
+        }
+
+        private void ctrlPersonDetails_Load(object sender, EventArgs e)
+        {
+            SetDefaultValues();
         }
     }
 }

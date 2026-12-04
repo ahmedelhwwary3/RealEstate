@@ -67,34 +67,41 @@ namespace RepositoryLayer.Repositories.Apartments
             (string.IsNullOrEmpty(request.Search) 
             || a.FloorNumber.ToString().Contains(request.Search)
             || a.ApartmentNumber.Contains(request.Search) ||
-            a.Building.BuildingName.Contains(request.Search)) 
-            &&
-            (request.BlockStatus==null||a.BlockStatus==request.BlockStatus)
+            a.Building.BuildingName.Contains(request.Search))  
             &&
             (request.IsActive == null || a.IsActive == request.IsActive) 
             &&
             (request.FinishingType == null || a.FinishingType == request.FinishingType)
             );
 
+            query = request.BlockStatus switch
+            {
+                enBlockStatus.Inactive => query.Where(c => !c.IsActive),
+                enBlockStatus.Rent => query.Where(c => c.RentalContracts.Any(r => r.ReturnDate != null)),
+                enBlockStatus.Sale => query.Where(c => c.SalesContract != null),
+                _ => query
+            };
+
             return await query
                    .AsNoTracking()
                    .Select(a => new ApartmentItemResponse
-            {
-                ApartmentNumber = a.ApartmentNumber,
-                Area = a.Area,
-                CreatedAt = a.CreatedAt,
-                BathroomsCount = a.BathroomsCount,
-                IsActive = a.IsActive,
-                BlockReason = a.BlockReason,
-                ApartmentBlockStatus = a.BlockStatus,
-                BuildingId = a.BuildingId,
-                ApartmentFinishingType = a.FinishingType,
-                ApartmentConstructionStatus = a.ConstructionStatus,
-                FloorNumber = a.FloorNumber,
-                RoomsCount = a.RoomsCount,
-                ApartmentId=a.ApartmentId,
-                BuildingName=a.Building.BuildingName
-            })
+                   {
+                       ApartmentNumber = a.ApartmentNumber,
+                       Area = a.Area,
+                       CreatedAt = a.CreatedAt,
+                       BathroomsCount = a.BathroomsCount,
+                       IsActive = a.IsActive,
+                       ApartmentBlockStatus = a.IsActive == false ? enBlockStatus.Inactive : a.RentalContracts
+                                       .Any(r => r.ReturnDate != null) ? enBlockStatus.Rent :
+                                       a.SalesContract != null ? enBlockStatus.Sale : enBlockStatus.None,
+                       BuildingId = a.BuildingId,
+                       ApartmentFinishingType = a.FinishingType,
+                       ApartmentConstructionStatus = a.ConstructionStatus,
+                       FloorNumber = a.FloorNumber,
+                       RoomsCount = a.RoomsCount,
+                       ApartmentId = a.ApartmentId,
+                       BuildingName = a.Building.BuildingName
+                   })
                 .OrderBy(a => a.CreatedAt)
                 .ToListAsync();
         }
@@ -115,12 +122,13 @@ namespace RepositoryLayer.Repositories.Apartments
                     a.Area,
                     a.IsActive,
                     a.RoomsCount,
-                    a.BlockStatus,
-                    a.BlockReason,
                     a.BuildingId,
                     BuildingName = a.Building.BuildingName,
                     a.ConstructionStatus,
                     a.FinishingType,
+                    BlockStatus = a.IsActive ? enBlockStatus.Inactive
+                                          : a.RentalContracts.Any(r => r.ReturnDate != null) ? enBlockStatus.Rent
+                                          : a.SalesContract != null ? enBlockStatus.Sale : enBlockStatus.None,
 
                     RentalContracts = a.RentalContracts
                         .Select(c => new ApartmentContractItemResponse
@@ -131,7 +139,7 @@ namespace RepositoryLayer.Repositories.Apartments
                             ContractId = c.RentalContractId,
                             ContractType = enContractType.Rental
                         })
-                        .OrderBy(c=>c.ContractDate)
+                        .OrderBy(c => c.ContractDate)
                         .ToList(),
 
                     SalesContract = a.SalesContract == null
@@ -157,8 +165,7 @@ namespace RepositoryLayer.Repositories.Apartments
                 Area = apartment.Area,
                 IsActive = apartment.IsActive,
                 RoomsCount = apartment.RoomsCount,
-                BlockStatus = apartment.BlockStatus,
-                BlockReason = apartment.BlockReason,
+                BlockStatus = apartment.BlockStatus, 
                 BuildingId = apartment.BuildingId,
                 BuildingName = apartment.BuildingName,
                 ConstructionStatus = apartment.ConstructionStatus,
@@ -174,6 +181,42 @@ namespace RepositoryLayer.Repositories.Apartments
             };
 
 
+        }
+
+        public async Task<List<LookupDTO>> GetAvailableBuildingApartmentsLookUpItemsAsync(long buildingId)
+        {
+            return await Context.Apartments
+               .AsNoTracking()
+               .Where(a => 
+               (a.BuildingId == buildingId) &&
+               (a.RentalContracts.All(r => r.ReturnDate != null)) && // not blocked for rent
+               (a.SalesContract==null)// not blocked for sale
+               ) 
+               .OrderBy(a => a.Building.BuildingName)
+               .Select(a => new LookupDTO
+               {
+                   Id = a.ApartmentId,
+                   Name = $"الدور {a.FloorNumber} - الشقة {a.ApartmentNumber}"
+               })
+               .ToListAsync();
+        }
+        public async Task<enIsBlockStatus?> IsBlocked(long id)
+        {
+            return await Context.Apartments
+                .Where(a => a.ApartmentId == id)
+                .Select(a =>
+                    a.RentalContracts.Any(r => r.ReturnDate != null)
+                        ? enIsBlockStatus.BlockedForRent
+
+                    : a.SalesContract != null
+                        ? enIsBlockStatus.BlockedForSale
+
+                    : !a.IsActive
+                        ? enIsBlockStatus.Inactive
+
+                    : enIsBlockStatus.Available
+                )
+                .FirstOrDefaultAsync( );
         }
     }
 }

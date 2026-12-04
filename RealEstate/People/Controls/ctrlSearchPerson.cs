@@ -1,4 +1,5 @@
-﻿using BusinessLayer.Person;
+﻿using BusinessLayer.Helpers;
+using BusinessLayer.Person;
 using ClosedXML.Excel;
 using DataAccessLayer.Enums.Filters;
 using DataAccessLayer.Repositories.People.DTOs;
@@ -21,12 +22,33 @@ namespace RealEstate.People.Controls
     public partial class ctrlSearchPerson : UserControl
     {
         public event EventHandler<PersonFoundEventArgs> OnPersonFound;
-        public class PersonFoundEventArgs:EventArgs
+        private bool _isLoading = false;
+        public class PersonFoundEventArgs : EventArgs
         {
-            public long PersonId { get; set; } 
+            public long PersonId { get; set; }
         }
-        private  IPersonService _personService; 
-        public ctrlSearchPerson( )
+
+        public bool SearchEnabled
+        {
+            get => pnlSearch.Enabled;
+            set
+            {
+                pnlSearch.Enabled = value;
+            }
+        }
+
+        public string SearchText
+        {
+            get => txtSearchText.Text.Trim();
+
+            set
+            {
+                txtSearchText.Text = value;
+            }
+        }
+
+        private IPersonService _personService;
+        public ctrlSearchPerson()
         {
             InitializeComponent();
             if (Program.ServiceProvider == null)
@@ -38,23 +60,35 @@ namespace RealEstate.People.Controls
 
         private void ctrlSearchPerson_Load(object sender, EventArgs e)
         {
-            
             SetDefaultValues();
+        }
+
+        public void LoadData(GetPersonByIdResponse person)
+        {
+            ctrlPersonDetails1.LoadData(person);
+        }
+
+        public async Task LoadData(long personId)
+        {
+            await ctrlPersonDetails1.LoadData(personId);
         }
 
         private void SetDefaultValues()
         {
+            _isLoading = false;
             ctrlPersonDetails1.SetDefaultValues();
             cbSearchFilter.FillComboBox<enSearchPersonFilter>();
+            cbSearchFilter.SelectedIndex = cbSearchFilter
+                .FindString(enSearchPersonFilter.PersonId.GetDisplayName());
             txtSearchText.Clear();
         }
 
 
         private async void btnSearch_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(txtSearchText.Text.Trim()))
+            if (_isLoading || string.IsNullOrEmpty(txtSearchText.Text.Trim()))
                 return;
-
+            _isLoading = true;
             GetPersonByIdResponse? person;
             string search = txtSearchText.Text.Trim();
             switch (cbSearchFilter.MapEnumValue<enSearchPersonFilter>())
@@ -68,7 +102,7 @@ namespace RealEstate.People.Controls
                     {
                         person = await _personService.GetByPhoneAsync(search);
                         break;
-                    } 
+                    }
                 default:
                     {
                         person = await _personService.GetByIdAsync(Convert.ToInt64(txtSearchText.Text.Trim()));
@@ -76,15 +110,16 @@ namespace RealEstate.People.Controls
                     }
             }
 
+            _isLoading = false;
             if (person == null)
             {
                 MessageBox.Show(Messages.PersonNotFoundText,
                     Messages.NotFoundCaption,
                     MessageBoxButtons.OK,
-                    MessageBoxIcon.Error); 
+                    MessageBoxIcon.Error);
                 return;
             }
-            OnPersonFound?.Invoke(this,new PersonFoundEventArgs { PersonId=person.PersonId});
+            OnPersonFound?.Invoke(this, new PersonFoundEventArgs { PersonId = person.PersonId });
             ctrlPersonDetails1.LoadData(person);
         }
 
@@ -97,13 +132,16 @@ namespace RealEstate.People.Controls
                 return;
             }
 
-            bool isDigit = cbSearchFilter.MapEnumValue<enSearchPersonFilter>() == enSearchPersonFilter.PersonId;
-            e.Handled = isDigit ? !char.IsDigit(e.KeyChar) : !char.IsLetter(e.KeyChar); 
+            e.Handled = !char.IsDigit(e.KeyChar);
             if (e.Handled)
-            { 
+            {
                 SystemSounds.Beep.Play();
-            } 
+            }
         }
 
+        private void pnlSearch_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

@@ -48,8 +48,7 @@ namespace RealEstate.Buildings
         {
             lblApartmentNumber.Text = details.ApartmentNumber;
             lblArea.Text = details.Area.ToString("N0");
-            lblbathroomsCount.Text = details.BathroomsCount.ToString("N0");
-            lblBlockReason.Text = details.BlockReason;
+            lblbathroomsCount.Text = details.BathroomsCount.ToString("N0"); 
             lblBlockStatus.Text = details.BlockStatus.GetDisplayName();
             lblBuildingName.Text = details.BuildingName;
             lblConstructionStatus.Text = details.ConstructionStatus.GetDisplayName();

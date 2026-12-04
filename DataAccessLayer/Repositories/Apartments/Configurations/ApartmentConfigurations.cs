@@ -13,8 +13,7 @@ namespace DataAccessLayer.Repositories.Apartment.Configurations
             builder.HasIndex(e => new { e.ApartmentId, e.BuildingId }, "UQ_Apartments_Id_Building").IsUnique();
 
             builder.Property(e => e.ApartmentNumber).HasMaxLength(30);
-            builder.Property(e => e.Area).HasColumnType("decimal(10, 2)");
-            builder.Property(e => e.BlockReason).HasMaxLength(500);
+            builder.Property(e => e.Area).HasColumnType("decimal(10, 2)"); 
             builder.Property(e => e.CreatedAt)
                 .HasPrecision(0)
                 .HasDefaultValueSql("(sysdatetime())");

@@ -22,6 +22,15 @@ namespace RealEstate.People
     public partial class frmAddEditPerson : frmBase
     {
         private enFormMode _mode;
+        public event EventHandler<PersonDataSavedEventArgs> OnPersonDataSaved;
+        public class PersonDataSavedEventArgs : EventArgs
+        {
+            public long PersonId { get; set; }
+            public PersonDataSavedEventArgs()
+            {
+                
+            }
+        }
         private long? _personId=null; 
         public frmAddEditPerson()
         {
@@ -111,7 +120,7 @@ namespace RealEstate.People
                     MessageBoxIcon.Error);
                     return;
                 }
-
+                OnPersonDataSaved?.Invoke(this,new PersonDataSavedEventArgs { PersonId=_personId.Value});
                 MessageBox.Show(editResponse.Message,
                 Messages.SuccessCaption,
                       MessageBoxButtons.OK,
@@ -141,7 +150,7 @@ namespace RealEstate.People
                 MessageBoxIcon.Error);
                 return;
             }
-
+            OnPersonDataSaved?.Invoke(this, new PersonDataSavedEventArgs { PersonId = response.Id});
             MessageBox.Show(response.Message,
             Messages.SuccessCaption,
             MessageBoxButtons.OK,

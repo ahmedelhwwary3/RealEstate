@@ -190,16 +190,8 @@ CREATE TABLE dbo.Apartments
 
     SuggestedSalePrice DECIMAL(18,2) NULL,
     SuggestedRentPrice DECIMAL(18,2) NULL,
-
-    -- Block Status
-    BlockStatus TINYINT NOT NULL
-        CONSTRAINT DF_Apartments_BlockStatus DEFAULT (0),
-        -- 0 None
-        -- 1 Sale
-        -- 2 Rent
-        -- 3 Owner
-
-    BlockReason NVARCHAR(500) NULL,
+ 
+ 
 
     Notes    NVARCHAR(1000) NULL,
 
@@ -258,21 +250,7 @@ CREATE TABLE dbo.Apartments
 
     CONSTRAINT CK_Apartments_RentPrice
         CHECK (SuggestedRentPrice IS NULL OR SuggestedRentPrice >= 0),
-
-    -- 0 to 3
-    CONSTRAINT CK_Apartments_BlockStatus
-        CHECK (BlockStatus BETWEEN 0 AND 3),
-
-    CONSTRAINT CK_Apartments_BlockReason
-        CHECK
-        (
-            BlockStatus = 0
-            OR
-            (
-                BlockReason IS NOT NULL
-                AND LEN(LTRIM(RTRIM(BlockReason))) > 0
-            )
-        )
+  
 );
 GO
 
@@ -328,8 +306,7 @@ CREATE TABLE dbo.SalesContracts
 
     ApartmentId BIGINT NOT NULL,
     PersonId    BIGINT NOT NULL,                 -- buyer
-
-    PaymentType TINYINT NOT NULL,                -- 1 Cash, 2 Installments
+ 
     ContractPrice DECIMAL(18,2) NOT NULL,
     DownPayment   DECIMAL(18,2) NOT NULL,
 

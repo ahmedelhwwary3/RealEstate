@@ -25,13 +25,13 @@ namespace RepositoryLayer.Repositories.SalesContracts
             &&
             (request.MinDate == null || c.ContractDate >= request.MinDate)
             &&
-            (request.MaxDate == null || c.ContractDate <= request.MaxDate))
-                ;
+            (request.MaxDate == null || c.ContractDate <= request.MaxDate));
 
             query = request.PaymentType switch
             {
                 enSalePaymentType.Cash => query.Where(c => c.InstallmentCount == null),
-                _ => query.Where(c => c.InstallmentCount != null)
+                enSalePaymentType.Installments => query.Where(c => c.InstallmentCount != null),
+                _ => query
             };
 
             return await query
@@ -64,8 +64,9 @@ namespace RepositoryLayer.Repositories.SalesContracts
                 .Where(c =>
             (request.BuildingId == null || c.Apartment.BuildingId == request.BuildingId)
             &&
-            (string.IsNullOrEmpty(request.SearchText) || c.Person.FullName.Contains(request.SearchText) ||
-            string.IsNullOrEmpty(request.SearchText) || c.Person.NationalId.Contains(request.SearchText))
+            (string.IsNullOrEmpty(request.SearchText) || 
+            c.Person.FullName.Contains(request.SearchText) ||
+            c.Person.NationalId.Contains(request.SearchText))
             );
                 
             return await query.Select(c => new GetSaleContractsPeriodResponse

@@ -163,7 +163,7 @@ namespace RealEstate.Buildings
 
         private void dgvApartments_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
-            if (dgvApartments.Columns.Count != 14)
+            if (dgvApartments.Columns.Count != 13)
                 throw new Exception();
 
             dgvApartments.Columns[nameof(ApartmentItemResponse.BuildingId)].Visible = false;
@@ -185,9 +185,7 @@ namespace RealEstate.Buildings
 
             dgvApartments.Columns[nameof(ApartmentItemResponse.ApartmentConstructionStatus)].HeaderText = Messages.ConstructionStatus;
 
-            dgvApartments.Columns[nameof(ApartmentItemResponse.ApartmentBlockStatus)].HeaderText = Messages.BlockStatus;
-
-            dgvApartments.Columns[nameof(ApartmentItemResponse.BlockReason)].HeaderText = Messages.BlockReason;
+            dgvApartments.Columns[nameof(ApartmentItemResponse.ApartmentBlockStatus)].HeaderText = Messages.BlockStatus; 
 
             dgvApartments.Columns[nameof(ApartmentItemResponse.IsActive)].HeaderText = Messages.IsActive;
 
@@ -210,9 +208,7 @@ namespace RealEstate.Buildings
 
             dgvApartments.Columns[nameof(ApartmentItemResponse.ApartmentConstructionStatus)].Width = 130;
 
-            dgvApartments.Columns[nameof(ApartmentItemResponse.ApartmentBlockStatus)].Width = 100;
-
-            dgvApartments.Columns[nameof(ApartmentItemResponse.BlockReason)].Width = 110;
+            dgvApartments.Columns[nameof(ApartmentItemResponse.ApartmentBlockStatus)].Width = 100; 
 
             dgvApartments.Columns[nameof(ApartmentItemResponse.IsActive)].Width = 70;
 

@@ -1,11 +1,14 @@
 ﻿
 
 using Azure.Core;
+using BusinessLayer.Helpers;
 using BusinessLayer.Receipt;
 using BusinessLayer.ReceiptAllocation;
 using BusinessLayer.SaleInstallment;
 using DataAccessLayer.DTOs;
+using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
+using RepositoryLayer.Repositories.Apartments;
 using RepositoryLayer.Repositories.ReceiptAllocations;
 using RepositoryLayer.Repositories.SaleInstallments;
 using RepositoryLayer.Repositories.SalesContracts;
@@ -17,15 +20,18 @@ public class SalesContractService : ISalesContractService
     private readonly ISalesContractRepository _repo;
     private readonly IReceiptAllocationRepository _receiptAllocationService;
     private readonly ISaleInstallmentRepository _saleInstallmentService;
+    private readonly IApartmentRepository _apartmentRepo;
 
     public SalesContractService(
         ISalesContractRepository repo,
         IReceiptAllocationRepository receiptAllocationService,
-        ISaleInstallmentRepository saleInstallmentService)
+        ISaleInstallmentRepository saleInstallmentService,
+        IApartmentRepository apartmentRepository)
     {
         _repo = repo;
         _receiptAllocationService = receiptAllocationService;
         _saleInstallmentService = saleInstallmentService;
+        _apartmentRepo = apartmentRepository;
     }
 
     public async Task<IsSuccessAddResponse> AddAsync(AddSaleContractRequest request)
@@ -33,14 +39,35 @@ public class SalesContractService : ISalesContractService
         if ((request.FirstDueDate < request.ContractDate) ||
             (request.ContractPrice <= 0) ||
             (request.DownPayment < 0) ||
-            (request.InstallmentCount != null && request.InstallmentCount.Value <= 0))
+            (request.InstallmentCount != null && request.InstallmentCount.Value <= 0)||
+            (request.ContractPrice<=request.DownPayment))
         {
             return new IsSuccessAddResponse
             {
                 IsSuccess = false,
                 Message = "بيانات الإدخال غير صحيحة."
             };
-        } 
+        }
+
+
+        var apartmentBlockStatus = await _apartmentRepo.IsBlocked(request.ApartmentId);
+        if (apartmentBlockStatus == null)
+        {
+            return new IsSuccessAddResponse
+            {
+                IsSuccess=false,
+                Message="الشقة غير موجودة."
+            };
+        }
+
+        if (apartmentBlockStatus != enIsBlockStatus.Available)
+        {
+            return new IsSuccessAddResponse
+            {
+                IsSuccess = false,
+                Message = $"الشقة {apartmentBlockStatus.GetDisplayName()}."
+            };
+        }
 
         var contract = new DataAccessLayer.Entities.SalesContract
         {
@@ -55,10 +82,11 @@ public class SalesContractService : ISalesContractService
 
             PersonId=request.PersonId,
 
-            InstallmentCount=request.InstallmentCount.Value,  
-            ExpectedHandoverDate = request.FirstDueDate.Value.AddMonths(request.InstallmentCount.Value),
-            FirstDueDate = request.FirstDueDate
+            InstallmentCount=request?.InstallmentCount ,  
+            ExpectedHandoverDate = request?.FirstDueDate?.AddMonths(request.InstallmentCount.Value),
+            FirstDueDate = request?.FirstDueDate
         };
+
 
         await _repo.AddAsync(contract);
         int rowsAffected = await _repo.SaveChangesAsync();

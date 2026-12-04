@@ -14,8 +14,7 @@ namespace DataAccessLayer.Repositories.Apartments.DTOs
         public bool IsActive { get; set; } 
         public byte RoomsCount { get; set; }
         public byte BathroomsCount { get; set; }
-        public enBlockStatus BlockStatus { get; set; }
-        public string? BlockReason { get; set; }
+        public enBlockStatus BlockStatus { get; set; } 
         public long BuildingId { get; set; }
         public string BuildingName { get; set; }
         public enApartmentConstructionStatus ConstructionStatus { get; set; }

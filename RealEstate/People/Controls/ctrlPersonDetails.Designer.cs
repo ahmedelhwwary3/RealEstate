@@ -29,6 +29,9 @@
         private void InitializeComponent()
         {
             gbDetails = new GroupBox();
+            pictureBox7 = new PictureBox();
+            label5 = new Label();
+            lblPersonId = new Label();
             llEditPerson = new LinkLabel();
             pictureBox6 = new PictureBox();
             pictureBox5 = new PictureBox();
@@ -50,6 +53,7 @@
             label4 = new Label();
             label3 = new Label();
             gbDetails.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox5).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
@@ -61,6 +65,9 @@
             // gbDetails
             // 
             gbDetails.BackColor = Color.White;
+            gbDetails.Controls.Add(pictureBox7);
+            gbDetails.Controls.Add(label5);
+            gbDetails.Controls.Add(lblPersonId);
             gbDetails.Controls.Add(llEditPerson);
             gbDetails.Controls.Add(pictureBox6);
             gbDetails.Controls.Add(pictureBox5);
@@ -89,12 +96,43 @@
             gbDetails.TabStop = false;
             gbDetails.Text = "بيانات الشخص";
             // 
+            // pictureBox7
+            // 
+            pictureBox7.Image = Properties.Resources.active;
+            pictureBox7.Location = new Point(652, 117);
+            pictureBox7.Margin = new Padding(4, 3, 4, 3);
+            pictureBox7.Name = "pictureBox7";
+            pictureBox7.Size = new Size(32, 32);
+            pictureBox7.SizeMode = PictureBoxSizeMode.AutoSize;
+            pictureBox7.TabIndex = 168;
+            pictureBox7.TabStop = false;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold);
+            label5.Location = new Point(691, 123);
+            label5.Name = "label5";
+            label5.Size = new Size(25, 20);
+            label5.TabIndex = 167;
+            label5.Text = "Id";
+            // 
+            // lblPersonId
+            // 
+            lblPersonId.AutoSize = true;
+            lblPersonId.ForeColor = Color.Green;
+            lblPersonId.Location = new Point(480, 126);
+            lblPersonId.Name = "lblPersonId";
+            lblPersonId.Size = new Size(62, 15);
+            lblPersonId.TabIndex = 166;
+            lblPersonId.Text = "NationalId";
+            // 
             // llEditPerson
             // 
             llEditPerson.AutoSize = true;
             llEditPerson.Font = new Font("Microsoft Sans Serif", 12F);
             llEditPerson.LinkBehavior = LinkBehavior.AlwaysUnderline;
-            llEditPerson.Location = new Point(643, 38);
+            llEditPerson.Location = new Point(771, 27);
             llEditPerson.Margin = new Padding(4, 0, 4, 0);
             llEditPerson.Name = "llEditPerson";
             llEditPerson.Size = new Size(78, 20);
@@ -106,7 +144,7 @@
             // pictureBox6
             // 
             pictureBox6.Image = Properties.Resources.phone2;
-            pictureBox6.Location = new Point(195, 272);
+            pictureBox6.Location = new Point(199, 265);
             pictureBox6.Margin = new Padding(4, 3, 4, 3);
             pictureBox6.Name = "pictureBox6";
             pictureBox6.Size = new Size(32, 32);
@@ -117,7 +155,7 @@
             // pictureBox5
             // 
             pictureBox5.Image = Properties.Resources.phone;
-            pictureBox5.Location = new Point(195, 190);
+            pictureBox5.Location = new Point(199, 191);
             pictureBox5.Margin = new Padding(4, 3, 4, 3);
             pictureBox5.Name = "pictureBox5";
             pictureBox5.Size = new Size(32, 32);
@@ -128,7 +166,7 @@
             // pictureBox3
             // 
             pictureBox3.Image = Properties.Resources.Id;
-            pictureBox3.Location = new Point(195, 108);
+            pictureBox3.Location = new Point(199, 117);
             pictureBox3.Margin = new Padding(4, 3, 4, 3);
             pictureBox3.Name = "pictureBox3";
             pictureBox3.Size = new Size(32, 32);
@@ -139,7 +177,7 @@
             // pictureBox2
             // 
             pictureBox2.Image = Properties.Resources.nationalId;
-            pictureBox2.Location = new Point(195, 26);
+            pictureBox2.Location = new Point(199, 57);
             pictureBox2.Margin = new Padding(4, 3, 4, 3);
             pictureBox2.Name = "pictureBox2";
             pictureBox2.Size = new Size(32, 32);
@@ -150,7 +188,7 @@
             // pictureBox1
             // 
             pictureBox1.Image = Properties.Resources.address32;
-            pictureBox1.Location = new Point(712, 191);
+            pictureBox1.Location = new Point(652, 265);
             pictureBox1.Margin = new Padding(4, 3, 4, 3);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(32, 32);
@@ -161,7 +199,7 @@
             // pictureBox4
             // 
             pictureBox4.Image = Properties.Resources.active;
-            pictureBox4.Location = new Point(712, 109);
+            pictureBox4.Location = new Point(652, 191);
             pictureBox4.Margin = new Padding(4, 3, 4, 3);
             pictureBox4.Name = "pictureBox4";
             pictureBox4.Size = new Size(32, 32);
@@ -173,7 +211,7 @@
             // 
             label13.AutoSize = true;
             label13.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold);
-            label13.Location = new Point(751, 115);
+            label13.Location = new Point(691, 197);
             label13.Name = "label13";
             label13.Size = new Size(79, 20);
             label13.TabIndex = 130;
@@ -183,7 +221,7 @@
             // 
             lblNotes.AutoSize = true;
             lblNotes.ForeColor = Color.Red;
-            lblNotes.Location = new Point(465, 282);
+            lblNotes.Location = new Point(480, 67);
             lblNotes.Name = "lblNotes";
             lblNotes.Size = new Size(62, 15);
             lblNotes.TabIndex = 129;
@@ -193,7 +231,7 @@
             // 
             lblIsActive.AutoSize = true;
             lblIsActive.ForeColor = Color.Green;
-            lblIsActive.Location = new Point(465, 118);
+            lblIsActive.Location = new Point(480, 200);
             lblIsActive.Name = "lblIsActive";
             lblIsActive.Size = new Size(62, 15);
             lblIsActive.TabIndex = 128;
@@ -203,7 +241,7 @@
             // 
             lblAddress.AutoSize = true;
             lblAddress.ForeColor = Color.Green;
-            lblAddress.Location = new Point(465, 200);
+            lblAddress.Location = new Point(480, 274);
             lblAddress.Name = "lblAddress";
             lblAddress.Size = new Size(62, 15);
             lblAddress.TabIndex = 127;
@@ -213,7 +251,7 @@
             // 
             lblAlternatePhone.AutoSize = true;
             lblAlternatePhone.ForeColor = Color.Green;
-            lblAlternatePhone.Location = new Point(46, 282);
+            lblAlternatePhone.Location = new Point(46, 274);
             lblAlternatePhone.Name = "lblAlternatePhone";
             lblAlternatePhone.Size = new Size(62, 15);
             lblAlternatePhone.TabIndex = 126;
@@ -233,7 +271,7 @@
             // 
             lblFullName.AutoSize = true;
             lblFullName.ForeColor = Color.Green;
-            lblFullName.Location = new Point(46, 118);
+            lblFullName.Location = new Point(46, 126);
             lblFullName.Name = "lblFullName";
             lblFullName.Size = new Size(62, 15);
             lblFullName.TabIndex = 124;
@@ -243,7 +281,7 @@
             // 
             lblNationalId.AutoSize = true;
             lblNationalId.ForeColor = Color.Green;
-            lblNationalId.Location = new Point(46, 36);
+            lblNationalId.Location = new Point(46, 67);
             lblNationalId.Name = "lblNationalId";
             lblNationalId.Size = new Size(62, 15);
             lblNationalId.TabIndex = 123;
@@ -253,7 +291,7 @@
             // 
             label6.AutoSize = true;
             label6.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label6.Location = new Point(235, 32);
+            label6.Location = new Point(239, 63);
             label6.Margin = new Padding(4, 0, 4, 0);
             label6.Name = "label6";
             label6.Size = new Size(82, 20);
@@ -264,7 +302,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(778, 197);
+            label2.Location = new Point(718, 271);
             label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
             label2.Size = new Size(52, 20);
@@ -275,7 +313,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(268, 196);
+            label1.Location = new Point(272, 197);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new Size(49, 20);
@@ -286,7 +324,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(229, 278);
+            label4.Location = new Point(233, 271);
             label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
             label4.Size = new Size(88, 20);
@@ -297,7 +335,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(231, 114);
+            label3.Location = new Point(235, 123);
             label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
             label3.Size = new Size(86, 20);
@@ -311,8 +349,10 @@
             Controls.Add(gbDetails);
             Name = "ctrlPersonDetails";
             Size = new Size(876, 348);
+            Load += ctrlPersonDetails_Load;
             gbDetails.ResumeLayout(false);
             gbDetails.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox7).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox5).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
@@ -345,5 +385,8 @@
         private PictureBox pictureBox3;
         private PictureBox pictureBox2;
         private LinkLabel llEditPerson;
+        private PictureBox pictureBox7;
+        private Label label5;
+        private Label lblPersonId;
     }
 }

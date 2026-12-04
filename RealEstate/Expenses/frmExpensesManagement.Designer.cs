@@ -34,9 +34,9 @@
             cbBuildings = new ComboBox();
             txtFilterValue = new TextBox();
             label4 = new Label();
-            dtpEnd = new DateTimePicker();
+            dtpMax = new DateTimePicker();
             label5 = new Label();
-            dtpStart = new DateTimePicker();
+            dtpMin = new DateTimePicker();
             label6 = new Label();
             btnAddExpense = new Button();
             panel41 = new Panel();
@@ -132,11 +132,11 @@
             // 
             // dtpEnd
             // 
-            dtpEnd.Location = new Point(33, 352);
-            dtpEnd.Name = "dtpMax";
-            dtpEnd.Size = new Size(319, 23);
-            dtpEnd.TabIndex = 164;
-            dtpEnd.ValueChanged += dtpEnd_ValueChanged;
+            dtpMax.Location = new Point(33, 352);
+            dtpMax.Name = "dtpMax";
+            dtpMax.Size = new Size(319, 23);
+            dtpMax.TabIndex = 164;
+            dtpMax.ValueChanged += dtpEnd_ValueChanged;
             // 
             // label5
             // 
@@ -152,11 +152,11 @@
             // 
             // dtpStart
             // 
-            dtpStart.Location = new Point(447, 352);
-            dtpStart.Name = "dtpMin";
-            dtpStart.Size = new Size(319, 23);
-            dtpStart.TabIndex = 162;
-            dtpStart.ValueChanged += dtpStart_ValueChanged;
+            dtpMin.Location = new Point(447, 352);
+            dtpMin.Name = "dtpMin";
+            dtpMin.Size = new Size(319, 23);
+            dtpMin.TabIndex = 162;
+            dtpMin.ValueChanged += dtpStart_ValueChanged;
             // 
             // label6
             // 
@@ -343,9 +343,9 @@
             Controls.Add(btnClose);
             Controls.Add(panel41);
             Controls.Add(btnAddExpense);
-            Controls.Add(dtpEnd);
+            Controls.Add(dtpMax);
             Controls.Add(label5);
-            Controls.Add(dtpStart);
+            Controls.Add(dtpMin);
             Controls.Add(label6);
             Controls.Add(label4);
             Controls.Add(txtFilterValue);
@@ -372,9 +372,9 @@
     private ComboBox cbBuildings;
     private TextBox txtFilterValue;
     private Label label4;
-    private DateTimePicker dtpEnd;
+    private DateTimePicker dtpMax;
     private Label label5;
-    private DateTimePicker dtpStart;
+    private DateTimePicker dtpMin;
     private Label label6;
     private Button btnAddExpense;
     private Panel panel41;

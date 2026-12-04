@@ -1,6 +1,7 @@
 ﻿using DataAccessLayer;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
+using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Apartments.DTOs;
 
 namespace RepositoryLayer.Repositories.Apartments
@@ -12,5 +13,7 @@ namespace RepositoryLayer.Repositories.Apartments
         bool ExistsByApartmentNumber(string ApartmentNumber,long buildingId );
         Task<GetApartmentByIdResponse?> GetApartmentByIdAsync(long Id);
         Task<GetDetailsResponse?> GetDetailsAsync(long Id);
+        Task<List<LookupDTO>> GetAvailableBuildingApartmentsLookUpItemsAsync(long buildingId);
+        Task<enIsBlockStatus?> IsBlocked(long Id);
     }
 }

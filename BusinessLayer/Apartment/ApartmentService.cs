@@ -171,4 +171,9 @@ public class ApartmentService : IApartmentService
     {
         return await _repo.GetDetailsAsync(Id);
     }
+
+    public async Task<List<LookupDTO>> GetAvailableBuildingApartmentsLookUpItemsAsync(long buildingId)
+    {
+        return await _repo.GetAvailableBuildingApartmentsLookUpItemsAsync(buildingId);
+    }
 }

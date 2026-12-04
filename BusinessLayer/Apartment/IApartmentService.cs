@@ -6,6 +6,7 @@ namespace BusinessLayer.Apartment;
 
 public interface IApartmentService
 {
+    Task<List<LookupDTO>> GetAvailableBuildingApartmentsLookUpItemsAsync(long buildingId);
     Task<List<LookupDTO>> GetBuildingApartmentsLookUpItemsAsync(long buildingId);
     Task<List<ApartmentItemResponse>> SearchApartmentsAsync(SearchApartmentsRequest request);
     Task<IsSuccessResponse> ChangeActivityStatusByIdAsync(long Id);

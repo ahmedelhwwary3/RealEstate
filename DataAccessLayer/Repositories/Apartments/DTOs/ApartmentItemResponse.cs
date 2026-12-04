@@ -28,9 +28,7 @@ namespace DataAccessLayer.Repositories.Apartments.DTOs
 
         public enApartmentConstructionStatus ApartmentConstructionStatus { get; set; } 
 
-        public enBlockStatus ApartmentBlockStatus { get; set; }
-
-        public string? BlockReason { get; set; } 
+        public enBlockStatus ApartmentBlockStatus { get; set; } 
 
         public bool IsActive { get; set; }
 

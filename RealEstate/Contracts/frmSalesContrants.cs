@@ -24,8 +24,8 @@ namespace RealEstate.Contracts
 {
     public partial class frmSalesContrants : frmBase
     {
-        private bool _isLoading = true; 
-        private SearchSalesContractsRequest _searchRequest = new SearchSalesContractsRequest(); 
+        private bool _isLoading = true;
+        private SearchSalesContractsRequest _searchRequest= new SearchSalesContractsRequest();
         private bool _isSearchAvailable = false;
         public frmSalesContrants()
         {
@@ -33,7 +33,7 @@ namespace RealEstate.Contracts
         }
 
         private async void frmSalesContrants_Load(object sender, EventArgs e)
-        {
+        { 
             await SetComboboxesToDefault();  
             await RefreshDateTimePickersAsync();
             await RefreshSaleContractsAsync();
@@ -114,19 +114,22 @@ namespace RealEstate.Contracts
                 DateTime maxDate = period.MaxDate.Value.ToDateTime(TimeOnly.MinValue);
                 DateTime minDate = period.MinDate.Value.ToDateTime(TimeOnly.MinValue);
 
-                dtpMax.MinDate = DateTimePicker.MinimumDateTime;
-                dtpMax.MaxDate = DateTimePicker.MaximumDateTime;
                 dtpMin.MinDate = DateTimePicker.MinimumDateTime;
                 dtpMin.MaxDate = DateTimePicker.MaximumDateTime;
 
+                dtpMax.MinDate = DateTimePicker.MinimumDateTime;
+                dtpMax.MaxDate = DateTimePicker.MaximumDateTime;
+
+                // Set minimum and maximum limits
+                dtpMin.MinDate = minDate;
                 dtpMin.MaxDate = maxDate;
+
+                dtpMax.MinDate = minDate;
                 dtpMax.MaxDate = maxDate;
 
-                dtpMin.MinDate = minDate;
-                dtpMax.MinDate = minDate;
-
-                dtpMax.Value = maxDate;
+                // Set selected values
                 dtpMin.Value = minDate;
+                dtpMax.Value = maxDate;
             }
             _isLoading = false;
         }
@@ -173,6 +176,7 @@ namespace RealEstate.Contracts
         {
             frmAddEditSaleContract frm = new frmAddEditSaleContract();
             frm.ShowDialog();
+            frmSalesContrants_Load(sender, e);
         }
 
         private void btnExportExcel_Click(object sender, EventArgs e)
@@ -279,7 +283,8 @@ namespace RealEstate.Contracts
         private void editToolStripMenuItem_Click(object sender, EventArgs e)
         {
             long saleContractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.SaleContractId)].Value);
-            frmAddEditSaleContract frm = new frmAddEditSaleContract(saleContractId);
+            long personId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.PersonId)].Value);
+            frmAddEditSaleContract frm = new frmAddEditSaleContract(saleContractId, personId);
             frm.ShowDialog();
             frmSalesContrants_Load(sender, e);
         }

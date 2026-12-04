@@ -46,9 +46,7 @@
             dgvContracts = new DataGridView();
             btnExportExcel = new Button();
             btnRefresh = new Button();
-            lblBlockReason = new Label();
             lblIsActive = new Label();
-            label9 = new Label();
             label10 = new Label();
             lblbathroomsCount = new Label();
             lblRoomsCount = new Label();
@@ -277,18 +275,6 @@
             btnRefresh.UseVisualStyleBackColor = true;
             btnRefresh.Click += btnRefresh_Click;
             // 
-            // lblBlockReason
-            // 
-            lblBlockReason.AutoSize = true;
-            lblBlockReason.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblBlockReason.ForeColor = Color.Green;
-            lblBlockReason.Location = new Point(64, 195);
-            lblBlockReason.Margin = new Padding(4, 0, 4, 0);
-            lblBlockReason.Name = "lblBlockReason";
-            lblBlockReason.Size = new Size(70, 20);
-            lblBlockReason.TabIndex = 205;
-            lblBlockReason.Text = "اسم المبنى";
-            // 
             // lblIsActive
             // 
             lblIsActive.AutoSize = true;
@@ -300,17 +286,6 @@
             lblIsActive.Size = new Size(70, 20);
             lblIsActive.TabIndex = 204;
             lblIsActive.Text = "اسم المبنى";
-            // 
-            // label9
-            // 
-            label9.AutoSize = true;
-            label9.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label9.Location = new Point(266, 195);
-            label9.Margin = new Padding(4, 0, 4, 0);
-            label9.Name = "label9";
-            label9.Size = new Size(80, 20);
-            label9.TabIndex = 203;
-            label9.Text = "سبب الحجب";
             // 
             // label10
             // 
@@ -413,9 +388,7 @@
             panel1.Controls.Add(lblRoomsCount);
             panel1.Controls.Add(label13);
             panel1.Controls.Add(label14);
-            panel1.Controls.Add(lblBlockReason);
             panel1.Controls.Add(lblIsActive);
-            panel1.Controls.Add(label9);
             panel1.Controls.Add(label10);
             panel1.Controls.Add(lblBlockStatus);
             panel1.Controls.Add(lblFinishingType);
@@ -478,9 +451,7 @@
         private DataGridView dgvContracts;
         private Button btnExportExcel;
         private Button btnRefresh;
-        private Label lblBlockReason;
         private Label lblIsActive;
-        private Label label9;
         private Label label10;
         private Label lblbathroomsCount;
         private Label lblRoomsCount;

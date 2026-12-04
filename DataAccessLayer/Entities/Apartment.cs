@@ -26,11 +26,7 @@ public partial class Apartment
 
     public decimal? SuggestedSalePrice { get; set; }
 
-    public decimal? SuggestedRentPrice { get; set; }
-
-    public enBlockStatus BlockStatus { get; set; }
-
-    public string? BlockReason { get; set; }
+    public decimal? SuggestedRentPrice { get; set; }  
 
     public string? Notes { get; set; }
 

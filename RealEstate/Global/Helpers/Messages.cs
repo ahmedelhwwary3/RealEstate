@@ -9,6 +9,10 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string DownPaymentMustBePositive = "المقدم يجب أن يكون أكبر من صفر";
+        public const string InvalidArea = "المساحة غير صحيحة";
+        public const string DownPaymentMustBeLessThenContractAmount = "المقدم يجب أن يكون أقل من قيمة العقد.";
+        public const string ApartmentMustBeSelected = "يحب تحديد الشقة في العقد";
         public const string EditSaleContract = "تعديل عقد البيع";
         public const string AddSaleContract = "إضافة عقد البيع";
         public const string SaleContractNotFoundText = "هذا العقد غير موجود";
