@@ -12,17 +12,13 @@ public partial class SalesContract
 
     public long ApartmentId { get; set; }
 
-    public long PersonId { get; set; }
-
-    public enSalePaymentType PaymentType { get; set; }
+    public long PersonId { get; set; } 
 
     public decimal ContractPrice { get; set; }
 
-    public decimal DownPayment { get; set; }
+    public decimal DownPayment { get; set; } 
 
     public int? InstallmentCount { get; set; }
-
-    public int? InstallmentIntervalMonths { get; set; }
 
     public DateOnly? FirstDueDate { get; set; }
 

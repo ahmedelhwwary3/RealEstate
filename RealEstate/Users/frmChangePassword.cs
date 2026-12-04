@@ -21,24 +21,18 @@ namespace RealEstate.Users
     public partial class frmChangePassword : frmBase
     {
         private bool _isLoggedEmployee = Session.User.UserType == enUserType.Employee;
-        private long _userId;
-        protected readonly IUserService _userService;
+        private long _userId; 
         public frmChangePassword(long userId)
         {
-            InitializeComponent();
-            _userId = userId;
-            _userService = Program.ServiceProvider.GetRequiredService<IUserService>();
-            if (_userService == null)
-                return;
+            InitializeComponent(); 
+            _userId = userId; 
+     
         }
 
         public frmChangePassword()
         {
-            InitializeComponent();
-            _userId = Session.User.UserId;
-            _userService = Program.ServiceProvider.GetRequiredService<IUserService>();
-            if (_userService == null)
-                return;
+            InitializeComponent();  
+            _userId = Session.User.UserId;  
         }
 
         private async void btnSave_Click(object sender, EventArgs e)

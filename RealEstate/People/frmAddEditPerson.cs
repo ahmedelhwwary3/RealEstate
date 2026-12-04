@@ -22,28 +22,19 @@ namespace RealEstate.People
     public partial class frmAddEditPerson : frmBase
     {
         private enFormMode _mode;
-        private long? _personId=null;
-
-        private readonly IPersonService _personService;
+        private long? _personId=null; 
         public frmAddEditPerson()
         {
             InitializeComponent();
-            _mode = enFormMode.Add;
-            _personService =
-                Program.ServiceProvider.GetRequiredService<IPersonService>();
-            if (_personService == null)
-                return;
+            _mode = enFormMode.Add; 
+            
         }
 
         public frmAddEditPerson(long personId)
         {
             InitializeComponent();
             _personId = personId;
-            _mode = enFormMode.Edit;
-            _personService =
-                Program.ServiceProvider.GetRequiredService<IPersonService>();
-            if (_personService == null)
-                return;
+            _mode = enFormMode.Edit;  
         }
 
         private async void frmAddEditPerson_Load(object sender, EventArgs e)

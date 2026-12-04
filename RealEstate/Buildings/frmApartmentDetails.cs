@@ -20,18 +20,12 @@ using System.Windows.Forms;
 namespace RealEstate.Buildings
 {
     public partial class frmApartmentDetails : frmBase
-    {
-        private readonly IApartmentService _apartmentService;
+    { 
         private long _apartmentId;
         private long _buildingId;
         public frmApartmentDetails(long apartmentId)
         {
-            InitializeComponent();
-            _apartmentService
-            = Program.ServiceProvider.GetRequiredService<IApartmentService>();
-            _apartmentId = apartmentId;
-            if (_apartmentService == null)
-                return;
+            InitializeComponent(); 
         }
 
         private async void frmApartmentDetails_Load(object sender, EventArgs e)

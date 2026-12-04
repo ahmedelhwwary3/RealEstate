@@ -116,6 +116,16 @@ public class PersonService : IPersonService
         return await _repo.GetByIdAsync(personId);
     }
 
+    public async Task<GetPersonByIdResponse?> GetByNationalIdAsync(string nationalId) 
+    {
+        return await _repo.GetByNationalIdAsync(nationalId);
+    }
+
+    public async Task<GetPersonByIdResponse?> GetByPhoneAsync(string phone)
+    {
+        return await _repo.GetByPhoneAsync(phone);
+    }
+
     public IsSuccessResponse IsNationalIdUnique(string nationalId, long? personId = null)
     {
         string uniqueMessage = "رقم الهوية الوطنية فريد.";

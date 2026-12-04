@@ -9,5 +9,6 @@ namespace RepositoryLayer.Repositories.SalesContracts
         Task<List<SaleContractItemResponse>> SearchSalesContractsInPeriodAsync(SearchSalesContractsRequest searchRequest);
         Task<GetSaleContractsPeriodResponse?> GetPeriodAsync(GetSaleContractsPeriondRequest request);
         Task<SalesContract?> GetWithRecieptAndInstallmentsAsync(long Id);
+        Task<GetContractByIdResponse?> GetContractByIdAsync(long Id);
     }
 }

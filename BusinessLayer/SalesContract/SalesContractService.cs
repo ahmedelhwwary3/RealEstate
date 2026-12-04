@@ -30,26 +30,44 @@ public class SalesContractService : ISalesContractService
 
     public async Task<IsSuccessAddResponse> AddAsync(AddSaleContractRequest request)
     {
-        //if (request.Amount <= 0)
-        //    return new IsSuccessAddResponse
-        //    {
-        //        IsSuccess = false,
-        //        Message = "يجب أن يكون المبلغ أكبر من صفر."
-        //    };
+        if ((request.FirstDueDate < request.ContractDate) ||
+            (request.ContractPrice <= 0) ||
+            (request.DownPayment < 0) ||
+            (request.InstallmentCount != null && request.InstallmentCount.Value <= 0))
+        {
+            return new IsSuccessAddResponse
+            {
+                IsSuccess = false,
+                Message = "بيانات الإدخال غير صحيحة."
+            };
+        } 
 
-        //var contract = new DataAccessLayer.Entities.Expense
-        //{ 
-        //};
+        var contract = new DataAccessLayer.Entities.SalesContract
+        {
+            ApartmentId=request.ApartmentId,
+            AreaAtContract=request.AreaAtContract,
+            CreatedAt=DateTime.UtcNow,
+            ContractDate= request.ContractDate,
+            ContractPrice=request.ContractPrice,
+            CreatedBy= request.UserId,
+            DownPayment= request.DownPayment,
+            Notes=request.Notes,
 
-        //await _repo.AddAsync(contract);
-        //int rowsAffected = await _repo.SaveChangesAsync();
-        //return new IsSuccessAddResponse
-        //{
-        //    Id = contract.ExpenseId,
-        //    IsSuccess = true,
-        //    Message = "تم إضافة عقد البيع بنجاح."
-        //};
-        return null;
+            PersonId=request.PersonId,
+
+            InstallmentCount=request.InstallmentCount.Value,  
+            ExpectedHandoverDate = request.FirstDueDate.Value.AddMonths(request.InstallmentCount.Value),
+            FirstDueDate = request.FirstDueDate
+        };
+
+        await _repo.AddAsync(contract);
+        int rowsAffected = await _repo.SaveChangesAsync();
+        return new IsSuccessAddResponse
+        {
+            Id = contract.SalesContractId,
+            IsSuccess = true,
+            Message = "تم إضافة عقد البيع بنجاح."
+        }; 
     }
 
     public async Task<IsSuccessResponse> DeleteWithRecieptsAndInstalllmentsAsync(long Id)
@@ -99,6 +117,11 @@ public class SalesContractService : ISalesContractService
         } 
     }
 
+    public async Task<GetContractByIdResponse?> GetContractByIdAsync(long Id)
+    {
+        return await _repo.GetContractByIdAsync(Id);
+    }
+
     public async Task<GetSaleContractsPeriodResponse?> GetPeriodAsync(GetSaleContractsPeriondRequest request)
     {
         return await _repo.GetPeriodAsync(request);
@@ -109,32 +132,19 @@ public class SalesContractService : ISalesContractService
         return await _repo.SearchSalesContractsInPeriodAsync(request);
     }
 
-    public Task<IsSuccessResponse> UpdateAsync(UpdateSaleContractRequest request)
-    {
-        //if (request.Amount <= 0)
-        //    return new IsSuccessAddResponse
-        //    {
-        //        IsSuccess = false,
-        //        Message = "يجب أن يكون المبلغ أكبر من صفر."
-        //    };
+    public async Task<IsSuccessResponse> UpdateAsync(UpdateSaleContractRequest request)
+    {  
+        var contract = await _repo.FindAsync(request.SaleContractId); 
+        contract.ModifiedAt = DateTime.UtcNow;
+        contract.ModifiedBy = request.UserId;
+        contract.ExpectedHandoverDate= request.ExpectedHandoverDate;
+        contract.Notes = request.Notes; 
 
-        //var expense = await _repo.FindAsync(request.ExpenseId);
-        //expense.Amount = request.Amount;
-        //expense.ApartmentId = request.ApartmentId;
-        //expense.ModifiedAt = DateTime.UtcNow;
-        //expense.ModifiedBy = request.UserId;
-        //expense.Description = request.Description;
-        //expense.BuildingId = request.BuidlingId;
-        //expense.Category = request.Category;
-        //expense.ExpenseDate = request.ExpenseDate;
-
-        //int rowsAffected = await _repo.SaveChangesAsync();
-        //return new IsSuccessAddResponse
-        //{
-        //    Id = expense.ExpenseId,
-        //    IsSuccess = true,
-        //    Message = "تم تعديل عقد البيع بنجاح."
-        //};
-        return null;
+        int rowsAffected = await _repo.SaveChangesAsync();
+        return new IsSuccessResponse
+        { 
+            IsSuccess = true,
+            Message = "تم تعديل عقد البيع بنجاح."
+        }; 
     }
 }

@@ -26,17 +26,11 @@ using static System.Net.WebRequestMethods;
 namespace RealEstate.Dashboards
 {
     public partial class frmSalesDashboard : frmBase
-    {
-        private ISalesService _salesService;
-        private IBuildingService _buildingService;
+    { 
         GetSalesOverviewRequest _filter;
         public frmSalesDashboard()
         {
-            InitializeComponent();
-            _salesService = Program.ServiceProvider.GetRequiredService<ISalesService>();
-            _buildingService = Program.ServiceProvider.GetRequiredService<IBuildingService>();
-            if (_salesService == null || _buildingService == null)
-                return;
+            InitializeComponent(); 
         }
 
         private async void frmSalesDashboard_Load(object sender, EventArgs e)
@@ -145,7 +139,7 @@ namespace RealEstate.Dashboards
 
         private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
-            _filter.BuildingId = ((LookupDTO)cbBuildings.SelectedItem).Id;
+            _filter.BuildingId = cbBuildings.MapLookUpValue();
             await SearchSalesAsync(_filter);
         }
 

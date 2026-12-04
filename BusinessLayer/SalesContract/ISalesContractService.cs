@@ -10,4 +10,5 @@ public interface ISalesContractService
     Task<IsSuccessResponse> DeleteWithRecieptsAndInstalllmentsAsync(long Id);
     Task<IsSuccessAddResponse>AddAsync(AddSaleContractRequest request);
     Task<IsSuccessResponse> UpdateAsync(UpdateSaleContractRequest request);
+    Task<GetContractByIdResponse?> GetContractByIdAsync(long Id);
 }

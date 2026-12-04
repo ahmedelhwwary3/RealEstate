@@ -1,4 +1,5 @@
-﻿using DataAccessLayer.Enums;
+﻿using DataAccessLayer.Entities;
+using DataAccessLayer.Enums;
 
 using DataAccessLayer.Repositories.People.DTOs;
 using Microsoft.EntityFrameworkCore;
@@ -34,6 +35,45 @@ namespace DataAccessLayer.Repositories.People
                 })
                 .SingleOrDefaultAsync();
         }
+
+        public async Task<GetPersonByIdResponse?> GetByNationalIdAsync(string nationalId)
+        {
+            return await Context.People
+                .AsNoTracking()
+                .Where(p => p.NationalId == nationalId)
+                .Select(p => new GetPersonByIdResponse
+                {
+                    PersonId = p.PersonId,
+                    FullName = p.FullName,
+                    Phone = p.Phone,
+                    AlternatePhone = p.AlternatePhone,
+                    Address = p.Address,
+                    IsActive = p.IsActive,
+                    NationalId = p.NationalId,
+                    Notes = p.Notes
+                })
+                .SingleOrDefaultAsync();
+        }
+
+        public async Task<GetPersonByIdResponse?> GetByPhoneAsync(string phone)
+        {
+            return await Context.People
+                  .AsNoTracking()
+                  .Where(p => p.Phone == phone)
+                  .Select(p => new GetPersonByIdResponse
+                  {
+                      PersonId = p.PersonId,
+                      FullName = p.FullName,
+                      Phone = p.Phone,
+                      AlternatePhone = p.AlternatePhone,
+                      Address = p.Address,
+                      IsActive = p.IsActive,
+                      NationalId = p.NationalId,
+                      Notes = p.Notes
+                  })
+                  .SingleOrDefaultAsync();
+        }
+
         public async Task<List<SearchPeopleItemResponse>> SearchPeopleAsync(
             SearchPeopleRequest request)
         {

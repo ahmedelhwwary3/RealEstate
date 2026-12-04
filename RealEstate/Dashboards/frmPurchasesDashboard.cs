@@ -20,8 +20,7 @@ using System.Windows.Forms;
 namespace RealEstate.Dashboards
 {
     public partial class frmPurchasesDashboard : frmBase
-    {
-        private readonly IPurchaseService _purchaseService= Program.ServiceProvider.GetRequiredService<IPurchaseService>();
+    { 
         public frmPurchasesDashboard( )
         { 
             InitializeComponent(); 

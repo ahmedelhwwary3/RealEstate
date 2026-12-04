@@ -19,16 +19,11 @@ using System.Windows.Forms;
 namespace RealEstate.Buildings
 {
     public partial class frmBuildingDetails : frmBase
-    {
-        private readonly IBuildingService _buildingService;
+    { 
         private long _buildingId;
         public frmBuildingDetails(long buildingId)
         {
-            InitializeComponent();
-            _buildingService = Program.ServiceProvider.GetRequiredService<IBuildingService>();
-            _buildingId = buildingId;
-            if (_buildingService == null)
-                return;
+            InitializeComponent(); 
         }
 
         private async void frmBuildingDetails_Load(object sender, EventArgs e)

@@ -23,25 +23,18 @@ namespace RealEstate.Users
     {
         private bool _isLoggedUser;
         private long _userId;
-        private enFormMode _mode;
-        protected readonly IUserService _userService;
+        private enFormMode _mode; 
         public frmAddEditUser()
         {
-            InitializeComponent();
-            _mode = enFormMode.Add;
-            _userService = Program.ServiceProvider.GetRequiredService<IUserService>(); 
-            if (_userService == null)
-                return;
+            InitializeComponent();  
+            _mode = enFormMode.Add; 
         }
 
         public frmAddEditUser(long userId)
         {
-            InitializeComponent();
-            _userService = Program.ServiceProvider.GetRequiredService<IUserService>();
+            InitializeComponent(); 
             _userId = userId;
             _mode = enFormMode.Edit;
-            if (_userService == null)
-                return;
         }
 
         private async void btnSave_Click(object sender, EventArgs e)

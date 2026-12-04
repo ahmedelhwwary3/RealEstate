@@ -1,4 +1,6 @@
 ﻿using BusinessLayer.Building;
+using DataAccessLayer.Enums;
+using DataAccessLayer.Enums.Filters;
 using DataAccessLayer.Repositories.Apartments.DTOs;
 using DataAccessLayer.Repositories.Buildings.DTOs;
 using DataAccessLayer.Repositories.User.DTOs;
@@ -21,16 +23,11 @@ namespace RealEstate.Buildings
 {
     public partial class frmBuildingsManagement : frmBase
     {
-        private bool _isLoading = true;
-        private readonly IBuildingService _buildingService;
+        private bool _isLoading = true; 
         private SearchBuildingsRequest _request = new SearchBuildingsRequest();
         public frmBuildingsManagement()
         {
-            InitializeComponent();
-            _buildingService
-           = Program.ServiceProvider.GetRequiredService<IBuildingService>();
-            if (_buildingService == null)
-                return;
+            InitializeComponent(); 
         }
 
         private async void frmBuildingsManagement_Load(object sender, EventArgs e)
@@ -57,8 +54,8 @@ namespace RealEstate.Buildings
         private void SetDefaultComboboxValues()
         {
             _isLoading = true;
-            cbStatus.FillWithActivityStatuses(Messages.AllStatuses);
-            cbConstructionStatus.FillWithBuildingConstructionStatuses(Messages.AllConstructionStatuses);
+            cbStatus.FillComboBox<enActivityStatus>(Messages.AllStatuses);
+            cbConstructionStatus.FillComboBox<enBuildingConstructionStatus>(Messages.AllConstructionStatuses);
             _isLoading = false;
         }
 
@@ -87,7 +84,7 @@ namespace RealEstate.Buildings
 
         private async void cbConstructionStatus_SelectedIndexChanged(object sender, EventArgs e)
         { 
-            _request.ConstructionStatus = cbConstructionStatus.MapBuildingConstructionStatus();
+            _request.ConstructionStatus = cbConstructionStatus.MapEnumValue<enBuildingConstructionStatus>();
             await SearchBuildingAsync();
         }
 

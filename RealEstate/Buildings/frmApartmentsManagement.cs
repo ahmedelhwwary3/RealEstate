@@ -2,6 +2,7 @@
 using BusinessLayer.Building;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Enums;
+using DataAccessLayer.Enums.Filters;
 using DataAccessLayer.Repositories.Apartments.DTOs;
 using DataAccessLayer.Repositories.Buildings.DTOs;
 using DataAccessLayer.Repositories.User.DTOs;
@@ -23,20 +24,12 @@ using System.Windows.Forms;
 namespace RealEstate.Buildings
 {
     public partial class frmApartmentsManagement : frmBase
-    {
-        private readonly IApartmentService _apartmentService;
-        private readonly IBuildingService _buildingService;
+    { 
         private bool _isLoading = true;
         SearchApartmentsRequest _request = new SearchApartmentsRequest();
         public frmApartmentsManagement()
         {
-            InitializeComponent();
-            _buildingService
-            = Program.ServiceProvider.GetRequiredService<IBuildingService>();
-            _apartmentService
-            = Program.ServiceProvider.GetRequiredService<IApartmentService>();
-            if (_apartmentService == null || _buildingService == null)
-                return;
+            InitializeComponent(); 
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -53,10 +46,10 @@ namespace RealEstate.Buildings
         private async Task SetDefaultComboboxValues()
         {
             _isLoading = true;
-            cbApartmentConstructionStatus.FillWithApartmentConstructionStatuses(Messages.AllConstructionStatuses);
-            cbFinishingTypes.FillWithFinishingTypes(Messages.AllFinishingTypes);
-            cbBlockStatus.FillWithBlockStatuses(Messages.AllBlockStatuses);
-            cbIsActive.FillWithActivityStatuses(Messages.AllStatuses);
+            cbApartmentConstructionStatus.FillComboBox<enApartmentConstructionStatus>(Messages.AllConstructionStatuses);
+            cbFinishingTypes.FillComboBox<enFinishingType>(Messages.AllFinishingTypes);
+            cbBlockStatus.FillComboBox<enBlockStatus>(Messages.AllBlockStatuses);
+            cbIsActive.FillComboBox<enActivityStatus>(Messages.AllStatuses);
             var buildings = await _buildingService.GetBuildingsLookUpAsync();
             cbBuildings.FillLookUpItems(buildings, Messages.AllBuildings);
             cbBuildings.Enabled = buildings.Count > 0;
@@ -248,12 +241,12 @@ namespace RealEstate.Buildings
 
         private async void cbApartmentConstructionStatus_SelectedIndexChanged(object sender, EventArgs e)
         { 
-            _request.ApartmentConstructionStatus = cbApartmentConstructionStatus.MapApartmentConstructionStatus();
+            _request.ApartmentConstructionStatus = cbApartmentConstructionStatus.MapEnumValue<enApartmentConstructionStatus>();
             await SearchApartmentsAsync();
         }
 
         private async void cbIsActive_SelectedIndexChanged(object sender, EventArgs e)
-        { 
+        {
             _request.IsActive = cbIsActive.MapActivityStatus();
             await SearchApartmentsAsync();
         }
@@ -261,13 +254,13 @@ namespace RealEstate.Buildings
 
         private async void cbBlockStatus_SelectedIndexChanged(object sender, EventArgs e)
         { 
-            _request.BlockStatus = cbBlockStatus.MapBlockStatus();
+            _request.BlockStatus = cbBlockStatus.MapEnumValue<enBlockStatus>();
             await SearchApartmentsAsync();
         }
 
         private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         { 
-            _request.BuildingId = (long?)((LookupDTO)cbBuildings.SelectedItem).Id;
+            _request.BuildingId = cbBuildings.MapLookUpValue();
             await SearchApartmentsAsync();
         }
 
@@ -290,7 +283,7 @@ namespace RealEstate.Buildings
             if (_isLoading)
                 return;
 
-            _request.FinishingType = cbFinishingTypes.MapFinishingType();
+            _request.FinishingType = cbFinishingTypes.MapEnumValue<enFinishingType>();
             await SearchApartmentsAsync();
         }
 

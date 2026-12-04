@@ -1,6 +1,7 @@
 ﻿
 using Azure.Core;
 using BusinessLayer.Users;
+using DataAccessLayer.Enums;
 using DataAccessLayer.Enums.Filters;
 using DataAccessLayer.Repositories.User.DTOs;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,16 +18,13 @@ namespace PresentationLayer.Users
 {
     public partial class frmUsersManagement : frmBase
     {
-        private bool _isLoading = true;
-        protected readonly IUserService _userService;
+        private bool _isLoading = true; 
         private SearchUsersRequest _searchRequest=new SearchUsersRequest();
 
         public frmUsersManagement()
         {
-            InitializeComponent();
-            _userService = Program.ServiceProvider.GetRequiredService<IUserService>();
-            if (_userService == null)
-                return;
+            InitializeComponent(); 
+      
         }
 
 
@@ -51,7 +49,7 @@ namespace PresentationLayer.Users
 
         private async void cbUserType_SelectedIndexChanged(object sender, EventArgs e)
         { 
-            _searchRequest.UserType = cbUserType.MapUserType();
+            _searchRequest.UserType = cbUserType.MapEnumValue<enUserType>();
             await SearchUsersAsync(); 
         }
 
@@ -70,8 +68,8 @@ namespace PresentationLayer.Users
         private void SetComboBoxesToDefault()
         {
             _isLoading = true;
-            cbUserType.FillWithUserTypes(Messages.AllUserTypes);
-            cbStatus.FillWithActivityStatuses(Messages.AllStatuses);
+            cbUserType.FillComboBox<enUserType>(Messages.AllUserTypes);
+            cbStatus.FillComboBox<enActivityStatus>(Messages.AllStatuses);
             _isLoading = false;
         }
 

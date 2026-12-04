@@ -6,6 +6,7 @@ using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Expenses.DTOs;
 using DataAccessLayer.Repositories.User.DTOs;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Tokens;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
@@ -27,47 +28,28 @@ namespace RealEstate.Expenses
     public partial class frmAddEditExpense : frmBase
     {
         private enFormMode _mode;
-        private readonly IApartmentService _apartmentService;
-        private readonly IBuildingService _buildingService;
-        private readonly IExpenseService _expenseService;
-        private long _expenseId; 
-        private bool _isLoading=true; 
+        private long _expenseId;
+        private bool _isLoading = true;
         public frmAddEditExpense()
         {
             InitializeComponent();
-            _expenseService
-            = Program.ServiceProvider.GetRequiredService<IExpenseService>();
-            _buildingService
-            = Program.ServiceProvider.GetRequiredService<IBuildingService>();
-            _apartmentService
-            = Program.ServiceProvider.GetRequiredService<IApartmentService>();
-            if (_apartmentService == null || _buildingService == null||_expenseService==null)
-                return;
-            _mode = enFormMode.Add;  
+            _mode = enFormMode.Add;
         }
 
         public frmAddEditExpense(long expenseId)
         {
             InitializeComponent();
-            _expenseService
-          = Program.ServiceProvider.GetRequiredService<IExpenseService>();
-            _buildingService
-            = Program.ServiceProvider.GetRequiredService<IBuildingService>();
-            _apartmentService
-            = Program.ServiceProvider.GetRequiredService<IApartmentService>();
-            if (_apartmentService == null || _buildingService == null || _expenseService == null)
-                return;
             _expenseId = expenseId;
-            _mode = enFormMode.Edit;  
+            _mode = enFormMode.Edit;
         }
 
         private async void frmAddEditExpense_Load(object sender, EventArgs e)
-        { 
+        {
             await SetDefaultValues();
             if (_mode == enFormMode.Edit)
             {
                 await LoadData();
-            } 
+            }
         }
 
         private async Task LoadData()
@@ -81,12 +63,12 @@ namespace RealEstate.Expenses
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 return;
-            } 
+            }
 
             txtDescription.Text = expense.Description;
-            nudAmount.Value = expense.Amount;
+            txtAmount.Text  = expense.Amount.ToString("N0");
             dtpExpenseDate.Value = expense.ExpenseDate.ToDateTime(TimeOnly.MinValue);
-             
+
             cbBuildings.SelectedValue = expense.BuidlingId;
             await FillApartmentsInCombobox();
             cbCategories.SelectedValue = (long)expense.Category;
@@ -97,11 +79,12 @@ namespace RealEstate.Expenses
             else
             {
                 cbApartments.SelectedIndex = 0;
-            }  
+            }
         }
 
         private async Task SetDefaultValues()
-        { _isLoading = true;
+        {
+            _isLoading = true;
             string? startDate = Program.Configuration.GetSection("Application").GetSection("MinDate").Value;
             if (string.IsNullOrEmpty(startDate))
                 throw new Exception("Application MinDate not found in appsettings.json");
@@ -110,13 +93,10 @@ namespace RealEstate.Expenses
             dtpExpenseDate.Value = DateTime.UtcNow;
             dtpExpenseDate.MaxDate = DateTimePicker.MaximumDateTime;
 
-            nudAmount.Increment = 100;
-            nudAmount.Minimum = 0;
-            nudAmount.Maximum = decimal.MaxValue;
-            nudAmount.Value = 0;
+            txtAmount.Clear();
 
             txtDescription.Clear();
-            SetTitle(); 
+            SetTitle();
             await FillBuildingsInCombobox();
             await FillApartmentsInCombobox();
             await FillCategoriesInCombobox();
@@ -131,9 +111,9 @@ namespace RealEstate.Expenses
 
         private async Task FillApartmentsInCombobox()
         {
-            long buildingId = ((LookupDTO)cbBuildings.SelectedItem).Id.Value;
+            long buildingId =cbBuildings.MapLookUpValue().Value;
             var apartments = await _apartmentService.GetBuildingApartmentsLookUpItemsAsync(buildingId);
-            cbApartments.FillLookUpItems(apartments,Messages.UnDefined);
+            cbApartments.FillLookUpItems(apartments, Messages.UnDefined);
         }
 
         private async Task FillCategoriesInCombobox()
@@ -144,8 +124,8 @@ namespace RealEstate.Expenses
 
         private async Task FillBuildingsInCombobox()
         {
-            var buildings = await _buildingService.GetBuildingsLookUpAsync(); 
-            if (buildings.Count==0)
+            var buildings = await _buildingService.GetBuildingsLookUpAsync();
+            if (buildings.Count == 0)
             {
                 MessageBox.Show(
                     Messages.BuildingsNotFoundText,
@@ -171,9 +151,9 @@ namespace RealEstate.Expenses
             {
                 var addRequest = new AddExpenseRequest
                 {
-                    Amount = nudAmount.Value,
-                    ApartmentId = ((LookupDTO)cbApartments.SelectedItem).Id.Value,
-                    BuidlingId = ((LookupDTO)cbBuildings.SelectedItem).Id.Value,
+                    Amount = Convert.ToInt64(txtAmount.Text),
+                    ApartmentId = cbApartments.MapLookUpValue().Value,
+                    BuidlingId =cbBuildings.MapLookUpValue().Value,
                     Category = (enExpenseCategory)(long)cbCategories.SelectedValue,
                     Description = txtDescription.Text.Trim(),
                     ExpenseDate = DateOnly.FromDateTime(dtpExpenseDate.Value),
@@ -202,9 +182,9 @@ namespace RealEstate.Expenses
             var editRequest = new UpdateExpenseRequest
             {
                 ExpenseId = _expenseId,
-                Amount = nudAmount.Value,
-                ApartmentId = ((LookupDTO)cbApartments.SelectedItem).Id.Value,
-                BuidlingId = ((LookupDTO)cbBuildings.SelectedItem).Id.Value,
+                Amount = Convert.ToInt64(txtAmount.Text),
+                ApartmentId = cbApartments.MapLookUpValue().Value,
+                BuidlingId = cbBuildings.MapLookUpValue() .Value,
                 Category = (enExpenseCategory)(long)cbCategories.SelectedValue,
                 Description = txtDescription.Text.Trim(),
                 ExpenseDate = DateOnly.FromDateTime(dtpExpenseDate.Value),
@@ -223,25 +203,12 @@ namespace RealEstate.Expenses
             MessageBox.Show(editResponse.Message,
               Messages.SuccessCaption,
                     MessageBoxButtons.OK,
-                    MessageBoxIcon.Information); 
+                    MessageBoxIcon.Information);
             frmAddEditExpense_Load(null, null);
             return;
 
         }
-
-        private void nudAmount_Validating(object sender, CancelEventArgs e)
-        {
-            if (nudAmount.Value > 0)
-            {
-                e.Cancel = false;
-                errorProvider1.SetError(nudAmount, string.Empty);
-            }
-            else
-            {
-                e.Cancel = true;
-                errorProvider1.SetError(nudAmount, Messages.AmountMustBePositive);
-            }
-        }
+         
 
         private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -249,6 +216,25 @@ namespace RealEstate.Expenses
                 return;
 
             await FillApartmentsInCombobox();
+        }
+
+        private void txtAmount_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            e.Handled = !char.IsDigit(e.KeyChar);
+        }
+
+        private void txtAmount_Validating(object sender, CancelEventArgs e)
+        {
+            if(!string.IsNullOrEmpty(txtAmount.Text.Trim()) && Convert.ToInt64(txtAmount.Text) > 0)
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(txtAmount, string.Empty);
+            }
+            else
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(txtAmount, Messages.AmountMustBePositive);
+            }
         }
     }
 }

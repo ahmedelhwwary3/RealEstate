@@ -24,20 +24,12 @@ namespace RealEstate.Contracts
 {
     public partial class frmSalesContrants : frmBase
     {
-        private bool _isLoading = true;
-        private ISalesContractService _saleContractService;
-        private SearchSalesContractsRequest _searchRequest = new SearchSalesContractsRequest();
-        private IBuildingService _buildingService;
+        private bool _isLoading = true; 
+        private SearchSalesContractsRequest _searchRequest = new SearchSalesContractsRequest(); 
         private bool _isSearchAvailable = false;
         public frmSalesContrants()
         {
-            InitializeComponent();
-            _saleContractService =
-                Program.ServiceProvider.GetRequiredService<ISalesContractService>();
-            _buildingService =
-                Program.ServiceProvider.GetRequiredService<IBuildingService>();
-            if (_saleContractService == null || _buildingService == null)
-                return;
+            InitializeComponent(); 
         }
 
         private async void frmSalesContrants_Load(object sender, EventArgs e)
@@ -52,7 +44,7 @@ namespace RealEstate.Contracts
         {
             _isLoading = true;
             await FillBuildingsInCombobox();
-            cbPayementType.FillWithSaleContractPaymentTypes(Messages.AllSalePaymentTypes); 
+            cbPayementType.FillComboBox<enSalePaymentType>(Messages.AllSalePaymentTypes); 
             _isLoading = false;
         }
 
@@ -90,7 +82,7 @@ namespace RealEstate.Contracts
         {
             var period = await _saleContractService.GetPeriodAsync(new GetSaleContractsPeriondRequest
             {
-                BuildingId = ((LookupDTO)cbBuildings.SelectedItem).Id,
+                BuildingId = cbBuildings.MapLookUpValue(),
                 SearchText = txtFilterValue.Text.Trim()
             });
             return period;
@@ -160,7 +152,7 @@ namespace RealEstate.Contracts
 
         private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
-            _searchRequest.BuildingId = ((LookupDTO)cbBuildings.SelectedItem).Id;
+            _searchRequest.BuildingId = cbBuildings.MapLookUpValue();
             await RefreshDateTimePickersAsync();
             await RefreshSaleContractsAsync();
         }
@@ -168,7 +160,7 @@ namespace RealEstate.Contracts
 
         private async void cbPayementType_SelectedIndexChanged(object sender, EventArgs e)
         {
-            _searchRequest.PaymentType = cbPayementType.MapSaleContractPaymentType(); 
+            _searchRequest.PaymentType = cbPayementType.MapEnumValue<enSalePaymentType>() ; 
             await RefreshSaleContractsAsync();
         }
 

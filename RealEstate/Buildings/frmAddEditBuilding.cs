@@ -25,28 +25,19 @@ namespace RealEstate.Buildings
 {
     public partial class frmAddEditBuilding : frmBase
     {
-        private enFormMode _mode;
-        private readonly IBuildingService _buildingService;
+        private enFormMode _mode; 
         private long _buildingId;
         public frmAddEditBuilding()
         {
             InitializeComponent();
-            _mode = enFormMode.Add;
-            _buildingService
-            = Program.ServiceProvider.GetRequiredService<IBuildingService>();
-            if (_buildingService == null)
-                return;
+            _mode = enFormMode.Add; 
         }
 
         public frmAddEditBuilding(long buildingId)
         {
             InitializeComponent();
-            _buildingId = buildingId;
-            _buildingService
-            = Program.ServiceProvider.GetRequiredService<IBuildingService>();
-            _mode = enFormMode.Edit; 
-            if (_buildingService == null)
-                return;
+            _buildingId = buildingId; 
+            _mode = enFormMode.Edit;  
         }
 
         private async void frmAddEditBuilding_Load(object sender, EventArgs e)
@@ -71,7 +62,7 @@ namespace RealEstate.Buildings
                     IsActive = chkIsActive.Checked,
                     BuildingName = txtBuildingName.Text.Trim(),
                     ConstructionDate = DateOnly.FromDateTime(dtpConstructinDate.Value),
-                    ConstructionStatus = cbConstructionStatus.MapBuildingConstructionStatus().Value,
+                    ConstructionStatus = cbConstructionStatus.MapEnumValue<enBuildingConstructionStatus>().Value,
                     Notes = txtNotes.Text.Trim(),
                     UserId = Session.User.UserId
                 };
@@ -102,7 +93,7 @@ namespace RealEstate.Buildings
                 IsActive = chkIsActive.Checked,
                 BuildingName = txtBuildingName.Text.Trim(),
                 ConstructionDate = DateOnly.FromDateTime(dtpConstructinDate.Value),
-                ConstructionStatus = cbConstructionStatus.MapBuildingConstructionStatus().Value,
+                ConstructionStatus = cbConstructionStatus.MapEnumValue<enBuildingConstructionStatus>().Value,
                 Notes = txtNotes.Text.Trim(),
                 UserId = Session.User.UserId
             };
@@ -158,7 +149,7 @@ namespace RealEstate.Buildings
 
             txtBuildingName.Clear();
             SetTitle();
-            cbConstructionStatus.FillWithBuildingConstructionStatuses(Messages.AllConstructionStatuses);
+            cbConstructionStatus.FillComboBox<enBuildingConstructionStatus>(Messages.AllConstructionStatuses);
             chkIsActive.Checked = true;
         }
 

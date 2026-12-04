@@ -8,7 +8,11 @@ using System.Threading.Tasks;
 namespace RealEstate.Global.Helpers
 {
     public class Messages
-    { 
+    {
+        public const string EditSaleContract = "تعديل عقد البيع";
+        public const string AddSaleContract = "إضافة عقد البيع";
+        public const string SaleContractNotFoundText = "هذا العقد غير موجود";
+        public const string PersonId = "Id";
         public const string AllSalePaymentTypes = "كل أنواع السداد";
         public const string ConfirmDeleteSaleContractText =
       "هل أنت متأكد من حذف عقد البيع؟ سيتم حذف جميع الأقساط ووصولات الدفع المرتبطة بهذا العقد، ولا يمكن التراجع عن هذا الإجراء.";

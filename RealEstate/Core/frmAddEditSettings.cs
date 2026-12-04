@@ -22,13 +22,10 @@ namespace RealEstate.Core
     public partial class frmAddEditSettings : frmBase
     {
         private string _logoPath;
-        protected readonly ISettingService _settingsService;
+        
         public frmAddEditSettings()
         {
-            InitializeComponent();
-            _settingsService = Program.ServiceProvider.GetRequiredService<ISettingService>();
-            if (_settingsService == null)
-                return;
+            InitializeComponent(); 
         }
 
         private async void btnSave_Click(object sender, EventArgs e)

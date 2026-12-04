@@ -333,8 +333,7 @@ CREATE TABLE dbo.SalesContracts
     ContractPrice DECIMAL(18,2) NOT NULL,
     DownPayment   DECIMAL(18,2) NOT NULL,
 
-    InstallmentCount          INT NULL,
-    InstallmentIntervalMonths INT NULL,
+    InstallmentCount          INT NULL, 
     FirstDueDate              DATE NULL,
 
     ExpectedHandoverDate DATE NULL,
@@ -357,6 +356,7 @@ CREATE TABLE dbo.SalesContracts
     CONSTRAINT FK_SalesContracts_ModifiedBy FOREIGN KEY (ModifiedBy) REFERENCES dbo.Users(UserId),
 
     CONSTRAINT CK_SalesContracts_Amounts CHECK (ContractPrice > 0 AND DownPayment >= 0 AND AreaAtContract > 0),
+ 
     CONSTRAINT CK_SalesContracts_PaymentRules CHECK
     (
         (

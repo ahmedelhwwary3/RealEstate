@@ -40,7 +40,6 @@
             cbBuildings = new ComboBox();
             label6 = new Label();
             txtApartmentNumber = new TextBox();
-            nudArea = new NumericUpDown();
             label7 = new Label();
             cbFinishingType = new ComboBox();
             label4 = new Label();
@@ -51,8 +50,8 @@
             label8 = new Label();
             nudBathroomsCount = new NumericUpDown();
             txtNotes = new TextBox();
+            txtArea = new TextBox();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudArea).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudFloorNumber).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudRoomsCount).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudBathroomsCount).BeginInit();
@@ -178,13 +177,6 @@
             txtApartmentNumber.TabIndex = 206;
             txtApartmentNumber.Validating += txtApartmentNumber_Validating;
             // 
-            // nudArea
-            // 
-            nudArea.Location = new Point(69, 355);
-            nudArea.Name = "nudArea";
-            nudArea.Size = new Size(114, 23);
-            nudArea.TabIndex = 208;
-            // 
             // label7
             // 
             label7.AutoSize = true;
@@ -281,11 +273,21 @@
             txtNotes.Size = new Size(417, 97);
             txtNotes.TabIndex = 218;
             // 
+            // txtArea
+            // 
+            txtArea.Location = new Point(69, 355);
+            txtArea.Name = "txtArea";
+            txtArea.Size = new Size(112, 23);
+            txtArea.TabIndex = 219;
+            txtArea.KeyPress += txtArea_KeyPress;
+            txtArea.Validating += txtArea_Validating;
+            // 
             // frmAddEditApartment
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(534, 592);
+            Controls.Add(txtArea);
             Controls.Add(txtNotes);
             Controls.Add(label8);
             Controls.Add(nudBathroomsCount);
@@ -296,7 +298,6 @@
             Controls.Add(cbFinishingType);
             Controls.Add(label4);
             Controls.Add(label7);
-            Controls.Add(nudArea);
             Controls.Add(label6);
             Controls.Add(txtApartmentNumber);
             Controls.Add(cbBuildings);
@@ -311,7 +312,6 @@
             Text = "frmAddEditApartment";
             Load += frmAddEditApartment_Load;
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudArea).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudFloorNumber).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudRoomsCount).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudBathroomsCount).EndInit();
@@ -332,7 +332,6 @@
         private ComboBox cbFinishingType;
         private Label label4;
         private Label label7;
-        private NumericUpDown nudArea;
         private Label label6;
         private TextBox txtApartmentNumber;
         private Label label5;
@@ -342,5 +341,6 @@
         private TextBox txtNotes;
         private Label label8;
         private NumericUpDown nudBathroomsCount;
+        private TextBox txtArea;
     }
 }

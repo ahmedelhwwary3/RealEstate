@@ -1,4 +1,5 @@
 ﻿using BusinessLayer.Person;
+using DataAccessLayer.Enums;
 using DataAccessLayer.Enums.Filters;
 using DataAccessLayer.Repositories.People.DTOs;
 using DataAccessLayer.Repositories.User.DTOs;
@@ -22,14 +23,11 @@ namespace RealEstate.People
     public partial class frmPeopleManagement : frmBase
     {
         private bool _isLoading = true;
-        private SearchPeopleRequest _searchRequest = new SearchPeopleRequest();
-        private readonly IPersonService _personService;
+        private SearchPeopleRequest _searchRequest = new SearchPeopleRequest(); 
         public frmPeopleManagement()
         {
-            InitializeComponent();
-            _personService = Program.ServiceProvider.GetRequiredService<IPersonService>();
-            if (_personService == null)
-                return;
+            InitializeComponent(); 
+          
         }
 
         private async void frmPeopleManagement_Load(object sender, EventArgs e)
@@ -38,18 +36,18 @@ namespace RealEstate.People
             SetComboBoxesToDefault();
             _isLoading = false;
             await SearchPeopleAsync();
-            
+
         }
 
         private void SetComboBoxesToDefault()
         {
-            cbPersonType.FillWithPersonTypes(Messages.AllPersonTypes);
-            cbStatus.FillWithActivityStatuses(Messages.AllStatuses); 
+            cbPersonType.FillComboBox<enPersonType>(Messages.AllPersonTypes);
+            cbStatus.FillComboBox<enActivityStatus>(Messages.AllStatuses);
         }
 
         private async Task SearchPeopleAsync()
         {
-            if(_isLoading)
+            if (_isLoading)
                 return;
 
             _isLoading = true;
@@ -81,21 +79,21 @@ namespace RealEstate.People
         }
 
         private async void cbStatus_SelectedIndexChanged(object sender, EventArgs e)
-        {  
+        {
             _searchRequest.IsActive = cbStatus.MapActivityStatus();
-            await SearchPeopleAsync(); 
+            await SearchPeopleAsync();
         }
 
         private async void cbPersonType_SelectedIndexChanged(object sender, EventArgs e)
-        { 
-            _searchRequest.PersonType = cbPersonType.MapPersonType();
-            await SearchPeopleAsync(); 
+        {
+            _searchRequest.PersonType = cbPersonType.MapEnumValue<enPersonType>();
+            await SearchPeopleAsync();
         }
 
         private async void txtFilterValue_TextChanged(object sender, EventArgs e)
-        { 
+        {
             _searchRequest.SearchText = txtFilterValue.Text.Trim();
-            await SearchPeopleAsync(); 
+            await SearchPeopleAsync();
         }
 
 
@@ -106,15 +104,14 @@ namespace RealEstate.People
 
             dgvPeople.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
 
-            dgvPeople.Columns[nameof(SearchPeopleItemResponse.PersonId)].Visible = false;
-
             dgvPeople.Columns[nameof(SearchPeopleItemResponse.Address)].HeaderText = Messages.Address;
             dgvPeople.Columns[nameof(SearchPeopleItemResponse.FullName)].HeaderText = Messages.FullName;
             dgvPeople.Columns[nameof(SearchPeopleItemResponse.IsActive)].HeaderText = Messages.Status;
-            dgvPeople.Columns[nameof(SearchPeopleItemResponse.AlternatePhone)].HeaderText = Messages.AlternatePhone; 
+            dgvPeople.Columns[nameof(SearchPeopleItemResponse.AlternatePhone)].HeaderText = Messages.AlternatePhone;
             dgvPeople.Columns[nameof(SearchPeopleItemResponse.NationalId)].HeaderText = Messages.NationalId;
             dgvPeople.Columns[nameof(SearchPeopleItemResponse.Phone)].HeaderText = Messages.Phone;
             dgvPeople.Columns[nameof(SearchPeopleItemResponse.PersonType)].HeaderText = Messages.PersonType;
+            dgvPeople.Columns[nameof(SearchPeopleItemResponse.PersonId)].HeaderText = Messages.PersonId;
 
             // Column Widths
             dgvPeople.Columns[nameof(SearchPeopleItemResponse.Address)].Width = 200;
@@ -124,7 +121,7 @@ namespace RealEstate.People
             dgvPeople.Columns[nameof(SearchPeopleItemResponse.NationalId)].Width = 120;
             dgvPeople.Columns[nameof(SearchPeopleItemResponse.Phone)].Width = 95;
             dgvPeople.Columns[nameof(SearchPeopleItemResponse.PersonType)].Width = 100;
-        
+
         }
 
         private void cmsModifyUser_Opening(object sender, CancelEventArgs e)
@@ -138,7 +135,7 @@ namespace RealEstate.People
             e.Cancel = false;
             var cells = dgvPeople.CurrentRow.Cells;
             long personId = (long)cells[nameof(SearchPeopleItemResponse.PersonId)].Value;
-            bool isActive = (bool)cells[nameof(SearchPeopleItemResponse.IsActive)].Value;  
+            bool isActive = (bool)cells[nameof(SearchPeopleItemResponse.IsActive)].Value;
             changeStatusToolStripMenuItem.Text = isActive ? Messages.Deactivate : Messages.Activate;
         }
 
@@ -154,7 +151,7 @@ namespace RealEstate.People
                  MessageBoxIcon.Warning) == DialogResult.No)
                 return;
 
-            var response = await _personService.DeleteByIdAsync(personId );
+            var response = await _personService.DeleteByIdAsync(personId);
 
             if (!response.IsSuccess)
             {
@@ -220,6 +217,15 @@ namespace RealEstate.People
         private void dgvPeople_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
             dgvPeople.SetEnumFormatting(e);
+        }
+
+        private void detailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var cells = dgvPeople.CurrentRow.Cells;
+            long personId = (long)cells[nameof(SearchPeopleItemResponse.PersonId)].Value;
+            frmPersonDetails frm = new frmPersonDetails(personId);
+            frm.ShowDialog();
+            frmPeopleManagement_Load(sender,e);
         }
     }
 }

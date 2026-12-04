@@ -26,17 +26,11 @@ namespace RealEstate.Expenses
     public partial class frmExpensesManagement : frmBase
     {
         private bool _isReportAvailable;
-        private bool _isLoading = true;
-        private readonly IBuildingService _buildingService;
-        private readonly IExpenseService _expenseService;
+        private bool _isLoading = true; 
         private SearchExpensesInPeriodRequest _searchRequest = new SearchExpensesInPeriodRequest();
         public frmExpensesManagement()
         {
-            InitializeComponent();
-            _buildingService = Program.ServiceProvider.GetRequiredService<IBuildingService>();
-            _expenseService = Program.ServiceProvider.GetRequiredService<IExpenseService>();
-            if (_buildingService == null || _expenseService == null)
-                return;
+            InitializeComponent(); 
         }
 
         private async void frmExpensesManagement_Load(object sender, EventArgs e)
@@ -94,7 +88,7 @@ namespace RealEstate.Expenses
         {
             var period = await _expenseService.GetPeriodAsync(new GetExpensePeriodRequest
             {
-                BuildingId = ((LookupDTO)cbBuildings.SelectedItem).Id,
+                BuildingId = cbBuildings.MapLookUpValue(),
                 SearchText = txtFilterValue.Text.Trim()
             });
             return period;
@@ -293,14 +287,14 @@ namespace RealEstate.Expenses
 
         private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
-            _searchRequest.BuildingId = ((LookupDTO)cbBuildings.SelectedItem).Id;
+            _searchRequest.BuildingId = cbBuildings.MapLookUpValue();
             await RefreshDateTimePickersAsync();
             await SearchExpesnesAsync();
         }
 
         private async void cbCategory_SelectedIndexChanged(object sender, EventArgs e)
         {
-            _searchRequest.Category = cbCategory.MapExpenseCategory();
+            _searchRequest.Category = cbCategory.MapEnumValue<enExpenseCategory>();
             await SearchExpesnesAsync();
         }
     }

@@ -37,7 +37,6 @@
             cbCategories = new ComboBox();
             dtpExpenseDate = new DateTimePicker();
             label4 = new Label();
-            nudAmount = new NumericUpDown();
             label5 = new Label();
             txtDescription = new TextBox();
             label6 = new Label();
@@ -45,7 +44,7 @@
             errorProvider1 = new ErrorProvider(components);
             label2 = new Label();
             cbApartments = new ComboBox();
-            ((System.ComponentModel.ISupportInitialize)nudAmount).BeginInit();
+            txtAmount = new TextBox();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             SuspendLayout();
             // 
@@ -127,9 +126,9 @@
             // 
             // dtpExpenseDate
             // 
-            dtpExpenseDate.Location = new Point(67, 262);
+            dtpExpenseDate.Location = new Point(116, 262);
             dtpExpenseDate.Name = "dtpExpenseDate";
-            dtpExpenseDate.Size = new Size(286, 23);
+            dtpExpenseDate.Size = new Size(237, 23);
             dtpExpenseDate.TabIndex = 3;
             // 
             // label4
@@ -143,14 +142,6 @@
             label4.Size = new Size(52, 20);
             label4.TabIndex = 144;
             label4.Text = "التاريخ";
-            // 
-            // nudAmount
-            // 
-            nudAmount.Location = new Point(67, 317);
-            nudAmount.Name = "nudAmount";
-            nudAmount.Size = new Size(286, 23);
-            nudAmount.TabIndex = 4;
-            nudAmount.Validating += nudAmount_Validating;
             // 
             // label5
             // 
@@ -224,6 +215,15 @@
             cbApartments.Size = new Size(286, 23);
             cbApartments.TabIndex = 1;
             // 
+            // txtAmount
+            // 
+            txtAmount.Location = new Point(116, 317);
+            txtAmount.Name = "txtAmount";
+            txtAmount.Size = new Size(237, 23);
+            txtAmount.TabIndex = 152;
+            txtAmount.KeyPress += txtAmount_KeyPress;
+            txtAmount.Validating += txtAmount_Validating;
+            // 
             // frmAddEditExpense
             // 
             AcceptButton = btnSave;
@@ -231,13 +231,13 @@
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnClose;
             ClientSize = new Size(491, 592);
+            Controls.Add(txtAmount);
             Controls.Add(label2);
             Controls.Add(cbApartments);
             Controls.Add(btnSave);
             Controls.Add(label6);
             Controls.Add(txtDescription);
             Controls.Add(label5);
-            Controls.Add(nudAmount);
             Controls.Add(label4);
             Controls.Add(dtpExpenseDate);
             Controls.Add(label3);
@@ -249,7 +249,6 @@
             Name = "frmAddEditExpense";
             Text = "frmAddEditExpense";
             Load += frmAddEditExpense_Load;
-            ((System.ComponentModel.ISupportInitialize)nudAmount).EndInit();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -265,7 +264,6 @@
         private ComboBox cbCategories;
         private DateTimePicker dtpExpenseDate;
         private Label label4;
-        private NumericUpDown nudAmount;
         private Label label5;
         private TextBox txtDescription;
         private Label label6;
@@ -273,5 +271,6 @@
         private ErrorProvider errorProvider1;
         private Label label2;
         private ComboBox cbApartments;
+        private TextBox txtAmount;
     }
 }

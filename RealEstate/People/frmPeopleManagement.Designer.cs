@@ -33,7 +33,7 @@
             btnAddNewPerson = new Button();
             label2 = new Label();
             dgvPeople = new DataGridView();
-            cmsModifyUser = new ContextMenuStrip(components);
+            cmsModify = new ContextMenuStrip(components);
             AddToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem3 = new ToolStripSeparator();
             EditToolStripMenuItem = new ToolStripMenuItem();
@@ -48,8 +48,9 @@
             cbStatus = new ComboBox();
             txtFilterValue = new TextBox();
             pictureBox1 = new PictureBox();
+            detailsToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)dgvPeople).BeginInit();
-            cmsModifyUser.SuspendLayout();
+            cmsModify.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -92,7 +93,7 @@
             dgvPeople.AllowUserToAddRows = false;
             dgvPeople.AllowUserToDeleteRows = false;
             dgvPeople.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvPeople.ContextMenuStrip = cmsModifyUser;
+            dgvPeople.ContextMenuStrip = cmsModify;
             dgvPeople.Location = new Point(12, 341);
             dgvPeople.Margin = new Padding(4, 3, 4, 3);
             dgvPeople.Name = "dgvPeople";
@@ -102,12 +103,12 @@
             dgvPeople.CellFormatting += dgvPeople_CellFormatting;
             dgvPeople.DataBindingComplete += dgvPeople_DataBindingComplete;
             // 
-            // cmsModifyUser
+            // cmsModify
             // 
-            cmsModifyUser.Items.AddRange(new ToolStripItem[] { AddToolStripMenuItem, toolStripMenuItem3, EditToolStripMenuItem, toolStripMenuItem2, changeStatusToolStripMenuItem, deleteToolStripMenuItem });
-            cmsModifyUser.Name = "cmsModifyUser";
-            cmsModifyUser.Size = new Size(211, 168);
-            cmsModifyUser.Opening += cmsModifyUser_Opening;
+            cmsModify.Items.AddRange(new ToolStripItem[] { AddToolStripMenuItem, detailsToolStripMenuItem, toolStripMenuItem3, EditToolStripMenuItem, toolStripMenuItem2, changeStatusToolStripMenuItem, deleteToolStripMenuItem });
+            cmsModify.Name = "cmsModifyUser";
+            cmsModify.Size = new Size(211, 228);
+            cmsModify.Opening += cmsModifyUser_Opening;
             // 
             // AddToolStripMenuItem
             // 
@@ -244,6 +245,15 @@
             pictureBox1.TabIndex = 25;
             pictureBox1.TabStop = false;
             // 
+            // detailsToolStripMenuItem
+            // 
+            detailsToolStripMenuItem.Image = Properties.Resources.details32;
+            detailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            detailsToolStripMenuItem.Name = "detailsToolStripMenuItem";
+            detailsToolStripMenuItem.Size = new Size(210, 38);
+            detailsToolStripMenuItem.Text = "تفاصيل الشخص";
+            detailsToolStripMenuItem.Click += detailsToolStripMenuItem_Click;
+            // 
             // frmPeopleManagement
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -265,7 +275,7 @@
             Text = "frmPeopleManagement";
             Load += frmPeopleManagement_Load;
             ((System.ComponentModel.ISupportInitialize)dgvPeople).EndInit();
-            cmsModifyUser.ResumeLayout(false);
+            cmsModify.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -285,12 +295,13 @@
         private ComboBox cbStatus;
         private TextBox txtFilterValue;
         private PictureBox pictureBox1;
-        private ContextMenuStrip cmsModifyUser;
+        private ContextMenuStrip cmsModify;
         private ToolStripMenuItem AddToolStripMenuItem;
         private ToolStripSeparator toolStripMenuItem3;
         private ToolStripMenuItem EditToolStripMenuItem;
         private ToolStripSeparator toolStripMenuItem2;
         private ToolStripMenuItem changeStatusToolStripMenuItem;
         private ToolStripMenuItem deleteToolStripMenuItem;
+        private ToolStripMenuItem detailsToolStripMenuItem;
     }
 }

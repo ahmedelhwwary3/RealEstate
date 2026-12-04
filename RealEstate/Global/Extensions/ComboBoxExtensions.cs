@@ -32,99 +32,22 @@ namespace RealEstate.Global.Extensions
             cb.ValueMember = nameof(LookupDTO.Id);
             cb.SelectedIndex = 0;
             cb.DropDownStyle = ComboBoxStyle.DropDownList;
-        } 
+        }  
 
-        public static void FillWithSaleContractPaymentTypes(this ComboBox cb, string? FirstNullText = null)
+        public static void FillComboBox<T>(
+         this ComboBox cb,
+         string? FirstNullText = null) where T : Enum
         {
             cb.Items.Clear();
 
-            foreach (var e in Enum.GetValues<enSalePaymentType>())
+            foreach (T item in Enum.GetValues(typeof(T)))
             {
                 cb.Items.Add(new KeyValuePair<int, string>(
-                    (int)e, e.GetDisplayName()));
+                    Convert.ToInt32(item),
+                    item.GetDisplayName()));
             }
+
             SetKeyValueSettings(cb, FirstNullText);
-        }
-
-        public static void FillWithBuildingConstructionStatuses(this ComboBox cb, string? FirstNullText = null)
-        {
-            cb.Items.Clear();
-
-            foreach (var e in Enum.GetValues<enBuildingConstructionStatus>())
-            {
-                cb.Items.Add(new KeyValuePair<int, string>(
-                    (int)e, e.GetDisplayName()));
-            }
-            SetKeyValueSettings(cb, FirstNullText);
-        }
-
-        public static void FillWithBlockStatuses(this ComboBox cb, string? FirstNullText = null)
-        {
-            cb.Items.Clear();
-
-            foreach (var e in Enum.GetValues<enBlockStatus>())
-            {
-                cb.Items.Add(new KeyValuePair<int, string>(
-                    (int)e, e.GetDisplayName()));
-            }
-            SetKeyValueSettings(cb, FirstNullText);
-        }
-        
-        public static void FillWithApartmentConstructionStatuses(this ComboBox cb, string? FirstNullText = null)
-        {
-            cb.Items.Clear();
-
-            foreach (var e in Enum.GetValues<enApartmentConstructionStatus>())
-            {
-                cb.Items.Add(new KeyValuePair<int, string>(
-                    (int)e, e.GetDisplayName()));
-            }
-            SetKeyValueSettings(cb, FirstNullText);
-        }
-
-        public static void FillWithFinishingTypes(this ComboBox cb, string? FirstNullText = null)
-        {
-            cb.Items.Clear();
-
-            foreach (var e in Enum.GetValues<enFinishingType>())
-            {
-                cb.Items.Add(new KeyValuePair<int, string>(
-                    (int)e, e.GetDisplayName()));
-            }
-            SetKeyValueSettings(cb, FirstNullText);
-        }
-
-        public static void FillWithUserTypes(this ComboBox cb,string? FirstNullText = null)
-        {
-            cb.Items.Clear();
-            foreach (var e in Enum.GetValues<enUserType>())
-            {
-                cb.Items.Add(new KeyValuePair<int, string>(
-                    (int)e, e.GetDisplayName()));
-            }
-            SetKeyValueSettings(cb, FirstNullText);
-        }
-
-        public static void FillWithPersonTypes( this ComboBox cb,string? FirstNullText = null)
-        {
-            cb.Items.Clear();
-            foreach (var e in Enum.GetValues<enPersonType>())
-            {
-                cb.Items.Add(new KeyValuePair<int, string>(
-                    (int)e, e.GetDisplayName()));
-            }
-            SetKeyValueSettings(cb, FirstNullText);
-        }
-
-        public static void FillWithActivityStatuses(this ComboBox cb ,string? FirstNullText = null)
-        {
-            cb.Items.Clear();
-            foreach (var e in Enum.GetValues<enActivityStatus>())
-            {
-                cb.Items.Add(new KeyValuePair<int, string>(
-                    (int)e, e.GetDisplayName()));
-            }
-            SetKeyValueSettings(cb ,FirstNullText);
         }
 
         private static void SetKeyValueSettings(ComboBox cb,string? FirstNullText=null)
@@ -138,17 +61,7 @@ namespace RealEstate.Global.Extensions
             cb.ValueMember = "Key";
             cb.SelectedIndex = 0;
         }
-         
-        public static enBlockStatus? MapBlockStatus(this ComboBox cb)
-        {
-            return IsAllSelected(cb) ? null : (enBlockStatus)((KeyValuePair<int, string>)cb.SelectedItem).Key;
-        }
-
-        public static enExpenseCategory? MapExpenseCategory(this ComboBox cb)
-        {
-            return ((LookupDTO)cb.SelectedItem).Id==null ? null : (enExpenseCategory)((LookupDTO )cb.SelectedItem).Id;
-        }
-        
+          
         public static bool? MapActivityStatus(this ComboBox cb)
         {
             return ((KeyValuePair<int, string>)cb.SelectedItem).Key switch
@@ -158,36 +71,19 @@ namespace RealEstate.Global.Extensions
                 _ => null
             };
         }
-     
-        public static enSalePaymentType? MapSaleContractPaymentType(this ComboBox cb)
+      
+        private static bool IsAllSelected(ComboBox cb) => ((KeyValuePair<int, string>)cb.SelectedItem).Key == _default; 
+
+        public static T? MapEnumValue<T>(this ComboBox cb)
+        where T : struct, Enum
         {
-            return IsAllSelected(cb) ? null : (enSalePaymentType)((KeyValuePair<int, string>)cb.SelectedItem).Key;
+            return IsAllSelected(cb) ? null : (T)Enum.ToObject(
+                    typeof(T), ((KeyValuePair<int, string>)cb.SelectedItem).Key);
         }
 
-        public static enPersonType? MapPersonType(this ComboBox cb)
+        public static long? MapLookUpValue (this ComboBox cb) 
         {
-           return IsAllSelected(cb) ? null : (enPersonType)((KeyValuePair<int, string>)cb.SelectedItem).Key;
-        }
-          
-        public static enUserType? MapUserType(this ComboBox cb)
-        {
-            return IsAllSelected(cb) ? null : (enUserType)((KeyValuePair<int, string>)cb.SelectedItem).Key;
-        }
-
-        private static bool IsAllSelected(ComboBox cb) => ((KeyValuePair<int, string>)cb.SelectedItem).Key == _default;
-        public static enBuildingConstructionStatus? MapBuildingConstructionStatus(this ComboBox cb)
-        {
-            return IsAllSelected(cb) ? null : (enBuildingConstructionStatus)((KeyValuePair<int, string>)cb.SelectedItem).Key;
-        }
-
-        public static enFinishingType? MapFinishingType(this ComboBox cb)
-        {
-            return IsAllSelected(cb) ? null : (enFinishingType)((KeyValuePair<int, string>)cb.SelectedItem).Key;
-        }
-
-        public static enApartmentConstructionStatus? MapApartmentConstructionStatus(this ComboBox cb)
-        {
-            return IsAllSelected(cb) ? null : (enApartmentConstructionStatus)((KeyValuePair<int, string>)cb.SelectedItem).Key;
+            return ((LookupDTO)cb.SelectedItem).Id;
         }
     }
 }

@@ -3,6 +3,7 @@ using DataAccessLayer;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
 using Microsoft.EntityFrameworkCore;
+using DataAccessLayer.Enums;
 
 namespace RepositoryLayer.Repositories.SalesContracts
 {
@@ -24,10 +25,14 @@ namespace RepositoryLayer.Repositories.SalesContracts
             &&
             (request.MinDate == null || c.ContractDate >= request.MinDate)
             &&
-            (request.MaxDate == null || c.ContractDate <= request.MaxDate)
-             &&
-            (request.PaymentType == null || c.PaymentType == request.PaymentType)
-            );
+            (request.MaxDate == null || c.ContractDate <= request.MaxDate))
+                ;
+
+            query = request.PaymentType switch
+            {
+                enSalePaymentType.Cash => query.Where(c => c.InstallmentCount == null),
+                _ => query.Where(c => c.InstallmentCount != null)
+            };
 
             return await query
                 .Select(c => new SaleContractItemResponse
@@ -38,7 +43,8 @@ namespace RepositoryLayer.Repositories.SalesContracts
                     BuildingName = c.Apartment.Building.BuildingName,
                     ContractPrice = c.ContractPrice,
                     NationalId = c.Person.NationalId,
-                    SalePaymentType = c.PaymentType,
+                    SalePaymentType = c.InstallmentCount==null?
+                    enSalePaymentType.Cash:enSalePaymentType.Installments,
                     PersonId = c.PersonId,
                     PersonName = c.Person.FullName,
                     ContractDate = c.ContractDate,
@@ -76,6 +82,24 @@ namespace RepositoryLayer.Repositories.SalesContracts
                 .Include(c => c.SaleInstallments)
                 .ThenInclude(i => i.ReceiptAllocations)
                 .SingleOrDefaultAsync(c => c.SalesContractId == Id);
+        }
+
+        public async Task<GetContractByIdResponse?> GetContractByIdAsync(long Id)
+        {
+            return await Context.SalesContracts
+                .Where(c => c.SalesContractId == Id)
+                .Select(c => new GetContractByIdResponse
+                {
+                    ApartmentId = c.ApartmentId,
+                    BuildingId = c.Apartment.BuildingId,
+                    AreaAtContract = c.AreaAtContract,
+                    ContractDate = c.ContractDate,
+                    DownPayment = c.DownPayment, 
+                    Notes = c.Notes,
+                    FirstDueDate = c.FirstDueDate,
+                    ExpectedHandoverDate = c.ExpectedHandoverDate,
+                    InstallmentCount = c.InstallmentCount
+                }).SingleOrDefaultAsync();
         }
     }
 }

@@ -27,9 +27,7 @@ namespace RealEstate.Dashboards
     public partial class frmReportsCenter : frmBase
     {
         private bool _isReportAvailable;
-        private bool _isLoading = true;
-        private readonly IBuildingService _buildingService = Program.ServiceProvider.GetRequiredService<IBuildingService>();  
-        private readonly IReportService _reportService = Program.ServiceProvider.GetRequiredService<IReportService>();
+        private bool _isLoading = true; 
         private enReportTypeFilter _reportType = enReportTypeFilter.BuildingProfitability;
         public frmReportsCenter()
         {
@@ -61,7 +59,7 @@ namespace RealEstate.Dashboards
             btnRefresh.Enabled = false;
             var request = new GetReportRequest
             {
-                BuildingId = ((LookupDTO)cbBuildings.SelectedItem).Id,
+                BuildingId = cbBuildings.MapLookUpValue(),
                 StartDate = dtpStart.Value,
                 EndDate = dtpEnd.Value
             };
@@ -161,7 +159,7 @@ namespace RealEstate.Dashboards
         {
             var period = await _reportService.GetReportPeriodAsync(new GetReportPeriodRequest
             {
-                BuildingId = ((LookupDTO)cbBuildings.SelectedItem).Id,
+                BuildingId = cbBuildings.MapLookUpValue(),
                 ReportType = (enReportTypeFilter)cbReportType.SelectedValue
             });
             return period;
