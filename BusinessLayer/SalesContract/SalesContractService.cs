@@ -6,7 +6,7 @@ using BusinessLayer.Receipt;
 using BusinessLayer.ReceiptAllocation;
 using BusinessLayer.SaleInstallment;
 using DataAccessLayer.DTOs;
-using DataAccessLayer.Enums;
+using DataAccessLayer.Repositories.Apartments.Enum;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
 using RepositoryLayer.Repositories.Apartments;
 using RepositoryLayer.Repositories.ReceiptAllocations;

@@ -1,8 +1,8 @@
 ﻿using BusinessLayer.Building;
 using BusinessLayer.Report;
 using DataAccessLayer.DTOs;
-using DataAccessLayer.Enums.Filters;
 using DataAccessLayer.Repositories.Reports.DTOs;
+using DataAccessLayer.Repositories.Reports.Enums;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Extensions;

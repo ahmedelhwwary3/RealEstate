@@ -1,11 +1,11 @@
 ﻿
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
-using DataAccessLayer.Enums;
 using DataAccessLayer.Helpers;
 using DataAccessLayer.Repositories.User;
 using DataAccessLayer.Repositories.User.DTOs;
-using DataAccessLayer.Repositories.Users; 
+using DataAccessLayer.Repositories.Users;
+using DataAccessLayer.Repositories.Users.Enums;
 using System.Text.RegularExpressions;
 
 namespace BusinessLayer.Users;

@@ -1,4 +1,4 @@
-﻿using DataAccessLayer.Enums; 
+﻿using DataAccessLayer.Repositories.Users.Enums;
 using PresentationLayer.Core;
 using PresentationLayer.Users;
 using RealEstate.Buildings;
@@ -9,7 +9,7 @@ using RealEstate.Global.Helpers;
 using RealEstate.Inventory;
 using RealEstate.People;
 using RealEstate.PurchaseInvoices;
-using RealEstate.Reciepts;  
+using RealEstate.Reciepts;
 using RealEstate.SupplierPayments;
 using RealEstate.Users;
 using SmartPOS_UILayer.Global;

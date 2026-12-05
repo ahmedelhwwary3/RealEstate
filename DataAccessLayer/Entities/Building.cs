@@ -1,4 +1,4 @@
-﻿using DataAccessLayer.Enums;
+﻿using DataAccessLayer.Repositories.Buildings.Enums;
 using System;
 using System.Collections.Generic;
 

@@ -3,7 +3,7 @@ using DataAccessLayer;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
 using Microsoft.EntityFrameworkCore;
-using DataAccessLayer.Enums;
+using DataAccessLayer.Repositories.SalesContracts.Enums;
 
 namespace RepositoryLayer.Repositories.SalesContracts
 {
@@ -93,6 +93,7 @@ namespace RepositoryLayer.Repositories.SalesContracts
                 {
                     ApartmentId = c.ApartmentId,
                     BuildingId = c.Apartment.BuildingId,
+                    ContractPrice=c.ContractPrice,
                     AreaAtContract = c.AreaAtContract,
                     ContractDate = c.ContractDate,
                     DownPayment = c.DownPayment, 

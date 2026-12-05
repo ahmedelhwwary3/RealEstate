@@ -48,6 +48,7 @@ namespace RealEstate.Contracts
 
         private async void frmAddEditSaleContract_Load(object sender, EventArgs e)
         {
+            _isLoading = true;
             btnNext.Enabled = false;
             btnSave.Enabled = false;
             tpContract.Enabled = false;
@@ -57,12 +58,14 @@ namespace RealEstate.Contracts
                 await ctrlSearchPerson1.LoadData(_personId);
                 await LoadContractDataAsync();
             }
+            _isLoading = false;
         }
 
         private void ctrlSearchPerson1_OnPersonFound(object sender, ctrlSearchPerson.PersonFoundEventArgs e)
         {
             btnNext.Enabled = true;
             tpContract.Enabled = true;
+            this.AcceptButton = btnNext;
             _personId = e.PersonId;
         }
 
@@ -70,11 +73,11 @@ namespace RealEstate.Contracts
         {
             tcContract.SelectedIndex = (int)enTabIndex.Contract;
             btnSave.Enabled = true;
+            this.AcceptButton = btnSave; 
         }
 
         private async Task SetDefaultContractValues()
         {
-            _isLoading = true;
             nudInstallmentIntervalMonths.Minimum = 1;
             nudInstallmentIntervalMonths.Value = 1;
             dtpFirstDueDate.Value = DateTime.UtcNow;
@@ -92,7 +95,6 @@ namespace RealEstate.Contracts
             SetTitle();
             var building = await _buildingService.GetBuildingsLookUpAsync();
             cbBuildings.FillLookUpItems(building);
-            _isLoading = false;
         }
 
         private void SetTitle()
@@ -124,9 +126,10 @@ namespace RealEstate.Contracts
             txtAreaAtContract.Text = contract.AreaAtContract.ToString("N0");
             txtContractAmount.Text = contract.ContractPrice.ToString("N0");
             txtDownPaymentAmount.Text = contract.DownPayment.ToString("N0");
-            cbBuildings.SelectedValue = contract.BuildingId;//Must be set before apartments set 
-            cbBuildings_SelectedIndexChanged(null, null);
-            cbApartments.SelectedValue = contract.ApartmentId;
+            _isLoading = false;// temporary enable event (selected)
+            cbBuildings.SelectedValue = contract.BuildingId;//Must be set before apartments set    
+            _isLoading = true;
+            cbApartments.SelectedValue = contract.ApartmentId; 
             dtpContractDate.Value = contract.ContractDate.ToDateTime(TimeOnly.MinValue);
             txtNotes.Text = contract?.Notes;
             pnlCashContractData.Enabled = false;
@@ -140,7 +143,7 @@ namespace RealEstate.Contracts
                 dtpFirstDueDate.Value = contract.FirstDueDate.Value.ToDateTime(TimeOnly.MinValue);
             }
         }
-          
+
         private async void btnSave_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren())
@@ -222,19 +225,6 @@ namespace RealEstate.Contracts
             this.Close();
         }
 
-        private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
-            var apartments = new List<LookupDTO>();
-            apartments = _mode == enFormMode.Add ? await _apartmentService.GetAvailableBuildingApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value) :
-                await _apartmentService.GetBuildingApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value);
-            cbApartments.FillLookUpItems(apartments);
-        }
-
-
-
         private void NumericValue_KeyPress(object sender, KeyPressEventArgs e)
         {
             e.Handled = !char.IsDigit(e.KeyChar);
@@ -299,7 +289,8 @@ namespace RealEstate.Contracts
 
         private void txtContractAmount_Validating(object sender, CancelEventArgs e)
         {
-            if (string.IsNullOrEmpty(txtContractAmount.Text) || Convert.ToInt64(txtContractAmount.Text) <= 0)
+            if (!long.TryParse(txtContractAmount.Text, NumberStyles.AllowThousands,
+                CultureInfo.InvariantCulture, out long amount) || amount <= 0)
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtContractAmount, Messages.AmountMustBePositive);
@@ -320,5 +311,17 @@ namespace RealEstate.Contracts
         {
             gbInstallments.Enabled = false;
         }
+
+        private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_isLoading)
+                return;
+
+            var apartments = new List<LookupDTO>();
+            apartments = _mode == enFormMode.Add ? await _apartmentService.GetAvailableBuildingApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value) :
+                await _apartmentService.GetBuildingApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value);
+            cbApartments.FillLookUpItems(apartments);
+        }
+         
     }
 }

@@ -4,6 +4,7 @@ using BusinessLayer.Expense;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Expenses.DTOs;
+using DataAccessLayer.Repositories.Expenses.Enums;
 using DataAccessLayer.Repositories.User.DTOs;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
@@ -99,7 +100,7 @@ namespace RealEstate.Expenses
             SetTitle();
             await FillBuildingsInCombobox();
             await FillApartmentsInCombobox();
-            await FillCategoriesInCombobox();
+            cbCategories.FillComboBox<enExpenseCategory>(Messages.AllCategories);
             _isLoading = false;
         }
 
@@ -115,13 +116,7 @@ namespace RealEstate.Expenses
             var apartments = await _apartmentService.GetBuildingApartmentsLookUpItemsAsync(buildingId);
             cbApartments.FillLookUpItems(apartments, Messages.UnDefined);
         }
-
-        private async Task FillCategoriesInCombobox()
-        {
-            var categories = _expenseService.GetCategoriesLookUp();
-            cbCategories.FillLookUpItems(categories);
-        }
-
+          
         private async Task FillBuildingsInCombobox()
         {
             var buildings = await _buildingService.GetBuildingsLookUpAsync();

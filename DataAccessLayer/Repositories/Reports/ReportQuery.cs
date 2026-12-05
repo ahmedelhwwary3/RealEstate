@@ -24,8 +24,8 @@ namespace DataAccessLayer.Repositories.Reports
             {
                 parameters.AddSQLParameter("@BuildingId",DBNull.Value);
             }
-            parameters.AddSQLParameter("@MinDate", request.StartDate);
-            parameters.AddSQLParameter("@MaxDate", request.EndDate);
+            parameters.AddSQLParameter("@StartDate", request.StartDate);
+            parameters.AddSQLParameter("@EndDate", request.EndDate);
             var report = await _dbManager.ExecuteListAsync<ApartmentStatusReportItemResponse>("sp_GetApartmentStatusReport", parameters);
             return report;
         }
@@ -41,8 +41,8 @@ namespace DataAccessLayer.Repositories.Reports
             {
                 parameters.AddSQLParameter("@BuildingId", DBNull.Value);
             }
-            parameters.AddSQLParameter("@MinDate", request.StartDate);
-            parameters.AddSQLParameter("@MaxDate", request.EndDate);
+            parameters.AddSQLParameter("@StartDate", request.StartDate);
+            parameters.AddSQLParameter("@EndDate", request.EndDate);
             var report = await _dbManager.ExecuteListAsync<BuildingProfitabilityReportItemResponse>("sp_GetBuildingProfitabilityReport", parameters);
             return report;
         }
@@ -58,8 +58,8 @@ namespace DataAccessLayer.Repositories.Reports
             {
                 parameters.AddSQLParameter("@BuildingId", DBNull.Value);
             }
-            parameters.AddSQLParameter("@MinDate", request.StartDate);
-            parameters.AddSQLParameter("@MaxDate", request.EndDate);
+            parameters.AddSQLParameter("@StartDate", request.StartDate);
+            parameters.AddSQLParameter("@EndDate", request.EndDate);
             var report = await _dbManager.ExecuteListAsync<ItemMovementItemResponse>("sp_GetItemMovementsReport", parameters);
             return report;
         }
@@ -75,8 +75,8 @@ namespace DataAccessLayer.Repositories.Reports
             {
                 parameters.AddSQLParameter("@BuildingId", DBNull.Value);
             }
-            parameters.AddSQLParameter("@MinDate", request.StartDate);
-            parameters.AddSQLParameter("@MaxDate", request.EndDate);
+            parameters.AddSQLParameter("@StartDate", request.StartDate);
+            parameters.AddSQLParameter("@EndDate", request.EndDate);
             var report = await _dbManager.ExecuteListAsync<PurchaseInvoiceBalancesReportItemResponse>("sp_GetPurchaseInvoiceBalancesReport", parameters);
             return report;
         }
@@ -92,8 +92,8 @@ namespace DataAccessLayer.Repositories.Reports
             {
                 parameters.AddSQLParameter("@BuildingId", DBNull.Value);
             }
-            parameters.AddSQLParameter("@MinDate", request.StartDate);
-            parameters.AddSQLParameter("@MaxDate", request.EndDate);
+            parameters.AddSQLParameter("@StartDate", request.StartDate);
+            parameters.AddSQLParameter("@EndDate", request.EndDate);
             var report = await _dbManager.ExecuteListAsync<RentalInstallmentBalancesReportItemResponse>("sp_GetRentalInstallmentBalancesReport", parameters);
             return report;
         }
@@ -110,8 +110,8 @@ namespace DataAccessLayer.Repositories.Reports
             {
                 parameters.AddSQLParameter("@BuildingId", DBNull.Value);
             }
-            parameters.AddSQLParameter("@MinDate", request.StartDate);
-            parameters.AddSQLParameter("@MaxDate", request.EndDate);
+            parameters.AddSQLParameter("@StartDate", request.StartDate);
+            parameters.AddSQLParameter("@EndDate", request.EndDate);
             var report = await _dbManager.ExecuteListAsync<SalesContractBalancesReportItemResponse>("sp_GetSalesContractBalancesReport", parameters);
             return report;
         }

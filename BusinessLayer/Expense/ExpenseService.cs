@@ -16,19 +16,7 @@ public class ExpenseService : IExpenseService
     public ExpenseService(IExpenseRepository repo)
     {
         _repo = repo;
-    }
-    public List<LookupDTO> GetCategoriesLookUp()
-    {
-        var categories = Enum.GetValues<enExpenseCategory>()
-            .Select(ct => new LookupDTO
-            {
-                Id = (long?)ct,
-                Name = ct.GetDisplayName()
-            })
-            .ToList();
-
-        return categories;
-    }
+    } 
 
     public async Task<IsSuccessAddResponse> AddAsync(AddExpenseRequest request)
     {

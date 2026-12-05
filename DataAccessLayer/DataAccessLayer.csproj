@@ -26,7 +26,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Repositories\Users\Enums\" />
     <Folder Include="Repositories\Users\Results\" />
   </ItemGroup>
 

@@ -1,8 +1,8 @@
 ﻿using DataAccessLayer;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
-using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Apartments.DTOs;
+using DataAccessLayer.Repositories.Apartments.Enum;
 
 namespace RepositoryLayer.Repositories.Apartments
 {

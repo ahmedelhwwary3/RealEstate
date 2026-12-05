@@ -4,7 +4,6 @@ using RealEstate.Global.Helpers;
 using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
-using DataAccessLayer.Enums;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
@@ -14,7 +13,8 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using BusinessLayer.Users; 
+using BusinessLayer.Users;
+using DataAccessLayer.Repositories.Users.Enums;
 
 namespace RealEstate.Users
 {

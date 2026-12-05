@@ -1,5 +1,5 @@
-﻿using DataAccessLayer.Enums;
-using DataAccessLayer.Enums.Filters;
+﻿ 
+using DataAccessLayer.Repositories.Users.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;

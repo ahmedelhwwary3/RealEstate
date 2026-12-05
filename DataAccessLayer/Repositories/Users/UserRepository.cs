@@ -1,9 +1,8 @@
-﻿
-using DataAccessLayer.Enums;
-using DataAccessLayer.Enums.Filters;
+﻿//using DataAccessLayer.Enums.Filters;
 using DataAccessLayer.Repositories.User.DTOs;
 using DataAccessLayer.Repositories.Users;
-using Microsoft.EntityFrameworkCore; 
+using DataAccessLayer.Repositories.Users.Enums;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.Repositories.User
 {

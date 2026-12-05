@@ -2,14 +2,14 @@
 using Azure.Core;
 using BusinessLayer.Users;
 using DataAccessLayer.Enums;
-using DataAccessLayer.Enums.Filters;
 using DataAccessLayer.Repositories.User.DTOs;
+using DataAccessLayer.Repositories.Users.Enums;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
-using RealEstate.Users; 
+using RealEstate.Users;
 using SmartPOS_UILayer.Global;
 using System.ComponentModel;
 using System.Data;

@@ -1,7 +1,7 @@
 ﻿using DataAccessLayer.Entities;
-using DataAccessLayer.Enums;
 
 using DataAccessLayer.Repositories.People.DTOs;
+using DataAccessLayer.Repositories.People.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.Repositories.People

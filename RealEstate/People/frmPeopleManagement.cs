@@ -1,7 +1,7 @@
 ﻿using BusinessLayer.Person;
 using DataAccessLayer.Enums;
-using DataAccessLayer.Enums.Filters;
 using DataAccessLayer.Repositories.People.DTOs;
+using DataAccessLayer.Repositories.People.Enums;
 using DataAccessLayer.Repositories.User.DTOs;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Controls;

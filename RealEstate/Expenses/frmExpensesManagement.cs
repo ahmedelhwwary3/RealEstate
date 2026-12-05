@@ -1,9 +1,8 @@
 ﻿using BusinessLayer.Building;
 using BusinessLayer.Expense;
-using DataAccessLayer.DTOs;
-using DataAccessLayer.Enums;
-using DataAccessLayer.Enums.Filters;
+using DataAccessLayer.DTOs; 
 using DataAccessLayer.Repositories.Expenses.DTOs;
+using DataAccessLayer.Repositories.Expenses.Enums;
 using DataAccessLayer.Repositories.Reports.DTOs;
 using DataAccessLayer.Repositories.User.DTOs;
 using Microsoft.Extensions.DependencyInjection;
@@ -80,8 +79,7 @@ namespace RealEstate.Expenses
 
         private async Task FillCategoriesInCombobox()
         {
-            var categories = _expenseService.GetCategoriesLookUp();
-            cbCategory.FillLookUpItems(categories, Messages.AllCategories);
+            cbCategory.FillComboBox<enExpenseCategory>(Messages.AllCategories); 
         }
 
         private async Task<GetExpensePeriodResponse> GetPeriodAsync()

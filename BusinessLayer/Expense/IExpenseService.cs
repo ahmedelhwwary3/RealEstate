@@ -7,8 +7,7 @@ namespace BusinessLayer.Expense;
 public interface IExpenseService
 {
     Task<GetExpensePeriodResponse?> GetPeriodAsync(GetExpensePeriodRequest request);
-    Task<List<ExpensesItemResponse>> SearchExpensesInPeriodAsync(SearchExpensesInPeriodRequest request);
-     List<LookupDTO> GetCategoriesLookUp();
+    Task<List<ExpensesItemResponse>> SearchExpensesInPeriodAsync(SearchExpensesInPeriodRequest request); 
     Task<GetExpenseResponse?> GetExpenseByIdAsync(long Id);
     Task<IsSuccessAddResponse> AddAsync(AddExpenseRequest request); 
     Task<IsSuccessAddResponse> UpdateAsync(UpdateExpenseRequest request);

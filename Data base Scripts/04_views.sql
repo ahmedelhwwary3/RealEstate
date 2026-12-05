@@ -118,40 +118,94 @@ SELECT
     OverdueInstallmentsAmount   = SUM(CASE WHEN IsOverdue = 1 THEN RemainingAmount ELSE 0 END)
 FROM dbo.vw_SaleInstallmentBalances
 GROUP BY BuildingId;
-GO
 
-/* ---- Sales contracts: price / paid / remaining / completed ---- */
-CREATE VIEW dbo.vw_SalesContractBalances
-AS
-SELECT
+
+
+GO
+ SELECT
     sc.SalesContractId,
     sc.ContractDate,
     sc.ApartmentId,
     a.BuildingId,
+    b.BuildingName,
+    a.ApartmentNumber,
     sc.PersonId,
-    sc.PaymentType,
+    p.FullName AS CustomerName,
+    p.Phone AS CustomerPhone,
+
+    PaymentType = CAST(
+        CASE
+            WHEN EXISTS (
+                SELECT 1
+                FROM dbo.SaleInstallments si
+                WHERE si.SalesContractId = sc.SalesContractId
+            )
+            THEN 1 -- Installments
+            ELSE 0 -- Cash
+        END AS TINYINT
+    ),
+
     sc.ContractPrice,
     sc.DownPayment,
-    DownPaymentPaid   = ISNULL(d.Paid, 0),
-    InstallmentsTotal = ISNULL(i.Total, 0),
-    InstallmentsPaid  = ISNULL(i.Paid, 0),
-    TotalPaid         = ISNULL(d.Paid, 0) + ISNULL(i.Paid, 0),
-    RemainingAmount   = sc.ContractPrice - ISNULL(d.Paid, 0) - ISNULL(i.Paid, 0),
-    IsCompleted = CAST(CASE WHEN sc.ContractPrice - ISNULL(d.Paid, 0) - ISNULL(i.Paid, 0) <= 0
-                            THEN 1 ELSE 0 END AS BIT),
-    HasOverdue  = CAST(CASE WHEN ISNULL(i.OverdueCount, 0) > 0 THEN 1 ELSE 0 END AS BIT)
+
+    DownPaymentPaid = ISNULL(d.Paid, 0),
+
+    InstallmentsTotal = ISNULL(ins.Total, 0),
+    InstallmentsPaid = ISNULL(ins.Paid, 0),
+
+    TotalPaid =
+        ISNULL(d.Paid, 0) + ISNULL(ins.Paid, 0),
+
+    RemainingAmount =
+        sc.ContractPrice
+        - ISNULL(d.Paid, 0)
+        - ISNULL(ins.Paid, 0),
+
+    IsCompleted = CAST(
+        CASE
+            WHEN sc.ContractPrice
+                 - ISNULL(d.Paid, 0)
+                 - ISNULL(ins.Paid, 0) <= 0
+            THEN 1
+            ELSE 0
+        END AS BIT
+    ),
+
+    HasOverdue = CAST(
+        CASE
+            WHEN ISNULL(ins.OverdueCount, 0) > 0
+            THEN 1
+            ELSE 0
+        END AS BIT
+    )
+
 FROM dbo.SalesContracts sc
-JOIN dbo.Apartments a ON a.ApartmentId = sc.ApartmentId
-OUTER APPLY (SELECT SUM(ra.Amount) AS Paid
-             FROM dbo.ReceiptAllocations ra
-             WHERE ra.SalesContractId = sc.SalesContractId) d
-OUTER APPLY (SELECT SUM(b.Amount)     AS Total,
-                    SUM(b.PaidAmount) AS Paid,
-                    SUM(CASE WHEN b.IsOverdue = 1 THEN 1 ELSE 0 END) AS OverdueCount
-             FROM dbo.vw_SaleInstallmentBalances b
-             WHERE b.SalesContractId = sc.SalesContractId) i;
-GO
- 
+
+INNER JOIN dbo.Apartments a
+    ON a.ApartmentId = sc.ApartmentId
+
+INNER JOIN dbo.Buildings b
+    ON b.BuildingId = a.BuildingId
+
+INNER JOIN dbo.People p
+    ON p.PersonId = sc.PersonId
+
+OUTER APPLY (
+    SELECT SUM(ra.Amount) AS Paid
+    FROM dbo.ReceiptAllocations ra
+    WHERE ra.SalesContractId = sc.SalesContractId
+) d
+
+OUTER APPLY (
+    SELECT
+        SUM(si.Amount) AS Total,
+        SUM(si.PaidAmount) AS Paid,
+        SUM(CASE WHEN si.IsOverdue = 1 THEN 1 ELSE 0 END) AS OverdueCount
+    FROM dbo.vw_SaleInstallmentBalances si
+    WHERE si.SalesContractId = sc.SalesContractId
+) ins;
+
+
 /* ---- Rental contracts: computed status + deposit + rent balances ----
    ContractStatus: 1 Active | 2 Expired | 3 TerminatedEarly */
 CREATE VIEW dbo.vw_RentalContractStatus
@@ -197,8 +251,7 @@ GO
 
 CREATE OR ALTER VIEW dbo.vw_ApartmentStatus
 AS
-SELECT        a.ApartmentId, a.BuildingId, b.BuildingName, a.FloorNumber, a.ApartmentNumber, 
-a.BlockStatus, a.ConstructionStatus, a.IsActive, a.Area, a.RoomsCount, a.BathroomsCount, a.FinishingType, a.CreatedAt
+SELECT        a.ApartmentId, a.BuildingId, b.BuildingName, a.FloorNumber, a.ApartmentNumber,   a.ConstructionStatus, a.IsActive, a.Area, a.RoomsCount, a.BathroomsCount, a.FinishingType, a.CreatedAt
 FROM            dbo.Apartments AS a INNER JOIN
                          dbo.Buildings AS b ON b.BuildingId = a.BuildingId
 GO

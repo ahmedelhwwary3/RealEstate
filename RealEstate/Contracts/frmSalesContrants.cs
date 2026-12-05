@@ -1,14 +1,13 @@
 ﻿using BusinessLayer.Building;
 using BusinessLayer.SalesContract;
 using DataAccessLayer.DTOs;
-using DataAccessLayer.Enums;
 using DataAccessLayer.Helpers;
 using DataAccessLayer.Repositories.Expenses.DTOs;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Expenses;
 using RealEstate.Global.Controls;
-using RealEstate.Global.Extensions; 
+using RealEstate.Global.Extensions;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -19,6 +18,7 @@ using System.Text;
 using System.Threading.Tasks;
 using RealEstate.Global.Helpers;
 using System.Windows.Forms;
+using DataAccessLayer.Repositories.SalesContracts.Enums;
 
 namespace RealEstate.Contracts
 {

@@ -2,8 +2,8 @@
 using BusinessLayer.Building;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Enums;
-using DataAccessLayer.Enums.Filters;
 using DataAccessLayer.Repositories.Apartments.DTOs;
+using DataAccessLayer.Repositories.Apartments.Enum;
 using DataAccessLayer.Repositories.Buildings.DTOs;
 using DataAccessLayer.Repositories.User.DTOs;
 using Microsoft.Extensions.DependencyInjection;

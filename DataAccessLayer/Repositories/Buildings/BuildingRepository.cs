@@ -1,7 +1,7 @@
 ﻿using DataAccessLayer;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
-using DataAccessLayer.Enums;
+using DataAccessLayer.Repositories.Apartments.Enum;
 using DataAccessLayer.Repositories.Buildings.DTOs;
 using Microsoft.EntityFrameworkCore;
 

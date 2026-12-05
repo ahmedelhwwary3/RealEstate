@@ -6,13 +6,12 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace DataAccessLayer.Enums
-{ 
-    public enum enMovementType
-    {
-        [Display(Name = "مشتريات")]
-        Purchases = 1,
-
-        [Display(Name = "صرف مواد")]
-        IssuedMaterials = 2
+{
+    public enum enActivityStatus
+    { 
+        [Display(Name = "نشط")]
+        Active =1,
+        [Display(Name = "غير نشط")]
+        Inactive =2
     }
 }

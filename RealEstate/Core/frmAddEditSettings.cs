@@ -1,6 +1,6 @@
 ﻿using BusinessLayer.Settings;
-using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Setting.DTOs;
+using DataAccessLayer.Repositories.Settings.Enums;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Helpers;

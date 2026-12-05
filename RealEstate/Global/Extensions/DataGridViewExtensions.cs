@@ -1,11 +1,16 @@
 ﻿using BusinessLayer.Helpers;
-using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Apartments.DTOs;
+using DataAccessLayer.Repositories.Apartments.Enum;
 using DataAccessLayer.Repositories.Buildings.DTOs;
+using DataAccessLayer.Repositories.Buildings.Enums;
 using DataAccessLayer.Repositories.Expenses.DTOs;
+using DataAccessLayer.Repositories.Expenses.Enums;
+using DataAccessLayer.Repositories.Items.Enums;
 using DataAccessLayer.Repositories.People.DTOs;
+using DataAccessLayer.Repositories.People.Enums;
 using DataAccessLayer.Repositories.Reports.DTOs;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
+using DataAccessLayer.Repositories.SalesContracts.Enums;
 using RealEstate.Global.Helpers;
 using System;
 using System.Collections.Generic;

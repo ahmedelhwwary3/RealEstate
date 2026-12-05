@@ -1,5 +1,5 @@
 ﻿using DataAccessLayer.Entities;
-using DataAccessLayer.Enums;
+using DataAccessLayer.Repositories.Apartments.Enum;
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -5,6 +5,7 @@ using BusinessLayer.Helpers;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Buildings.DTOs;
+using DataAccessLayer.Repositories.Buildings.Enums;
 using DataAccessLayer.Repositories.Expenses.DTOs;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Controls;
@@ -139,7 +140,7 @@ namespace RealEstate.Buildings
 
         private async Task SetDefaultValues()
         {
-            string? startDate = Program.Configuration.GetSection("Application").GetSection("MinDate").Value;
+            string? startDate = Program.Configuration.GetSection("Application").GetSection("StartDate").Value;
             if (string.IsNullOrEmpty(startDate))
                 throw new Exception("Application MinDate not found in appsettings.json");
 

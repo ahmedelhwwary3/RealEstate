@@ -6,6 +6,7 @@ using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Apartments.DTOs;
+using DataAccessLayer.Repositories.Apartments.Enum;
 using DataAccessLayer.Repositories.Buildings.DTOs;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Controls;

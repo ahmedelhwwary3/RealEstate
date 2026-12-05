@@ -16,7 +16,7 @@ using BusinessLayer.SalesContract;
 using BusinessLayer.Settings;
 using BusinessLayer.SupplierPayment;
 using BusinessLayer.Users;
-using DataAccessLayer.Enums;
+using DataAccessLayer.Repositories.Users.Enums;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Helpers;
 using SmartPOS_UILayer.Global;

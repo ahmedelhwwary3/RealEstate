@@ -1,8 +1,8 @@
 ﻿using BusinessLayer.Helpers;
 using BusinessLayer.Person;
 using ClosedXML.Excel;
-using DataAccessLayer.Enums.Filters;
 using DataAccessLayer.Repositories.People.DTOs;
+using DataAccessLayer.Repositories.People.Enums;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;

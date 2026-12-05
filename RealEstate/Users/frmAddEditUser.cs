@@ -16,6 +16,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using BusinessLayer.Users;
 using DataAccessLayer.Helpers;
+using DataAccessLayer.Repositories.Users.Enums;
 
 namespace RealEstate.Users
 {

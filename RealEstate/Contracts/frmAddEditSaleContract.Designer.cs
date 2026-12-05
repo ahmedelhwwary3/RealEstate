@@ -348,6 +348,7 @@
             cbBuildings.Name = "cbBuildings";
             cbBuildings.Size = new Size(286, 23);
             cbBuildings.TabIndex = 197;
+            cbBuildings.SelectedIndexChanged += cbBuildings_SelectedIndexChanged;
             // 
             // txtAreaAtContract
             // 
@@ -485,8 +486,10 @@
             // 
             // frmAddEditSaleContract
             // 
+            AcceptButton = btnSave;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnClose;
             ClientSize = new Size(1086, 618);
             Controls.Add(tcContract);
             Controls.Add(btnSave);

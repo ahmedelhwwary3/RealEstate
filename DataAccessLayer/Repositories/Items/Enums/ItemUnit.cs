@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DataAccessLayer.Enums
+namespace DataAccessLayer.Repositories.Items.Enums
 {
     public enum enItemUnit
     {

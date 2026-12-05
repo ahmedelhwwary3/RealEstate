@@ -1,4 +1,4 @@
-﻿using DataAccessLayer.Enums; 
+﻿using DataAccessLayer.Repositories.Users.Enums;
 
 namespace DataAccessLayer.Repositories.User.DTOs
 {

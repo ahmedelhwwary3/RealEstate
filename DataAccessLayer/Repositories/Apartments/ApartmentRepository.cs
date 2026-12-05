@@ -1,8 +1,9 @@
 ﻿using DataAccessLayer;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
-using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Apartments.DTOs;
+using DataAccessLayer.Repositories.Apartments.Enum;
+using DataAccessLayer.Repositories.SalesContracts.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace RepositoryLayer.Repositories.Apartments

@@ -1,7 +1,6 @@
 ﻿using BusinessLayer.Helpers;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Enums;
-using DataAccessLayer.Enums.Filters;
 using DocumentFormat.OpenXml.Office2013.Drawing.ChartStyle;
 using DocumentFormat.OpenXml.Spreadsheet;
 using RealEstate.Global.Helpers;
@@ -17,9 +16,9 @@ namespace RealEstate.Global.Extensions
     {
         private const int _default = -1;
         public static void FillLookUpItems(
-     this ComboBox cb,
-     List<LookupDTO> items,
-     string? FirstNullText = null)
+            this ComboBox cb,
+            List<LookupDTO> items,
+            string? FirstNullText = null)
         {
             // Prevent selection events during binding
             cb.BeginUpdate();
@@ -39,31 +38,26 @@ namespace RealEstate.Global.Extensions
                     return;
                 }
 
-                // Work on a copy to avoid modifying the original list
-                var lookupItems = new List<LookupDTO>(items);
-
+                // Work on a copy to avoid modifying the original listitems
                 if (!string.IsNullOrWhiteSpace(FirstNullText))
                 {
-                    lookupItems.Insert(0, new LookupDTO
+                    items.Insert(0, new LookupDTO
                     {
-                        Id = null,
+                        Id = _default,
                         Name = FirstNullText
                     });
                 }
 
-                if (lookupItems.Count == 0)
+                if (items.Count == 0)
                 {
                     cb.SelectedIndex = -1;
                     return;
                 }
 
-                cb.DataSource = lookupItems;
+                cb.DataSource = items;
 
                 // Select first item only if binding succeeded
-                if (cb.Items.Count > 0)
-                    cb.SelectedIndex = 0;
-                else
-                    cb.SelectedIndex = -1;
+                cb.SelectedIndex = cb.Items.Count > 0 ? 0 : -1; 
             }
             finally
             {
@@ -120,10 +114,9 @@ namespace RealEstate.Global.Extensions
 
         public static long? MapLookUpValue(this ComboBox cb)
         {
-            if (cb.SelectedItem is not LookupDTO selectedItem)
+            if (((LookupDTO)cb.SelectedItem) == null)
                 return null;
-
-            return selectedItem.Id;
+            return ((LookupDTO)cb.SelectedItem ).Id==_default?null: ((LookupDTO)cb.SelectedItem).Id;
         }
     }
 }
