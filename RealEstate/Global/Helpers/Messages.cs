@@ -9,6 +9,9 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string PaymentStatus = "حالة الدفع";
+        public const string InstallmentNumber = "رقم القسط";
+        public const string DueAmount = "المبلغ المستحق";
         public const string DownPaymentMustBePositive = "المقدم يجب أن يكون أكبر من صفر";
         public const string InvalidArea = "المساحة غير صحيحة";
         public const string DownPaymentMustBeLessThenContractAmount = "المقدم يجب أن يكون أقل من قيمة العقد.";

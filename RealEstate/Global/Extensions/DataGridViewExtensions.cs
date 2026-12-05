@@ -117,6 +117,10 @@ namespace RealEstate.Global.Extensions
                 case nameof(SaleContractItemResponse.SalePaymentType):
                     SetEnumText(e, typeof(enSalePaymentType));
                     break;
+
+                case nameof(GetSaleContractWithInstallmentsResponse.SaleContractPaymentType):
+                    SetEnumText(e, typeof(enSalePaymentType));
+                    break;
             }
 
         }

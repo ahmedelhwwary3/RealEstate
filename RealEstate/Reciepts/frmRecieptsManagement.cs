@@ -11,9 +11,9 @@ using System.Windows.Forms;
 
 namespace RealEstate.Reciepts
 {
-    public partial class frmReciepts : frmBase
+    public partial class frmRecieptsManagement : frmBase
     {
-        public frmReciepts()
+        public frmRecieptsManagement()
         {
             InitializeComponent();
         }

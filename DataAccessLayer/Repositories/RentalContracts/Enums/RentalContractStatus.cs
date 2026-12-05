@@ -7,10 +7,21 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer.Repositories.RentalContracts.Enums
 {
-    public enum enRentalContractStatus : byte
+    public enum enInstallmentStatus : byte
     {
-        [Display(Name = "ساري")] Active = 1,
-        [Display(Name = "منتهي")] Expired = 2,
-        [Display(Name = "أُنهي مبكراً")] TerminatedEarly = 3
+        [Display(Name = "في الانتظار")]
+        Pending = 1,
+
+        [Display(Name = "مدفوع جزئياً")]
+        PartiallyPaid = 2,
+
+        [Display(Name = "مدفوع")]
+        Paid = 3,
+
+        [Display(Name = "متأخر")]
+        Overdue = 4,
+
+        [Display(Name = "متأخر - مدفوع جزئياً")]
+        PartiallyPaidOverdue = 5
     }
 }

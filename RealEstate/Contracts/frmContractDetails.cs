@@ -1,0 +1,142 @@
+﻿using BusinessLayer.Helpers;
+using DataAccessLayer.Repositories.SaleInstallments.DTOs;
+using DataAccessLayer.Repositories.SalesContracts.DTOs;
+using RealEstate.Global.Controls;
+using RealEstate.Global.Extensions;
+using RealEstate.Global.Helpers;
+using RealEstate.Reciepts;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace RealEstate.Contracts
+{
+    public partial class frmContractDetails : frmBase
+    {
+        private long _saleContractId;
+        private bool _isLoading = true;
+        public frmContractDetails(long saleContractId)
+        {
+            InitializeComponent();
+            _saleContractId = saleContractId;
+        }
+
+        private void llReciepts_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            frmRecieptsManagement frm = new frmRecieptsManagement();
+            frm.ShowDialog();
+        }
+
+        private async void frmContractDetails_Load(object sender, EventArgs e)
+        {
+            SetDefaultValues();
+            await LoadSaleContractAsync();
+        }
+
+        private async Task LoadSaleContractAsync()
+        {
+            _isLoading = true;
+            var contract = await _saleContractService.GetContractWithInstallmentsAsync(_saleContractId);
+            _isLoading = false;
+            if (contract == null)
+            {
+                MessageBox.Show(
+                    Messages.SaleContractNotFoundText,
+                    Messages.NotFoundCaption,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                llReciepts.Enabled = false;
+                return;
+            }
+
+            dgvSaleInstallments.DataSource = contract.Installments;
+            lblApartmentInBuilding.Text = contract.ApartmentInBuilding;
+            lblContractAmount.Text = contract.DueAmount.ToString("N0");
+            lblContractDate.Text = contract.ContractDate.ToString();
+            lblCustomerName.Text = contract.CustomerName;
+            lblRemaining.Text = contract.RemaingAmount.ToString("N0");
+            lblTotalPaid.Text = contract.TotalPaid.ToString("N0");
+            lblPaymentType.Text = contract.SaleContractPaymentType.GetDisplayName();
+            RefreshCount();
+        }
+
+        private void RefreshCount() => lblCount.Text = dgvSaleInstallments.Rows.Count.ToString("N0");
+
+        private void SetDefaultValues()
+        {
+            lblApartmentInBuilding.Text = Messages.NotAvailable;
+            lblContractAmount.Text = Messages.NotAvailable;
+            lblContractDate.Text = Messages.NotAvailable;
+            lblCustomerName.Text = Messages.NotAvailable;
+            lblRemaining.Text = Messages.NotAvailable;
+            lblTotalPaid.Text = Messages.NotAvailable;
+        }
+
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            frmContractDetails_Load(sender, e);
+        }
+
+        private void btnExportExcel_Click(object sender, EventArgs e)
+        {
+            ExportHelper.ExportExcel(dgvSaleInstallments);
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void dgvSaleInstallments_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            if (dgvSaleInstallments.Columns.Count != 6)
+                throw new Exception();
+
+            // Hidden Columns
+            dgvSaleInstallments.Columns[nameof(SaleContractInstallmentItemResponse.InstallmentNumber)].Visible = false; 
+
+            // Header Text
+            dgvSaleInstallments.Columns[nameof(SaleContractInstallmentItemResponse.InstallmentNumber)].HeaderText=Messages.InstallmentNumber; 
+            dgvSaleInstallments.Columns[nameof(SaleContractInstallmentItemResponse.DueAmount)].HeaderText = Messages.DueAmount;
+            dgvSaleInstallments.Columns[nameof(SaleContractInstallmentItemResponse.PaidAmount)].HeaderText = Messages.PaidAmount;
+            dgvSaleInstallments.Columns[nameof(SaleContractInstallmentItemResponse.RemainingAmount)].HeaderText = Messages.RemainingAmount;
+            dgvSaleInstallments.Columns[nameof(SaleContractInstallmentItemResponse.PaymentStatus)].HeaderText = Messages.PaymentStatus;
+             
+            dgvSaleInstallments.Columns[nameof(SaleContractInstallmentItemResponse.InstallmentNumber)].DisplayIndex = 0;
+            dgvSaleInstallments.Columns[nameof(SaleContractInstallmentItemResponse.DueAmount)].DisplayIndex = 1;
+            dgvSaleInstallments.Columns[nameof(SaleContractInstallmentItemResponse.PaidAmount)].DisplayIndex = 2;
+            dgvSaleInstallments.Columns[nameof(SaleContractInstallmentItemResponse.RemainingAmount)].DisplayIndex = 3;
+            dgvSaleInstallments.Columns[nameof(SaleContractInstallmentItemResponse.PaymentStatus)].DisplayIndex = 4;
+
+
+            // Column Widths
+            dgvSaleInstallments.Columns[nameof(SaleContractInstallmentItemResponse.InstallmentNumber)].Width = 120;
+            dgvSaleInstallments.Columns[nameof(SaleContractInstallmentItemResponse.PaidAmount)].Width = 100;
+            dgvSaleInstallments.Columns[nameof(SaleContractInstallmentItemResponse.DueAmount)].Width = 100;
+            dgvSaleInstallments.Columns[nameof(SaleContractInstallmentItemResponse.DueDate)].Width = 100;
+            dgvSaleInstallments.Columns[nameof(SaleContractInstallmentItemResponse.PaymentStatus)].Width = 110;
+
+            // Date Format
+            dgvSaleInstallments.Columns[nameof(SaleContractInstallmentItemResponse.DueDate)]
+                .DefaultCellStyle.Format = Global.Helpers.GlobalFormats.DataGridViewDate;
+
+            // Numeric Format
+            dgvSaleInstallments.SetCountFormat(
+                nameof(SaleContractInstallmentItemResponse.DueAmount),
+                nameof(SaleContractInstallmentItemResponse.PaidAmount),
+                nameof(SaleContractInstallmentItemResponse.RemainingAmount)
+            );
+        }
+
+        private void dgvSaleInstallments_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            dgvSaleInstallments.SetEnumFormatting(e);
+        }
+    }
+}

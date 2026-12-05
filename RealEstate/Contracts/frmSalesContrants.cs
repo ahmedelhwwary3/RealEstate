@@ -25,16 +25,16 @@ namespace RealEstate.Contracts
     public partial class frmSalesContrants : frmBase
     {
         private bool _isLoading = true;
-        private SearchSalesContractsRequest _searchRequest= new SearchSalesContractsRequest();
+        private SearchSalesContractsRequest _searchRequest = new SearchSalesContractsRequest();
         private bool _isSearchAvailable = false;
         public frmSalesContrants()
         {
-            InitializeComponent(); 
+            InitializeComponent();
         }
 
         private async void frmSalesContrants_Load(object sender, EventArgs e)
-        { 
-            await SetComboboxesToDefault();  
+        {
+            await SetComboboxesToDefault();
             await RefreshDateTimePickersAsync();
             await RefreshSaleContractsAsync();
         }
@@ -44,7 +44,7 @@ namespace RealEstate.Contracts
         {
             _isLoading = true;
             await FillBuildingsInCombobox();
-            cbPayementType.FillComboBox<enSalePaymentType>(Messages.AllSalePaymentTypes); 
+            cbPayementType.FillComboBox<enSalePaymentType>(Messages.AllSalePaymentTypes);
             _isLoading = false;
         }
 
@@ -163,7 +163,7 @@ namespace RealEstate.Contracts
 
         private async void cbPayementType_SelectedIndexChanged(object sender, EventArgs e)
         {
-            _searchRequest.PaymentType = cbPayementType.MapEnumValue<enSalePaymentType>() ; 
+            _searchRequest.PaymentType = cbPayementType.MapEnumValue<enSalePaymentType>();
             await RefreshSaleContractsAsync();
         }
 
@@ -250,7 +250,7 @@ namespace RealEstate.Contracts
         {
             dgvContracts.SetEnumFormatting(e);
         }
-         
+
         private async void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
             long saleContractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.SaleContractId)].Value);
@@ -305,5 +305,11 @@ namespace RealEstate.Contracts
             e.Cancel = false;
         }
 
+        private void detailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            long saleContractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.SaleContractId)].Value);
+            frmContractDetails frm = new frmContractDetails(saleContractId);
+            frm.ShowDialog();
+        }
     }
 }

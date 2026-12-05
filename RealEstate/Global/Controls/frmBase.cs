@@ -11,6 +11,7 @@ using BusinessLayer.ReceiptAllocation;
 using BusinessLayer.RentalContract;
 using BusinessLayer.RentalInstallment;
 using BusinessLayer.Report;
+using BusinessLayer.SaleInstallment;
 using BusinessLayer.Sales;
 using BusinessLayer.SalesContract;
 using BusinessLayer.Settings;
@@ -52,6 +53,7 @@ namespace RealEstate.Global.Controls
         protected readonly IReportService _reportService;
         protected readonly IRentalInstallmentService _rentalInstallmentService;
         protected readonly IRentalContractService _rentalContractService;
+        protected readonly ISaleInstallmentService _saleInstallmentService;
         public frmBase()
         {
             InitializeComponent();
@@ -76,6 +78,7 @@ namespace RealEstate.Global.Controls
             _saleContractService = Program.ServiceProvider.GetRequiredService<ISalesContractService>();
             _rentalInstallmentService = Program.ServiceProvider.GetRequiredService<IRentalInstallmentService>();
             _rentalContractService = Program.ServiceProvider.GetRequiredService<IRentalContractService>();
+            _saleInstallmentService = Program.ServiceProvider.GetRequiredService<ISaleInstallmentService>();
 
         }
 

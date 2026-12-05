@@ -111,7 +111,7 @@ namespace RealEstate.Core
 
         private void receiptsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmReciepts frm = new frmReciepts();
+            frmRecieptsManagement frm = new frmRecieptsManagement();
             frm.ShowDialog();
         }
 

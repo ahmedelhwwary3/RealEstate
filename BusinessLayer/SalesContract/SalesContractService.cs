@@ -150,6 +150,11 @@ public class SalesContractService : ISalesContractService
         return await _repo.GetContractByIdAsync(Id);
     }
 
+    public async Task<GetSaleContractWithInstallmentsResponse?> GetContractWithInstallmentsAsync(long saleContractId)
+    {
+        return await _repo.GetContractWithInstallmentsAsync(saleContractId);
+    }
+
     public async Task<GetSaleContractsPeriodResponse?> GetPeriodAsync(GetSaleContractsPeriondRequest request)
     {
         return await _repo.GetPeriodAsync(request);

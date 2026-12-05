@@ -1,9 +1,11 @@
 ﻿using Azure.Core;
 using DataAccessLayer;
 using DataAccessLayer.Entities;
+using DataAccessLayer.Repositories.RentalContracts.Enums;
+using DataAccessLayer.Repositories.SaleInstallments.DTOs;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
-using Microsoft.EntityFrameworkCore;
 using DataAccessLayer.Repositories.SalesContracts.Enums;
+using Microsoft.EntityFrameworkCore;
 
 namespace RepositoryLayer.Repositories.SalesContracts
 {
@@ -101,6 +103,35 @@ namespace RepositoryLayer.Repositories.SalesContracts
                     FirstDueDate = c.FirstDueDate,
                     ExpectedHandoverDate = c.ExpectedHandoverDate,
                     InstallmentCount = c.InstallmentCount
+                }).SingleOrDefaultAsync();
+        }
+
+        public async Task<GetSaleContractWithInstallmentsResponse?> GetContractWithInstallmentsAsync(long saleContractId)
+        {
+            return await Context.SalesContracts
+                .Where(c => c.SalesContractId == saleContractId)
+                .Select(c => new GetSaleContractWithInstallmentsResponse
+                {
+                    Installments = c.SaleInstallments.Select(i => new SaleContractInstallmentItemResponse
+                    {
+                        InstallmentNumber = i.InstallmentNumber,
+                        DueDate = i.DueDate,
+                        DueAmount = i.Amount,
+                        PaidAmount = i.ReceiptAllocations.Select(r => r.Amount).Sum(),
+
+                        PaymentStatus = i.Amount == i.ReceiptAllocations.Select(r => r.Amount).Sum() ? enInstallmentStatus.Paid :
+                    i.DueDate > DateOnly.FromDateTime(DateTime.UtcNow) ? i.ReceiptAllocations.Select(r => r.Amount).Sum() > 0 ? enInstallmentStatus.PartiallyPaid : enInstallmentStatus.Pending :
+                    i.ReceiptAllocations.Select(r => r.Amount).Sum() > 0 ? enInstallmentStatus.PartiallyPaidOverdue : enInstallmentStatus.Overdue
+                    }).ToList(),
+
+                    ApartmentInBuilding = $"شقة ({c.Apartment.ApartmentNumber})-{c.Apartment.Building.BuildingName}",
+                    ApartmentId = c.ApartmentId,
+                    BuildingId = c.Apartment.BuildingId,
+                    DueAmount = c.ContractPrice,
+                    ContractDate = c.ContractDate,
+                    CustomerName = c.Person.FullName,
+                    TotalPaid = c.ReceiptAllocations.Select(r => r.Amount).Sum(),
+                    SaleContractPaymentType = c.InstallmentCount != null ? enSalePaymentType.Installments : enSalePaymentType.Installments
                 }).SingleOrDefaultAsync();
         }
     }
