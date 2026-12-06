@@ -37,7 +37,7 @@ namespace RealEstate.Dashboards
         {
             SetDefaultValues();
             _filter = new GetSalesOverviewRequest();
-            await FillBuildingsInCombobox();
+            await FillBuildingsInCombobox(cbBuildings);
             await SearchSalesAsync(_filter);
         }
 
@@ -80,14 +80,7 @@ namespace RealEstate.Dashboards
             lblTotalContractsPercent.Text = Messages.NotAvailable;
             lblTotalInstallmentsPercent.Text = Messages.NotAvailable;
         }
-
-        private async Task FillBuildingsInCombobox()
-        {
-            var buildings = await _buildingService.GetBuildingsLookUpAsync();  
-            cbBuildings.FillLookUpItems(buildings, Messages.AllBuildings);
-            cbBuildings.Enabled = buildings.Count > 0;
-        }
-
+          
         private async Task SearchSalesAsync(GetSalesOverviewRequest filter)
         {
             var sales = await _salesService.GetSalesOverviewAsync(filter);

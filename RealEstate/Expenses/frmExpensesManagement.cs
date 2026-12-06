@@ -4,6 +4,7 @@ using DataAccessLayer.DTOs;
 using DataAccessLayer.Repositories.Expenses.DTOs;
 using DataAccessLayer.Repositories.Expenses.Enums;
 using DataAccessLayer.Repositories.Reports.DTOs;
+using DataAccessLayer.Repositories.Reports.Enums;
 using DataAccessLayer.Repositories.User.DTOs;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Controls;
@@ -35,14 +36,14 @@ namespace RealEstate.Expenses
         private async void frmExpensesManagement_Load(object sender, EventArgs e)
         {
             await SetComboboxesToDefault();
-            await RefreshDateTimePickersAsync();
+            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin,dtpMax, btnRefresh, btnExportExcel);
             await SearchExpesnesAsync(); 
         }
 
         private async Task SetComboboxesToDefault()
         {
             _isLoading = true;
-            await FillBuildingsInCombobox();
+            await FillBuildingsInCombobox(cbBuildings);
             cbCategory.FillComboBox<enExpenseCategory>(Messages.AllCategories);
             _isLoading = false;
         }
@@ -60,24 +61,6 @@ namespace RealEstate.Expenses
         }
 
         private void RefreshCount() => lblCount.Text = dgvExports.Rows.Count.ToString("N0");
-
-        private async Task FillBuildingsInCombobox()
-        {
-            _isLoading = true;
-            var buildings = await _buildingService.GetBuildingsLookUpAsync();
-            if (buildings.Count == 0)
-            {
-                MessageBox.Show(
-                    Messages.BuildingsNotFoundText,
-                    Messages.NotFoundCaption,
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-                cbBuildings.Enabled = false;
-                return;
-            }
-            cbBuildings.FillLookUpItems(buildings, Messages.AllBuildings);
-            _isLoading = false;
-        }
           
         private async Task<GetPeriodResponse> GetPeriodAsync()
         { 
@@ -90,50 +73,7 @@ namespace RealEstate.Expenses
 
             _isLoading = false;
             return period;
-        }
-
-        private async Task RefreshDateTimePickersAsync()
-        {
-            if (_isLoading)
-                return;
-             
-            var period = await GetPeriodAsync();  
-            if (period == null)
-            {
-                dtpMax.Enabled = false;
-                dtpMin.Enabled = false;
-                btnRefresh.Enabled = false;
-                btnExportExcel.Enabled = false;
-                return;
-            }
-            _isReportAvailable = period != null;
-            dtpMin.Enabled = _isReportAvailable;
-            dtpMax.Enabled = _isReportAvailable;
-            btnRefresh.Enabled = _isReportAvailable;
-            btnExportExcel.Enabled = _isReportAvailable;
-            if (_isReportAvailable)
-            {
-                DateTime maxDate = period.MaxDate.Value.ToDateTime(TimeOnly.MinValue);
-                DateTime minDate = period.MinDate.Value.ToDateTime(TimeOnly.MinValue);
-
-                dtpMin.MinDate = DateTimePicker.MinimumDateTime;
-                dtpMin.MaxDate = DateTimePicker.MaximumDateTime;
-
-                dtpMax.MinDate = DateTimePicker.MinimumDateTime;
-                dtpMax.MaxDate = DateTimePicker.MaximumDateTime;
-
-                // Set minimum and maximum limits
-                dtpMin.MinDate = minDate;
-                dtpMin.MaxDate = maxDate;
-
-                dtpMax.MinDate = minDate;
-                dtpMax.MaxDate = maxDate;
-
-                // Set selected values
-                dtpMin.Value = minDate;
-                dtpMax.Value = maxDate;
-            } 
-        }
+        } 
 
         private void btnAddExpense_Click(object sender, EventArgs e)
         {
@@ -286,7 +226,7 @@ namespace RealEstate.Expenses
         private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
             _searchRequest.BuildingId = cbBuildings.MapLookUpValue();
-            await RefreshDateTimePickersAsync();
+            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             await SearchExpesnesAsync();
         }
 

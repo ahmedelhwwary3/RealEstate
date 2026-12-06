@@ -17,8 +17,11 @@ using BusinessLayer.SalesContract;
 using BusinessLayer.Settings;
 using BusinessLayer.SupplierPayment;
 using BusinessLayer.Users;
+using DataAccessLayer.DTOs;
+using DataAccessLayer.Repositories.SaleInstallments.DTOs;
 using DataAccessLayer.Repositories.Users.Enums;
 using Microsoft.Extensions.DependencyInjection;
+using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
 using SmartPOS_UILayer.Global;
 using System;
@@ -35,6 +38,9 @@ namespace RealEstate.Global.Controls
 {
     public partial class frmBase : Form
     {
+        protected bool _isLoading=true;
+        protected bool _isReportAvailable = false;
+
         protected readonly ISalesContractService _saleContractService;
         protected readonly ISettingService _settingsService;
         protected readonly IPurchaseService _purchaseService;
@@ -80,6 +86,81 @@ namespace RealEstate.Global.Controls
             _rentalContractService = Program.ServiceProvider.GetRequiredService<IRentalContractService>();
             _saleInstallmentService = Program.ServiceProvider.GetRequiredService<ISaleInstallmentService>();
 
+        }
+
+        protected async Task RefreshDateTimePickersAsync(
+            Func<Task<GetPeriodResponse?>> getPeriodMethod,DateTimePicker dtpMin,
+            DateTimePicker dtpMax,Button? btnRefresh=null,Button? btnExportExcel=null)
+        {
+            if (_isLoading)
+                return;
+
+            _isLoading = true;
+            var period= await getPeriodMethod.Invoke(); 
+            if (getPeriodMethod == null)
+            {
+                dtpMax.Enabled = false;
+                dtpMin.Enabled = false;
+                if (btnRefresh != null)
+                {
+                    btnRefresh.Enabled = false;
+                }
+                if (btnExportExcel != null)
+                {
+
+                    btnExportExcel.Enabled = false;
+                }
+                _isLoading = false;
+                return;
+            }
+            _isReportAvailable = getPeriodMethod != null;
+            dtpMin.Enabled = _isReportAvailable;
+            dtpMax.Enabled = _isReportAvailable;
+            btnRefresh.Enabled = _isReportAvailable;
+            btnExportExcel.Enabled = _isReportAvailable;
+            if (_isReportAvailable)
+            {
+                DateTime maxDate = period.MaxDate.Value.ToDateTime(TimeOnly.MinValue);
+                DateTime minDate = period.MinDate.Value.ToDateTime(TimeOnly.MinValue);
+
+                dtpMin.MinDate = DateTimePicker.MinimumDateTime;
+                dtpMin.MaxDate = DateTimePicker.MaximumDateTime;
+
+                dtpMax.MinDate = DateTimePicker.MinimumDateTime;
+                dtpMax.MaxDate = DateTimePicker.MaximumDateTime;
+
+                // Set minimum and maximum limits
+                dtpMin.MinDate = minDate;
+                dtpMin.MaxDate = maxDate;
+
+                dtpMax.MinDate = minDate;
+                dtpMax.MaxDate = maxDate;
+
+                // Set selected values
+                dtpMin.Value = minDate;
+                dtpMax.Value = maxDate;
+            }
+            _isLoading = false;
+
+        }
+
+
+        protected async Task FillBuildingsInCombobox(ComboBox cb)
+        {
+            _isLoading = true;
+            var buildings = await _buildingService.GetBuildingsLookUpAsync();
+            if (buildings.Count == 0)
+            {
+                MessageBox.Show(
+                    Messages.BuildingsNotFoundText,
+                    Messages.NotFoundCaption,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                cb.Enabled = false;
+                return;
+            }
+            cb.FillLookUpItems(buildings, Messages.AllBuildings);
+            _isLoading = false;
         }
 
         public void ShowDialogIfAdmin()

@@ -1,5 +1,5 @@
-﻿using DataAccessLayer.Repositories.Expenses.Enums;
-using DataAccessLayer.Repositories.RentalContracts.Enums;
+﻿using DataAccessLayer.Enums;
+using DataAccessLayer.Repositories.Expenses.Enums;
 using DataAccessLayer.Repositories.SalesContracts.Enums;
 using System;
 using System.Collections.Generic;

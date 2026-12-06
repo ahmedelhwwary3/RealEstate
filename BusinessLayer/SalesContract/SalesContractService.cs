@@ -169,7 +169,7 @@ public class SalesContractService : ISalesContractService
         return await _repo.GetContractWithInstallmentsAsync(saleContractId);
     }
 
-    public async Task<GetSaleContractsPeriodResponse?> GetPeriodAsync(GetSaleContractsPeriondRequest request)
+    public async Task<GetPeriodResponse?> GetPeriodAsync(GetSaleContractsPeriondRequest request)
     {
         return await _repo.GetPeriodAsync(request);
     }

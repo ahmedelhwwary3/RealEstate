@@ -33,16 +33,21 @@
             salesToolStripMenuItem = new ToolStripMenuItem();
             purchasesToolStripMenuItem = new ToolStripMenuItem();
             expensesToolStripMenuItem = new ToolStripMenuItem();
+            addExpenseToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem6 = new ToolStripSeparator();
             reportsCenterToolStripMenuItem = new ToolStripMenuItem();
             buildingProfitabilityReportToolStripMenuItem = new ToolStripMenuItem();
             realEstateManagementToolStripMenuItem = new ToolStripMenuItem();
             buildingsToolStripMenuItem = new ToolStripMenuItem();
+            addBuildingToolStripMenuItem = new ToolStripMenuItem();
             apartmentManagementToolStripMenuItem = new ToolStripMenuItem();
+            addApartmentToolStripMenuItemToolStripMenuItem = new ToolStripMenuItem();
             salesManagementToolStripMenuItem = new ToolStripMenuItem();
             saleContractsToolStripMenuItem = new ToolStripMenuItem();
             allSaleContractsToolStripMenuItem = new ToolStripMenuItem();
             installmentsContractsToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuItem7 = new ToolStripSeparator();
+            addSaleContractToolStripMenuItem = new ToolStripMenuItem();
             rentalContractsToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem5 = new ToolStripSeparator();
             receiptsToolStripMenuItem = new ToolStripMenuItem();
@@ -110,12 +115,20 @@
             // 
             // expensesToolStripMenuItem
             // 
+            expensesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { addExpenseToolStripMenuItem });
             expensesToolStripMenuItem.Image = Properties.Resources.expenses32;
             expensesToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             expensesToolStripMenuItem.Name = "expensesToolStripMenuItem";
             expensesToolStripMenuItem.Size = new Size(246, 38);
             expensesToolStripMenuItem.Text = "المصروفات";
             expensesToolStripMenuItem.Click += expensesToolStripMenuItem_Click;
+            // 
+            // addExpenseToolStripMenuItem
+            // 
+            addExpenseToolStripMenuItem.Name = "addExpenseToolStripMenuItem";
+            addExpenseToolStripMenuItem.Size = new Size(201, 30);
+            addExpenseToolStripMenuItem.Text = "إضافة مصروف";
+            addExpenseToolStripMenuItem.Click += addExpenseToolStripMenuItem_Click;
             // 
             // toolStripMenuItem6
             // 
@@ -151,6 +164,7 @@
             // 
             // buildingsToolStripMenuItem
             // 
+            buildingsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { addBuildingToolStripMenuItem });
             buildingsToolStripMenuItem.Image = Properties.Resources.building32;
             buildingsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             buildingsToolStripMenuItem.Name = "buildingsToolStripMenuItem";
@@ -158,14 +172,29 @@
             buildingsToolStripMenuItem.Text = "المباني";
             buildingsToolStripMenuItem.Click += buildingsToolStripMenuItem_Click;
             // 
+            // addBuildingToolStripMenuItem
+            // 
+            addBuildingToolStripMenuItem.Name = "addBuildingToolStripMenuItem";
+            addBuildingToolStripMenuItem.Size = new Size(177, 30);
+            addBuildingToolStripMenuItem.Text = "إضافة مبنى";
+            addBuildingToolStripMenuItem.Click += addBuildingToolStripMenuItem_Click;
+            // 
             // apartmentManagementToolStripMenuItem
             // 
+            apartmentManagementToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { addApartmentToolStripMenuItemToolStripMenuItem });
             apartmentManagementToolStripMenuItem.Image = Properties.Resources.apartment;
             apartmentManagementToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             apartmentManagementToolStripMenuItem.Name = "apartmentManagementToolStripMenuItem";
             apartmentManagementToolStripMenuItem.Size = new Size(155, 38);
             apartmentManagementToolStripMenuItem.Text = "الشقق";
             apartmentManagementToolStripMenuItem.Click += apartmentManagementToolStripMenuItem_Click;
+            // 
+            // addApartmentToolStripMenuItemToolStripMenuItem
+            // 
+            addApartmentToolStripMenuItemToolStripMenuItem.Name = "addApartmentToolStripMenuItemToolStripMenuItem";
+            addApartmentToolStripMenuItemToolStripMenuItem.Size = new Size(174, 30);
+            addApartmentToolStripMenuItemToolStripMenuItem.Text = "إضافة شقة";
+            addApartmentToolStripMenuItemToolStripMenuItem.Click += addApartmentToolStripMenuItemToolStripMenuItem_Click;
             // 
             // salesManagementToolStripMenuItem
             // 
@@ -178,7 +207,7 @@
             // 
             // saleContractsToolStripMenuItem
             // 
-            saleContractsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { allSaleContractsToolStripMenuItem, installmentsContractsToolStripMenuItem });
+            saleContractsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { allSaleContractsToolStripMenuItem, installmentsContractsToolStripMenuItem, toolStripMenuItem7, addSaleContractToolStripMenuItem });
             saleContractsToolStripMenuItem.Image = Properties.Resources.contract;
             saleContractsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             saleContractsToolStripMenuItem.Name = "saleContractsToolStripMenuItem";
@@ -188,16 +217,28 @@
             // allSaleContractsToolStripMenuItem
             // 
             allSaleContractsToolStripMenuItem.Name = "allSaleContractsToolStripMenuItem";
-            allSaleContractsToolStripMenuItem.Size = new Size(240, 30);
-            allSaleContractsToolStripMenuItem.Text = "إدارة عقود البيع";
+            allSaleContractsToolStripMenuItem.Size = new Size(281, 30);
+            allSaleContractsToolStripMenuItem.Text = "إدارة جيمع عقود البيع";
             allSaleContractsToolStripMenuItem.Click += allSaleContractsToolStripMenuItem_Click;
             // 
             // installmentsContractsToolStripMenuItem
             // 
             installmentsContractsToolStripMenuItem.Name = "installmentsContractsToolStripMenuItem";
-            installmentsContractsToolStripMenuItem.Size = new Size(240, 30);
-            installmentsContractsToolStripMenuItem.Text = "عقود البيع بالتقسيط";
+            installmentsContractsToolStripMenuItem.Size = new Size(281, 30);
+            installmentsContractsToolStripMenuItem.Text = "إدارة عقود البيع بالتقسيط";
             installmentsContractsToolStripMenuItem.Click += installmentsContractsToolStripMenuItem_Click;
+            // 
+            // toolStripMenuItem7
+            // 
+            toolStripMenuItem7.Name = "toolStripMenuItem7";
+            toolStripMenuItem7.Size = new Size(278, 6);
+            // 
+            // addSaleContractToolStripMenuItem
+            // 
+            addSaleContractToolStripMenuItem.Name = "addSaleContractToolStripMenuItem";
+            addSaleContractToolStripMenuItem.Size = new Size(281, 30);
+            addSaleContractToolStripMenuItem.Text = "إضافة عقد بيع";
+            addSaleContractToolStripMenuItem.Click += addSaleContractToolStripMenuItem_Click;
             // 
             // rentalContractsToolStripMenuItem
             // 
@@ -206,6 +247,7 @@
             rentalContractsToolStripMenuItem.Name = "rentalContractsToolStripMenuItem";
             rentalContractsToolStripMenuItem.Size = new Size(220, 38);
             rentalContractsToolStripMenuItem.Text = "عقود الإيجار";
+            rentalContractsToolStripMenuItem.Click += rentalContractsToolStripMenuItem_Click;
             // 
             // toolStripMenuItem5
             // 
@@ -443,5 +485,10 @@
         private ToolStripMenuItem peopleManagementToolStripMenuItem;
         private ToolStripMenuItem allSaleContractsToolStripMenuItem;
         private ToolStripMenuItem installmentsContractsToolStripMenuItem;
+        private ToolStripMenuItem addExpenseToolStripMenuItem;
+        private ToolStripMenuItem addBuildingToolStripMenuItem;
+        private ToolStripSeparator toolStripMenuItem7;
+        private ToolStripMenuItem addSaleContractToolStripMenuItem;
+        private ToolStripMenuItem addApartmentToolStripMenuItemToolStripMenuItem;
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Azure.Core;
+using DataAccessLayer.DTOs;
 using DataAccessLayer.Repositories.Reports;
 using DataAccessLayer.Repositories.Reports.DTOs;
 using System;
@@ -37,7 +38,7 @@ namespace BusinessLayer.Report
             return await _query.GetPurchaseInvoiceBalancesReportAsync(request);
         }
          
-        public async Task<GetReportPeriodResponse> GetReportPeriodAsync(GetReportPeriodRequest request)
+        public async Task<GetPeriodResponse?> GetReportPeriodAsync(GetReportPeriodRequest request)
         {
             return await _query.GetReportPeriodAsync(request);
         }

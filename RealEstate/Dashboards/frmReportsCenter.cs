@@ -37,10 +37,10 @@ namespace RealEstate.Dashboards
         {
             _isLoading = true;
             FillReportTypesInCombobox();
-            await FillBuildingsInCombobox();
+            await FillBuildingsInCombobox(cbBuildings);
             _isLoading = false;
-            await RefreshDateTimePickersAsync(); 
-            
+            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpStart, dtpEnd, btnRefresh, btnExportExcel);
+
         }
          
         private async void btnRefresh_Click(object sender, EventArgs e)
@@ -110,51 +110,9 @@ namespace RealEstate.Dashboards
                         break;
                     }
             }
-        }
+        } 
 
-        private async Task RefreshDateTimePickersAsync()
-        {
-            if (_isLoading)
-                return;
-
-            _isLoading = true;
-            var period = await GetPeriodAsync();
-            if (period == null)
-            {
-                dtpEnd.Enabled = false;
-                dtpStart.Enabled = false;
-                btnRefresh.Enabled = false;
-                btnExportExcel.Enabled = false;
-                _isLoading = false;
-                return;
-            }
-
-            _isReportAvailable = period.MinDate.HasValue && period.MaxDate.HasValue;
-            dtpStart.Enabled = _isReportAvailable;
-            dtpEnd.Enabled = _isReportAvailable;
-            btnRefresh.Enabled = _isReportAvailable;
-            btnExportExcel.Enabled = _isReportAvailable;
-            if (_isReportAvailable)
-            {
-                dtpEnd.MinDate = DateTimePicker.MinimumDateTime;
-                dtpEnd.MaxDate = DateTimePicker.MaximumDateTime;
-                dtpStart.MinDate = DateTimePicker.MinimumDateTime;
-                dtpStart.MaxDate = DateTimePicker.MaximumDateTime;
-
-                dtpStart.MaxDate = period.MaxDate.Value;
-                dtpEnd.MaxDate = period.MaxDate.Value;
-
-                dtpStart.MinDate = period.MinDate.Value;
-                dtpEnd.MinDate = period.MinDate.Value;
-
-                dtpEnd.Value = period.MaxDate.Value;
-                dtpStart.Value = period.MinDate.Value;
-            }
-            _isLoading = false;
-        }
-
-
-        private async Task<GetReportPeriodResponse> GetPeriodAsync()
+        private async Task<GetPeriodResponse?> GetPeriodAsync()
         {
             var period = await _reportService.GetReportPeriodAsync(new GetReportPeriodRequest
             {
@@ -181,31 +139,15 @@ namespace RealEstate.Dashboards
             cbReportType.DropDownStyle = ComboBoxStyle.DropDownList;
             cbReportType.SelectedIndex = (int)enReportTypeFilter.BuildingProfitability;
         }
-
-        private async Task FillBuildingsInCombobox()
-        {
-            var buildings = await _buildingService.GetBuildingsLookUpAsync();
-            if (buildings .Count==0)
-            {
-                MessageBox.Show(
-                    Messages.BuildingsNotFoundText,
-                    Messages.NotFoundCaption,
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-                cbBuildings.Enabled = false;
-                return;
-            }
-            cbBuildings.FillLookUpItems(buildings,Messages.AllBuildings);
-        }
-
+          
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
         }
 
         private async void cbFilters_SelectedValueChanged(object sender, EventArgs e)
-        { 
-            await RefreshDateTimePickersAsync(); 
+        {
+            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpStart, dtpEnd, btnRefresh, btnExportExcel);
         }
 
         private void dgvReport_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)

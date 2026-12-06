@@ -117,7 +117,7 @@ namespace DataAccessLayer.Repositories.Reports
         }
 
 
-        public async Task<GetReportPeriodResponse> GetReportPeriodAsync(GetReportPeriodRequest request)
+        public async Task<DataAccessLayer.DTOs.GetPeriodResponse?> GetReportPeriodAsync(GetReportPeriodRequest request)
         {
             var parameters = new HashSet<SqlParameter>();
             if (request.BuildingId.HasValue)
@@ -129,7 +129,7 @@ namespace DataAccessLayer.Repositories.Reports
                 parameters.AddSQLParameter("@BuildingId", DBNull.Value);
             }
             parameters.AddSQLParameter("@ReportType", request.ReportType);
-            var period = await _dbManager.ExecuteObjectAsync<GetReportPeriodResponse>("sp_GetReportDateRange", parameters);
+            var period = await _dbManager.ExecuteObjectAsync<DataAccessLayer.DTOs.GetPeriodResponse>("sp_GetReportDateRange", parameters);
             return period;
         }
     }

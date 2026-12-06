@@ -114,7 +114,7 @@ namespace RealEstate.Core
             frmRecieptsManagement frm = new frmRecieptsManagement();
             frm.ShowDialog();
         }
-          
+
         private void purchaseInvoicesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmPurchaseInvoices frm = new frmPurchaseInvoices();
@@ -196,6 +196,36 @@ namespace RealEstate.Core
         private void installmentsContractsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmSaleInstallmentsManagement frm = new frmSaleInstallmentsManagement();
+            frm.ShowDialog();
+        }
+
+        private void addExpenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddEditExpense frm = new frmAddEditExpense();
+            frm.ShowDialog();
+        }
+
+        private void addBuildingToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddEditBuilding frm = new frmAddEditBuilding();
+            frm.ShowDialog();
+        }
+
+        private void addSaleContractToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddEditSaleContract frm = new frmAddEditSaleContract();
+            frm.ShowDialog();
+        }
+
+        private void addApartmentToolStripMenuItemToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddEditApartment frm = new frmAddEditApartment();
+            frm.ShowDialog();
+        }
+
+        private void rentalContractsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmRentalContractsManagement frm = new frmRentalContractsManagement();
             frm.ShowDialog();
         }
     }

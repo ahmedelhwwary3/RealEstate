@@ -98,7 +98,7 @@ namespace RealEstate.Expenses
 
             txtDescription.Clear();
             SetTitle();
-            await FillBuildingsInCombobox();
+            await FillBuildingsInCombobox(cbBuildings);
             await FillApartmentsInCombobox();
             cbCategories.FillComboBox<enExpenseCategory>(Messages.AllCategories);
             _isLoading = false;
@@ -116,22 +116,7 @@ namespace RealEstate.Expenses
             var apartments = await _apartmentService.GetBuildingApartmentsLookUpItemsAsync(buildingId);
             cbApartments.FillLookUpItems(apartments, Messages.UnDefined);
         }
-          
-        private async Task FillBuildingsInCombobox()
-        {
-            var buildings = await _buildingService.GetBuildingsLookUpAsync();
-            if (buildings.Count == 0)
-            {
-                MessageBox.Show(
-                    Messages.BuildingsNotFoundText,
-                    Messages.NotFoundCaption,
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-                btnSave.Enabled = false;
-            }
-            cbBuildings.FillLookUpItems(buildings);
-        }
-
+           
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();

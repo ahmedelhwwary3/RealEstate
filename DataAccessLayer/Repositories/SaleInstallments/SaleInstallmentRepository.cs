@@ -1,9 +1,9 @@
 ﻿using DataAccessLayer;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Repositories.SaleInstallments.DTOs;
-using DataAccessLayer.Repositories.RentalContracts.Enums;
 using Microsoft.EntityFrameworkCore;
 using DataAccessLayer.DTOs;
+using DataAccessLayer.Enums;
 
 namespace RepositoryLayer.Repositories.SaleInstallments
 {

@@ -1,5 +1,8 @@
-﻿namespace BusinessLayer.RentalContract;
+﻿using DataAccessLayer.Repositories.RentalContracts.DTOs;
+
+namespace BusinessLayer.RentalContract;
 
 public interface IRentalContractService
 {
+    Task<List<RentalContractItemResponse>> SearchRentalContractsAsync(SearchRentalInstallmentsRequest request);
 }

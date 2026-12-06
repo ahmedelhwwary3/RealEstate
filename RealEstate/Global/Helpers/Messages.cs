@@ -9,6 +9,14 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string AllRentalContractStatuses = "كل حالات عقد الإيجار";
+        public const string ContractStatus = "حالة العقد";
+        public const string RentalContractId = "عقد الإيجار Id";
+        public const string MonthlyInstallmentsCount = "عدد الأقساط";
+        public const string RentAmount = "قيمة الإيجار";
+        public const string SecurityDeposit = "مبلغ التأمين";
+        public const string EndDate = "تاريخ نهاية العقد";
+        public const string StartDate = "تاريخ بداية العقد";
         public const string AlternatePhoneAndPhoneAreIdentcal = "يجب أن يكون الرقم الأساسي مختلف عن الرقم البديل";
         public const string InvalidPhoneNumber = "رقم الهاتف فير صحيح";
         public const string SaleContractId = "العقد Id";
@@ -24,7 +32,7 @@ namespace RealEstate.Global.Helpers
         public const string EditSaleContract = "تعديل عقد البيع";
         public const string AddSaleContract = "إضافة عقد البيع";
         public const string SaleContractNotFoundText = "هذا العقد غير موجود";
-        public const string PersonId = "Id";
+        public const string PersonId = "الشخص Id";
         public const string AllSalePaymentTypes = "كل أنواع السداد";
         public const string ConfirmDeleteSaleContractText =
       "هل أنت متأكد من حذف عقد البيع؟ سيتم حذف جميع الأقساط ووصولات الدفع المرتبطة بهذا العقد، ولا يمكن التراجع عن هذا الإجراء.";

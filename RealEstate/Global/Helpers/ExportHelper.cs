@@ -1,5 +1,6 @@
 ﻿using BusinessLayer.Helpers;
 using ClosedXML.Excel;
+using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Apartments.DTOs;
 using DataAccessLayer.Repositories.Apartments.Enum;
 using DataAccessLayer.Repositories.Buildings.DTOs;
@@ -9,6 +10,7 @@ using DataAccessLayer.Repositories.Expenses.Enums;
 using DataAccessLayer.Repositories.Items.Enums;
 using DataAccessLayer.Repositories.People.DTOs;
 using DataAccessLayer.Repositories.People.Enums;
+using DataAccessLayer.Repositories.RentalContracts.DTOs;
 using DataAccessLayer.Repositories.RentalContracts.Enums;
 using DataAccessLayer.Repositories.Reports.DTOs;
 using DataAccessLayer.Repositories.SaleInstallments.DTOs;
@@ -270,6 +272,9 @@ namespace RealEstate.Global.Helpers
 
                 nameof(SaleContractInstallmentItemResponse.PaymentStatus)
                     => typeof(enInstallmentPaymentStatus),
+
+                nameof(RentalContractItemResponse.RentalContractStatus)
+            => typeof(enRentalContractStatus),
 
                 _ => null
             };

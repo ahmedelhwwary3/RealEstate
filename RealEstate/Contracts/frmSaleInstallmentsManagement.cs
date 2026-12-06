@@ -1,7 +1,7 @@
 ﻿using DataAccessLayer.DTOs;
+using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Expenses.DTOs;
 using DataAccessLayer.Repositories.Expenses.Enums;
-using DataAccessLayer.Repositories.RentalContracts.Enums;
 using DataAccessLayer.Repositories.SaleInstallments.DTOs;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Extensions;
@@ -36,69 +36,25 @@ namespace RealEstate.Contracts
 
         private async void frmSaleInstallmentsManagement_Load(object sender, EventArgs e)
         {
-            await SetComboboxesToDefault();
-            await RefreshDateTimePickersAsync();
+            await SetComboboxesToDefault(); 
+            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin,dtpMax,btnRefresh,btnExportExcel);
             await SearchInstallmentsAsync();
         }
 
-        private async Task RefreshDateTimePickersAsync()
+        private async Task<GetPeriodResponse?> GetPeriodAsync()
         {
-            if (_isLoading)
-                return;
-
-            _isLoading = true;
-            var period = await _saleInstallmentService.GetPeriodAsync(new GetSaleInstallmentsPeriodRequest
+            return await _saleInstallmentService.GetPeriodAsync(new GetSaleInstallmentsPeriodRequest
             {
                 BuildingId = cbBuildings.MapLookUpValue(),
                 SearchText = txtFilterValue.Text.Trim(),
                 Status = cbPaymentStatus.MapEnumValue<enInstallmentPaymentStatus>()
             });
-
-            if (period == null)
-            {
-                dtpMax.Enabled = false;
-                dtpMin.Enabled = false;
-                btnRefresh.Enabled = false;
-                btnExportExcel.Enabled = false; 
-                _isLoading = false;
-                return;
-            }
-            _isReportAvailable = period != null;
-            dtpMin.Enabled = _isReportAvailable;
-            dtpMax.Enabled = _isReportAvailable;
-            btnRefresh.Enabled = _isReportAvailable;
-            btnExportExcel.Enabled = _isReportAvailable;
-            if (_isReportAvailable)
-            {
-                DateTime maxDate = period.MaxDate.Value.ToDateTime(TimeOnly.MinValue);
-                DateTime minDate = period.MinDate.Value.ToDateTime(TimeOnly.MinValue);
-
-                dtpMin.MinDate = DateTimePicker.MinimumDateTime;
-                dtpMin.MaxDate = DateTimePicker.MaximumDateTime;
-
-                dtpMax.MinDate = DateTimePicker.MinimumDateTime;
-                dtpMax.MaxDate = DateTimePicker.MaximumDateTime;
-
-                // Set minimum and maximum limits
-                dtpMin.MinDate = minDate;
-                dtpMin.MaxDate = maxDate;
-
-                dtpMax.MinDate = minDate;
-                dtpMax.MaxDate = maxDate;
-
-                // Set selected values
-                dtpMin.Value = minDate;
-                dtpMax.Value = maxDate;
-            } 
-            _isLoading = false;
-
-        } 
-
-
+        }
+          
         private async Task SetComboboxesToDefault()
         {
             _isLoading = true;
-            await FillBuildingsInCombobox();
+            await FillBuildingsInCombobox(cbBuildings);
             cbPaymentStatus.FillComboBox<enInstallmentPaymentStatus>(Messages.AllPaymentStatuses);
             _isLoading = false;
         }
@@ -116,22 +72,7 @@ namespace RealEstate.Contracts
         }
 
         private void RefreshCount() => lblCount.Text = dgvSaleInstallments.Rows.Count.ToString("N0");
-
-        private async Task FillBuildingsInCombobox()
-        {  
-            var buildings = await _buildingService.GetBuildingsLookUpAsync();
-            if (buildings.Count == 0)
-            {
-                MessageBox.Show(
-                    Messages.BuildingsNotFoundText,
-                    Messages.NotFoundCaption,
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-                cbBuildings.Enabled = false;
-                return;
-            }
-            cbBuildings.FillLookUpItems(buildings, Messages.AllBuildings);  
-        }
+         
           
         private void btnClose_Click(object sender, EventArgs e)
         {
@@ -143,18 +84,19 @@ namespace RealEstate.Contracts
             if (_isLoading)
                 return;
 
-            _searchRequest.SearchText = txtFilterValue.Text.Trim();
-            await RefreshDateTimePickersAsync();
+            _searchRequest.SearchText = txtFilterValue.Text.Trim(); 
+            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             await SearchInstallmentsAsync();
         }
+         
 
         private async void cbPaymentStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_isLoading)
                 return;
 
-            _searchRequest.InstallmentStatus = cbPaymentStatus.MapEnumValue<enInstallmentPaymentStatus>();
-            await RefreshDateTimePickersAsync();
+            _searchRequest.InstallmentStatus = cbPaymentStatus.MapEnumValue<enInstallmentPaymentStatus>(); 
+            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             await SearchInstallmentsAsync();
         }
 
@@ -164,7 +106,7 @@ namespace RealEstate.Contracts
                 return;
 
             _searchRequest.BuildingId = cbBuildings.MapLookUpValue();
-            await RefreshDateTimePickersAsync();
+            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             await SearchInstallmentsAsync();
         }
 

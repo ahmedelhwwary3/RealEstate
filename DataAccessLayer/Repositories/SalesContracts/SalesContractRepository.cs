@@ -1,7 +1,8 @@
 ﻿using Azure.Core;
 using DataAccessLayer;
+using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
-using DataAccessLayer.Repositories.RentalContracts.Enums;
+using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.SaleInstallments.DTOs;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
 using DataAccessLayer.Repositories.SalesContracts.Enums;
@@ -59,7 +60,7 @@ namespace RepositoryLayer.Repositories.SalesContracts
             .ToListAsync();
         }
 
-        public async Task<GetSaleContractsPeriodResponse?> GetPeriodAsync(GetSaleContractsPeriondRequest request)
+        public async Task<GetPeriodResponse?> GetPeriodAsync(GetSaleContractsPeriondRequest request)
         {
             var query =   Context.SalesContracts
                 .AsNoTracking()

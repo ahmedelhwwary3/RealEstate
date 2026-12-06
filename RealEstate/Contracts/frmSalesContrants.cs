@@ -35,7 +35,7 @@ namespace RealEstate.Contracts
         private async void frmSalesContrants_Load(object sender, EventArgs e)
         {
             await SetComboboxesToDefault();
-            await RefreshDateTimePickersAsync();
+            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             await RefreshSaleContractsAsync();
         }
 
@@ -43,7 +43,7 @@ namespace RealEstate.Contracts
         private async Task SetComboboxesToDefault()
         {
             _isLoading = true;
-            await FillBuildingsInCombobox();
+            await FillBuildingsInCombobox(cbBuildings);
             cbPayementType.FillComboBox<enSalePaymentType>(Messages.AllSalePaymentTypes);
             _isLoading = false;
         }
@@ -61,24 +61,8 @@ namespace RealEstate.Contracts
         }
 
         private void RefreshCount() => lblCount.Text = dgvContracts.Rows.Count.ToString("N0");
-
-        private async Task FillBuildingsInCombobox()
-        {
-            var buildings = await _buildingService.GetBuildingsLookUpAsync();
-            if (buildings.Count == 0)
-            {
-                MessageBox.Show(
-                    Messages.BuildingsNotFoundText,
-                    Messages.NotFoundCaption,
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-                cbBuildings.Enabled = false;
-                return;
-            }
-            cbBuildings.FillLookUpItems(buildings, Messages.AllBuildings);
-        }
-
-        private async Task<GetSaleContractsPeriodResponse> GetPeriodAsync()
+         
+        private async Task<GetPeriodResponse?> GetPeriodAsync()
         {
             var period = await _saleContractService.GetPeriodAsync(new GetSaleContractsPeriondRequest
             {
@@ -87,57 +71,11 @@ namespace RealEstate.Contracts
             });
             return period;
         }
-
-        private async Task RefreshDateTimePickersAsync()
-        {
-            if (_isLoading)
-                return;
-
-            _isLoading = true;
-            var period = await GetPeriodAsync();
-            if (period == null)
-            {
-                dtpMax.Enabled = false;
-                dtpMin.Enabled = false;
-                btnRefresh.Enabled = false;
-                btnExportExcel.Enabled = false;
-                _isLoading = false;
-                return;
-            }
-            _isSearchAvailable = period != null;
-            dtpMin.Enabled = _isSearchAvailable;
-            dtpMax.Enabled = _isSearchAvailable;
-            btnRefresh.Enabled = _isSearchAvailable;
-            btnExportExcel.Enabled = _isSearchAvailable;
-            if (_isSearchAvailable)
-            {
-                DateTime maxDate = period.MaxDate.Value.ToDateTime(TimeOnly.MinValue);
-                DateTime minDate = period.MinDate.Value.ToDateTime(TimeOnly.MinValue);
-
-                dtpMin.MinDate = DateTimePicker.MinimumDateTime;
-                dtpMin.MaxDate = DateTimePicker.MaximumDateTime;
-
-                dtpMax.MinDate = DateTimePicker.MinimumDateTime;
-                dtpMax.MaxDate = DateTimePicker.MaximumDateTime;
-
-                // Set minimum and maximum limits
-                dtpMin.MinDate = minDate;
-                dtpMin.MaxDate = maxDate;
-
-                dtpMax.MinDate = minDate;
-                dtpMax.MaxDate = maxDate;
-
-                // Set selected values
-                dtpMin.Value = minDate;
-                dtpMax.Value = maxDate;
-            }
-            _isLoading = false;
-        }
-
+         
         private async void txtFilterValue_TextChanged(object sender, EventArgs e)
         {
             _searchRequest.SearchText = txtFilterValue.Text.Trim();
-            await RefreshDateTimePickersAsync();
+            await RefreshDateTimePickersAsync(GetPeriodAsync,dtpMin,dtpMax,btnRefresh,btnExportExcel);
             await RefreshSaleContractsAsync();
         }
 
@@ -156,7 +94,7 @@ namespace RealEstate.Contracts
         private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
             _searchRequest.BuildingId = cbBuildings.MapLookUpValue();
-            await RefreshDateTimePickersAsync();
+            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             await RefreshSaleContractsAsync();
         }
 
@@ -169,7 +107,7 @@ namespace RealEstate.Contracts
 
         private async void btnRefresh_Click(object sender, EventArgs e)
         {
-            await RefreshDateTimePickersAsync();
+            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
         }
 
         private void btnAddExpense_Click(object sender, EventArgs e)

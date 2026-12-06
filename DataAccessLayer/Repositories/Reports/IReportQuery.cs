@@ -1,4 +1,5 @@
-﻿using DataAccessLayer.Repositories.Reports.DTOs;
+﻿using DataAccessLayer.DTOs;
+using DataAccessLayer.Repositories.Reports.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +10,7 @@ namespace DataAccessLayer.Repositories.Reports
 {
     public interface IReportQuery
     {
-        Task<GetReportPeriodResponse> GetReportPeriodAsync(GetReportPeriodRequest request); 
+        Task<GetPeriodResponse?> GetReportPeriodAsync(GetReportPeriodRequest request); 
         Task<List<ApartmentStatusReportItemResponse>> GetApartmentStatusReportAsync(GetReportRequest request);
         Task<List<BuildingProfitabilityReportItemResponse>> GetBuildingProfitabilityReportAsync(GetReportRequest request);
         Task<List<ItemMovementItemResponse>> GetItemMovementsReportAsync(GetReportRequest request);
