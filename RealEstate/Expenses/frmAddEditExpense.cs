@@ -73,20 +73,13 @@ namespace RealEstate.Expenses
             cbBuildings.SelectedValue = expense.BuidlingId;
             await FillApartmentsInCombobox();
             cbCategories.SelectedValue = (long)expense.Category;
-            if (expense.ApartmentId.HasValue)
-            {
-                cbApartments.SelectedValue = expense.ApartmentId;
-            }
-            else
-            {
-                cbApartments.SelectedIndex = 0;
-            }
+            cbApartments.SelectedValue = expense.ApartmentId.HasValue ? expense.ApartmentId : 0; 
         }
 
         private async Task SetDefaultValues()
         {
             _isLoading = true;
-            string? startDate = Program.Configuration.GetSection("Application").GetSection("MinDate").Value;
+            string? startDate = Program.Configuration.GetSection("Application").GetSection("StartDate").Value;
             if (string.IsNullOrEmpty(startDate))
                 throw new Exception("Application MinDate not found in appsettings.json");
 
@@ -98,7 +91,7 @@ namespace RealEstate.Expenses
 
             txtDescription.Clear();
             SetTitle();
-            await FillBuildingsInCombobox(cbBuildings);
+            await FillBuildingsInCombobox(cbBuildings,false);
             await FillApartmentsInCombobox();
             cbCategories.FillComboBox<enExpenseCategory>(Messages.AllCategories);
             _isLoading = false;
@@ -114,7 +107,7 @@ namespace RealEstate.Expenses
         {
             long buildingId =cbBuildings.MapLookUpValue().Value;
             var apartments = await _apartmentService.GetBuildingApartmentsLookUpItemsAsync(buildingId);
-            cbApartments.FillLookUpItems(apartments, Messages.UnDefined);
+            cbApartments.FillLookUpItems(apartments);
         }
            
         private void btnClose_Click(object sender, EventArgs e)

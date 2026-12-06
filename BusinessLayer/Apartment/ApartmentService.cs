@@ -105,6 +105,13 @@ public class ApartmentService : IApartmentService
         if (apartmentId != null)
         {
             var apartment = _repo.Find(apartmentId.Value);
+            if(apartment==null)
+                return new IsSuccessResponse
+                {
+                    IsSuccess = false,
+                    Message = "الشقة غير موجودة"
+                };
+
             if (apartment.ApartmentNumber == apartmentNumber)
                 return new IsSuccessResponse
                 {

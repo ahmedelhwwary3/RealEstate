@@ -189,7 +189,7 @@ namespace RealEstate.Core
 
         private void allSaleContractsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmSalesContrants frm = new frmSalesContrants();
+            frmSalesContrantsManagement frm = new frmSalesContrantsManagement();
             frm.ShowDialog();
         }
 

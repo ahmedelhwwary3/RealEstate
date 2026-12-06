@@ -28,8 +28,10 @@ public class PersonService : IPersonService
             };
         }
 
-        if(!(Regex.IsMatch(request.Phone,GlobalFormats.Phone) 
-            && Regex.IsMatch(request.AlternatePhone, GlobalFormats.Phone)))
+        if (!(Regex.IsMatch(request.Phone, GlobalFormats.Phone)
+           ||
+           (!string.IsNullOrEmpty(request.AlternatePhone) &&
+           Regex.IsMatch(request.AlternatePhone, GlobalFormats.Phone))))
         {
             return new IsSuccessAddResponse
             {
@@ -162,6 +164,13 @@ public class PersonService : IPersonService
         if (personId != null)
         {
             var person = _repo.Find(personId.Value);
+            if (person == null)
+                return new IsSuccessResponse
+                {
+                    IsSuccess = false,
+                    Message = "الشخص غير موجود"
+                };
+
             if (person.NationalId == nationalId)
                 return new IsSuccessResponse
                 {
@@ -184,6 +193,13 @@ public class PersonService : IPersonService
         if (personId != null)
         {
             var person = _repo.Find(personId.Value);
+            if (person == null)
+                return new IsSuccessResponse
+                {
+                    IsSuccess = false,
+                    Message = "الشخص غير موجود"
+                };
+
             if (person.Phone == phone)
                 return new IsSuccessResponse
                 {
@@ -216,7 +232,9 @@ public class PersonService : IPersonService
         }
 
         if (!(Regex.IsMatch(request.Phone, GlobalFormats.Phone)
-            && Regex.IsMatch(request.AlternatePhone, GlobalFormats.Phone)))
+               ||
+               (!string.IsNullOrEmpty(request.AlternatePhone) &&
+               Regex.IsMatch(request.AlternatePhone, GlobalFormats.Phone))))
         {
             return new IsSuccessResponse
             {

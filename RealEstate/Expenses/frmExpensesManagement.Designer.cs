@@ -99,6 +99,7 @@
             // cbBuildings
             // 
             cbBuildings.AllowDrop = true;
+            cbBuildings.DropDownStyle = ComboBoxStyle.DropDownList;
             cbBuildings.FormattingEnabled = true;
             cbBuildings.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
             cbBuildings.Location = new Point(403, 298);
@@ -130,7 +131,7 @@
             label4.TabIndex = 40;
             label4.Text = "بحث";
             // 
-            // dtpEnd
+            // dtpMax
             // 
             dtpMax.Location = new Point(33, 352);
             dtpMax.Name = "dtpMax";
@@ -150,7 +151,7 @@
             label5.TabIndex = 163;
             label5.Text = "إلى تاريخ";
             // 
-            // dtpStart
+            // dtpMin
             // 
             dtpMin.Location = new Point(447, 352);
             dtpMin.Name = "dtpMin";
@@ -320,6 +321,7 @@
             // cbCategory
             // 
             cbCategory.AllowDrop = true;
+            cbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
             cbCategory.FormattingEnabled = true;
             cbCategory.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
             cbCategory.Location = new Point(33, 298);

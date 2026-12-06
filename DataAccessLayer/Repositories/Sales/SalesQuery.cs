@@ -47,14 +47,7 @@ namespace DataAccessLayer.Repositories.Sales
         public async Task<GetSalesOverviewResponse> GetSalesOverviewAsync(GetSalesOverviewRequest request)
         {
             var parameters = new HashSet<SqlParameter>();
-            if (request.BuildingId.HasValue)
-            {
-                parameters.AddSQLParameter("@BuildingId", request.BuildingId);
-            }
-            else
-            {
-                parameters.AddSQLParameter("@BuildingId", DBNull.Value);
-            } 
+            parameters.AddSQLParameter("@BuildingId", request.BuildingId.HasValue?request.BuildingId: DBNull.Value);
             var report = await _dbManager.ExecuteMultipleObjectAsync<GetSalesOverviewResponse>("sp_GetSalesOverview", parameters);
             return report;
         }

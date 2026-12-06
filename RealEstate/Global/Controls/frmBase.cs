@@ -97,7 +97,7 @@ namespace RealEstate.Global.Controls
 
             _isLoading = true;
             var period= await getPeriodMethod.Invoke(); 
-            if (getPeriodMethod == null)
+            if (period == null)
             {
                 dtpMax.Enabled = false;
                 dtpMin.Enabled = false;
@@ -113,7 +113,7 @@ namespace RealEstate.Global.Controls
                 _isLoading = false;
                 return;
             }
-            _isReportAvailable = getPeriodMethod != null;
+            _isReportAvailable = period != null && period.MaxDate.HasValue && period.MinDate.HasValue;
             dtpMin.Enabled = _isReportAvailable;
             dtpMax.Enabled = _isReportAvailable;
             btnRefresh.Enabled = _isReportAvailable;
@@ -145,7 +145,7 @@ namespace RealEstate.Global.Controls
         }
 
 
-        protected async Task FillBuildingsInCombobox(ComboBox cb)
+        protected async Task FillBuildingsInCombobox(ComboBox cb,bool withAll=true)
         {
             _isLoading = true;
             var buildings = await _buildingService.GetBuildingsLookUpAsync();
@@ -159,7 +159,7 @@ namespace RealEstate.Global.Controls
                 cb.Enabled = false;
                 return;
             }
-            cb.FillLookUpItems(buildings, Messages.AllBuildings);
+            cb.FillLookUpItems(buildings,withAll ? Messages.AllBuildings:null);
             _isLoading = false;
         }
 

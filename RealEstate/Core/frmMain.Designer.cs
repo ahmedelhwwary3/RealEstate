@@ -218,7 +218,7 @@
             // 
             allSaleContractsToolStripMenuItem.Name = "allSaleContractsToolStripMenuItem";
             allSaleContractsToolStripMenuItem.Size = new Size(281, 30);
-            allSaleContractsToolStripMenuItem.Text = "إدارة جيمع عقود البيع";
+            allSaleContractsToolStripMenuItem.Text = "إدارة جميع عقود البيع";
             allSaleContractsToolStripMenuItem.Click += allSaleContractsToolStripMenuItem_Click;
             // 
             // installmentsContractsToolStripMenuItem

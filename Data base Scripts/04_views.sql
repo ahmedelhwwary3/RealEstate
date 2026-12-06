@@ -38,33 +38,46 @@ GO
    - OverdueInstallmentItemDto (WHERE IsOverdue = 1)
    - the "Sale Installments Management" grid
    ============================================================ */
-CREATE VIEW dbo.vw_SaleInstallmentDetails
-AS
-SELECT
-    b.SaleInstallmentId,
-    b.SalesContractId,
-    b.BuildingId,
-    BuildingName    = bl.BuildingName,
-    b.ApartmentId,
-    a.ApartmentNumber,
-    b.PersonId,
-    CustomerName    = p.FullName,
-    CustomerPhone   = p.Phone,
-    b.InstallmentNumber,
-    b.DueDate,
-    b.Amount,
-    b.PaidAmount,
-    b.RemainingAmount,
-    b.IsOverdue,
-    DaysOverdue = CASE WHEN b.IsOverdue = 1
-                       THEN DATEDIFF(DAY, b.DueDate, CAST(GETDATE() AS DATE))
-                       ELSE 0 END
-FROM dbo.vw_SaleInstallmentBalances b
-JOIN dbo.Buildings bl ON bl.BuildingId = b.BuildingId
-JOIN dbo.Apartments a ON a.ApartmentId = b.ApartmentId
-JOIN dbo.People p ON p.PersonId = b.PersonId;
-GO
 
+
+
+
+SELECT        si.SaleInstallmentId, si.SalesContractId, si.InstallmentNumber, si.DueDate,
+si.Amount AS DueAmount, ISNULL(Paid.PaidAmount, 0) AS PaidAmount,
+si.Amount - ISNULL(Paid.PaidAmount, 0) AS RemainingAmount, 
+ CAST(CASE /* Fully paid*/ WHEN ISNULL(Paid.PaidAmount, 0) >= si.Amount THEN 3 /* Partially paid and overdue*/
+ WHEN ISNULL(Paid.PaidAmount, 0) > 0 AND si.DueDate < CONVERT(DATE, SYSUTCDATETIME()) 
+                         THEN 5 /* Partially paid and not overdue*/ WHEN ISNULL(Paid.PaidAmount, 0) > 0 THEN 2 /* Unpaid and overdue*/
+                         WHEN si.DueDate < CONVERT(DATE, SYSUTCDATETIME()) THEN 4 /* Pending*/ ELSE 1 END AS TINYINT) 
+                         AS PaymentStatus,IsOverdue =
+    CAST(
+        CASE
+            WHEN si.DueDate < CONVERT(DATE, SYSUTCDATETIME())
+                 AND si.Amount > ISNULL(Paid.PaidAmount, 0)
+            THEN 1
+            ELSE 0
+        END
+    AS BIT),
+
+DaysOverdue =
+    CASE
+        WHEN si.DueDate < CONVERT(DATE, SYSUTCDATETIME())
+             AND si.Amount > ISNULL(Paid.PaidAmount, 0)
+        THEN DATEDIFF(
+            DAY,
+            si.DueDate,
+            CONVERT(DATE, SYSUTCDATETIME())
+        )
+        ELSE 0
+    END, sc.ContractDate, sc.ContractPrice, sc.ApartmentId, a.ApartmentNumber, a.BuildingId, b.BuildingName, sc.PersonId, p.FullName AS CustomerName, p.Phone AS CustomerPhone
+FROM            dbo.SaleInstallments si INNER JOIN
+                         dbo.SalesContracts sc ON sc.SalesContractId = si.SalesContractId INNER JOIN
+                         dbo.Apartments a ON a.ApartmentId = sc.ApartmentId INNER JOIN
+                         dbo.Buildings b ON b.BuildingId = a.BuildingId INNER JOIN
+                         dbo.People p ON p.PersonId = sc.PersonId OUTER APPLY
+                             (SELECT        SUM(ra.Amount) AS PaidAmount
+                                FROM            dbo.ReceiptAllocations ra
+                                WHERE        ra.SaleInstallmentId = si.SaleInstallmentId) Paid;
 
 
 

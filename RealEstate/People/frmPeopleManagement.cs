@@ -1,4 +1,5 @@
-﻿using BusinessLayer.Person;
+﻿using BusinessLayer.Helpers;
+using BusinessLayer.Person;
 using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.People.DTOs;
 using DataAccessLayer.Repositories.People.Enums;
@@ -24,10 +25,11 @@ namespace RealEstate.People
     {
         private bool _isLoading = true;
         private SearchPeopleRequest _searchRequest = new SearchPeopleRequest();
-        public frmPeopleManagement()
+        private enPersonType? _openingFilter=null;
+        public frmPeopleManagement(enPersonType? openingFilter=null)
         {
             InitializeComponent();
-
+            _openingFilter = openingFilter;
         }
 
         private async void frmPeopleManagement_Load(object sender, EventArgs e)
@@ -35,6 +37,8 @@ namespace RealEstate.People
             _isLoading = true;
             SetComboBoxesToDefault();
             _isLoading = false;
+            cbPersonType.SelectedIndex = _openingFilter.HasValue ? 
+                cbPersonType.FindString(_openingFilter.GetDisplayName()) :cbPersonType.FindString(Messages.AllPersonTypes);
             await SearchPeopleAsync();
 
         }

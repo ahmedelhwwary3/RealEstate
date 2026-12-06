@@ -14,7 +14,7 @@ namespace RealEstate.Global.Extensions
 {
     public static class ComboBoxExtensions 
     {
-        private const int _default = -1;
+        public const int DefaultIndex = -1;
         public static void FillLookUpItems(
             this ComboBox cb,
             List<LookupDTO> items,
@@ -43,7 +43,7 @@ namespace RealEstate.Global.Extensions
                 {
                     items.Insert(0, new LookupDTO
                     {
-                        Id = _default,
+                        Id = DefaultIndex,
                         Name = FirstNullText
                     });
                 }
@@ -86,7 +86,7 @@ namespace RealEstate.Global.Extensions
             if (!string.IsNullOrEmpty(FirstNullText))
             {
                 cb.Items.Insert(0, new KeyValuePair<int, string>(
-                _default, FirstNullText));
+                DefaultIndex, FirstNullText));
             }
             cb.DisplayMember = "Value";
             cb.ValueMember = "Key";
@@ -103,7 +103,7 @@ namespace RealEstate.Global.Extensions
             };
         }
       
-        private static bool IsAllSelected(ComboBox cb) => ((KeyValuePair<int, string>)cb.SelectedItem).Key == _default; 
+        private static bool IsAllSelected(ComboBox cb) => ((KeyValuePair<int, string>)cb.SelectedItem).Key == DefaultIndex; 
 
         public static T? MapEnumValue<T>(this ComboBox cb)
         where T : struct, Enum
@@ -116,7 +116,7 @@ namespace RealEstate.Global.Extensions
         {
             if (((LookupDTO)cb.SelectedItem) == null)
                 return null;
-            return ((LookupDTO)cb.SelectedItem ).Id==_default?null: ((LookupDTO)cb.SelectedItem).Id;
+            return ((LookupDTO)cb.SelectedItem ).Id==DefaultIndex?null: ((LookupDTO)cb.SelectedItem).Id;
         }
     }
 }

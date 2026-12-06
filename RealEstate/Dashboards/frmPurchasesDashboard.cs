@@ -4,7 +4,8 @@ using RealEstate.Contracts;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
-using RealEstate.Inventory; 
+using RealEstate.Inventory;
+using RealEstate.People;
 using RealEstate.PurchaseInvoices;
 using RealEstate.SupplierPayments;
 using System;
@@ -12,6 +13,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using DataAccessLayer.Repositories.People.Enums;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -104,7 +106,7 @@ namespace RealEstate.Dashboards
 
         private void llSuppliersManagement_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmSupplierPayments frm = new frmSupplierPayments();
+            frmPeopleManagement frm = new frmPeopleManagement(enPersonType.Supplier);
             frm.ShowDialog();
         }
 

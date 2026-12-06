@@ -177,7 +177,7 @@
             // 
             btnRefresh.AllowDrop = true;
             btnRefresh.Image = Properties.Resources.refresh;
-            btnRefresh.Location = new Point(204, 64);
+            btnRefresh.Location = new Point(708, 65);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(71, 64);
             btnRefresh.TabIndex = 32;
@@ -463,6 +463,7 @@
             llSalesContracts.TabIndex = 145;
             llSalesContracts.TabStop = true;
             llSalesContracts.Text = "إدارة العقود";
+            llSalesContracts.LinkClicked += llSalesContracts_LinkClicked;
             // 
             // label5
             // 
@@ -853,6 +854,7 @@
             llInstallmentsContracts.TabIndex = 146;
             llInstallmentsContracts.TabStop = true;
             llInstallmentsContracts.Text = "إدارة الأقساط";
+            llInstallmentsContracts.LinkClicked += llInstallmentsContracts_LinkClicked;
             // 
             // label17
             // 

@@ -26,11 +26,11 @@ using static System.Net.WebRequestMethods;
 namespace RealEstate.Dashboards
 {
     public partial class frmSalesDashboard : frmBase
-    { 
+    {
         GetSalesOverviewRequest _filter;
         public frmSalesDashboard()
         {
-            InitializeComponent(); 
+            InitializeComponent();
         }
 
         private async void frmSalesDashboard_Load(object sender, EventArgs e)
@@ -80,7 +80,7 @@ namespace RealEstate.Dashboards
             lblTotalContractsPercent.Text = Messages.NotAvailable;
             lblTotalInstallmentsPercent.Text = Messages.NotAvailable;
         }
-          
+
         private async Task SearchSalesAsync(GetSalesOverviewRequest filter)
         {
             var sales = await _salesService.GetSalesOverviewAsync(filter);
@@ -125,9 +125,9 @@ namespace RealEstate.Dashboards
 
         }
 
-        private void btnRefresh_Click(object sender, EventArgs e)
+        private async void btnRefresh_Click(object sender, EventArgs e)
         {
-            frmSalesDashboard_Load(null, null);
+            await SearchSalesAsync(_filter);
         }
 
         private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
@@ -185,22 +185,23 @@ namespace RealEstate.Dashboards
             frmReportsCenter frm = new frmReportsCenter();
             frm.ShowDialogIfAdmin();
         }
+         
+
+        private void llReciepts_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            frmRecieptsManagement frm = new frmRecieptsManagement();
+            frm.ShowDialog();
+        }
 
         private void llSalesContracts_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmSalesContrants frm = new frmSalesContrants();
+            frmSalesContrantsManagement frm = new frmSalesContrantsManagement();
             frm.ShowDialog();
         }
 
         private void llInstallmentsContracts_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             frmSaleInstallmentsManagement frm = new frmSaleInstallmentsManagement();
-            frm.ShowDialog();
-        }
-
-        private void llReciepts_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            frmRecieptsManagement frm = new frmRecieptsManagement();
             frm.ShowDialog();
         }
     }

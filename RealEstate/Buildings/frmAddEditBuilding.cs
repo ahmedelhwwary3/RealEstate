@@ -150,7 +150,7 @@ namespace RealEstate.Buildings
 
             txtBuildingName.Clear();
             SetTitle();
-            cbConstructionStatus.FillComboBox<enBuildingConstructionStatus>(Messages.AllConstructionStatuses);
+            cbConstructionStatus.FillComboBox<enBuildingConstructionStatus>();
             chkIsActive.Checked = true;
         }
 

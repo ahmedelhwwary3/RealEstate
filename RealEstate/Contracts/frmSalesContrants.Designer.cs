@@ -1,6 +1,6 @@
 ﻿namespace RealEstate.Contracts
 {
-    partial class frmSalesContrants
+    partial class frmSalesContrantsManagement
     {
         /// <summary>
         /// Required designer variable.
@@ -366,7 +366,7 @@
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(cbBuildings);
-            Name = "frmSalesContrants";
+            Name = "frmSalesContrantsManagement";
             Text = "frmContrants";
             Load += frmSalesContrants_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();

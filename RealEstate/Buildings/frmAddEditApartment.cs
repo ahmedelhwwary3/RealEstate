@@ -98,8 +98,8 @@ namespace RealEstate.Buildings
             var buildings = await _buildingService.GetBuildingsLookUpAsync();
             cbBuildings.FillLookUpItems(buildings);
             cbBuildings.Enabled = buildings.Count > 0;
-            cbConstructionStatus.FillComboBox<enApartmentConstructionStatus>(Messages.AllConstructionStatuses);
-            cbFinishingType.FillComboBox<enFinishingType>(Messages.AllFinishingTypes);
+            cbConstructionStatus.FillComboBox<enApartmentConstructionStatus>();
+            cbFinishingType.FillComboBox<enFinishingType>();
         }
 
         private void SetTitle()
@@ -189,6 +189,18 @@ namespace RealEstate.Buildings
 
         private void txtApartmentNumber_Validating(object sender, CancelEventArgs e)
         {
+            if (!string.IsNullOrEmpty(txtApartmentNumber.Text.Trim()) )
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(txtApartmentNumber, string.Empty); 
+            }
+            else
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(txtApartmentNumber, Messages.RequiredField);
+                return;
+            }
+
             long buildingId = cbBuildings.MapLookUpValue().Value;
             var response = _apartmentService.IsUniqueByApartmentNumber(
                 txtApartmentNumber.Text.Trim(), buildingId, _apartmentId);

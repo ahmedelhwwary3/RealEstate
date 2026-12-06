@@ -38,9 +38,9 @@ namespace RealEstate.People
             // 
             // ctrlPersonDetails
             // 
-            ctrlPersonDetails.Location = new Point(12, 66);
+            ctrlPersonDetails.Location = new Point(12, 72);
             ctrlPersonDetails.Name = "ctrlPersonDetails";
-            ctrlPersonDetails.Size = new Size(738, 267);
+            ctrlPersonDetails.Size = new Size(882, 332);
             ctrlPersonDetails.TabIndex = 0;
             // 
             // lblTitle
@@ -49,7 +49,7 @@ namespace RealEstate.People
             lblTitle.BackColor = Color.White;
             lblTitle.Font = new Font("Microsoft Sans Serif", 26.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitle.ForeColor = Color.FromArgb(192, 0, 0);
-            lblTitle.Location = new Point(272, 9);
+            lblTitle.Location = new Point(359, 14);
             lblTitle.Margin = new Padding(4, 0, 4, 0);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(200, 39);
@@ -61,7 +61,7 @@ namespace RealEstate.People
             // 
             btnClose.BackgroundImage = Properties.Resources.Close_32;
             btnClose.BackgroundImageLayout = ImageLayout.Center;
-            btnClose.Location = new Point(538, 339);
+            btnClose.Location = new Point(674, 410);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(161, 48);
@@ -74,7 +74,7 @@ namespace RealEstate.People
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(761, 395);
+            ClientSize = new Size(906, 464);
             Controls.Add(btnClose);
             Controls.Add(lblTitle);
             Controls.Add(ctrlPersonDetails);

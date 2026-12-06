@@ -80,10 +80,11 @@
             dgvUsers.ContextMenuStrip = cmsModifyUser;
             dgvUsers.Location = new Point(12, 342);
             dgvUsers.Margin = new Padding(4, 3, 4, 3);
-            dgvUsers.Name = "dgvRentalContracts";
+            dgvUsers.Name = "dgvUsers";
             dgvUsers.ReadOnly = true;
             dgvUsers.Size = new Size(1178, 439);
             dgvUsers.TabIndex = 21;
+            dgvUsers.CellFormatting += dgvUsers_CellFormatting;
             dgvUsers.DataBindingComplete += dgvUsers_DataBindingComplete;
             // 
             // cmsModifyUser

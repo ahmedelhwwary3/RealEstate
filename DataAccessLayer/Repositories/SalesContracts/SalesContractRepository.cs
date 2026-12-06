@@ -72,7 +72,7 @@ namespace RepositoryLayer.Repositories.SalesContracts
             c.Person.NationalId.Contains(request.SearchText))
             );
                 
-            return await query.Select(c => new GetSaleContractsPeriodResponse
+            return await query.Select(c => new GetPeriodResponse
             {
                 MinDate = query.Min(c => c.ContractDate),
                 MaxDate = query.Max(c => c.ContractDate)

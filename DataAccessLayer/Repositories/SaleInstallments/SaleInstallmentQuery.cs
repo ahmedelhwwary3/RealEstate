@@ -24,7 +24,7 @@ namespace DataAccessLayer.Repositories.SaleInstallments
             var parameters = new HashSet<SqlParameter>();
             parameters.AddSQLParameter("@BuildingId", request.BuildingId.HasValue ? request.BuildingId : DBNull.Value);
             parameters.AddSQLParameter("@SearchText", !string.IsNullOrEmpty(request.SearchText) ? request.SearchText : DBNull.Value);
-            parameters.AddSQLParameter("@ContractStatus", request.InstallmentStatus.HasValue ? request.InstallmentStatus : DBNull.Value);
+            parameters.AddSQLParameter("@InstallmentStatus", request.InstallmentStatus.HasValue ? request.InstallmentStatus : DBNull.Value);
 
             parameters.AddSQLParameter("@MinDate", request.MinDate);
             parameters.AddSQLParameter("@MaxDate", request.MaxDate);

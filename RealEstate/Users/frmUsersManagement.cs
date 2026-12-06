@@ -18,21 +18,21 @@ namespace PresentationLayer.Users
 {
     public partial class frmUsersManagement : frmBase
     {
-        private bool _isLoading = true; 
-        private SearchUsersRequest _searchRequest=new SearchUsersRequest();
+        private bool _isLoading = true;
+        private SearchUsersRequest _searchRequest = new SearchUsersRequest();
 
         public frmUsersManagement()
         {
-            InitializeComponent(); 
-      
+            InitializeComponent();
+
         }
 
 
         private async void frmUsersManagement_Load(object sender, EventArgs e)
-        { 
-            SetComboBoxesToDefault(); 
+        {
+            SetComboBoxesToDefault();
             await SearchUsersAsync();
-         
+
         }
 
         private async Task SearchUsersAsync()
@@ -48,21 +48,21 @@ namespace PresentationLayer.Users
         }
 
         private async void cbUserType_SelectedIndexChanged(object sender, EventArgs e)
-        { 
+        {
             _searchRequest.UserType = cbUserType.MapEnumValue<enUserType>();
-            await SearchUsersAsync(); 
+            await SearchUsersAsync();
         }
 
         private async void cbStatus_SelectedIndexChanged(object sender, EventArgs e)
-        { 
+        {
             _searchRequest.IsActive = cbStatus.MapActivityStatus();
-            await SearchUsersAsync(); 
+            await SearchUsersAsync();
         }
 
         private async void txtFilterValue_TextChanged(object sender, EventArgs e)
-        { 
+        {
             _searchRequest.SearchText = txtFilterValue.Text.Trim();
-            await SearchUsersAsync(); 
+            await SearchUsersAsync();
         }
 
         private void SetComboBoxesToDefault()
@@ -75,8 +75,8 @@ namespace PresentationLayer.Users
 
         private void RefressCount()
             => lblCount.Text = dgvUsers.Rows.Count.ToString("N0");
-         
-         
+
+
 
         private async void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
         {
@@ -93,7 +93,7 @@ namespace PresentationLayer.Users
             bool isLoggedAdmin = Session.User.UserId == userId;
             changeStatusToolStripMenuItem.Enabled = !isLoggedAdmin;
             deleteToolStripMenuItem.Enabled = !isLoggedAdmin;
-            changeStatusToolStripMenuItem.Text = isActive ? Messages.Deactivate :Messages.Activate ;  
+            changeStatusToolStripMenuItem.Text = isActive ? Messages.Deactivate : Messages.Activate;
 
         }
 
@@ -161,7 +161,7 @@ namespace PresentationLayer.Users
             long userId = (long)cells[nameof(SearchUsersItemResponse.UserId)].Value;
 
             if (MessageBox.Show(
-                 Messages.ConfirmDeleteUserText, 
+                 Messages.ConfirmDeleteUserText,
                  Messages.ConfirmDeleteCaption,
                  MessageBoxButtons.YesNo,
                  MessageBoxIcon.Warning) == DialogResult.No)
@@ -181,7 +181,7 @@ namespace PresentationLayer.Users
             MessageBox.Show(response.Message,
                     Messages.SuccessCaption,
                     MessageBoxButtons.OK,
-                    MessageBoxIcon.Information); 
+                    MessageBoxIcon.Information);
             await SearchUsersAsync();
 
         }
@@ -189,11 +189,11 @@ namespace PresentationLayer.Users
         private async void ChangeUserStatusToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var cells = dgvUsers.CurrentRow.Cells;
-            long userId = (long)cells[nameof(SearchUsersItemResponse.UserId)].Value; 
+            long userId = (long)cells[nameof(SearchUsersItemResponse.UserId)].Value;
             bool isActive = (bool)cells[nameof(SearchUsersItemResponse.IsActive)].Value;
             if (MessageBox.Show(
-                 isActive? Messages.ConfirmDeactivateUserText : Messages.ConfirmActivateUserText,  
-                 isActive ? Messages.ConfirmDeactivateCaption : Messages.ConfirmActivateCaption,  
+                 isActive ? Messages.ConfirmDeactivateUserText : Messages.ConfirmActivateUserText,
+                 isActive ? Messages.ConfirmDeactivateCaption : Messages.ConfirmActivateCaption,
                  MessageBoxButtons.YesNo,
                  MessageBoxIcon.Warning) == DialogResult.No)
                 return;
@@ -225,6 +225,11 @@ namespace PresentationLayer.Users
         private void AddUserToolStripMenuItem_Click(object sender, EventArgs e)
         {
             btnAddNewUser.PerformClick();
+        }
+
+        private void dgvUsers_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            dgvUsers.SetEnumFormatting(e);
         }
     }
 }

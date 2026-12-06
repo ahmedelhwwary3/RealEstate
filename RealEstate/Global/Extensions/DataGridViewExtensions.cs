@@ -15,6 +15,8 @@ using DataAccessLayer.Repositories.Reports.DTOs;
 using DataAccessLayer.Repositories.SaleInstallments.DTOs;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
 using DataAccessLayer.Repositories.SalesContracts.Enums;
+using DataAccessLayer.Repositories.User.DTOs;
+using DataAccessLayer.Repositories.Users.Enums;
 using RealEstate.Global.Helpers;
 using System;
 using System.Collections.Generic;
@@ -62,6 +64,10 @@ namespace RealEstate.Global.Extensions
 
             switch (columnName)
             {
+                case nameof(SearchUsersItemResponse.UserType):
+                    SetEnumText(e, typeof(enUserType));
+                    break;
+
                 case nameof(ApartmentStatusReportItemResponse.BlockStatus):
                     SetEnumText(e, typeof(enBlockStatus));
                     break;

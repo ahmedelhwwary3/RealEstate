@@ -14,8 +14,7 @@ namespace DataAccessLayer.Repositories.Sales.DTOs
         public string BuildingName { get; set; } = string.Empty;
         public string ApartmentNumber { get; set; } = string.Empty;
         public string CustomerName { get; set; } = string.Empty;
-        public string? CustomerPhone { get; set; }
-
+        public string? CustomerPhone { get; set; } 
         public int InstallmentNumber { get; set; }
         public DateOnly DueDate { get; set; }
         public decimal RemainingAmount { get; set; }

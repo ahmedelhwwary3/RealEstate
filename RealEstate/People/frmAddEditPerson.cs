@@ -181,17 +181,19 @@ namespace RealEstate.People
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtPhone, Messages.RequiredField);
+                return;
             }
             else
             {
                 e.Cancel = false;
-                errorProvider1.SetError(txtPhone, string.Empty);
+                errorProvider1.SetError(txtPhone, string.Empty); 
             }
 
             if (!Regex.IsMatch(txtPhone.Text.Trim(), GlobalFormats.Phone))
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtPhone, Messages.InvalidPhoneNumber);
+                return;
             }
             else
             {
@@ -199,7 +201,7 @@ namespace RealEstate.People
                 errorProvider1.SetError(txtPhone, string.Empty);
             }
 
-            var uniqueResult = _personService.IsPhoneUnique(txtPhone.Text.Trim());
+            var uniqueResult = _personService.IsPhoneUnique(txtPhone.Text.Trim(),_personId);
             if(!uniqueResult.IsSuccess)
             {
                 e.Cancel = true;
@@ -214,10 +216,16 @@ namespace RealEstate.People
 
         private void txtNationalId_Validating(object sender, CancelEventArgs e)
         {
-            if (string.IsNullOrEmpty(txtNationalId.Text.Trim()))
+            if (!string.IsNullOrEmpty(txtNationalId.Text.Trim()))
             {
                 e.Cancel = false;
-                errorProvider1.SetError(txtNationalId, string.Empty);
+                errorProvider1.SetError(txtNationalId, string.Empty); 
+            }
+            else
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(txtNationalId, Messages.RequiredField);
+                return;
             }
 
             var response = _personService.IsNationalIdUnique(txtNationalId.Text.Trim(), _personId);
@@ -225,6 +233,7 @@ namespace RealEstate.People
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtNationalId, Messages.NationalIdNotUnique);
+                return;
             }
             else
             {
@@ -242,6 +251,7 @@ namespace RealEstate.People
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtAlternatePhone, Messages.AlternatePhoneAndPhoneAreIdentcal);
+                return;
             }
             else
             {
