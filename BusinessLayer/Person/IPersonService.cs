@@ -14,4 +14,5 @@ public interface IPersonService
     Task<IsSuccessResponse> UpdateAsync(UpdatePersonRequest request);
     Task<IsSuccessAddResponse> AddAsync(AddPersonRequest request);
     IsSuccessResponse IsNationalIdUnique(string nationalId, long?  personId=null);
+    IsSuccessResponse IsPhoneUnique(string phone, long? personId = null);
 }

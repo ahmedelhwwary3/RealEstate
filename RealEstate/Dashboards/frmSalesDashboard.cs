@@ -201,7 +201,7 @@ namespace RealEstate.Dashboards
 
         private void llInstallmentsContracts_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmInstallmentsContracts frm = new frmInstallmentsContracts();
+            frmSaleInstallmentsManagement frm = new frmSaleInstallmentsManagement();
             frm.ShowDialog();
         }
 

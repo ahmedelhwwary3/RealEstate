@@ -23,11 +23,11 @@ namespace RealEstate.People
     public partial class frmPeopleManagement : frmBase
     {
         private bool _isLoading = true;
-        private SearchPeopleRequest _searchRequest = new SearchPeopleRequest(); 
+        private SearchPeopleRequest _searchRequest = new SearchPeopleRequest();
         public frmPeopleManagement()
         {
-            InitializeComponent(); 
-          
+            InitializeComponent();
+
         }
 
         private async void frmPeopleManagement_Load(object sender, EventArgs e)
@@ -225,7 +225,12 @@ namespace RealEstate.People
             long personId = (long)cells[nameof(SearchPeopleItemResponse.PersonId)].Value;
             frmPersonDetails frm = new frmPersonDetails(personId);
             frm.ShowDialog();
-            frmPeopleManagement_Load(sender,e);
+            frmPeopleManagement_Load(sender, e);
+        }
+
+        private void btnExportExcel_Click(object sender, EventArgs e)
+        {
+            ExportHelper.ExportExcel(dgvPeople);
         }
     }
 }

@@ -3,6 +3,7 @@ using DataAccessLayer.Entities;
 using DataAccessLayer.Helpers;
 using DataAccessLayer.Repositories.People;
 using DataAccessLayer.Repositories.People.DTOs;
+using System.Text.RegularExpressions;
 
 
 namespace BusinessLayer.Person;
@@ -23,10 +24,38 @@ public class PersonService : IPersonService
             return new IsSuccessAddResponse
             {
                 IsSuccess = false,
-                Message = "الاسم أو رقم الهاتف غير صحيح."
+                Message = "بيانات الإدخال غير صحيحة."
             };
         }
-         
+
+        if(!(Regex.IsMatch(request.Phone,GlobalFormats.Phone) 
+            && Regex.IsMatch(request.AlternatePhone, GlobalFormats.Phone)))
+        {
+            return new IsSuccessAddResponse
+            {
+                IsSuccess = false,
+                Message = "رقم الهاتف غير صحيح."
+            };
+        }
+        if (request.Phone == request.AlternatePhone)
+        {
+            return new IsSuccessAddResponse
+            {
+                IsSuccess = false,
+                Message = "يجب أن يكون الرقم الأساسي مختلف عن الرقم البديل."
+            };
+        }
+
+        var uniquePhoneResult = IsPhoneUnique(request.Phone);
+        if (!uniquePhoneResult.IsSuccess)
+        {
+            return new IsSuccessAddResponse
+            {
+                IsSuccess = false,
+                Message = uniquePhoneResult.Message
+            };
+        }
+ 
         if (!string.IsNullOrEmpty(request.NationalId))
         {
             var nationalIdCheck = IsNationalIdUnique(request.NationalId);
@@ -145,8 +174,29 @@ public class PersonService : IPersonService
         {
             IsSuccess = unique,
             Message = unique ? uniqueMessage : notUniqueMessage
-        };
+        }; 
+    }
 
+    public IsSuccessResponse IsPhoneUnique(string phone, long? personId = null)
+    {
+        string uniqueMessage = "رقم الهاتف فريد.";
+        string notUniqueMessage = "رقم الهاتف مستخدم بالفعل.";
+        if (personId != null)
+        {
+            var person = _repo.Find(personId.Value);
+            if (person.Phone == phone)
+                return new IsSuccessResponse
+                {
+                    IsSuccess = true,
+                    Message = uniqueMessage
+                };
+        }
+        bool unique = !_repo.ExistsByPhone(phone);
+        return new IsSuccessResponse
+        {
+            IsSuccess = unique,
+            Message = unique ? uniqueMessage : notUniqueMessage
+        };
     }
 
     public async Task<List<SearchPeopleItemResponse>> SearchPeopleAsync(SearchPeopleRequest request)
@@ -161,11 +211,39 @@ public class PersonService : IPersonService
             return new IsSuccessResponse
             {
                 IsSuccess = false,
-                Message = "الاسم أو رقم الهاتف غير صحيح."
+                Message = "بيانات الإدخال غير صحيحة."
             };
         }
 
-        if(!string.IsNullOrEmpty(request.NationalId))
+        if (!(Regex.IsMatch(request.Phone, GlobalFormats.Phone)
+            && Regex.IsMatch(request.AlternatePhone, GlobalFormats.Phone)))
+        {
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "رقم الهاتف غير صحيح."
+            };
+        }
+        if (request.Phone == request.AlternatePhone)
+        {
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "يجب أن يكون الرقم الأساسي مختلف عن الرقم البديل."
+            };
+        }
+
+        var uniquePhoneResult = IsPhoneUnique(request.Phone, request.PersonId);
+        if (!uniquePhoneResult.IsSuccess)
+        {
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = uniquePhoneResult.Message
+            };
+        }
+
+        if (!string.IsNullOrEmpty(request.NationalId))
         {
             var nationalIdCheck = IsNationalIdUnique(request.NationalId, request.PersonId);
             if (!nationalIdCheck.IsSuccess)

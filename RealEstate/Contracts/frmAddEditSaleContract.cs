@@ -73,14 +73,14 @@ namespace RealEstate.Contracts
         {
             tcContract.SelectedIndex = (int)enTabIndex.Contract;
             btnSave.Enabled = true;
-            this.AcceptButton = btnSave; 
+            this.AcceptButton = btnSave;
         }
 
         private async Task SetDefaultContractValues()
         {
             nudInstallmentIntervalMonths.Minimum = 1;
             nudInstallmentIntervalMonths.Value = 1;
-            dtpFirstDueDate.Value = DateTime.UtcNow;
+            dtpFirstDueDate.Value = DateTime.UtcNow.AddMonths(1);
             dtpContractDate.Value = DateTime.UtcNow;
             dtpExpectedHandoverDate.Value = DateTime.UtcNow.AddMonths(1);
             dtpExpectedHandoverDate.Visible = false;
@@ -129,7 +129,7 @@ namespace RealEstate.Contracts
             _isLoading = false;// temporary enable event (selected)
             cbBuildings.SelectedValue = contract.BuildingId;//Must be set before apartments set    
             _isLoading = true;
-            cbApartments.SelectedValue = contract.ApartmentId; 
+            cbApartments.SelectedValue = contract.ApartmentId;
             dtpContractDate.Value = contract.ContractDate.ToDateTime(TimeOnly.MinValue);
             txtNotes.Text = contract?.Notes;
             pnlCashContractData.Enabled = false;
@@ -320,8 +320,7 @@ namespace RealEstate.Contracts
             var apartments = new List<LookupDTO>();
             apartments = _mode == enFormMode.Add ? await _apartmentService.GetAvailableBuildingApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value) :
                 await _apartmentService.GetBuildingApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value);
-            cbApartments.FillLookUpItems(apartments);
-        }
-         
+            cbApartments.FillLookUpItems(apartments); 
+        } 
     }
 }

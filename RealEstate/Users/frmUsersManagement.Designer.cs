@@ -80,7 +80,7 @@
             dgvUsers.ContextMenuStrip = cmsModifyUser;
             dgvUsers.Location = new Point(12, 342);
             dgvUsers.Margin = new Padding(4, 3, 4, 3);
-            dgvUsers.Name = "dgvPeople";
+            dgvUsers.Name = "dgvSaleInstallments";
             dgvUsers.ReadOnly = true;
             dgvUsers.Size = new Size(1178, 439);
             dgvUsers.TabIndex = 21;
@@ -185,7 +185,7 @@
             // 
             lblCount.AutoSize = true;
             lblCount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblCount.Location = new Point(150, 823);
+            lblCount.Location = new Point(150, 809);
             lblCount.Margin = new Padding(4, 0, 4, 0);
             lblCount.Name = "lblCount";
             lblCount.Size = new Size(36, 20);
@@ -196,7 +196,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(58, 823);
+            label3.Location = new Point(58, 809);
             label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
             label3.Size = new Size(58, 20);
@@ -220,7 +220,7 @@
             cbUserType.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
             cbUserType.Location = new Point(111, 313);
             cbUserType.Margin = new Padding(4, 3, 4, 3);
-            cbUserType.Name = "cbPersonType";
+            cbUserType.Name = "cbUserType";
             cbUserType.Size = new Size(195, 23);
             cbUserType.TabIndex = 16;
             cbUserType.SelectedIndexChanged += cbUserType_SelectedIndexChanged;

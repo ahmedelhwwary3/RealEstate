@@ -12,7 +12,8 @@ namespace DataAccessLayer.Repositories.SalesContracts.DTOs
     {
         public List<SaleContractInstallmentItemResponse> Installments { get; set; } = new List<SaleContractInstallmentItemResponse>();
          
-        public string ApartmentInBuilding { get; set; }
+        public string ApartmentNumber { get; set; }
+        public string BuildingName { get; set; }
         public long ApartmentId { get; set; }
         public long BuildingId { get; set; }
         public decimal DueAmount { get; set; }
@@ -20,6 +21,6 @@ namespace DataAccessLayer.Repositories.SalesContracts.DTOs
         public string CustomerName { get; set; }
         public decimal TotalPaid { get; set; }
         public decimal RemaingAmount => DueAmount- TotalPaid;
-        public enSalePaymentType SaleContractPaymentType { get; set; }
+        public enSalePaymentType SaleInstallmentPaymentType { get; set; }
     }
 }

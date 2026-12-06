@@ -24,13 +24,13 @@ public class SalesContractService : ISalesContractService
 
     public SalesContractService(
         ISalesContractRepository repo,
-        IReceiptAllocationRepository receiptAllocationService,
-        ISaleInstallmentRepository saleInstallmentService,
+        IReceiptAllocationRepository receiptAllocationRepo,
+        ISaleInstallmentRepository saleInstallmentRepo,
         IApartmentRepository apartmentRepository)
     {
         _repo = repo;
-        _receiptAllocationService = receiptAllocationService;
-        _saleInstallmentService = saleInstallmentService;
+        _receiptAllocationService = receiptAllocationRepo;
+        _saleInstallmentService = saleInstallmentRepo;
         _apartmentRepo = apartmentRepository;
     }
 
@@ -48,8 +48,8 @@ public class SalesContractService : ISalesContractService
                 Message = "بيانات الإدخال غير صحيحة."
             };
         }
-
-
+        DateOnly? expectedHandoverDate = request?.FirstDueDate.Value.AddMonths(request.InstallmentCount.Value)??null;
+         
         var apartmentBlockStatus = await _apartmentRepo.IsBlocked(request.ApartmentId);
         if (apartmentBlockStatus == null)
         {
@@ -67,8 +67,8 @@ public class SalesContractService : ISalesContractService
                 IsSuccess = false,
                 Message = $"الشقة {apartmentBlockStatus.GetDisplayName()}."
             };
-        }
-
+        } 
+         
         var contract = new DataAccessLayer.Entities.SalesContract
         {
             ApartmentId=request.ApartmentId,
@@ -83,10 +83,24 @@ public class SalesContractService : ISalesContractService
             PersonId=request.PersonId,
 
             InstallmentCount=request?.InstallmentCount ,  
-            ExpectedHandoverDate = request?.FirstDueDate?.AddMonths(request.InstallmentCount.Value),
+            ExpectedHandoverDate = expectedHandoverDate,
             FirstDueDate = request?.FirstDueDate
         };
 
+
+        if (request.InstallmentCount != null || request.FirstDueDate != null)
+        { 
+            decimal installmentAmount = (request.ContractPrice - request.DownPayment) / (decimal)request.InstallmentCount;
+            for (int i = 0; i < request.InstallmentCount  ; i++)
+            {
+                contract.SaleInstallments.Add(new DataAccessLayer.Entities.SaleInstallment
+                {
+                    InstallmentNumber=  i+1,
+                    Amount= installmentAmount,
+                    DueDate=request.FirstDueDate.Value.AddMonths(i) 
+                }); 
+            }
+        }
 
         await _repo.AddAsync(contract);
         int rowsAffected = await _repo.SaveChangesAsync();

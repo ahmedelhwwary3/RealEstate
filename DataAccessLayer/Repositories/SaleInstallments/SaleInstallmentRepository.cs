@@ -3,6 +3,7 @@ using DataAccessLayer.Entities;
 using DataAccessLayer.Repositories.SaleInstallments.DTOs;
 using DataAccessLayer.Repositories.RentalContracts.Enums;
 using Microsoft.EntityFrameworkCore;
+using DataAccessLayer.DTOs;
 
 namespace RepositoryLayer.Repositories.SaleInstallments
 {
@@ -14,6 +15,7 @@ namespace RepositoryLayer.Repositories.SaleInstallments
 
         public Task<List<SaleContractInstallmentItemResponse>> GetInstallmentsBySaleContractIdAsync(long saleContractId)
         {
+            var today = DateOnly.FromDateTime(DateTime.UtcNow);
             return Context.SaleInstallments
                 .Where(i => i.SalesContractId == saleContractId)
                 .Select(i => new SaleContractInstallmentItemResponse
@@ -23,10 +25,73 @@ namespace RepositoryLayer.Repositories.SaleInstallments
                     DueAmount = i.Amount,
                     PaidAmount = i.ReceiptAllocations.Select(r => r.Amount).Sum(),
 
-                    PaymentStatus = i.Amount == i.ReceiptAllocations.Select(r => r.Amount).Sum() ? enInstallmentStatus.Paid :
-                    i.DueDate > DateOnly.FromDateTime(DateTime.UtcNow) ? i.ReceiptAllocations.Select(r => r.Amount).Sum() > 0 ? enInstallmentStatus.PartiallyPaid : enInstallmentStatus.Pending :
-                    i.ReceiptAllocations.Select(r => r.Amount).Sum() > 0 ? enInstallmentStatus.PartiallyPaidOverdue : enInstallmentStatus.Overdue
+                    PaymentStatus =
+                             i.ReceiptAllocations.Sum(r => r.Amount) >= i.Amount
+                                 ? enInstallmentPaymentStatus.Paid
+
+                             : i.DueDate >= today
+                                 ? i.ReceiptAllocations.Sum(r => r.Amount) > 0
+                                     ? enInstallmentPaymentStatus.PartiallyPaid
+                                     : enInstallmentPaymentStatus.Pending
+
+                             : i.ReceiptAllocations.Sum(r => r.Amount) > 0
+                                 ? enInstallmentPaymentStatus.PartiallyPaidOverdue
+                                 : enInstallmentPaymentStatus.Overdue
                 }).ToListAsync();
+        }
+
+        public async Task<GetPeriodResponse?> GetPeriodAsync(GetSaleInstallmentsPeriodRequest request)
+        {
+            var today = DateOnly.FromDateTime(DateTime.UtcNow);
+
+            var query = Context.SaleInstallments
+                .AsNoTracking()
+                .Where(i =>
+                (request.BuildingId == null || i.SalesContract.Apartment.BuildingId == request.BuildingId) && 
+                (
+                 string.IsNullOrEmpty(request.SearchText) ||
+                 i.SalesContract.Person.FullName.Contains(request.SearchText) ||
+                 i.SalesContract.Person.Phone.Contains(request.SearchText) ||
+                 i.SalesContract.Apartment.ApartmentNumber.Contains(request.SearchText)||
+                 i.SalesContract.SalesContractId.ToString().Contains(request.SearchText)
+                ));
+
+            query = request.Status switch
+            {
+                enInstallmentPaymentStatus.Paid =>
+                    query.Where(i =>
+                        i.ReceiptAllocations.Sum(r => r.Amount) >= i.Amount),
+
+                enInstallmentPaymentStatus.PartiallyPaid =>
+                    query.Where(i =>
+                        i.DueDate >= today &&
+                        i.ReceiptAllocations.Sum(r => r.Amount) > 0 &&
+                        i.ReceiptAllocations.Sum(r => r.Amount) < i.Amount),
+
+                enInstallmentPaymentStatus.Pending =>
+                    query.Where(i =>
+                        i.DueDate >= today &&
+                        !i.ReceiptAllocations.Any()),
+
+                enInstallmentPaymentStatus.PartiallyPaidOverdue =>
+                    query.Where(i =>
+                        i.DueDate < today &&
+                        i.ReceiptAllocations.Sum(r => r.Amount) > 0 &&
+                        i.ReceiptAllocations.Sum(r => r.Amount) < i.Amount),
+
+                enInstallmentPaymentStatus.Overdue =>
+                    query.Where(i =>
+                        i.DueDate < today &&
+                        !i.ReceiptAllocations.Any()),
+
+                _ => query
+            };
+
+            return await query.Select(e => new GetPeriodResponse
+            {
+                MaxDate = query.Select(e => e.DueDate).Max(),
+                MinDate = query.Select(e => e.DueDate).Min()
+            }).FirstOrDefaultAsync();
         }
     }
 }

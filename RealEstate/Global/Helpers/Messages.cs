@@ -9,6 +9,11 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string AlternatePhoneAndPhoneAreIdentcal = "يجب أن يكون الرقم الأساسي مختلف عن الرقم البديل";
+        public const string InvalidPhoneNumber = "رقم الهاتف فير صحيح";
+        public const string SaleInstallmentId = "العقد Id";
+        public const string DueDate = "تاريخ الاستحقاق";
+        public const string AllPaymentStatuses = "كل حالات الدفع";
         public const string PaymentStatus = "حالة الدفع";
         public const string InstallmentNumber = "رقم القسط";
         public const string DueAmount = "المبلغ المستحق";

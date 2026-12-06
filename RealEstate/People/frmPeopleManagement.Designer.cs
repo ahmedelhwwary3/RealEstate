@@ -35,6 +35,7 @@
             dgvPeople = new DataGridView();
             cmsModify = new ContextMenuStrip(components);
             AddToolStripMenuItem = new ToolStripMenuItem();
+            detailsToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem3 = new ToolStripSeparator();
             EditToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem2 = new ToolStripSeparator();
@@ -48,7 +49,7 @@
             cbStatus = new ComboBox();
             txtFilterValue = new TextBox();
             pictureBox1 = new PictureBox();
-            detailsToolStripMenuItem = new ToolStripMenuItem();
+            btnExportExcel = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvPeople).BeginInit();
             cmsModify.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -57,7 +58,7 @@
             // btnRefresh
             // 
             btnRefresh.Image = Properties.Resources.refresh;
-            btnRefresh.Location = new Point(1014, 261);
+            btnRefresh.Location = new Point(1018, 261);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(78, 74);
             btnRefresh.TabIndex = 36;
@@ -67,7 +68,7 @@
             // btnAddNewPerson
             // 
             btnAddNewPerson.Image = Properties.Resources.addCustomer64;
-            btnAddNewPerson.Location = new Point(1114, 260);
+            btnAddNewPerson.Location = new Point(1112, 260);
             btnAddNewPerson.Name = "btnAddNewPerson";
             btnAddNewPerson.Size = new Size(78, 75);
             btnAddNewPerson.TabIndex = 35;
@@ -80,13 +81,13 @@
             label2.BackColor = Color.White;
             label2.Font = new Font("Microsoft Sans Serif", 26.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.FromArgb(192, 0, 0);
-            label2.Location = new Point(446, 240);
+            label2.Location = new Point(499, 240);
             label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
-            label2.Size = new Size(319, 39);
+            label2.Size = new Size(207, 39);
             label2.TabIndex = 34;
             label2.Tag = "MainTitle";
-            label2.Text = "إدارة العملاء و الموردين";
+            label2.Text = "إدارة الأشخاص";
             // 
             // dgvPeople
             // 
@@ -107,7 +108,7 @@
             // 
             cmsModify.Items.AddRange(new ToolStripItem[] { AddToolStripMenuItem, detailsToolStripMenuItem, toolStripMenuItem3, EditToolStripMenuItem, toolStripMenuItem2, changeStatusToolStripMenuItem, deleteToolStripMenuItem });
             cmsModify.Name = "cmsModifyUser";
-            cmsModify.Size = new Size(211, 228);
+            cmsModify.Size = new Size(211, 206);
             cmsModify.Opening += cmsModifyUser_Opening;
             // 
             // AddToolStripMenuItem
@@ -118,6 +119,15 @@
             AddToolStripMenuItem.Size = new Size(210, 38);
             AddToolStripMenuItem.Text = "انشاء شخص جديد";
             AddToolStripMenuItem.Click += AddToolStripMenuItem_Click;
+            // 
+            // detailsToolStripMenuItem
+            // 
+            detailsToolStripMenuItem.Image = Properties.Resources.details32;
+            detailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            detailsToolStripMenuItem.Name = "detailsToolStripMenuItem";
+            detailsToolStripMenuItem.Size = new Size(210, 38);
+            detailsToolStripMenuItem.Text = "تفاصيل الشخص";
+            detailsToolStripMenuItem.Click += detailsToolStripMenuItem_Click;
             // 
             // toolStripMenuItem3
             // 
@@ -195,7 +205,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(613, 313);
+            label1.Location = new Point(587, 313);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new Size(35, 20);
@@ -206,7 +216,7 @@
             // 
             cbPersonType.FormattingEnabled = true;
             cbPersonType.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
-            cbPersonType.Location = new Point(111, 312);
+            cbPersonType.Location = new Point(85, 312);
             cbPersonType.Margin = new Padding(4, 3, 4, 3);
             cbPersonType.Name = "cbPersonType";
             cbPersonType.Size = new Size(195, 23);
@@ -217,7 +227,7 @@
             // 
             cbStatus.FormattingEnabled = true;
             cbStatus.Items.AddRange(new object[] { "All", "Yes", "No" });
-            cbStatus.Location = new Point(365, 312);
+            cbStatus.Location = new Point(339, 312);
             cbStatus.Margin = new Padding(4, 3, 4, 3);
             cbStatus.Name = "cbStatus";
             cbStatus.Size = new Size(195, 23);
@@ -226,7 +236,7 @@
             // 
             // txtFilterValue
             // 
-            txtFilterValue.Location = new Point(656, 312);
+            txtFilterValue.Location = new Point(630, 312);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
             txtFilterValue.PlaceholderText = "الاسم أو رقم الهاتف أو الرقم القومي";
@@ -245,20 +255,26 @@
             pictureBox1.TabIndex = 25;
             pictureBox1.TabStop = false;
             // 
-            // detailsToolStripMenuItem
+            // btnExportExcel
             // 
-            detailsToolStripMenuItem.Image = Properties.Resources.details32;
-            detailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            detailsToolStripMenuItem.Name = "detailsToolStripMenuItem";
-            detailsToolStripMenuItem.Size = new Size(210, 38);
-            detailsToolStripMenuItem.Text = "تفاصيل الشخص";
-            detailsToolStripMenuItem.Click += detailsToolStripMenuItem_Click;
+            btnExportExcel.BackgroundImage = Properties.Resources.excel64;
+            btnExportExcel.BackgroundImageLayout = ImageLayout.Center;
+            btnExportExcel.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnExportExcel.Location = new Point(924, 260);
+            btnExportExcel.Margin = new Padding(4, 3, 4, 3);
+            btnExportExcel.Name = "btnExportExcel";
+            btnExportExcel.Size = new Size(78, 74);
+            btnExportExcel.TabIndex = 169;
+            btnExportExcel.TextAlign = ContentAlignment.MiddleRight;
+            btnExportExcel.UseVisualStyleBackColor = true;
+            btnExportExcel.Click += btnExportExcel_Click;
             // 
             // frmPeopleManagement
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1204, 852);
+            Controls.Add(btnExportExcel);
             Controls.Add(btnRefresh);
             Controls.Add(btnAddNewPerson);
             Controls.Add(label2);
@@ -303,5 +319,6 @@
         private ToolStripMenuItem changeStatusToolStripMenuItem;
         private ToolStripMenuItem deleteToolStripMenuItem;
         private ToolStripMenuItem detailsToolStripMenuItem;
+        private Button btnExportExcel;
     }
 }

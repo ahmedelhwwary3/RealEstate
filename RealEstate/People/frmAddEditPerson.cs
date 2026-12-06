@@ -14,6 +14,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -28,22 +29,22 @@ namespace RealEstate.People
             public long PersonId { get; set; }
             public PersonDataSavedEventArgs()
             {
-                
+
             }
         }
-        private long? _personId=null; 
+        private long? _personId = null;
         public frmAddEditPerson()
         {
             InitializeComponent();
-            _mode = enFormMode.Add; 
-            
+            _mode = enFormMode.Add;
+
         }
 
         public frmAddEditPerson(long personId)
         {
             InitializeComponent();
             _personId = personId;
-            _mode = enFormMode.Edit;  
+            _mode = enFormMode.Edit;
         }
 
         private async void frmAddEditPerson_Load(object sender, EventArgs e)
@@ -78,7 +79,7 @@ namespace RealEstate.People
                     MessageBoxIcon.Error);
                 btnSave.Enabled = false;
                 return;
-            } 
+            }
             txtAlternatePhone.Text = person.AlternatePhone;
             txtFullName.Text = person.FullName;
             txtPhone.Text = person.Phone;
@@ -106,8 +107,8 @@ namespace RealEstate.People
                     AlternatePhone = txtAlternatePhone.Text.Trim(),
                     Phone = txtPhone.Text.Trim(),
                     Address = txtNotes.Text.Trim(),
-                    CreatedByUserId = Session.User.UserId, 
-                    Notes= txtNotes.Text.Trim(),
+                    CreatedByUserId = Session.User.UserId,
+                    Notes = txtNotes.Text.Trim(),
                     NationalId = txtNationalId.Text.Trim()
 
                 };
@@ -120,7 +121,7 @@ namespace RealEstate.People
                     MessageBoxIcon.Error);
                     return;
                 }
-                OnPersonDataSaved?.Invoke(this,new PersonDataSavedEventArgs { PersonId=_personId.Value});
+                OnPersonDataSaved?.Invoke(this, new PersonDataSavedEventArgs { PersonId = _personId.Value });
                 MessageBox.Show(editResponse.Message,
                 Messages.SuccessCaption,
                       MessageBoxButtons.OK,
@@ -138,8 +139,8 @@ namespace RealEstate.People
                 Phone = txtPhone.Text.Trim(),
                 Address = txtNotes.Text.Trim(),
                 CreatedByUserId = Session.User.UserId,
-                NationalId=txtNationalId.Text.Trim(),
-                Notes=txtNotes.Text.Trim()
+                NationalId = txtNationalId.Text.Trim(),
+                Notes = txtNotes.Text.Trim()
             };
             var response = await _personService.AddAsync(addRequest);
             if (!response.IsSuccess)
@@ -150,7 +151,7 @@ namespace RealEstate.People
                 MessageBoxIcon.Error);
                 return;
             }
-            OnPersonDataSaved?.Invoke(this, new PersonDataSavedEventArgs { PersonId = response.Id});
+            OnPersonDataSaved?.Invoke(this, new PersonDataSavedEventArgs { PersonId = response.Id });
             MessageBox.Show(response.Message,
             Messages.SuccessCaption,
             MessageBoxButtons.OK,
@@ -186,11 +187,34 @@ namespace RealEstate.People
                 e.Cancel = false;
                 errorProvider1.SetError(txtPhone, string.Empty);
             }
+
+            if (!Regex.IsMatch(txtPhone.Text.Trim(), GlobalFormats.Phone))
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(txtPhone, Messages.InvalidPhoneNumber);
+            }
+            else
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(txtPhone, string.Empty);
+            }
+
+            var uniqueResult = _personService.IsPhoneUnique(txtPhone.Text.Trim());
+            if(!uniqueResult.IsSuccess)
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(txtPhone, uniqueResult.Message);
+            }
+            else
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(txtPhone, string.Empty);
+            }
         }
 
         private void txtNationalId_Validating(object sender, CancelEventArgs e)
         {
-            if(string.IsNullOrEmpty(txtNationalId.Text.Trim()) )
+            if (string.IsNullOrEmpty(txtNationalId.Text.Trim()))
             {
                 e.Cancel = false;
                 errorProvider1.SetError(txtNationalId, string.Empty);
@@ -207,6 +231,34 @@ namespace RealEstate.People
                 e.Cancel = false;
                 errorProvider1.SetError(txtNationalId, string.Empty);
             }
+        }
+
+        private void txtAlternatePhone_Validating(object sender, CancelEventArgs e)
+        {
+            if (string.IsNullOrEmpty(txtAlternatePhone.Text.Trim()))
+                return;
+
+            if (txtAlternatePhone.Text.Trim() == txtPhone.Text.Trim())
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(txtAlternatePhone, Messages.AlternatePhoneAndPhoneAreIdentcal);
+            }
+            else
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(txtAlternatePhone, string.Empty);
+            }
+             
+            if (!Regex.IsMatch(txtAlternatePhone.Text.Trim(), GlobalFormats.Phone))
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(txtAlternatePhone, Messages.InvalidPhoneNumber);
+            }
+            else
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(txtAlternatePhone, string.Empty);
+            } 
         }
     }
 }

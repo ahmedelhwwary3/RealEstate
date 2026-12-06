@@ -43,7 +43,7 @@ namespace RealEstate.Expenses
         {
             _isLoading = true;
             await FillBuildingsInCombobox();
-            await FillCategoriesInCombobox();
+            cbCategory.FillComboBox<enExpenseCategory>(Messages.AllCategories);
             _isLoading = false;
         }
 
@@ -62,7 +62,8 @@ namespace RealEstate.Expenses
         private void RefreshCount() => lblCount.Text = dgvExports.Rows.Count.ToString("N0");
 
         private async Task FillBuildingsInCombobox()
-        { 
+        {
+            _isLoading = true;
             var buildings = await _buildingService.GetBuildingsLookUpAsync();
             if (buildings.Count == 0)
             {
@@ -74,21 +75,20 @@ namespace RealEstate.Expenses
                 cbBuildings.Enabled = false;
                 return;
             }
-            cbBuildings.FillLookUpItems(buildings, Messages.AllBuildings); 
+            cbBuildings.FillLookUpItems(buildings, Messages.AllBuildings);
+            _isLoading = false;
         }
-
-        private async Task FillCategoriesInCombobox()
-        {
-            cbCategory.FillComboBox<enExpenseCategory>(Messages.AllCategories); 
-        }
-
-        private async Task<GetExpensePeriodResponse> GetPeriodAsync()
-        {
+          
+        private async Task<GetPeriodResponse> GetPeriodAsync()
+        { 
+            _isLoading = true;
             var period = await _expenseService.GetPeriodAsync(new GetExpensePeriodRequest
             {
                 BuildingId = cbBuildings.MapLookUpValue(),
                 SearchText = txtFilterValue.Text.Trim()
             });
+
+            _isLoading = false;
             return period;
         }
 
@@ -96,16 +96,14 @@ namespace RealEstate.Expenses
         {
             if (_isLoading)
                 return;
-
-            _isLoading = true;
-            var period = await GetPeriodAsync();
+             
+            var period = await GetPeriodAsync();  
             if (period == null)
             {
                 dtpMax.Enabled = false;
                 dtpMin.Enabled = false;
                 btnRefresh.Enabled = false;
                 btnExportExcel.Enabled = false;
-                _isLoading = false;
                 return;
             }
             _isReportAvailable = period != null;
@@ -134,8 +132,7 @@ namespace RealEstate.Expenses
                 // Set selected values
                 dtpMin.Value = minDate;
                 dtpMax.Value = maxDate;
-            }
-            _isLoading = false;
+            } 
         }
 
         private void btnAddExpense_Click(object sender, EventArgs e)

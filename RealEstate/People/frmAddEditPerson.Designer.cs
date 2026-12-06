@@ -213,6 +213,7 @@
             txtAlternatePhone.Name = "txtAlternatePhone";
             txtAlternatePhone.Size = new Size(301, 23);
             txtAlternatePhone.TabIndex = 2;
+            txtAlternatePhone.Validating += txtAlternatePhone_Validating;
             // 
             // txtNotes
             // 

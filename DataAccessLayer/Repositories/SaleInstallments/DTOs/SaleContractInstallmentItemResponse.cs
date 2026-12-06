@@ -14,7 +14,6 @@ namespace DataAccessLayer.Repositories.SaleInstallments.DTOs
         public decimal DueAmount { get; set; }
         public decimal PaidAmount { get; set; }
         public decimal RemainingAmount => DueAmount - PaidAmount;
-        public enInstallmentStatus PaymentStatus { get; set; }
-
+        public enInstallmentPaymentStatus PaymentStatus { get; set; } 
     }
 }

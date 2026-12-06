@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer.Repositories.RentalContracts.Enums
 {
-    public enum enInstallmentStatus : byte
+    public enum enInstallmentPaymentStatus : byte
     {
         [Display(Name = "في الانتظار")]
         Pending = 1,

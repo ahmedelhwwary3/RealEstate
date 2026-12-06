@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.Repositories.People
 {
-    public class PersonRepository : Repository< Entities.Person>, IPersonRepository
+    public class PersonRepository : Repository<Person>, IPersonRepository
     {
         public PersonRepository(RealEstateDbContext context) : base(context)
         {
@@ -14,7 +14,16 @@ namespace DataAccessLayer.Repositories.People
 
         public bool ExistsByNationalId(string nationalId)
         {
-            return Context.People.Any(p => p.NationalId == nationalId);
+            return Context.People
+                .Where(p => p.NationalId == nationalId)
+                .Any();
+        }
+
+        public bool ExistsByPhone(string phone)
+        {
+            return Context.People
+                .Where(p => p.Phone == phone)
+                .Any();
         }
 
         public async Task<GetPersonByIdResponse?> GetByIdAsync(long personId)

@@ -509,3 +509,85 @@ OUTER APPLY
     WHERE spa.PurchaseInvoiceId = pi.PurchaseInvoiceId
 ) pay;
 GO
+
+
+
+
+
+
+
+
+
+CREATE OR ALTER VIEW dbo.vw_SaleInstallmentDetails
+AS
+SELECT
+    si.SaleInstallmentId,
+    si.SalesContractId,
+    si.InstallmentNumber,
+    si.DueDate,
+
+    si.Amount AS DueAmount,
+
+    ISNULL(Paid.PaidAmount, 0) AS PaidAmount,
+
+    si.Amount - ISNULL(Paid.PaidAmount, 0) AS RemainingAmount,
+
+    CAST(
+        CASE
+            -- Fully paid
+            WHEN ISNULL(Paid.PaidAmount, 0) >= si.Amount
+                THEN 3
+
+            -- Partially paid and overdue
+            WHEN ISNULL(Paid.PaidAmount, 0) > 0
+                 AND si.DueDate < CONVERT(DATE, SYSUTCDATETIME())
+                THEN 5
+
+            -- Partially paid and not overdue
+            WHEN ISNULL(Paid.PaidAmount, 0) > 0
+                THEN 2
+
+            -- Unpaid and overdue
+            WHEN si.DueDate < CONVERT(DATE, SYSUTCDATETIME())
+                THEN 4
+
+            -- Pending
+            ELSE 1
+        END
+    AS TINYINT) AS PaymentStatus,
+
+    sc.ContractDate,
+    sc.ContractPrice,
+
+    sc.ApartmentId,
+    a.ApartmentNumber,
+
+    a.BuildingId,
+    b.BuildingName,
+
+    sc.PersonId,
+    p.FullName AS CustomerName,
+    p.Phone AS CustomerPhone
+
+FROM dbo.SaleInstallments si
+
+INNER JOIN dbo.SalesContracts sc
+    ON sc.SalesContractId = si.SalesContractId
+
+INNER JOIN dbo.Apartments a
+    ON a.ApartmentId = sc.ApartmentId
+
+INNER JOIN dbo.Buildings b
+    ON b.BuildingId = a.BuildingId
+
+INNER JOIN dbo.People p
+    ON p.PersonId = sc.PersonId
+
+OUTER APPLY
+(
+    SELECT
+        SUM(ra.Amount) AS PaidAmount
+    FROM dbo.ReceiptAllocations ra
+    WHERE ra.SaleInstallmentId = si.SaleInstallmentId
+) Paid;
+GO

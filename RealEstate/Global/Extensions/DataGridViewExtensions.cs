@@ -8,7 +8,9 @@ using DataAccessLayer.Repositories.Expenses.Enums;
 using DataAccessLayer.Repositories.Items.Enums;
 using DataAccessLayer.Repositories.People.DTOs;
 using DataAccessLayer.Repositories.People.Enums;
+using DataAccessLayer.Repositories.RentalContracts.Enums;
 using DataAccessLayer.Repositories.Reports.DTOs;
+using DataAccessLayer.Repositories.SaleInstallments.DTOs;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
 using DataAccessLayer.Repositories.SalesContracts.Enums;
 using RealEstate.Global.Helpers;
@@ -118,8 +120,8 @@ namespace RealEstate.Global.Extensions
                     SetEnumText(e, typeof(enSalePaymentType));
                     break;
 
-                case nameof(GetSaleContractWithInstallmentsResponse.SaleContractPaymentType):
-                    SetEnumText(e, typeof(enSalePaymentType));
+                case nameof(SaleContractInstallmentItemResponse.PaymentStatus):
+                    SetEnumText(e, typeof(enInstallmentPaymentStatus));
                     break;
             }
 

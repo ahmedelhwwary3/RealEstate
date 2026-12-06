@@ -655,3 +655,82 @@ BEGIN
         @MaxDate AS MaxDate;
 END
 Go
+
+
+
+
+
+
+
+
+
+
+
+CREATE OR ALTER PROCEDURE dbo.sp_GetSaleInstallments
+(
+    @MinDate DATE NULL,
+    @MaxDate DATE NULL,
+    @SearchText NVARCHAR(200) = NULL,
+    @InstallmentStatus TINYINT = NULL,
+    @BuildingId BIGINT = NULL
+)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SET @SearchText = NULLIF(LTRIM(RTRIM(@SearchText)), '');
+
+    SELECT
+        SaleInstallmentId,
+        SalesContractId,
+        InstallmentNumber,
+        DueDate,
+        DueAmount,
+        PaidAmount,
+        RemainingAmount,
+        PaymentStatus,
+
+        ApartmentId,
+        ApartmentNumber,
+
+        BuildingId,
+        BuildingName,
+
+        PersonId,
+        CustomerName,
+        CustomerPhone
+
+    FROM dbo.vw_SaleInstallmentDetails
+
+    WHERE
+        dbo.fn_IsDateInRange( DueDate,@MinDate,@MaxDate) = 1   
+
+        AND
+        (
+            @InstallmentStatus IS NULL
+            OR PaymentStatus = @InstallmentStatus
+        )
+
+        AND
+        (
+            @BuildingId IS NULL
+            OR BuildingId = @BuildingId
+        )
+
+        AND
+        (
+            @SearchText IS NULL
+
+            OR CustomerName LIKE N'%' + @SearchText + N'%'
+            OR CustomerPhone LIKE N'%' + @SearchText + N'%' 
+            OR ApartmentNumber LIKE N'%' + @SearchText + N'%'
+          OR CAST(SalesContractId AS NVARCHAR(50)) LIKE N'%' + @SearchText + N'%'
+        )
+
+    ORDER BY
+        DueDate ASC,
+        BuildingName,
+        ApartmentNumber,
+        InstallmentNumber;
+END;
+GO

@@ -26,6 +26,7 @@ using DataAccessLayer.Repositories.MaterialIssues;
 using DataAccessLayer.Repositories.People;
 using DataAccessLayer.Repositories.Purchases;
 using DataAccessLayer.Repositories.Reports;
+using DataAccessLayer.Repositories.SaleInstallments;
 using DataAccessLayer.Repositories.Sales;
 using DataAccessLayer.Repositories.Settings;
 using DataAccessLayer.Repositories.User;
@@ -35,10 +36,12 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using PresentationLayer.Core;
+using RealEstate.Buildings;
 using RealEstate.Contracts;
 using RealEstate.Dashboards;
 using RealEstate.Expenses;
-using RealEstate.Inventory; 
+using RealEstate.Inventory;
+using RealEstate.People;
 using RealEstate.Reciepts;
 using RealEstate.SupplierPayments;
 using RepositoryLayer.Repositories.Apartments;
@@ -121,6 +124,7 @@ namespace RealEstate
 
             services.AddScoped<ISalesQuery,  SalesQuery>();
             services.AddScoped<IPurchasesQuery,  PurchasesQuery>();
+            services.AddScoped<ISaleInstallmentQuery, SaleInstallmentQuery>();
 
             services.AddScoped<IApartmentService, ApartmentService>();
             services.AddScoped<IBuildingService, BuildingService>();
@@ -152,14 +156,25 @@ namespace RealEstate
             services.AddTransient<frmReportsCenter>(); 
             services.AddTransient<frmExpensesManagement>();
             services.AddTransient<frmMaterialIssue>();
-            services.AddTransient<frmInstallmentsContracts>();
+            services.AddTransient<frmSaleInstallmentsManagement>();
             services.AddTransient<frmReportsCenter>();
             services.AddTransient<frmSalesContrants>();
             services.AddTransient<frmSupplierPayments>();
             services.AddTransient<frmRecieptsManagement>();
             services.AddTransient<frmInventoryStock>();
             services.AddTransient<frmPurchasesDashboard>();
-            services.AddTransient<frmSalesDashboard>();
+            services.AddTransient<frmAddEditExpense>();
+            services.AddTransient<frmBuildingProfitability>();
+            services.AddTransient<frmBuildingDetails>();
+            services.AddTransient<frmBuildingsManagement>();
+            services.AddTransient<frmAddEditBuilding>();
+            services.AddTransient<frmApartmentDetails>();
+            services.AddTransient<frmApartmentsManagement>();
+            services.AddTransient<frmAddEditApartment>();
+            services.AddTransient<frmAddEditPerson>();
+            services.AddTransient<frmPeopleManagement>();
+            services.AddTransient<frmPersonDetails>();
+            services.AddTransient<frmAddEditSaleContract>();
 
             services.AddScoped<IDbConnection>(sp => new SqlConnection(Configuration.GetConnectionString("RealEstateDb"))); 
             ServiceProvider = services.BuildServiceProvider();

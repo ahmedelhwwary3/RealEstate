@@ -8,7 +8,9 @@ namespace DataAccessLayer.Repositories.People
         Task<List<SearchPeopleItemResponse>> SearchPeopleAsync(SearchPeopleRequest request);
         Task<GetPersonByIdResponse?> GetByIdAsync(long personId);
         bool ExistsByNationalId(string nationalId);
+        bool ExistsByPhone(string phone);
         Task<GetPersonByIdResponse?> GetByNationalIdAsync(string nationalId);
-        Task<GetPersonByIdResponse?> GetByPhoneAsync(string phone);
+        Task<GetPersonByIdResponse?> GetByPhoneAsync(string phone);  
+
     }
 }

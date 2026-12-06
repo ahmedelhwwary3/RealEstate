@@ -108,6 +108,8 @@ namespace RepositoryLayer.Repositories.SalesContracts
 
         public async Task<GetSaleContractWithInstallmentsResponse?> GetContractWithInstallmentsAsync(long saleContractId)
         {
+            var today = DateOnly.FromDateTime(DateTime.UtcNow); 
+
             return await Context.SalesContracts
                 .Where(c => c.SalesContractId == saleContractId)
                 .Select(c => new GetSaleContractWithInstallmentsResponse
@@ -117,21 +119,33 @@ namespace RepositoryLayer.Repositories.SalesContracts
                         InstallmentNumber = i.InstallmentNumber,
                         DueDate = i.DueDate,
                         DueAmount = i.Amount,
-                        PaidAmount = i.ReceiptAllocations.Select(r => r.Amount).Sum(),
 
-                        PaymentStatus = i.Amount == i.ReceiptAllocations.Select(r => r.Amount).Sum() ? enInstallmentStatus.Paid :
-                    i.DueDate > DateOnly.FromDateTime(DateTime.UtcNow) ? i.ReceiptAllocations.Select(r => r.Amount).Sum() > 0 ? enInstallmentStatus.PartiallyPaid : enInstallmentStatus.Pending :
-                    i.ReceiptAllocations.Select(r => r.Amount).Sum() > 0 ? enInstallmentStatus.PartiallyPaidOverdue : enInstallmentStatus.Overdue
+                        PaidAmount = i.ReceiptAllocations.Sum(r => r.Amount),
+
+                        PaymentStatus =
+                             i.ReceiptAllocations.Sum(r => r.Amount) >= i.Amount
+                                 ? enInstallmentPaymentStatus.Paid
+
+                             : i.DueDate >= today
+                                 ? i.ReceiptAllocations.Sum(r => r.Amount) > 0
+                                     ? enInstallmentPaymentStatus.PartiallyPaid
+                                     : enInstallmentPaymentStatus.Pending
+
+                             : i.ReceiptAllocations.Sum(r => r.Amount) > 0
+                                 ? enInstallmentPaymentStatus.PartiallyPaidOverdue
+                                 : enInstallmentPaymentStatus.Overdue
+
                     }).ToList(),
 
-                    ApartmentInBuilding = $"شقة ({c.Apartment.ApartmentNumber})-{c.Apartment.Building.BuildingName}",
+                    ApartmentNumber = c.Apartment.ApartmentNumber,
+                    BuildingName = c.Apartment.Building.BuildingName,
                     ApartmentId = c.ApartmentId,
                     BuildingId = c.Apartment.BuildingId,
                     DueAmount = c.ContractPrice,
                     ContractDate = c.ContractDate,
                     CustomerName = c.Person.FullName,
                     TotalPaid = c.ReceiptAllocations.Select(r => r.Amount).Sum(),
-                    SaleContractPaymentType = c.InstallmentCount != null ? enSalePaymentType.Installments : enSalePaymentType.Installments
+                    SaleInstallmentPaymentType = c.InstallmentCount != null ? enSalePaymentType.Installments : enSalePaymentType.Cash
                 }).SingleOrDefaultAsync();
         }
     }

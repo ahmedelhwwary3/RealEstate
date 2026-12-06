@@ -1,6 +1,22 @@
-﻿using ClosedXML.Excel;
+﻿using BusinessLayer.Helpers;
+using ClosedXML.Excel;
+using DataAccessLayer.Repositories.Apartments.DTOs;
+using DataAccessLayer.Repositories.Apartments.Enum;
+using DataAccessLayer.Repositories.Buildings.DTOs;
+using DataAccessLayer.Repositories.Buildings.Enums;
+using DataAccessLayer.Repositories.Expenses.DTOs;
+using DataAccessLayer.Repositories.Expenses.Enums;
+using DataAccessLayer.Repositories.Items.Enums;
+using DataAccessLayer.Repositories.People.DTOs;
+using DataAccessLayer.Repositories.People.Enums;
+using DataAccessLayer.Repositories.RentalContracts.Enums;
+using DataAccessLayer.Repositories.Reports.DTOs;
+using DataAccessLayer.Repositories.SaleInstallments.DTOs;
+using DataAccessLayer.Repositories.SalesContracts.DTOs;
+using DataAccessLayer.Repositories.SalesContracts.Enums;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -118,15 +134,19 @@ namespace RealEstate.Global.Helpers
                         }
 
                         // تنسيق العناوين
-                        var headerRange = worksheet.Range(
-                            1, 1, 1, columns.Count);
+                        if (columns.Count > 0)
+                        {
+                            var headerRange = worksheet.Range(
+                                1, 1, 1, columns.Count);
 
-                        headerRange.Style.Font.Bold = true;
-                        headerRange.Style.Fill.BackgroundColor =
-                            XLColor.LightBlue;
+                            headerRange.Style.Font.Bold = true;
 
-                        headerRange.Style.Alignment.Horizontal =
-                            XLAlignmentHorizontalValues.Center;
+                            headerRange.Style.Fill.BackgroundColor =
+                                XLColor.LightBlue;
+
+                            headerRange.Style.Alignment.Horizontal =
+                                XLAlignmentHorizontalValues.Center;
+                        }
 
                         // إضافة بيانات التقرير
                         int excelRow = 2;
@@ -138,7 +158,12 @@ namespace RealEstate.Global.Helpers
 
                             for (int col = 0; col < columns.Count; col++)
                             {
-                                object value = row.Cells[columns[col].Index].Value;
+                                var cell = row.Cells[columns[col].Index];
+
+                                object value = GetExcelCellValue(
+                                    cell.Value,
+                                    columns[col].Name
+                                );
 
                                 SetExcelCellValue(
                                     worksheet.Cell(excelRow, col + 1),
@@ -153,8 +178,11 @@ namespace RealEstate.Global.Helpers
                         worksheet.Columns().AdjustToContents();
 
                         // إضافة Filter وتثبيت صف العناوين
-                        worksheet.RangeUsed().SetAutoFilter();
-                        worksheet.SheetView.FreezeRows(1);
+                        if (worksheet.RangeUsed() != null)
+                        {
+                            worksheet.RangeUsed().SetAutoFilter();
+                            worksheet.SheetView.FreezeRows(1);
+                        }
 
                         workbook.SaveAs(saveFileDialog1.FileName);
                     }
@@ -163,7 +191,8 @@ namespace RealEstate.Global.Helpers
                         "نجاح",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
-                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+
+                    Process.Start(new ProcessStartInfo
                     {
                         FileName = saveFileDialog1.FileName,
                         UseShellExecute = true
@@ -179,5 +208,83 @@ namespace RealEstate.Global.Helpers
                 }
             }
         }
+
+        private static object GetExcelCellValue(
+         object value,
+         string columnName)
+        {
+            if (value == null || value == DBNull.Value)
+            {
+                if (columnName == nameof(ApartmentStatusReportItemResponse.FinishingType))
+                    return "غير محدد";
+
+                return null;
+            }
+
+            Type enumType = columnName switch
+            {
+                nameof(ApartmentStatusReportItemResponse.BlockStatus)
+                    => typeof(enBlockStatus),
+
+                nameof(ApartmentStatusReportItemResponse.ConstructionStatus)
+                    => typeof(enApartmentConstructionStatus),
+
+                nameof(ApartmentStatusReportItemResponse.FinishingType)
+                    => typeof(enFinishingType),
+
+                nameof(ItemMovementItemResponse.Category)
+                    => typeof(enItemCategory),
+
+                nameof(ItemMovementItemResponse.Unit)
+                    => typeof(enItemUnit),
+
+                nameof(ItemMovementItemResponse.MovementType)
+                    => typeof(enMovementType),
+
+                nameof(SalesContractBalancesReportItemResponse.PaymentType)
+                    => typeof(enSalePaymentType),
+
+                nameof(ExpensesItemResponse.ExpenseCategory)
+                    => typeof(enExpenseCategory),
+
+                nameof(BuildingItemResponse.BuildingConstructionStatus)
+                    => typeof(enBuildingConstructionStatus),
+
+                nameof(ApartmentItemResponse.ApartmentBlockStatus)
+                    => typeof(enBlockStatus),
+
+                nameof(ApartmentItemResponse.ApartmentFinishingType)
+                    => typeof(enFinishingType),
+
+                nameof(ApartmentItemResponse.ApartmentConstructionStatus)
+                    => typeof(enApartmentConstructionStatus),
+
+                nameof(ApartmentContractItemResponse.ContractType)
+                    => typeof(enContractType),
+
+                nameof(SearchPeopleItemResponse.PersonType)
+                    => typeof(enPersonType),
+
+                nameof(SaleContractItemResponse.SalePaymentType)
+                    => typeof(enSalePaymentType),
+
+                nameof(SaleContractInstallmentItemResponse.PaymentStatus)
+                    => typeof(enInstallmentPaymentStatus),
+
+                _ => null
+            };
+
+            if (enumType == null)
+                return value;
+
+            Enum enumValue = value is Enum e
+                ? e
+                : (Enum)Enum.ToObject(enumType, value);
+
+            return enumValue.GetDisplayName();
+        }
+
+
     }
+
 }

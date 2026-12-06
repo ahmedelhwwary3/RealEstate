@@ -1,4 +1,5 @@
 ﻿using DataAccessLayer;
+using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Repositories.Expenses.DTOs;
 using DataAccessLayer.Repositories.Reports.DTOs;
@@ -61,7 +62,7 @@ namespace RepositoryLayer.Repositories.Expenses
                 .ToListAsync();
         }
 
-        public async Task<GetExpensePeriodResponse?> GetPeriodAsync(GetExpensePeriodRequest request)
+        public async Task<GetPeriodResponse?> GetPeriodAsync(GetExpensePeriodRequest request)
         {
             var query = Context.Expenses
                 .AsNoTracking()
@@ -71,7 +72,7 @@ namespace RepositoryLayer.Repositories.Expenses
                e.Building.BuildingName.Contains(request.SearchText) ||
                e.Apartment.ApartmentNumber.Contains(request.SearchText)));
 
-            return await query.Select(e => new GetExpensePeriodResponse
+            return await query.Select(e => new GetPeriodResponse
             {
                 MaxDate = query.Select(e => e.ExpenseDate).Max(),
                 MinDate = query.Select(e => e.ExpenseDate).Min()
