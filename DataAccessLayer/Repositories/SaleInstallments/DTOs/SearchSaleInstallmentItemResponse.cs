@@ -8,7 +8,8 @@ using System.Threading.Tasks;
 namespace DataAccessLayer.Repositories.SaleInstallments.DTOs
 {
     public class SearchSaleInstallmentItemResponse
-    {          
+    {  
+        public long SalesContractId { get; set; }
         public long SaleInstallmentId { get; set; }
         public long ApartmentId { get; set; }
         public long BuildingId { get; set; }

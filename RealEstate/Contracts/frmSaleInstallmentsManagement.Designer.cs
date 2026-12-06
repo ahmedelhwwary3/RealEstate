@@ -134,6 +134,7 @@
             // 
             // cbBuildings
             // 
+            cbBuildings.DropDownStyle = ComboBoxStyle.DropDownList;
             cbBuildings.FormattingEnabled = true;
             cbBuildings.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
             cbBuildings.Location = new Point(96, 310);
@@ -145,6 +146,7 @@
             // 
             // cbPaymentStatus
             // 
+            cbPaymentStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cbPaymentStatus.FormattingEnabled = true;
             cbPaymentStatus.Items.AddRange(new object[] { "All", "Yes", "No" });
             cbPaymentStatus.Location = new Point(389, 310);

@@ -47,14 +47,20 @@ namespace RealEstate.Contracts
                 return;
 
             _isLoading = true;
-            var period = await GetPeriodAsync();
-            _isLoading = false;
+            var period = await _saleInstallmentService.GetPeriodAsync(new GetSaleInstallmentsPeriodRequest
+            {
+                BuildingId = cbBuildings.MapLookUpValue(),
+                SearchText = txtFilterValue.Text.Trim(),
+                Status = cbPaymentStatus.MapEnumValue<enInstallmentPaymentStatus>()
+            });
+
             if (period == null)
             {
                 dtpMax.Enabled = false;
                 dtpMin.Enabled = false;
                 btnRefresh.Enabled = false;
                 btnExportExcel.Enabled = false; 
+                _isLoading = false;
                 return;
             }
             _isReportAvailable = period != null;
@@ -84,21 +90,9 @@ namespace RealEstate.Contracts
                 dtpMin.Value = minDate;
                 dtpMax.Value = maxDate;
             } 
-
-        }
-
-        private async Task<GetPeriodResponse?> GetPeriodAsync()
-        {
-            _isLoading = true;
-            var period = await _saleInstallmentService.GetPeriodAsync(new GetSaleInstallmentsPeriodRequest
-            {
-                BuildingId = cbBuildings.MapLookUpValue(),
-                SearchText = txtFilterValue.Text.Trim(),
-                Status=cbPaymentStatus.MapEnumValue<enInstallmentPaymentStatus>()
-            }); 
             _isLoading = false;
-            return period;
-        }
+
+        } 
 
 
         private async Task SetComboboxesToDefault()
@@ -111,7 +105,7 @@ namespace RealEstate.Contracts
 
         private async Task SearchInstallmentsAsync()
         {
-            if (_isLoading )
+            if (_isLoading)
                 return;
 
             _isLoading = true;
@@ -124,8 +118,7 @@ namespace RealEstate.Contracts
         private void RefreshCount() => lblCount.Text = dgvSaleInstallments.Rows.Count.ToString("N0");
 
         private async Task FillBuildingsInCombobox()
-        {
-            _isLoading = true;
+        {  
             var buildings = await _buildingService.GetBuildingsLookUpAsync();
             if (buildings.Count == 0)
             {
@@ -137,8 +130,7 @@ namespace RealEstate.Contracts
                 cbBuildings.Enabled = false;
                 return;
             }
-            cbBuildings.FillLookUpItems(buildings, Messages.AllBuildings); 
-            _isLoading = false;
+            cbBuildings.FillLookUpItems(buildings, Messages.AllBuildings);  
         }
           
         private void btnClose_Click(object sender, EventArgs e)
@@ -148,30 +140,42 @@ namespace RealEstate.Contracts
 
         private async void txtFilterValue_TextChanged(object sender, EventArgs e)
         {
+            if (_isLoading)
+                return;
+
             _searchRequest.SearchText = txtFilterValue.Text.Trim();
-            await RefreshDateTimePickersAsync(); 
+            await RefreshDateTimePickersAsync();
+            await SearchInstallmentsAsync();
         }
 
         private async void cbPaymentStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (_isLoading)
+                return;
+
             _searchRequest.InstallmentStatus = cbPaymentStatus.MapEnumValue<enInstallmentPaymentStatus>();
-            await RefreshDateTimePickersAsync(); 
+            await RefreshDateTimePickersAsync();
+            await SearchInstallmentsAsync();
         }
 
         private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (_isLoading)
+                return;
+
             _searchRequest.BuildingId = cbBuildings.MapLookUpValue();
-            await RefreshDateTimePickersAsync(); 
+            await RefreshDateTimePickersAsync();
+            await SearchInstallmentsAsync();
         }
 
         private async void dtpMin_ValueChanged(object sender, EventArgs e)
-        {
+        { 
             _searchRequest.MinDate = DateOnly.FromDateTime(dtpMin.Value);
             await SearchInstallmentsAsync(); 
         }
 
         private async void dtpMax_ValueChanged(object sender, EventArgs e)
-        {
+        { 
             _searchRequest.MaxDate = DateOnly.FromDateTime(dtpMax.Value);
             await SearchInstallmentsAsync();
         }
@@ -183,15 +187,15 @@ namespace RealEstate.Contracts
 
         private void dgvUsers_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
-            if (dgvSaleInstallments.Columns.Count != 14)
+            if (dgvSaleInstallments.Columns.Count != 15)
                 throw new Exception();
 
             dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.ApartmentId)].Visible = false;
             dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.BuildingId)].Visible = false;
             dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.PersonId)].Visible = false;
+            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.SaleInstallmentId)].Visible=false;
 
-
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.SaleInstallmentId)].HeaderText = Messages.SaleInstallmentId;
+            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.SalesContractId)].HeaderText = Messages.SaleContractId;
             dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.InstallmentNumber)].HeaderText = Messages.InstallmentNumber;
             dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.DueDate)].HeaderText = Messages.DueDate;
             dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.DueAmount)].HeaderText = Messages.DueAmount;
@@ -216,9 +220,10 @@ namespace RealEstate.Contracts
 
             dgvSaleInstallments.SetCountFormat(
                 nameof(SearchSaleInstallmentItemResponse.InstallmentNumber),
-                  nameof(SearchSaleInstallmentItemResponse.DueAmount),
-                    nameof(SearchSaleInstallmentItemResponse.PaidAmount),
-                      nameof(SearchSaleInstallmentItemResponse.RemainingAmount));
+                nameof(SearchSaleInstallmentItemResponse.DueAmount),
+                nameof(SearchSaleInstallmentItemResponse.PaidAmount),
+                nameof(SearchSaleInstallmentItemResponse.RemainingAmount),
+                nameof(SearchSaleInstallmentItemResponse.SalesContractId));
 
             dgvSaleInstallments.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.None;

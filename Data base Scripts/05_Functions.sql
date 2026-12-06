@@ -1,9 +1,8 @@
-
-Create or ALTER FUNCTION [dbo].[fn_IsDateInRange]
+ CREATE OR ALTER   FUNCTION dbo.fn_IsDateInRange
 (
-    @SelectedDate DATETIME,
-    @StartDate DATETIME,
-    @EndDate DATETIME
+    @SelectedDate DATE,
+    @StartDate DATE,
+    @EndDate DATE
 )
 RETURNS BIT
 AS
@@ -15,15 +14,15 @@ BEGIN
             -- Invalid date range
             WHEN @StartDate IS NOT NULL
                  AND @EndDate IS NOT NULL
-                 AND CAST(@StartDate AS DATE) > CAST(@EndDate AS DATE) THEN 0
+                 AND @StartDate > @EndDate THEN 0
 
-            -- Start date
+            -- Start date (inclusive)
             WHEN @StartDate IS NOT NULL
-                 AND @SelectedDate < CAST(@StartDate AS DATE) THEN 0
+                 AND @SelectedDate < @StartDate THEN 0
 
             -- End date (inclusive)
             WHEN @EndDate IS NOT NULL
-                 AND @SelectedDate >= DATEADD(DAY, 1, CAST(@EndDate AS DATE)) THEN 0
+                 AND @SelectedDate > @EndDate THEN 0
 
             ELSE 1
         END;
