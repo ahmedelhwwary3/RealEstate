@@ -155,8 +155,7 @@ namespace RealEstate.Contracts
                 var addRequest = new AddSaleContractRequest
                 {
                     UserId = Session.User.UserId,
-                    ApartmentId = cbApartments.MapLookUpValue().Value,
-                    BuildingId = cbBuildings.MapLookUpValue().Value,
+                    ApartmentId = cbApartments.MapLookUpValue().Value, 
                     AreaAtContract = Convert.ToInt64(txtAreaAtContract.Text.Trim()),
                     ContractDate = DateOnly.FromDateTime(Convert.ToDateTime(dtpContractDate.Value)),
                     ContractPrice = Convert.ToInt64(txtContractAmount.Text.Trim()),

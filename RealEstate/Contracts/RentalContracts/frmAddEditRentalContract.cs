@@ -198,23 +198,20 @@ namespace RealEstate.Contracts
 
             if (_mode == enFormMode.Add)
             {
-                var addRequest = new AddSaleContractRequest
+                var addRequest = new AddRentalContractRequest 
                 {
-                    UserId = Session.User.UserId,
-                    ApartmentId = cbApartments.MapLookUpValue().Value,
-                    BuildingId = cbBuildings.MapLookUpValue().Value,
-                    //AreaAtContract = Convert.ToInt64(txtAreaAtContract.Text.Trim()),
-                    //ContractDate = DateOnly.FromDateTime(Convert.ToDateTime(dtpStartDate.Value)),
-                    //ContractPrice = Convert.ToInt64(txtRentAmount.Text.Trim()),
-                    //DownPayment = Convert.ToInt64(txtSecurityDeposit.Text.Trim()),
-                    //Notes = txtContractNotes.Text.Trim(),
-
-                    //PersonId = _personId,
-
-                    //FirstDueDate = rbInstallments.Checked ? DateOnly.FromDateTime(dtpFirstDueDate.Value) : null,
-                    //InstallmentCount = rbInstallments.Checked ? (int)nudInstallmentIntervalMonths.Value : null
+                    UserId = Session.User.UserId, 
+                    Notes = txtContractNotes.Text.Trim(),
+                    ApartmentId = cbApartments.MapLookUpValue().Value, 
+                    RentAmount=Convert.ToInt64(txtRentAmount.Text.Trim()),
+                    SecurityDepositAgreed=Convert.ToInt64(txtSecurityDeposit.Text.Trim()),
+                    ContractDate=DateOnly.FromDateTime(dtpContractDate.Value),
+                    DeliveryDate= DateOnly.FromDateTime(dtpDeliveryDate.Value),
+                    DurationMonths=Convert.ToInt32(nudMonthsCount.Value),
+                    FirstDueDate = DateOnly.FromDateTime(dtpFirstDueDate.Value),
+                    StartDate = DateOnly.FromDateTime(dtpStartDate.Value),
                 };
-                var addResponse = await _saleContractService.AddAsync(addRequest);
+                var addResponse = await _rentalContractService.AddAsync(addRequest);
                 if (!addResponse.IsSuccess)
                 {
                     MessageBox.Show(addResponse.Message,
@@ -234,14 +231,20 @@ namespace RealEstate.Contracts
                 return;
             }
 
-            var editRequest = new UpdateSaleContractRequest
+            var editRequest = new UpdateRentalContractRequest
             {
-                SaleContractId = _rentalContractId,
                 UserId = Session.User.UserId,
-                Notes = txtContractNotes.Text.Trim(),
-                //ExpectedHandoverDate = DateOnly.FromDateTime(dtpExpectedHandoverDate.Value)
+                Notes = txtContractNotes.Text.Trim(),  
+                DeliveryDate = DateOnly.FromDateTime(dtpDeliveryDate.Value), 
+                FirstDueDate=DateOnly.FromDateTime(dtpFirstDueDate.Value),
+                StartDate = DateOnly.FromDateTime(dtpStartDate.Value),
+                ActualTerminationDate=DateOnly.FromDateTime(dtpActualTerminationDate.Value),
+                DepositSettlementDate= DateOnly.FromDateTime(dtpDepositSettlement.Value),
+                ReturnDate = DateOnly.FromDateTime(dtpReturnDate.Value),
+                DepositRefundedAmount= Convert.ToInt64(txtDepositRefundedAmount.Text.Trim()),
+                RentalContractId =_rentalContractId 
             };
-            var editResponse = await _saleContractService.UpdateAsync(editRequest);
+            var editResponse = await _rentalContractService.UpdateAsync(editRequest);
             if (!editResponse.IsSuccess)
             {
                 MessageBox.Show(editResponse.Message,

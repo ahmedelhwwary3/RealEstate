@@ -36,6 +36,10 @@
             tpContract = new TabPage();
             chkActions = new CheckBox();
             gbActions = new GroupBox();
+            label15 = new Label();
+            dtpFirstDueDate = new DateTimePicker();
+            label13 = new Label();
+            txtDepositRefundedAmount = new TextBox();
             lblDepositSettlement = new Label();
             label14 = new Label();
             dtpDepositSettlement = new DateTimePicker();
@@ -92,10 +96,10 @@
             // 
             tcContract.Controls.Add(tpPerson);
             tcContract.Controls.Add(tpContract);
-            tcContract.Location = new Point(13, 62);
+            tcContract.Location = new Point(13, 58);
             tcContract.Name = "tcContract";
             tcContract.SelectedIndex = 0;
-            tcContract.Size = new Size(1062, 492);
+            tcContract.Size = new Size(1062, 503);
             tcContract.TabIndex = 166;
             // 
             // tpPerson
@@ -106,7 +110,7 @@
             tpPerson.Location = new Point(4, 24);
             tpPerson.Name = "tpPerson";
             tpPerson.Padding = new Padding(3);
-            tpPerson.Size = new Size(1054, 464);
+            tpPerson.Size = new Size(1054, 475);
             tpPerson.TabIndex = 0;
             tpPerson.Text = "بيانات الشخص";
             // 
@@ -146,14 +150,14 @@
             tpContract.Location = new Point(4, 24);
             tpContract.Name = "tpContract";
             tpContract.Padding = new Padding(3);
-            tpContract.Size = new Size(1054, 464);
+            tpContract.Size = new Size(1054, 475);
             tpContract.TabIndex = 1;
             tpContract.Text = "بيانات العقد";
             // 
             // chkActions
             // 
             chkActions.AutoSize = true;
-            chkActions.Location = new Point(928, 105);
+            chkActions.Location = new Point(928, 93);
             chkActions.Name = "chkActions";
             chkActions.Size = new Size(98, 19);
             chkActions.TabIndex = 211;
@@ -163,6 +167,10 @@
             // 
             // gbActions
             // 
+            gbActions.Controls.Add(label15);
+            gbActions.Controls.Add(dtpFirstDueDate);
+            gbActions.Controls.Add(label13);
+            gbActions.Controls.Add(txtDepositRefundedAmount);
             gbActions.Controls.Add(lblDepositSettlement);
             gbActions.Controls.Add(label14);
             gbActions.Controls.Add(dtpDepositSettlement);
@@ -180,13 +188,51 @@
             gbActions.Controls.Add(label3);
             gbActions.Controls.Add(dtpDeliveryDate);
             gbActions.Enabled = false;
-            gbActions.Location = new Point(575, 129);
+            gbActions.Location = new Point(575, 117);
             gbActions.Name = "gbActions";
             gbActions.RightToLeft = RightToLeft.Yes;
-            gbActions.Size = new Size(451, 218);
+            gbActions.Size = new Size(451, 253);
             gbActions.TabIndex = 210;
             gbActions.TabStop = false;
             gbActions.Text = "الإجراءات";
+            // 
+            // label15
+            // 
+            label15.AllowDrop = true;
+            label15.AutoSize = true;
+            label15.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label15.Location = new Point(295, 45);
+            label15.Margin = new Padding(4, 0, 4, 0);
+            label15.Name = "label15";
+            label15.Size = new Size(139, 20);
+            label15.TabIndex = 215;
+            label15.Text = "تاريخ أول دقع مستحق";
+            // 
+            // dtpFirstDueDate
+            // 
+            dtpFirstDueDate.Location = new Point(19, 44);
+            dtpFirstDueDate.Name = "dtpFirstDueDate";
+            dtpFirstDueDate.Size = new Size(234, 23);
+            dtpFirstDueDate.TabIndex = 216;
+            // 
+            // label13
+            // 
+            label13.AllowDrop = true;
+            label13.AutoSize = true;
+            label13.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label13.Location = new Point(296, 224);
+            label13.Margin = new Padding(4, 0, 4, 0);
+            label13.Name = "label13";
+            label13.Size = new Size(139, 20);
+            label13.TabIndex = 214;
+            label13.Text = "القيمة المستردة للعميل";
+            // 
+            // txtDepositRefundedAmount
+            // 
+            txtDepositRefundedAmount.Location = new Point(21, 223);
+            txtDepositRefundedAmount.Name = "txtDepositRefundedAmount";
+            txtDepositRefundedAmount.Size = new Size(234, 23);
+            txtDepositRefundedAmount.TabIndex = 212;
             // 
             // lblDepositSettlement
             // 
@@ -194,7 +240,7 @@
             lblDepositSettlement.AutoSize = true;
             lblDepositSettlement.BackColor = Color.AntiqueWhite;
             lblDepositSettlement.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDepositSettlement.Location = new Point(179, 176);
+            lblDepositSettlement.Location = new Point(179, 189);
             lblDepositSettlement.Margin = new Padding(4, 0, 4, 0);
             lblDepositSettlement.Name = "lblDepositSettlement";
             lblDepositSettlement.Size = new Size(76, 20);
@@ -206,7 +252,7 @@
             label14.AllowDrop = true;
             label14.AutoSize = true;
             label14.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label14.Location = new Point(306, 138);
+            label14.Location = new Point(306, 151);
             label14.Margin = new Padding(4, 0, 4, 0);
             label14.Name = "label14";
             label14.Size = new Size(129, 20);
@@ -215,7 +261,7 @@
             // 
             // dtpDepositSettlement
             // 
-            dtpDepositSettlement.Location = new Point(21, 175);
+            dtpDepositSettlement.Location = new Point(21, 188);
             dtpDepositSettlement.Name = "dtpDepositSettlement";
             dtpDepositSettlement.Size = new Size(234, 23);
             dtpDepositSettlement.TabIndex = 212;
@@ -223,7 +269,7 @@
             // rbDepositSettlement
             // 
             rbDepositSettlement.AutoSize = true;
-            rbDepositSettlement.Location = new Point(145, 25);
+            rbDepositSettlement.Location = new Point(145, 23);
             rbDepositSettlement.Name = "rbDepositSettlement";
             rbDepositSettlement.Size = new Size(92, 19);
             rbDepositSettlement.TabIndex = 210;
@@ -234,7 +280,7 @@
             // rbTerminate
             // 
             rbTerminate.AutoSize = true;
-            rbTerminate.Location = new Point(34, 25);
+            rbTerminate.Location = new Point(34, 23);
             rbTerminate.Name = "rbTerminate";
             rbTerminate.Size = new Size(85, 19);
             rbTerminate.TabIndex = 209;
@@ -245,7 +291,7 @@
             // rbReturn
             // 
             rbReturn.AutoSize = true;
-            rbReturn.Location = new Point(263, 25);
+            rbReturn.Location = new Point(263, 23);
             rbReturn.Name = "rbReturn";
             rbReturn.Size = new Size(63, 19);
             rbReturn.TabIndex = 208;
@@ -256,7 +302,7 @@
             // rbDeliver
             // 
             rbDeliver.AutoSize = true;
-            rbDeliver.Location = new Point(352, 25);
+            rbDeliver.Location = new Point(352, 23);
             rbDeliver.Name = "rbDeliver";
             rbDeliver.Size = new Size(61, 19);
             rbDeliver.TabIndex = 207;
@@ -270,7 +316,7 @@
             lblActualTerminationDate.AutoSize = true;
             lblActualTerminationDate.BackColor = Color.AntiqueWhite;
             lblActualTerminationDate.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblActualTerminationDate.Location = new Point(179, 138);
+            lblActualTerminationDate.Location = new Point(179, 151);
             lblActualTerminationDate.Margin = new Padding(4, 0, 4, 0);
             lblActualTerminationDate.Name = "lblActualTerminationDate";
             lblActualTerminationDate.Size = new Size(76, 20);
@@ -283,7 +329,7 @@
             lblReturnDate.AutoSize = true;
             lblReturnDate.BackColor = Color.AntiqueWhite;
             lblReturnDate.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblReturnDate.Location = new Point(179, 100);
+            lblReturnDate.Location = new Point(179, 113);
             lblReturnDate.Margin = new Padding(4, 0, 4, 0);
             lblReturnDate.Name = "lblReturnDate";
             lblReturnDate.Size = new Size(76, 20);
@@ -296,7 +342,7 @@
             lblDeliveryDate.AutoSize = true;
             lblDeliveryDate.BackColor = Color.AntiqueWhite;
             lblDeliveryDate.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDeliveryDate.Location = new Point(179, 62);
+            lblDeliveryDate.Location = new Point(179, 75);
             lblDeliveryDate.Margin = new Padding(4, 0, 4, 0);
             lblDeliveryDate.Name = "lblDeliveryDate";
             lblDeliveryDate.Size = new Size(76, 20);
@@ -308,7 +354,7 @@
             label12.AllowDrop = true;
             label12.AutoSize = true;
             label12.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label12.Location = new Point(306, 176);
+            label12.Location = new Point(306, 189);
             label12.Margin = new Padding(4, 0, 4, 0);
             label12.Name = "label12";
             label12.Size = new Size(128, 20);
@@ -317,7 +363,7 @@
             // 
             // dtpActualTerminationDate
             // 
-            dtpActualTerminationDate.Location = new Point(21, 137);
+            dtpActualTerminationDate.Location = new Point(21, 150);
             dtpActualTerminationDate.Name = "dtpActualTerminationDate";
             dtpActualTerminationDate.Size = new Size(234, 23);
             dtpActualTerminationDate.TabIndex = 199;
@@ -327,7 +373,7 @@
             label9.AllowDrop = true;
             label9.AutoSize = true;
             label9.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label9.Location = new Point(279, 100);
+            label9.Location = new Point(279, 113);
             label9.Margin = new Padding(4, 0, 4, 0);
             label9.Name = "label9";
             label9.Size = new Size(156, 20);
@@ -336,7 +382,7 @@
             // 
             // dtpReturnDate
             // 
-            dtpReturnDate.Location = new Point(21, 99);
+            dtpReturnDate.Location = new Point(21, 112);
             dtpReturnDate.Name = "dtpReturnDate";
             dtpReturnDate.Size = new Size(234, 23);
             dtpReturnDate.TabIndex = 197;
@@ -346,7 +392,7 @@
             label3.AllowDrop = true;
             label3.AutoSize = true;
             label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(308, 62);
+            label3.Location = new Point(308, 75);
             label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
             label3.Size = new Size(127, 20);
@@ -355,7 +401,7 @@
             // 
             // dtpDeliveryDate
             // 
-            dtpDeliveryDate.Location = new Point(21, 61);
+            dtpDeliveryDate.Location = new Point(21, 74);
             dtpDeliveryDate.Name = "dtpDeliveryDate";
             dtpDeliveryDate.Size = new Size(234, 23);
             dtpDeliveryDate.TabIndex = 195;
@@ -369,7 +415,7 @@
             pnlNonEditableData.Controls.Add(label11);
             pnlNonEditableData.Location = new Point(575, 6);
             pnlNonEditableData.Name = "pnlNonEditableData";
-            pnlNonEditableData.Size = new Size(451, 91);
+            pnlNonEditableData.Size = new Size(451, 81);
             pnlNonEditableData.TabIndex = 192;
             // 
             // lblEndDate
@@ -390,7 +436,7 @@
             lblContractId.AutoSize = true;
             lblContractId.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblContractId.ForeColor = Color.Red;
-            lblContractId.Location = new Point(212, 60);
+            lblContractId.Location = new Point(212, 51);
             lblContractId.Margin = new Padding(4, 0, 4, 0);
             lblContractId.Name = "lblContractId";
             lblContractId.Size = new Size(25, 20);
@@ -414,7 +460,7 @@
             label11.AllowDrop = true;
             label11.AutoSize = true;
             label11.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label11.Location = new Point(316, 60);
+            label11.Location = new Point(316, 51);
             label11.Margin = new Padding(4, 0, 4, 0);
             label11.Name = "label11";
             label11.Size = new Size(58, 20);
@@ -426,7 +472,7 @@
             lblNotesTitle.AllowDrop = true;
             lblNotesTitle.AutoSize = true;
             lblNotesTitle.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblNotesTitle.Location = new Point(952, 353);
+            lblNotesTitle.Location = new Point(952, 373);
             lblNotesTitle.Margin = new Padding(4, 0, 4, 0);
             lblNotesTitle.Name = "lblNotesTitle";
             lblNotesTitle.Size = new Size(62, 20);
@@ -435,7 +481,7 @@
             // 
             // txtContractNotes
             // 
-            txtContractNotes.Location = new Point(575, 374);
+            txtContractNotes.Location = new Point(575, 394);
             txtContractNotes.Multiline = true;
             txtContractNotes.Name = "txtContractNotes";
             txtContractNotes.Size = new Size(439, 75);
@@ -462,7 +508,7 @@
             pnlCashContractData.Dock = DockStyle.Left;
             pnlCashContractData.Location = new Point(3, 3);
             pnlCashContractData.Name = "pnlCashContractData";
-            pnlCashContractData.Size = new Size(536, 458);
+            pnlCashContractData.Size = new Size(536, 469);
             pnlCashContractData.TabIndex = 163;
             // 
             // label8
@@ -621,7 +667,7 @@
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(840, 560);
+            btnSave.Location = new Point(840, 567);
             btnSave.Margin = new Padding(4, 3, 4, 3);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(161, 48);
@@ -635,7 +681,7 @@
             // 
             btnClose.BackgroundImage = Properties.Resources.Close_32;
             btnClose.BackgroundImageLayout = ImageLayout.Center;
-            btnClose.Location = new Point(647, 560);
+            btnClose.Location = new Point(647, 567);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(161, 48);
@@ -666,7 +712,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1086, 618);
+            ClientSize = new Size(1086, 622);
             Controls.Add(tcContract);
             Controls.Add(btnSave);
             Controls.Add(btnClose);
@@ -741,5 +787,9 @@
         private Label label14;
         private DateTimePicker dtpDepositSettlement;
         private ErrorProvider errorProvider1;
+        private TextBox txtDepositRefundedAmount;
+        private Label label13;
+        private Label label15;
+        private DateTimePicker dtpFirstDueDate;
     }
 }

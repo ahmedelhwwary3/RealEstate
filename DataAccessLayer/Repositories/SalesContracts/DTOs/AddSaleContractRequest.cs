@@ -11,8 +11,7 @@ namespace DataAccessLayer.Repositories.SalesContracts.DTOs
         public long PersonId { get; set; }
         public long UserId { get; set; }
 
-        public long ApartmentId { get; set; }
-        public long BuildingId { get; set; }
+        public long ApartmentId { get; set; } 
 
         public decimal AreaAtContract { get; set; }
         public DateOnly ContractDate { get; set; }
