@@ -12,6 +12,31 @@ namespace RepositoryLayer.Repositories.RentalContracts
         {
         }
 
+        public async Task<GetRentalContractByIdResponse?> GetContractByIdAsync(long rentalContractId)
+        {
+            return await Context.RentalContracts
+                .Where(c => c.RentalContractId == rentalContractId)
+                .Select(c =>new GetRentalContractByIdResponse
+                {
+                    Notes= c.Notes,
+                    FirstDueDate= c.FirstDueDate,
+                    DurationMonths=c.DurationMonths,
+                    ApartmentId = c.ApartmentId,
+                    ContractDate =  c.ContractDate,
+                    DeliveryDate = c.DeliveryDate,
+                    DepositRefundedAmount = c.DepositRefundedAmount,
+                    DepositSettlementDate = c.DepositSettlementDate,
+                    SecurityDepositAgreed = c.SecurityDepositAgreed,
+                    ReturnDate = c.ReturnDate,
+                    StartDate = c.StartDate,
+                    RentAmount = c.RentAmount,
+                    EndDate = c.EndDate ,
+                    ActualTerminationDate=c.ActualTerminationDate ,
+                    BuildingId=c.Apartment.BuildingId
+                })
+                .SingleOrDefaultAsync();
+        }
+
         public async Task<List<RentalContractItemResponse>> SearchRentalContractsAsync(SearchRentalInstallmentsRequest request)
         {
             var today = DateOnly.FromDateTime(DateTime.UtcNow);

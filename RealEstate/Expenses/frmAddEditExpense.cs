@@ -29,8 +29,7 @@ namespace RealEstate.Expenses
     public partial class frmAddEditExpense : frmBase
     {
         private enFormMode _mode;
-        private long _expenseId;
-        private bool _isLoading = true;
+        private long _expenseId; 
         public frmAddEditExpense()
         {
             InitializeComponent();

@@ -201,6 +201,7 @@ namespace RepositoryLayer.Repositories.Apartments
                })
                .ToListAsync();
         }
+
         public async Task<enIsBlockStatus?> IsBlocked(long id)
         {
             return await Context.Apartments

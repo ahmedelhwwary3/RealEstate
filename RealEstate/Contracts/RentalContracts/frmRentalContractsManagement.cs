@@ -18,8 +18,7 @@ using System.Windows.Forms;
 namespace RealEstate.Contracts
 {
     public partial class frmRentalContractsManagement : frmBase
-    {
-        private bool _isLoading = true;
+    { 
         private SearchRentalInstallmentsRequest _searchRequest = new SearchRentalInstallmentsRequest();
         public frmRentalContractsManagement()
         {

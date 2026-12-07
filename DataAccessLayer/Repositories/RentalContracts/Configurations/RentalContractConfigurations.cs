@@ -15,15 +15,12 @@ namespace DataAccessLayer.Repositories.RentalContracts.Configurations
             builder.Property(e => e.ContractDate).HasDefaultValueSql("(CONVERT([date],sysdatetime()))");
             builder.Property(e => e.CreatedAt)
                 .HasPrecision(0)
-                .HasDefaultValueSql("(sysdatetime())");
-            builder.Property(e => e.DeliveryNotes).HasMaxLength(1000);
-            builder.Property(e => e.DepositRefundedAmount).HasColumnType("decimal(18, 2)");
-            builder.Property(e => e.DepositSettlementNotes).HasMaxLength(1000);
+                .HasDefaultValueSql("(sysdatetime())"); 
+            builder.Property(e => e.DepositRefundedAmount).HasColumnType("decimal(18, 2)"); 
             builder.Property(e => e.EndDate).HasComputedColumnSql("(dateadd(day,(-1),dateadd(month,[DurationMonths],[MinDate])))", true);
             builder.Property(e => e.ModifiedAt).HasPrecision(0);
             builder.Property(e => e.Notes).HasMaxLength(1000);
-            builder.Property(e => e.RentAmount).HasColumnType("decimal(18, 2)");
-            builder.Property(e => e.ReturnNotes).HasMaxLength(1000);
+            builder.Property(e => e.RentAmount).HasColumnType("decimal(18, 2)"); 
             builder.Property(e => e.RowVersion)
                 .IsRowVersion()
                 .IsConcurrencyToken();

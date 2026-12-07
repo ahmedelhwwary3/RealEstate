@@ -17,8 +17,7 @@ using System.Data;
 namespace PresentationLayer.Users
 {
     public partial class frmUsersManagement : frmBase
-    {
-        private bool _isLoading = true;
+    { 
         private SearchUsersRequest _searchRequest = new SearchUsersRequest();
 
         public frmUsersManagement()

@@ -41,6 +41,8 @@
             lblNotesTitle = new Label();
             txtNotes = new TextBox();
             gbInstallments = new GroupBox();
+            lblId = new Label();
+            label11 = new Label();
             pnlAddInstallmentsData = new Panel();
             label9 = new Label();
             label8 = new Label();
@@ -201,15 +203,42 @@
             // gbInstallments
             // 
             gbInstallments.BackColor = Color.AntiqueWhite;
+            gbInstallments.Controls.Add(lblId);
+            gbInstallments.Controls.Add(label11);
             gbInstallments.Controls.Add(pnlAddInstallmentsData);
             gbInstallments.Controls.Add(dtpExpectedHandoverDate);
             gbInstallments.Controls.Add(label10);
             gbInstallments.Location = new Point(556, 6);
             gbInstallments.Name = "gbInstallments";
-            gbInstallments.Size = new Size(481, 253);
+            gbInstallments.Size = new Size(481, 291);
             gbInstallments.TabIndex = 191;
             gbInstallments.TabStop = false;
-            gbInstallments.Text = "بيانات التقسيط";
+            gbInstallments.Text = "بيانات الأقساط";
+            // 
+            // lblId
+            // 
+            lblId.AllowDrop = true;
+            lblId.AutoSize = true;
+            lblId.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblId.ForeColor = Color.Red;
+            lblId.Location = new Point(238, 250);
+            lblId.Margin = new Padding(4, 0, 4, 0);
+            lblId.Name = "lblId";
+            lblId.Size = new Size(25, 20);
+            lblId.TabIndex = 196;
+            lblId.Text = "Id";
+            // 
+            // label11
+            // 
+            label11.AllowDrop = true;
+            label11.AutoSize = true;
+            label11.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label11.Location = new Point(340, 250);
+            label11.Margin = new Padding(4, 0, 4, 0);
+            label11.Name = "label11";
+            label11.Size = new Size(58, 20);
+            label11.TabIndex = 195;
+            label11.Text = "العقد Id";
             // 
             // pnlAddInstallmentsData
             // 
@@ -239,12 +268,12 @@
             label8.AllowDrop = true;
             label8.AutoSize = true;
             label8.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label8.Location = new Point(289, 21);
+            label8.Location = new Point(314, 21);
             label8.Margin = new Padding(4, 0, 4, 0);
             label8.Name = "label8";
-            label8.Size = new Size(133, 20);
+            label8.Size = new Size(83, 20);
             label8.TabIndex = 188;
-            label8.Text = "عدد الأقساط الشهرية";
+            label8.Text = "عدد االشهور";
             // 
             // dtpFirstDueDate
             // 
@@ -550,5 +579,7 @@
         private RadioButton rbInstallments;
         private Label label2;
         private Label label6;
+        private Label lblId;
+        private Label label11;
     }
 }

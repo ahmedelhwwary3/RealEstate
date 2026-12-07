@@ -17,31 +17,23 @@ public partial class RentalContract
 
     public int DurationMonths { get; set; }
 
-    public DateOnly? EndDate { get; set; }
+    public DateOnly EndDate { get; set; }
 
-    public decimal RentAmount { get; set; }
-
-    public int PaymentIntervalMonths { get; set; }
+    public decimal RentAmount { get; set; } 
 
     public DateOnly FirstDueDate { get; set; }
 
     public decimal SecurityDepositAgreed { get; set; }
 
-    public DateOnly? DeliveryDate { get; set; }
+    public DateOnly? DeliveryDate { get; set; } 
 
-    public string? DeliveryNotes { get; set; }
-
-    public DateOnly? ReturnDate { get; set; }
-
-    public string? ReturnNotes { get; set; }
+    public DateOnly? ReturnDate { get; set; } 
 
     public DateOnly? ActualTerminationDate { get; set; }
 
     public decimal? DepositRefundedAmount { get; set; }
 
-    public DateOnly? DepositSettlementDate { get; set; }
-
-    public string? DepositSettlementNotes { get; set; }
+    public DateOnly? DepositSettlementDate { get; set; } 
 
     public string? Notes { get; set; }
 

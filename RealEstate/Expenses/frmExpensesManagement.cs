@@ -24,9 +24,7 @@ using System.Windows.Forms;
 namespace RealEstate.Expenses
 {
     public partial class frmExpensesManagement : frmBase
-    {
-        private bool _isReportAvailable;
-        private bool _isLoading = true; 
+    { 
         private SearchExpensesInPeriodRequest _searchRequest = new SearchExpensesInPeriodRequest();
         public frmExpensesManagement()
         {

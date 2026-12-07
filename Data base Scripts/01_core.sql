@@ -399,27 +399,23 @@ CREATE TABLE dbo.RentalContracts
 
     StartDate      DATE NOT NULL,
     DurationMonths INT  NOT NULL,
-    EndDate AS DATEADD(DAY, -1, DATEADD(MONTH, DurationMonths, StartDate)) PERSISTED,
+    EndDate AS DATEADD(DAY, -1, DATEADD(MONTH, DurationMonths, StartDate)) PERSISTED NOT NULL,
 
-    RentAmount            DECIMAL(18,2) NOT NULL,
-    PaymentIntervalMonths INT NOT NULL,
+    RentAmount            DECIMAL(18,2) NOT NULL, 
     FirstDueDate          DATE NOT NULL,
 
     SecurityDepositAgreed DECIMAL(18,2) NOT NULL CONSTRAINT DF_RentalContracts_Deposit DEFAULT (0),
 
     -- Handover / return
-    DeliveryDate  DATE NULL,
-    DeliveryNotes NVARCHAR(1000) NULL,
-    ReturnDate    DATE NULL,
-    ReturnNotes   NVARCHAR(1000) NULL,
+    DeliveryDate  DATE NULL, 
+    ReturnDate    DATE NULL, 
 
     -- Early termination
     ActualTerminationDate DATE NULL,
 
     -- Deposit settlement (deducted amount = collected - refunded, computed)
     DepositRefundedAmount   DECIMAL(18,2) NULL,
-    DepositSettlementDate   DATE NULL,
-    DepositSettlementNotes  NVARCHAR(1000) NULL,
+    DepositSettlementDate   DATE NULL, 
 
     Notes NVARCHAR(1000) NULL,
 
@@ -438,8 +434,7 @@ CREATE TABLE dbo.RentalContracts
     CONSTRAINT CK_RentalContracts_Terms CHECK
     (
         DurationMonths > 0
-        AND RentAmount > 0
-        AND PaymentIntervalMonths > 0
+        AND RentAmount > 0 
         AND SecurityDepositAgreed >= 0
         AND FirstDueDate >= StartDate
     ),
@@ -448,12 +443,12 @@ CREATE TABLE dbo.RentalContracts
         (ReturnDate IS NULL OR DeliveryDate IS NULL OR ReturnDate >= DeliveryDate)
         AND (ActualTerminationDate IS NULL OR ActualTerminationDate >= StartDate)
     ),
-    CONSTRAINT CK_RentalContracts_DepositSettlement CHECK
-    (
-        (DepositSettlementDate IS NULL AND DepositRefundedAmount IS NULL AND DepositSettlementNotes IS NULL)
-        OR
-        (DepositSettlementDate IS NOT NULL AND DepositRefundedAmount IS NOT NULL AND DepositRefundedAmount >= 0)
-    )
+  CONSTRAINT CK_RentalContracts_DepositSettlement CHECK
+(
+    (DepositSettlementDate IS NULL AND DepositRefundedAmount IS NULL)
+    OR
+    (DepositSettlementDate IS NOT NULL AND DepositRefundedAmount IS NOT NULL AND DepositRefundedAmount >= 0)
+)
 );
 GO
 

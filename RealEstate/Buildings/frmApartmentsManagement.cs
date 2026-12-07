@@ -24,8 +24,7 @@ using System.Windows.Forms;
 namespace RealEstate.Buildings
 {
     public partial class frmApartmentsManagement : frmBase
-    { 
-        private bool _isLoading = true;
+    {  
         SearchApartmentsRequest _request = new SearchApartmentsRequest();
         public frmApartmentsManagement()
         {

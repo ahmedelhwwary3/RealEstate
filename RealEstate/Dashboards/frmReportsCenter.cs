@@ -24,9 +24,7 @@ using System.Windows.Forms;
 namespace RealEstate.Dashboards
 {
     public partial class frmReportsCenter : frmBase
-    {
-        private bool _isReportAvailable;
-        private bool _isLoading = true; 
+    { 
         private enReportTypeFilter _reportType = enReportTypeFilter.BuildingProfitability;
         public frmReportsCenter()
         {

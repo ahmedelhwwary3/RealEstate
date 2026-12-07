@@ -5,4 +5,5 @@ namespace BusinessLayer.RentalContract;
 public interface IRentalContractService
 {
     Task<List<RentalContractItemResponse>> SearchRentalContractsAsync(SearchRentalInstallmentsRequest request);
+    Task<GetRentalContractByIdResponse?> GetContractByIdAsync(long rentalContractId);
 }

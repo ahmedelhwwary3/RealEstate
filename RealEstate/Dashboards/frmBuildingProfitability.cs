@@ -22,8 +22,7 @@ using System.Windows.Forms;
 namespace RealEstate.Dashboards
 {
     public partial class frmBuildingProfitability : frmBase
-    {
-        private bool _isReportAvailable; 
+    { 
         public frmBuildingProfitability()
         {
             InitializeComponent(); 

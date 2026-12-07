@@ -14,6 +14,12 @@ public class RentalContractService : IRentalContractService
         _repo = repo;
     }
 
+    public async Task<GetRentalContractByIdResponse?> GetContractByIdAsync(long rentalContractId)
+    {
+        return await _repo.GetContractByIdAsync(rentalContractId);
+    
+    }
+
     public async Task<List<RentalContractItemResponse>> SearchRentalContractsAsync(SearchRentalInstallmentsRequest request)
     {
         return await _repo.SearchRentalContractsAsync(request);

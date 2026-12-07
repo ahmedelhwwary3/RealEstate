@@ -27,8 +27,7 @@ namespace RealEstate.Contracts
         private enum enTabIndex
         {
             Person = 0, Contract = 1
-        }
-        private bool _isLoading = true;
+        } 
         private enFormMode _mode;
         private long _saleContractId;
         private long _personId;
@@ -92,6 +91,7 @@ namespace RealEstate.Contracts
             txtNotes.Visible = true;
             tpContract.Enabled = _mode == enFormMode.Edit;
             txtAreaAtContract.Clear();
+            lblId.Text = Messages.NotAvailable;
             SetTitle();
             var building = await _buildingService.GetBuildingsLookUpAsync();
             cbBuildings.FillLookUpItems(building);
@@ -116,6 +116,7 @@ namespace RealEstate.Contracts
                 btnSave.Enabled = false;
                 return;
             }
+            lblId.Text = _saleContractId.ToString("N0");
             btnSave.Enabled = true;
             ctrlSearchPerson1.SearchText = _personId.ToString("N0");
             btnNext.Enabled = true;

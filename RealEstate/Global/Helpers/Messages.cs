@@ -9,6 +9,9 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string RentalContractNotFoundText = "عقد الإيجار  غير موجود";
+        public const string AddRentalContract = "إضافة عقد إيجار";
+        public const string EditRentalContract = "تعديل عقد إيجار";
         public const string AllRentalContractStatuses = "كل حالات عقد الإيجار";
         public const string ContractStatus = "حالة العقد";
         public const string RentalContractId = "عقد الإيجار Id";

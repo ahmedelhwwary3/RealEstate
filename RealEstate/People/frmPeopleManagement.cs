@@ -22,8 +22,7 @@ using System.Windows.Forms;
 namespace RealEstate.People
 {
     public partial class frmPeopleManagement : frmBase
-    {
-        private bool _isLoading = true;
+    { 
         private SearchPeopleRequest _searchRequest = new SearchPeopleRequest();
         private enPersonType? _openingFilter=null;
         public frmPeopleManagement(enPersonType? openingFilter=null)

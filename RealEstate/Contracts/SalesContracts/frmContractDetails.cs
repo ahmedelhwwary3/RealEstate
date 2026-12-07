@@ -20,8 +20,7 @@ namespace RealEstate.Contracts
 {
     public partial class frmContractDetails : frmBase
     {
-        private long _saleContractId;
-        private bool _isLoading = true;
+        private long _saleContractId; 
         public frmContractDetails(long saleContractId)
         {
             InitializeComponent();

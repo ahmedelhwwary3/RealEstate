@@ -23,10 +23,8 @@ using DataAccessLayer.Repositories.SalesContracts.Enums;
 namespace RealEstate.Contracts
 {
     public partial class frmSalesContrantsManagement : frmBase
-    {
-        private bool _isLoading = true;
-        private SearchSalesContractsRequest _searchRequest = new SearchSalesContractsRequest();
-        private bool _isSearchAvailable = false;
+    { 
+        private SearchSalesContractsRequest _searchRequest = new SearchSalesContractsRequest(); 
         public frmSalesContrantsManagement()
         {
             InitializeComponent();

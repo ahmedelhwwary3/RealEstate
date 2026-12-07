@@ -22,8 +22,7 @@ using System.Windows.Forms;
 namespace RealEstate.Buildings
 {
     public partial class frmBuildingsManagement : frmBase
-    {
-        private bool _isLoading = true; 
+    { 
         private SearchBuildingsRequest _request = new SearchBuildingsRequest();
         public frmBuildingsManagement()
         {
