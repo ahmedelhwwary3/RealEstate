@@ -21,13 +21,14 @@ namespace RealEstate.Contracts.RentalContracts
 {
     public partial class ctrlRentalContractActions : UserControl
     {
-        public event EventHandler OnClose;
+        public event EventHandler OnClose; 
+        protected IRentalContractService _rentalContractService;
         public enum enAction
         {
-            [Display(Name = "تسليم الشقة للمؤجر")]
+            [Display(Name = "تسليم الشقة للعميل")]
             Deliver = 1,
 
-            [Display(Name = "استلام الشقة من المؤجر")]
+            [Display(Name = "استلام الشقة من العميل")]
             Return = 2,
             [Display(Name = "إنهاء العقد مبكرا")]
             Terminate = 3,
@@ -42,6 +43,7 @@ namespace RealEstate.Contracts.RentalContracts
             get => _action;
             set
             {
+                _action = value;
                 lblTitle.Text = value.GetDisplayName();
                 pbAction.Image = value switch
                 {
@@ -83,8 +85,8 @@ namespace RealEstate.Contracts.RentalContracts
                 }
             }
         }
+         
 
-        protected IRentalContractService _rentalContractService;
         public ctrlRentalContractActions()
         {
             InitializeComponent();
@@ -113,6 +115,7 @@ namespace RealEstate.Contracts.RentalContracts
                 return;
             }
 
+            lblStatus.Text = actionData.Status.GetDisplayName();
             lblApartmentNumber.Text = actionData.ApartmentNumber;
             lblBuildingName.Text = actionData.BuildingName;
             lblContractDate.Text = actionData.ContractDate.ToString();
@@ -159,7 +162,8 @@ namespace RealEstate.Contracts.RentalContracts
                         var request = new DeliverRentalContarctApartmentRequest
                         {
                             DeliveryDate = date,
-                            UserId = Session.User.UserId
+                            UserId = Session.User.UserId,
+                            RentalContractId=_rentalContractId
                         };
                         response = await _rentalContractService.DeliverApartmentAsync(request);
                         break;
@@ -170,6 +174,7 @@ namespace RealEstate.Contracts.RentalContracts
                         {
                             DepositSettlementDate = date,
                             UserId = Session.User.UserId,
+                            RentalContractId = _rentalContractId,
                             DepositRefundedAmount = Convert.ToInt64(txtDepositRefundedAmount.Text.Trim())
                         };
                         response = await _rentalContractService.SettleDepositAsync(request);
@@ -180,7 +185,8 @@ namespace RealEstate.Contracts.RentalContracts
                         var request = new ReturnRentalContractRequest
                         {
                             ReturnDate = date,
-                            UserId = Session.User.UserId
+                            UserId = Session.User.UserId,
+                            RentalContractId = _rentalContractId
                         };
                         response = await _rentalContractService.ReturnApartmentAsync(request);
                         break;
@@ -190,14 +196,14 @@ namespace RealEstate.Contracts.RentalContracts
                         var request = new TerminateRentalContarctRequest
                         {
                             ActualTerminateDate = date,
-                            UserId = Session.User.UserId
+                            UserId = Session.User.UserId,
+                            RentalContractId = _rentalContractId
                         };
                         response = await _rentalContractService.TerminateAsync(request);
                         break;
                     }
             }
-
-
+             
             if (!response.IsSuccess)
             {
                 MessageBox.Show(response.Message,
@@ -212,6 +218,7 @@ namespace RealEstate.Contracts.RentalContracts
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             await LoadActionData(_action, _rentalContractId);
+            btnSave.Enabled = false;
         }
     }
 }

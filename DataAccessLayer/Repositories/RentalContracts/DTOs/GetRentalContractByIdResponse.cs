@@ -24,17 +24,7 @@ namespace DataAccessLayer.Repositories.RentalContracts.DTOs
 
         public DateOnly FirstDueDate { get; set; }
 
-        public decimal SecurityDepositAgreed { get; set; }
-
-        public DateOnly? DeliveryDate { get; set; }
-
-        public DateOnly? ReturnDate { get; set; }
-
-        public DateOnly? ActualTerminationDate { get; set; }
-
-        public decimal? DepositRefundedAmount { get; set; }
-
-        public DateOnly? DepositSettlementDate { get; set; }
+        public decimal SecurityDepositAgreed { get; set; } 
 
         public string? Notes { get; set; }
     }

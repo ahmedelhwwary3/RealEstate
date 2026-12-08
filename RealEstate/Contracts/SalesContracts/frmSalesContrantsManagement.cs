@@ -4,10 +4,14 @@ using DataAccessLayer.DTOs;
 using DataAccessLayer.Helpers;
 using DataAccessLayer.Repositories.Expenses.DTOs;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
+using DataAccessLayer.Repositories.SalesContracts.Enums;
+using DataAccessLayer.Repositories.Users.Enums;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Expenses;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Extensions;
+using RealEstate.Global.Helpers;
+using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -16,9 +20,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using RealEstate.Global.Helpers;
 using System.Windows.Forms;
-using DataAccessLayer.Repositories.SalesContracts.Enums;
 
 namespace RealEstate.Contracts
 {
@@ -61,36 +63,38 @@ namespace RealEstate.Contracts
         private void RefreshCount() => lblCount.Text = dgvContracts.Rows.Count.ToString("N0");
          
         private async Task<GetPeriodResponse?> GetPeriodAsync()
-        {
+        { 
+            _isLoading = true;
             var period = await _saleContractService.GetPeriodAsync(new GetSaleContractsPeriondRequest
             {
                 BuildingId = cbBuildings.MapLookUpValue(),
                 SearchText = txtFilterValue.Text.Trim()
             });
+            _isLoading = false;
             return period;
         }
          
         private async void txtFilterValue_TextChanged(object sender, EventArgs e)
-        {
+        { 
             _searchRequest.SearchText = txtFilterValue.Text.Trim();
             await RefreshDateTimePickersAsync(GetPeriodAsync,dtpMin,dtpMax,btnRefresh,btnExportExcel);
             await RefreshSaleContractsAsync();
         }
 
         private async void dtpStart_ValueChanged(object sender, EventArgs e)
-        {
+        { 
             _searchRequest.MinDate = DateOnly.FromDateTime(dtpMin.Value);
             await RefreshSaleContractsAsync();
         }
 
         private async void dtpEnd_ValueChanged(object sender, EventArgs e)
-        {
+        { 
             _searchRequest.MaxDate = DateOnly.FromDateTime(dtpMax.Value);
             await RefreshSaleContractsAsync();
         }
 
         private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
-        {
+        { 
             _searchRequest.BuildingId = cbBuildings.MapLookUpValue();
             await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             await RefreshSaleContractsAsync();
@@ -98,13 +102,13 @@ namespace RealEstate.Contracts
 
 
         private async void cbPayementType_SelectedIndexChanged(object sender, EventArgs e)
-        {
+        { 
             _searchRequest.PaymentType = cbPayementType.MapEnumValue<enSalePaymentType>();
             await RefreshSaleContractsAsync();
         }
 
         private async void btnRefresh_Click(object sender, EventArgs e)
-        {
+        { 
             await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
         }
 
@@ -197,7 +201,7 @@ namespace RealEstate.Contracts
                  MessageBoxIcon.Warning) == DialogResult.No)
                 return;
 
-            var response = await _saleContractService.DeleteWithRecieptsAndInstalllmentsAsync(saleContractId);
+            var response = await _saleContractService.DeleteWithRecieptsAndInstalllmentsAsync(saleContractId, Session.User.UserId);
 
             if (!response.IsSuccess)
             {
@@ -239,12 +243,14 @@ namespace RealEstate.Contracts
             }
 
             e.Cancel = false;
+            editToolStripMenuItem.Enabled = Session.User.UserType == enUserType.Admin;
+            deleteToolStripMenuItem.Enabled = Session.User.UserType == enUserType.Admin; 
         }
 
         private void detailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             long saleContractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.SaleContractId)].Value);
-            frmContractDetails frm = new frmContractDetails(saleContractId);
+            frmSaleContractDetails frm = new frmSaleContractDetails(saleContractId);
             frm.ShowDialog();
         }
     }

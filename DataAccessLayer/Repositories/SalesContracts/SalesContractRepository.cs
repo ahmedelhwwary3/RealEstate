@@ -81,10 +81,10 @@ namespace RepositoryLayer.Repositories.SalesContracts
 
         public async Task<SalesContract?> GetWithRecieptAndInstallmentsAsync(long Id)
         {
-            return await Context.SalesContracts
-                .Include(c => c.ReceiptAllocations)
+            return await Context.SalesContracts 
                 .Include(c => c.SaleInstallments)
                 .ThenInclude(i => i.ReceiptAllocations)
+                .ThenInclude(a=>a.Receipt)
                 .SingleOrDefaultAsync(c => c.SalesContractId == Id);
         }
 

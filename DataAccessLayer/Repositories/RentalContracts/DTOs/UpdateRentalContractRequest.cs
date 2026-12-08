@@ -16,6 +16,7 @@ namespace DataAccessLayer.Repositories.RentalContracts.DTOs
         /// </summary>
         public DateOnly FirstDueDate { get; set; }   
         public DateOnly StartDate { get; set; } 
+        public DateOnly ContractDate { get; set; }
 
     }
 }

@@ -9,13 +9,15 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace RealEstate.Contracts
+namespace RealEstate.Contracts.RentalContracts
 {
-    public partial class frmSecurityDepositSettlement : frmBase
+    public partial class frmRentalContractDetails : frmBase
     {
-        public frmSecurityDepositSettlement()
+        private long _rentalContractId;
+        public frmRentalContractDetails(long rentalContractId)
         {
             InitializeComponent();
+           _rentalContractId = rentalContractId;
         }
     }
 }

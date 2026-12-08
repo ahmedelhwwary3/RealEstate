@@ -168,7 +168,7 @@
             buildingsToolStripMenuItem.Image = Properties.Resources.building32;
             buildingsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             buildingsToolStripMenuItem.Name = "buildingsToolStripMenuItem";
-            buildingsToolStripMenuItem.Size = new Size(155, 38);
+            buildingsToolStripMenuItem.Size = new Size(196, 38);
             buildingsToolStripMenuItem.Text = "المباني";
             buildingsToolStripMenuItem.Click += buildingsToolStripMenuItem_Click;
             // 
@@ -185,7 +185,7 @@
             apartmentManagementToolStripMenuItem.Image = Properties.Resources.apartment;
             apartmentManagementToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             apartmentManagementToolStripMenuItem.Name = "apartmentManagementToolStripMenuItem";
-            apartmentManagementToolStripMenuItem.Size = new Size(155, 38);
+            apartmentManagementToolStripMenuItem.Size = new Size(196, 38);
             apartmentManagementToolStripMenuItem.Text = "الشقق";
             apartmentManagementToolStripMenuItem.Click += apartmentManagementToolStripMenuItem_Click;
             // 
@@ -217,26 +217,26 @@
             // allSaleContractsToolStripMenuItem
             // 
             allSaleContractsToolStripMenuItem.Name = "allSaleContractsToolStripMenuItem";
-            allSaleContractsToolStripMenuItem.Size = new Size(281, 30);
+            allSaleContractsToolStripMenuItem.Size = new Size(292, 30);
             allSaleContractsToolStripMenuItem.Text = "إدارة جميع عقود البيع";
             allSaleContractsToolStripMenuItem.Click += allSaleContractsToolStripMenuItem_Click;
             // 
             // installmentsContractsToolStripMenuItem
             // 
             installmentsContractsToolStripMenuItem.Name = "installmentsContractsToolStripMenuItem";
-            installmentsContractsToolStripMenuItem.Size = new Size(281, 30);
-            installmentsContractsToolStripMenuItem.Text = "إدارة عقود البيع بالتقسيط";
+            installmentsContractsToolStripMenuItem.Size = new Size(292, 30);
+            installmentsContractsToolStripMenuItem.Text = "إدارة أقساط البيع بالتقسيط";
             installmentsContractsToolStripMenuItem.Click += installmentsContractsToolStripMenuItem_Click;
             // 
             // toolStripMenuItem7
             // 
             toolStripMenuItem7.Name = "toolStripMenuItem7";
-            toolStripMenuItem7.Size = new Size(278, 6);
+            toolStripMenuItem7.Size = new Size(289, 6);
             // 
             // addSaleContractToolStripMenuItem
             // 
             addSaleContractToolStripMenuItem.Name = "addSaleContractToolStripMenuItem";
-            addSaleContractToolStripMenuItem.Size = new Size(281, 30);
+            addSaleContractToolStripMenuItem.Size = new Size(292, 30);
             addSaleContractToolStripMenuItem.Text = "إضافة عقد بيع";
             addSaleContractToolStripMenuItem.Click += addSaleContractToolStripMenuItem_Click;
             // 

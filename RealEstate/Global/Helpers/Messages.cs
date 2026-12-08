@@ -9,9 +9,12 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string FirstDueDateCannotBeLessThanStartDate = "تاريخ استحقاق أول دفعة لا يمكن أن يكون قبل تاريخ بداية العقد";
+
+        public const string StartDateCannotBeLessThanContractDate = "تاريخ بداية العقد لا يمكن أن يكون قبل تاريخ تحرير العقد";
         public const string RentalContractNotFoundText = "عقد الإيجار  غير موجود";
         public const string AddRentalContract = "إضافة عقد إيجار";
-        public const string EditRentalContract = "تعديل عقد إيجار";
+        public const string EditRentalContract = "تعديل عقد الإيجار";
         public const string AllRentalContractStatuses = "كل حالات عقد الإيجار";
         public const string ContractStatus = "حالة العقد";
         public const string RentalContractId = "عقد الإيجار Id";
@@ -37,6 +40,8 @@ namespace RealEstate.Global.Helpers
         public const string SaleContractNotFoundText = "هذا العقد غير موجود";
         public const string PersonId = "الشخص Id";
         public const string AllSalePaymentTypes = "كل أنواع السداد";
+        public const string ConfirmDeleteRentalContractText = 
+            "هل أنت متأكد من حذف عقد الإيجار؟ سيتم حذف جميع الأقساط ووصولات الدفع المرتبطة بهذا العقد، ولا يمكن التراجع عن هذا الإجراء.";
         public const string ConfirmDeleteSaleContractText =
       "هل أنت متأكد من حذف عقد البيع؟ سيتم حذف جميع الأقساط ووصولات الدفع المرتبطة بهذا العقد، ولا يمكن التراجع عن هذا الإجراء.";
         public const string RemainingAmount = "المبلغ المتبقي";

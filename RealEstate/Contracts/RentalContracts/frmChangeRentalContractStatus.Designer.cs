@@ -1,6 +1,6 @@
 ﻿namespace RealEstate.Contracts.RentalContracts
 {
-    partial class frmRentalContractActions
+    partial class frmChangeRentalContractStatus
     {
         /// <summary>
         /// Required designer variable.
@@ -37,18 +37,19 @@
             ctrlRentalContractActions1.BackColor = Color.White;
             ctrlRentalContractActions1.Location = new Point(3, 3);
             ctrlRentalContractActions1.Name = "ctrlRentalContractActions1";
-            ctrlRentalContractActions1.Size = new Size(481, 691);
+            ctrlRentalContractActions1.Size = new Size(481, 724);
             ctrlRentalContractActions1.TabIndex = 0;
             ctrlRentalContractActions1.OnClose += ctrlRentalContractActions1_OnClose;
             // 
-            // frmRentalContractActions
+            // frmChangeRentalContractStatus
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(487, 695);
+            ClientSize = new Size(487, 720);
             Controls.Add(ctrlRentalContractActions1);
-            Name = "frmRentalContractActions";
+            Name = "frmChangeRentalContractStatus";
             Text = "frmRentalContractActions";
+            Load += frmChangeRentalContractStatus_Load;
             ResumeLayout(false);
         }
 

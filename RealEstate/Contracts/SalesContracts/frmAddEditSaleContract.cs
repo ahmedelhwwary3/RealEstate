@@ -93,8 +93,7 @@ namespace RealEstate.Contracts
             txtAreaAtContract.Clear();
             lblId.Text = Messages.NotAvailable;
             SetTitle();
-            var building = await _buildingService.GetBuildingsLookUpAsync();
-            cbBuildings.FillLookUpItems(building);
+            FillBuildingsInCombobox(cbBuildings,false);
         }
 
         private void SetTitle()

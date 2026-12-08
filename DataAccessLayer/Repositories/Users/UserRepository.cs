@@ -144,6 +144,12 @@ namespace DataAccessLayer.Repositories.User
                 .SingleOrDefaultAsync();
         }
 
-     
+        public async Task<enUserType> GetUserTypeAsync(long Id)
+        {
+            return await Context.Users
+                .Where(u => u.UserId == Id)
+                .Select(u=>u.UserType)
+                .SingleOrDefaultAsync();
+        }
     }
 }

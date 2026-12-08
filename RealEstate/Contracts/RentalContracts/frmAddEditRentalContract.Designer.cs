@@ -34,7 +34,7 @@
             btnNext = new Button();
             ctrlSearchPerson1 = new RealEstate.People.Controls.ctrlSearchPerson();
             tpContract = new TabPage();
-            panel2 = new Panel();
+            pnlEditableData = new Panel();
             label15 = new Label();
             dtpFirstDueDate = new DateTimePicker();
             dtpContractDate = new DateTimePicker();
@@ -66,7 +66,7 @@
             tcContract.SuspendLayout();
             tpPerson.SuspendLayout();
             tpContract.SuspendLayout();
-            panel2.SuspendLayout();
+            pnlEditableData.SuspendLayout();
             panel1.SuspendLayout();
             pnlNonEditableData.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudMonthsCount).BeginInit();
@@ -107,6 +107,7 @@
             btnNext.TextAlign = ContentAlignment.MiddleRight;
             btnNext.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnNext.UseVisualStyleBackColor = true;
+            btnNext.Click += btnNext_Click;
             // 
             // ctrlSearchPerson1
             // 
@@ -122,7 +123,7 @@
             // tpContract
             // 
             tpContract.BackColor = Color.Snow;
-            tpContract.Controls.Add(panel2);
+            tpContract.Controls.Add(pnlEditableData);
             tpContract.Controls.Add(panel1);
             tpContract.Controls.Add(lblNotesTitle);
             tpContract.Controls.Add(txtContractNotes);
@@ -134,19 +135,19 @@
             tpContract.TabIndex = 1;
             tpContract.Text = "بيانات العقد";
             // 
-            // panel2
+            // pnlEditableData
             // 
-            panel2.BorderStyle = BorderStyle.FixedSingle;
-            panel2.Controls.Add(label15);
-            panel2.Controls.Add(dtpFirstDueDate);
-            panel2.Controls.Add(dtpContractDate);
-            panel2.Controls.Add(label4);
-            panel2.Controls.Add(label7);
-            panel2.Controls.Add(dtpStartDate);
-            panel2.Location = new Point(575, 145);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(451, 171);
-            panel2.TabIndex = 219;
+            pnlEditableData.BorderStyle = BorderStyle.FixedSingle;
+            pnlEditableData.Controls.Add(label15);
+            pnlEditableData.Controls.Add(dtpFirstDueDate);
+            pnlEditableData.Controls.Add(dtpContractDate);
+            pnlEditableData.Controls.Add(label4);
+            pnlEditableData.Controls.Add(label7);
+            pnlEditableData.Controls.Add(dtpStartDate);
+            pnlEditableData.Location = new Point(575, 145);
+            pnlEditableData.Name = "pnlEditableData";
+            pnlEditableData.Size = new Size(451, 171);
+            pnlEditableData.TabIndex = 219;
             // 
             // label15
             // 
@@ -166,6 +167,7 @@
             dtpFirstDueDate.Name = "dtpFirstDueDate";
             dtpFirstDueDate.Size = new Size(234, 23);
             dtpFirstDueDate.TabIndex = 218;
+            dtpFirstDueDate.Validating += dtpFirstDueDate_Validating;
             // 
             // dtpContractDate
             // 
@@ -206,6 +208,7 @@
             dtpStartDate.Name = "dtpStartDate";
             dtpStartDate.Size = new Size(234, 23);
             dtpStartDate.TabIndex = 210;
+            dtpStartDate.Validating += dtpStartDate_Validating;
             // 
             // panel1
             // 
@@ -224,7 +227,7 @@
             lblEndDate.AllowDrop = true;
             lblEndDate.AutoSize = true;
             lblEndDate.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblEndDate.Location = new Point(199, 12);
+            lblEndDate.Location = new Point(76, 12);
             lblEndDate.Margin = new Padding(4, 0, 4, 0);
             lblEndDate.Name = "lblEndDate";
             lblEndDate.Size = new Size(38, 20);
@@ -237,7 +240,7 @@
             lblContractId.AutoSize = true;
             lblContractId.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblContractId.ForeColor = Color.Red;
-            lblContractId.Location = new Point(216, 67);
+            lblContractId.Location = new Point(93, 67);
             lblContractId.Margin = new Padding(4, 0, 4, 0);
             lblContractId.Name = "lblContractId";
             lblContractId.Size = new Size(25, 20);
@@ -453,7 +456,7 @@
             lblTitle.BackColor = Color.White;
             lblTitle.Font = new Font("Microsoft Sans Serif", 26.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitle.ForeColor = Color.FromArgb(192, 0, 0);
-            lblTitle.Location = new Point(394, 9);
+            lblTitle.Location = new Point(409, 9);
             lblTitle.Margin = new Padding(4, 0, 4, 0);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(324, 39);
@@ -481,8 +484,8 @@
             tpPerson.ResumeLayout(false);
             tpContract.ResumeLayout(false);
             tpContract.PerformLayout();
-            panel2.ResumeLayout(false);
-            panel2.PerformLayout();
+            pnlEditableData.ResumeLayout(false);
+            pnlEditableData.PerformLayout();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             pnlNonEditableData.ResumeLayout(false);
@@ -528,6 +531,6 @@
         private ErrorProvider errorProvider1;
         private Label label15;
         private DateTimePicker dtpFirstDueDate;
-        private Panel panel2;
+        private Panel pnlEditableData;
     }
 }

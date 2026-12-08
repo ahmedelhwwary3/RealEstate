@@ -41,12 +41,15 @@ namespace RealEstate.Contracts
 
         private async Task<GetPeriodResponse?> GetPeriodAsync()
         {
-            return await _saleInstallmentService.GetPeriodAsync(new GetSaleInstallmentsPeriodRequest
+            _isLoading = true;
+            var period= await _saleInstallmentService.GetPeriodAsync(new GetSaleInstallmentsPeriodRequest
             {
                 BuildingId = cbBuildings.MapLookUpValue(),
                 SearchText = txtFilterValue.Text.Trim(),
                 Status = cbPaymentStatus.MapEnumValue<enInstallmentPaymentStatus>()
             });
+            _isLoading = false;
+            return period;
         }
           
         private async Task SetComboboxesToDefault()
@@ -78,10 +81,7 @@ namespace RealEstate.Contracts
         }
 
         private async void txtFilterValue_TextChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             _searchRequest.SearchText = txtFilterValue.Text.Trim(); 
             await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             await SearchInstallmentsAsync();
@@ -89,20 +89,14 @@ namespace RealEstate.Contracts
          
 
         private async void cbPaymentStatus_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             _searchRequest.InstallmentStatus = cbPaymentStatus.MapEnumValue<enInstallmentPaymentStatus>(); 
             await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             await SearchInstallmentsAsync();
         }
 
         private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             _searchRequest.BuildingId = cbBuildings.MapLookUpValue();
             await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             await SearchInstallmentsAsync();

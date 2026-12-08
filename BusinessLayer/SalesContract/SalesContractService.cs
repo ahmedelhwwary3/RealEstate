@@ -8,8 +8,11 @@ using BusinessLayer.SaleInstallment;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Repositories.Apartments.Enum;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
+using DataAccessLayer.Repositories.Users;
+using DataAccessLayer.Repositories.Users.Enums;
 using RepositoryLayer.Repositories.Apartments;
 using RepositoryLayer.Repositories.ReceiptAllocations;
+using RepositoryLayer.Repositories.Receipts;
 using RepositoryLayer.Repositories.SaleInstallments;
 using RepositoryLayer.Repositories.SalesContracts;
 
@@ -21,17 +24,23 @@ public class SalesContractService : ISalesContractService
     private readonly IReceiptAllocationRepository _receiptAllocationService;
     private readonly ISaleInstallmentRepository _saleInstallmentService;
     private readonly IApartmentRepository _apartmentRepo;
+    private readonly IReceiptRepository _receiptRepo; 
+    private readonly IUserRepository _userRepo;
 
     public SalesContractService(
         ISalesContractRepository repo,
         IReceiptAllocationRepository receiptAllocationRepo,
         ISaleInstallmentRepository saleInstallmentRepo,
-        IApartmentRepository apartmentRepository)
+        IApartmentRepository apartmentRepository,
+        IReceiptRepository recieptRepo,
+        IUserRepository userRepo)
     {
         _repo = repo;
         _receiptAllocationService = receiptAllocationRepo;
         _saleInstallmentService = saleInstallmentRepo;
         _apartmentRepo = apartmentRepository;
+        _receiptRepo = recieptRepo;
+        _userRepo = userRepo;
     }
 
     public async Task<IsSuccessAddResponse> AddAsync(AddSaleContractRequest request)
@@ -112,11 +121,19 @@ public class SalesContractService : ISalesContractService
         }; 
     }
 
-    public async Task<IsSuccessResponse> DeleteWithRecieptsAndInstalllmentsAsync(long Id)
-    { 
+    public async Task<IsSuccessResponse> DeleteWithRecieptsAndInstalllmentsAsync(long contractId,long userId)
+    {
+        bool isAdmin = await _userRepo.GetUserTypeAsync(userId) == enUserType.Admin;
+        if (!isAdmin)
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "فشل الحذف.المستخدم الحالي لا يملك صلاحية الحذف."
+            };
+
         try
         {
-            var contract = await _repo.GetWithRecieptAndInstallmentsAsync(Id);
+            var contract = await _repo.GetWithRecieptAndInstallmentsAsync(contractId);
             if(contract == null)
             {
                 return new IsSuccessResponse
@@ -126,22 +143,19 @@ public class SalesContractService : ISalesContractService
                 };
             }
 
-            _repo.ChangeAutoDetectChangesStatus(false);
-            foreach (var receipt in contract.ReceiptAllocations)
-            {
-                _receiptAllocationService.Delete(receipt);
-            }
-
+            _repo.ChangeAutoDetectChangesStatus(false);  
             foreach (var installment in contract.SaleInstallments)
             {
-                foreach (var receipt in installment.ReceiptAllocations)
+                foreach (var allocation in installment.ReceiptAllocations)
                 {
-                    _receiptAllocationService.Delete(receipt);
+                    _receiptAllocationService.Delete(allocation);
+                    _receiptRepo.Delete(allocation.Receipt);
                 }
                 _saleInstallmentService.Delete(installment);
-            }
-            _repo.ChangeAutoDetectChangesStatus(true);
+            } 
             _repo.Delete(contract);
+
+            _repo.ChangeAutoDetectChangesStatus(true);
             await _repo.SaveChangesAsync();
             return new IsSuccessResponse
             {

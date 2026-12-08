@@ -79,6 +79,7 @@ namespace RealEstate.People.Controls
             }
 
             this.Enabled = true;
+            lblPersonId.Text = person.PersonId.ToString("N0");
             lblFullName.Text = person.FullName;
             lblPhone.Text = person.Phone;
             lblAlternatePhone.Text = person.AlternatePhone;

@@ -18,10 +18,10 @@ using System.Windows.Forms;
 
 namespace RealEstate.Contracts
 {
-    public partial class frmContractDetails : frmBase
+    public partial class frmSaleContractDetails : frmBase
     {
         private long _saleContractId; 
-        public frmContractDetails(long saleContractId)
+        public frmSaleContractDetails(long saleContractId)
         {
             InitializeComponent();
             _saleContractId = saleContractId;

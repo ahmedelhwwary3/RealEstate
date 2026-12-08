@@ -38,7 +38,7 @@ namespace RealEstate.Global.Controls
 {
     public partial class frmBase : Form
     {
-        protected bool _isLoading=true;
+        protected bool _isLoading=false;
         protected bool _isReportAvailable = false;
 
         protected readonly ISalesContractService _saleContractService;
@@ -147,6 +147,9 @@ namespace RealEstate.Global.Controls
 
         protected async Task FillBuildingsInCombobox(ComboBox cb,bool withAll=true)
         {
+            if (_isLoading)
+                return;
+
             _isLoading = true;
             var buildings = await _buildingService.GetBuildingsLookUpAsync();
             if (buildings.Count == 0)
@@ -157,6 +160,7 @@ namespace RealEstate.Global.Controls
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 cb.Enabled = false;
+                _isLoading = false;
                 return;
             }
             cb.FillLookUpItems(buildings,withAll ? Messages.AllBuildings:null);

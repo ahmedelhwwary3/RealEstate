@@ -22,32 +22,33 @@ namespace RepositoryLayer.Repositories.RentalContracts
                     FirstDueDate= c.FirstDueDate,
                     DurationMonths=c.DurationMonths,
                     ApartmentId = c.ApartmentId,
-                    ContractDate =  c.ContractDate,
-                    DeliveryDate = c.DeliveryDate,
-                    DepositRefundedAmount = c.DepositRefundedAmount,
-                    DepositSettlementDate = c.DepositSettlementDate,
-                    SecurityDepositAgreed = c.SecurityDepositAgreed,
-                    ReturnDate = c.ReturnDate,
+                    ContractDate =  c.ContractDate, 
+                    SecurityDepositAgreed = c.SecurityDepositAgreed, 
                     StartDate = c.StartDate,
                     RentAmount = c.RentAmount,
-                    EndDate = c.EndDate ,
-                    ActualTerminationDate=c.ActualTerminationDate ,
+                    EndDate = c.EndDate , 
                     BuildingId=c.Apartment.BuildingId
                 })
                 .SingleOrDefaultAsync();
         }
 
-        public async Task<GetRentalContractActionsResponse?> GetContractActionsByIdAsync(long Id)
+        public async Task<GetRentalContractActionDataResponse?> GetContractActionDataByIdAsync(long Id)
         {
+            var today = DateOnly.FromDateTime(DateTime.UtcNow);
             return await Context.RentalContracts
                 .Where(c => c.RentalContractId == Id)
-                .Select(c => new GetRentalContractActionsResponse
+                .Select(c => new GetRentalContractActionDataResponse
                 {
                     StartDate = c.StartDate,
                     EndDate = c.EndDate,
                     ContractDate = c.ContractDate, 
                     ApartmentNumber = c.Apartment.ApartmentNumber,
-                    BuildingName = c.Apartment.Building.BuildingName
+                    BuildingName = c.Apartment.Building.BuildingName,
+                    Status = c.ReturnDate != null ? enRentalContractStatus.Returned :
+                      c.EndDate <= today ? enRentalContractStatus.Expired :
+                      c.ActualTerminationDate != null ? enRentalContractStatus.Terminated :
+                      c.DeliveryDate != null ? enRentalContractStatus.Active :
+                      enRentalContractStatus.Upcoming
                 })
                 .SingleOrDefaultAsync();
         }
@@ -67,10 +68,11 @@ namespace RepositoryLayer.Repositories.RentalContracts
 
             query = request.ContractStatus switch
             {
-                enRentalContractStatus.Terminated => query.Where(c => c.ActualTerminationDate != null),
-                enRentalContractStatus.Expired => query.Where(c => c.ReturnDate != null),
-                enRentalContractStatus.Upcoming => query.Where(c => c.ReturnDate == null & today < c.ReturnDate),
-                enRentalContractStatus.Active => query.Where(c => c.ReturnDate == null & today >= c.ReturnDate),
+                enRentalContractStatus.DepositSettled => query.Where(c => c.DepositSettlementDate != null),
+                enRentalContractStatus.Returned => query.Where(c => c.ReturnDate != null && c.DepositSettlementDate == null),
+                enRentalContractStatus.Terminated => query.Where(c => c.ActualTerminationDate != null && c.DepositSettlementDate == null && c.ReturnDate == null),
+                enRentalContractStatus.Active => query.Where(c => c.DeliveryDate != null && c.DepositSettlementDate == null && c.ReturnDate == null && c.ActualTerminationDate == null),
+                enRentalContractStatus.Upcoming => query.Where(c => c.DeliveryDate != null && c.DepositSettlementDate == null && c.ReturnDate == null && c.ActualTerminationDate == null),
                 _ => query
             };
 
@@ -89,14 +91,41 @@ namespace RepositoryLayer.Repositories.RentalContracts
                 MonthlyInstallmentsCount = c.RentalInstallments.Count(),
                 TotalPaidAmount = c.ReceiptAllocations.Sum(r => r.Amount),
 
-                RentalContractStatus = c.ActualTerminationDate != null ? enRentalContractStatus.Terminated :
-                c.ReturnDate != null ? enRentalContractStatus.Expired :
-                c.ReturnDate == null & today < c.ReturnDate ? enRentalContractStatus.Upcoming : enRentalContractStatus.Active
+                RentalContractStatus = c.DepositSettlementDate != null ? enRentalContractStatus.DepositSettled :
+                c.ReturnDate != null ? enRentalContractStatus.Returned :
+                c.EndDate <= today ? enRentalContractStatus.Expired :
+                c.ActualTerminationDate != null ? enRentalContractStatus.Terminated :
+                c.DeliveryDate != null ? enRentalContractStatus.Active :
+                enRentalContractStatus.Upcoming
             })
             .OrderBy(c => c.StartDate)
             .ThenBy(c => c.BuildingName)
             .ThenBy(c => c.PersonName)
             .ToListAsync();
+        }
+
+        public async Task<RentalContract?> GetWithRecieptAndInstallmentsAsync(long rentalContractId)
+        {
+            return await Context.RentalContracts
+                .Where(c => c.RentalContractId == rentalContractId)
+                .Include(c => c.RentalInstallments)
+                .Include(c => c.ReceiptAllocations)
+                .ThenInclude(c => c.Receipt)
+                .SingleOrDefaultAsync();
+        }
+
+        public async Task<enRentalContractStatus?> GetContractStatusAsync(long rentalContractId)
+        {
+            var today = DateOnly.FromDateTime(DateTime.UtcNow);
+            return await Context.RentalContracts
+                .Where(c => c.RentalContractId == rentalContractId)
+                .Select(c => c.DepositSettlementDate != null ? enRentalContractStatus.DepositSettled :
+                c.ReturnDate != null ? enRentalContractStatus.Returned :
+                c.EndDate <= today ? enRentalContractStatus.Expired :
+                c.ActualTerminationDate != null ? enRentalContractStatus.Terminated :
+                c.DeliveryDate != null ? enRentalContractStatus.Active :
+                enRentalContractStatus.Upcoming)
+                .SingleOrDefaultAsync();
         }
     }
 }

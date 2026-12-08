@@ -35,52 +35,39 @@ namespace RealEstate.Contracts
             _mode = enFormMode.Add;
         }
 
-        public frmAddEditRentalContract(long rentalcContractId)
+        public frmAddEditRentalContract(long rentalcContractId, long personId)
         {
             InitializeComponent();
             _rentalContractId = rentalcContractId;
+            _personId = personId;
             _mode = enFormMode.Edit;
         }
 
         private async void frmAddEditRentalContract_Load(object sender, EventArgs e)
         {
-            _isLoading = true;
-            btnNext.Enabled = false;
-            btnSave.Enabled = false;
-            tpContract.Enabled = false;
             await SetDefaultContractValues();
             if (_mode == enFormMode.Edit)
             {
                 await ctrlSearchPerson1.LoadData(_personId);
                 await LoadContractDataAsync();
             }
-            _isLoading = false;
         }
 
         private async Task SetDefaultContractValues()
         {
-            _isLoading = true;
+            btnNext.Enabled = false;
+            btnSave.Enabled = false;
+            tpContract.Enabled = false;
             nudMonthsCount.Minimum = 1;
             nudMonthsCount.Value = 1;
             txtContractNotes.Clear();
             txtRentAmount.Clear();
-            txtSecurityDeposit.Clear(); 
-            dtpContractDate.Value = DateTime.UtcNow;  
+            txtSecurityDeposit.Clear();
+            dtpContractDate.Value = DateTime.UtcNow;
             lblEndDate.Text = DateTime.UtcNow.AddMonths(12).ToString();
             lblContractId.Text = Messages.NotAvailable;
-            pnlNonEditableData.Enabled = false; 
             SetTitle();
-            await FillBuildingsInCombobox(cbBuildings);
-            await FillAvailableApartmentsInCombobox();
-            _isLoading = false;
-        }
-
-        private async Task FillAvailableApartmentsInCombobox()
-        {
-            _isLoading = true;
-            var apartments = await _apartmentService.GetAvailableBuildingApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value);
-            cbApartments.FillLookUpItems(apartments);
-            _isLoading = true;
+            await FillBuildingsInCombobox(cbBuildings, false);
         }
 
         private async Task LoadContractDataAsync()
@@ -96,11 +83,14 @@ namespace RealEstate.Contracts
                 btnSave.Enabled = false;
                 return;
             }
+            tpContract.Enabled = true;
             btnSave.Enabled = true;
             ctrlSearchPerson1.SearchText = _personId.ToString("N0");
             txtRentAmount.Text = contract.RentAmount.ToString("N0");
-            txtSecurityDeposit.Text = contract.SecurityDepositAgreed.ToString("N0");
+            txtSecurityDeposit.Text = contract.SecurityDepositAgreed.ToString("N0"); 
             dtpStartDate.Value = contract.StartDate.ToDateTime(TimeOnly.MinValue);
+            dtpContractDate.Value = contract.ContractDate.ToDateTime(TimeOnly.MinValue);
+            dtpFirstDueDate.Value = contract.FirstDueDate.ToDateTime(TimeOnly.MinValue);
             nudMonthsCount.Value = contract.DurationMonths;
             btnNext.Enabled = true;
             tcContract.Enabled = true;
@@ -110,13 +100,11 @@ namespace RealEstate.Contracts
             cbBuildings.SelectedValue = contract.BuildingId;//Must be set before apartments set    
             _isLoading = true;
             cbApartments.SelectedValue = contract.ApartmentId;
-            dtpContractDate.Value = contract.ContractDate.ToDateTime(TimeOnly.MinValue);
             txtContractNotes.Text = contract?.Notes;
             pnlNonEditableData.Enabled = false;
             ctrlSearchPerson1.SearchEnabled = false;
-            pnlNonEditableData.Enabled = false; 
         }
-         
+
 
         private void SetTitle()
         {
@@ -139,18 +127,18 @@ namespace RealEstate.Contracts
 
             if (_mode == enFormMode.Add)
             {
-                var addRequest = new AddRentalContractRequest 
+                var addRequest = new AddRentalContractRequest
                 {
-                    UserId = Session.User.UserId, 
+                    UserId = Session.User.UserId,
                     Notes = txtContractNotes.Text.Trim(),
-                    ApartmentId = cbApartments.MapLookUpValue().Value, 
-                    RentAmount=Convert.ToInt64(txtRentAmount.Text.Trim()),
-                    SecurityDepositAgreed=Convert.ToInt64(txtSecurityDeposit.Text.Trim()),
-                    ContractDate=DateOnly.FromDateTime(dtpContractDate.Value), 
-                    DurationMonths=Convert.ToInt32(nudMonthsCount.Value),
+                    ApartmentId = cbApartments.MapLookUpValue().Value,
+                    RentAmount = Convert.ToInt64(txtRentAmount.Text.Trim()),
+                    SecurityDepositAgreed = Convert.ToInt64(txtSecurityDeposit.Text.Trim()),
+                    ContractDate = DateOnly.FromDateTime(dtpContractDate.Value),
+                    DurationMonths = Convert.ToInt32(nudMonthsCount.Value),
                     FirstDueDate = DateOnly.FromDateTime(dtpFirstDueDate.Value),
                     StartDate = DateOnly.FromDateTime(dtpStartDate.Value),
-                    PersonId=_personId
+                    PersonId = _personId
                 };
                 var addResponse = await _rentalContractService.AddAsync(addRequest);
                 if (!addResponse.IsSuccess)
@@ -175,10 +163,11 @@ namespace RealEstate.Contracts
             var editRequest = new UpdateRentalContractRequest
             {
                 UserId = Session.User.UserId,
-                Notes = txtContractNotes.Text.Trim(),   
-                FirstDueDate=DateOnly.FromDateTime(dtpFirstDueDate.Value),
-                StartDate = DateOnly.FromDateTime(dtpStartDate.Value), 
-                RentalContractId =_rentalContractId 
+                Notes = txtContractNotes.Text.Trim(),
+                FirstDueDate = DateOnly.FromDateTime(dtpFirstDueDate.Value),
+                StartDate = DateOnly.FromDateTime(dtpStartDate.Value),
+                ContractDate = DateOnly.FromDateTime(dtpContractDate.Value),
+                RentalContractId = _rentalContractId
             };
 
             var editResponse = await _rentalContractService.UpdateAsync(editRequest);
@@ -214,7 +203,7 @@ namespace RealEstate.Contracts
                 await _apartmentService.GetBuildingApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value);
             cbApartments.FillLookUpItems(apartments);
         }
-         
+
         private void cbApartments_Validating(object sender, CancelEventArgs e)
         {
             if (cbApartments.Items.Count == 0 || cbApartments.SelectedItem == null)
@@ -247,7 +236,7 @@ namespace RealEstate.Contracts
         private void txtSecurityDeposit_Validating(object sender, CancelEventArgs e)
         {
             if (string.IsNullOrEmpty(txtSecurityDeposit.Text) || !long.TryParse(txtSecurityDeposit.Text,
-              NumberStyles.AllowThousands, CultureInfo.InvariantCulture, out long deposit)|| deposit<=0)
+              NumberStyles.AllowThousands, CultureInfo.InvariantCulture, out long deposit) || deposit <= 0)
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtSecurityDeposit, Messages.InvalidArea);
@@ -256,6 +245,41 @@ namespace RealEstate.Contracts
             {
                 e.Cancel = false;
                 errorProvider1.SetError(txtSecurityDeposit, string.Empty);
+            }
+        }
+
+        private void btnNext_Click(object sender, EventArgs e)
+        {
+            tcContract.SelectedIndex = (int)enTabIndex.Contract;
+            btnSave.Enabled = true;
+            this.AcceptButton = btnSave;
+        }
+
+        private void dtpFirstDueDate_Validating(object sender, CancelEventArgs e)
+        {
+            if (DateOnly.FromDateTime(dtpFirstDueDate.Value.Date) < DateOnly.FromDateTime( dtpStartDate.Value.Date))
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(dtpFirstDueDate, Messages.FirstDueDateCannotBeLessThanStartDate);
+            }
+            else
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(dtpFirstDueDate, string.Empty);
+            }
+        }
+
+        private void dtpStartDate_Validating(object sender, CancelEventArgs e)
+        {
+            if (DateOnly.FromDateTime(dtpStartDate.Value.Date) < DateOnly.FromDateTime(dtpContractDate.Value))
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(dtpStartDate, Messages.StartDateCannotBeLessThanContractDate); 
+            }
+            else
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(dtpStartDate, string.Empty);
             }
         }
     }

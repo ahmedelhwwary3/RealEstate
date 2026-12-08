@@ -190,7 +190,7 @@ namespace RepositoryLayer.Repositories.Apartments
                .AsNoTracking()
                .Where(a => 
                (a.BuildingId == buildingId) &&
-               (a.RentalContracts.All(r => r.ReturnDate != null)) && // not blocked for rent
+               (a.RentalContracts.All(r => r.ReturnDate != null||r.ActualTerminationDate!=null)) && // not blocked for rent
                (a.SalesContract==null)// not blocked for sale
                ) 
                .OrderBy(a => a.Building.BuildingName)

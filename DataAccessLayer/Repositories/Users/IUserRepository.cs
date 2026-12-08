@@ -1,5 +1,6 @@
 ﻿ 
 using DataAccessLayer.Repositories.User.DTOs;
+using DataAccessLayer.Repositories.Users.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.Repositories.Users
@@ -14,5 +15,6 @@ namespace DataAccessLayer.Repositories.Users
         Task<GetUserById?> GetByIdAsync(long userId);
         Task<bool> IsUniqueUserNameAsync(string userName);
         Task<string?> GetUserNameByIdAsync(long userId);
+        Task<enUserType> GetUserTypeAsync(long Id);
     }
 }

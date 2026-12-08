@@ -11,11 +11,20 @@ namespace DataAccessLayer.Repositories.RentalContracts.Enums
     {
         [Display(Name = "لم يبدأ")]
         Upcoming=0,
+
         [Display(Name = "نشط")]
         Active =1,
-        [Display(Name = "منتهي")]
+
+        [Display(Name = "منتهي في انتظار التسليم")]
         Expired =2,
-        [Display(Name = "منتهي مبكرًا")]
-        Terminated =3
+
+        [Display(Name = "منتهي مبكرًا و في انتظار التسليم")]
+        Terminated =3,
+
+        [Display(Name = "تم التسليم و لم يتم التسوية")]
+        Returned = 4,
+
+        [Display(Name = "تمت التسوية")]
+        DepositSettled = 5,
     }
 }
