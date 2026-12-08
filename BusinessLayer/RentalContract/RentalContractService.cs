@@ -5,6 +5,7 @@ using DataAccessLayer.Entities;
 using DataAccessLayer.Repositories.RentalContracts.DTOs;
 using RepositoryLayer.Repositories.RentalContracts;
 using RepositoryLayer.Repositories.RentalInstallments;
+using System.Diagnostics.Contracts;
 
 namespace BusinessLayer.RentalContract;
 
@@ -21,8 +22,9 @@ public class RentalContractService : IRentalContractService
 
     public async Task<IsSuccessAddResponse> AddAsync(AddRentalContractRequest request)
     {
-        bool invalidContractDate = request.ContractDate < request.DeliveryDate ||
-            request.ContractDate < request.FirstDueDate || request.ContractDate < request.StartDate;
+        bool invalidContractDate =
+            request.ContractDate < request.FirstDueDate ||
+            request.ContractDate < request.StartDate;
         if (invalidContractDate || request.DurationMonths < 1 ||
             request.RentAmount <= 0 || request.SecurityDepositAgreed < 0)
             return new IsSuccessAddResponse
@@ -38,8 +40,7 @@ public class RentalContractService : IRentalContractService
             CreatedAt = DateTime.UtcNow,
             ApartmentId = request.ApartmentId,
             CreatedBy = request.UserId,
-            ContractDate = request.ContractDate,
-            DeliveryDate = request.DeliveryDate,
+            ContractDate = request.ContractDate, 
             RentAmount = request.RentAmount,
             SecurityDepositAgreed = request.SecurityDepositAgreed,
             EndDate = endDate,
@@ -83,43 +84,19 @@ public class RentalContractService : IRentalContractService
             };
 
         try
-        {
-            bool duplicateRefund = contract.ReturnDate != null && request.ReturnDate != null;
-            bool duplicateTerminate = contract.ActualTerminationDate != null && request.ActualTerminationDate != null;
-            bool duplicateDeposit = contract.DepositSettlementDate != null && request.DepositSettlementDate != null || request.DepositRefundedAmount != null;
-            if (duplicateTerminate || duplicateRefund || duplicateDeposit)
-            {
-                return new IsSuccessResponse
-                {
-                    IsSuccess = false,
-                    Message = "فشل تعديل عقد الإيجار.بيانات الإدخال غير صحيحة."
-                };
-            }
-
+        {  
             _repo.ChangeAutoDetectChangesStatus(false);
             var endDate = request.StartDate.AddMonths(contract.DurationMonths);
             contract.StartDate = request.StartDate;
             contract.CreatedAt = DateTime.UtcNow;
-            contract.CreatedBy = request.UserId;
-            contract.DeliveryDate = request.DeliveryDate;
+            contract.CreatedBy = request.UserId; 
             contract.EndDate = endDate;
             contract.FirstDueDate = request.FirstDueDate;
-            contract.Notes = request.Notes;
-            if (contract.ReturnDate == null)
-            {
-                if (request.ActualTerminationDate != null)
-                    contract.ActualTerminationDate = request.ActualTerminationDate;
-                else if (request.ReturnDate != null)
-                    contract.ReturnDate = request.ReturnDate;
-            }
-            if (contract.DepositSettlementDate == null && request.DepositSettlementDate != null && request.DepositRefundedAmount != null)
-            {
-                contract.DepositSettlementDate = request.DepositSettlementDate;
-                contract.DepositRefundedAmount = request.DepositRefundedAmount;
-            }
+            contract.Notes = request.Notes;  
 
-
-            bool isUpdatingInstallments = request.StartDate != contract.StartDate || request.FirstDueDate != contract.FirstDueDate;
+            bool isUpdatingInstallments = 
+                request.StartDate != contract.StartDate ||
+                request.FirstDueDate != contract.FirstDueDate;
             if (isUpdatingInstallments)
             {
                 foreach (var i in contract.RentalInstallments)
@@ -169,4 +146,65 @@ public class RentalContractService : IRentalContractService
         return await _repo.SearchRentalContractsAsync(request);
     }
 
+    public async Task<GetRentalContractActionsResponse?> GetContractActionDataByIdAsync(long Id)
+    {
+        return await _repo.GetContractActionsByIdAsync(Id);
+    }
+      
+    public async Task<IsSuccessResponse> DeliverApartmentAsync(DeliverRentalContarctApartmentRequest request)
+    {
+        var contract = await _repo.FindAsync(request.RentalContractId);
+        contract.DeliveryDate = request.DeliveryDate;
+        contract.ModifiedBy = request.UserId;
+        contract.ModifiedAt = DateTime.UtcNow;
+        int affectedRows = await _repo.SaveChangesAsync();
+        return new IsSuccessResponse
+        {
+            IsSuccess=true,
+            Message="تم تسليم الشقة للمؤجر بنجاح."
+        };
+    }
+
+    public async Task<IsSuccessResponse> SettleDepositAsync(RentalContractDepositSettlementRequest request)
+    {
+        var contract = await _repo.FindAsync(request.RentalContractId);
+        contract.DepositSettlementDate = request.DepositSettlementDate;
+        contract.ModifiedBy = request.UserId;
+        contract.ModifiedAt = DateTime.UtcNow; 
+        contract.DepositRefundedAmount = request.DepositRefundedAmount;
+        int affectedRows = await _repo.SaveChangesAsync();
+        return new IsSuccessResponse
+        {
+            IsSuccess = true,
+            Message = "تم تسوية مبلغ التأمين بنجاح."
+        };
+    }
+
+    public async Task<IsSuccessResponse> ReturnApartmentAsync(ReturnRentalContractRequest request)
+    {
+        var contract = await _repo.FindAsync(request.RentalContractId);
+        contract.ReturnDate = request.ReturnDate;
+        contract.ModifiedBy = request.UserId;
+        contract.ModifiedAt = DateTime.UtcNow;
+        int affectedRows = await _repo.SaveChangesAsync();
+        return new IsSuccessResponse
+        {
+            IsSuccess = true,
+            Message = "تم استلام الشقة من العميل بنجاح."
+        };
+    }
+
+    public async Task<IsSuccessResponse> TerminateAsync(TerminateRentalContarctRequest request)
+    {
+        var contract = await _repo.FindAsync(request.RentalContractId);
+        contract.ActualTerminationDate = request.ActualTerminateDate;
+        contract.ModifiedBy = request.UserId;
+        contract.ModifiedAt = DateTime.UtcNow;
+        int affectedRows = await _repo.SaveChangesAsync();
+        return new IsSuccessResponse
+        {
+            IsSuccess = true,
+            Message = "تم إيقاف العقد مبكرا بنجاح."
+        };
+    }
 }

@@ -13,11 +13,7 @@ namespace DataAccessLayer.Repositories.RentalContracts.DTOs
         public long UserId { get; set; } 
         public long ApartmentId { get; set; }
         public string? Notes { get; set; }
-        public long PersonId { get; set; }
-        /// <summary>
-        /// may not deliver when adding in the same day
-        /// </summary>
-        public DateOnly? DeliveryDate { get; set; }
+        public long PersonId { get; set; } 
         public DateOnly  StartDate { get; set; } 
         public DateOnly ContractDate { get; set; }
         /// <summary>

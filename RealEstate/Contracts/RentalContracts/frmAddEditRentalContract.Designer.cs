@@ -34,44 +34,25 @@
             btnNext = new Button();
             ctrlSearchPerson1 = new RealEstate.People.Controls.ctrlSearchPerson();
             tpContract = new TabPage();
-            chkActions = new CheckBox();
-            gbActions = new GroupBox();
+            panel2 = new Panel();
             label15 = new Label();
             dtpFirstDueDate = new DateTimePicker();
-            label13 = new Label();
-            txtDepositRefundedAmount = new TextBox();
-            lblDepositSettlement = new Label();
-            label14 = new Label();
-            dtpDepositSettlement = new DateTimePicker();
-            rbDepositSettlement = new RadioButton();
-            rbTerminate = new RadioButton();
-            rbReturn = new RadioButton();
-            rbDeliver = new RadioButton();
-            lblActualTerminationDate = new Label();
-            lblReturnDate = new Label();
-            lblDeliveryDate = new Label();
-            label12 = new Label();
-            dtpActualTerminationDate = new DateTimePicker();
-            label9 = new Label();
-            dtpReturnDate = new DateTimePicker();
-            label3 = new Label();
-            dtpDeliveryDate = new DateTimePicker();
-            pnlNonEditableData = new Panel();
+            dtpContractDate = new DateTimePicker();
+            label4 = new Label();
+            label7 = new Label();
+            dtpStartDate = new DateTimePicker();
+            panel1 = new Panel();
             lblEndDate = new Label();
             lblContractId = new Label();
             label10 = new Label();
             label11 = new Label();
             lblNotesTitle = new Label();
             txtContractNotes = new TextBox();
-            pnlCashContractData = new Panel();
+            pnlNonEditableData = new Panel();
             label8 = new Label();
-            dtpContractDate = new DateTimePicker();
             nudMonthsCount = new NumericUpDown();
-            label4 = new Label();
-            dtpStartDate = new DateTimePicker();
             cbBuildings = new ComboBox();
-            label7 = new Label();
-            label1 = new Label();
+            label22 = new Label();
             txtSecurityDeposit = new TextBox();
             label5 = new Label();
             txtRentAmount = new TextBox();
@@ -85,9 +66,9 @@
             tcContract.SuspendLayout();
             tpPerson.SuspendLayout();
             tpContract.SuspendLayout();
-            gbActions.SuspendLayout();
+            panel2.SuspendLayout();
+            panel1.SuspendLayout();
             pnlNonEditableData.SuspendLayout();
-            pnlCashContractData.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudMonthsCount).BeginInit();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             SuspendLayout();
@@ -141,12 +122,11 @@
             // tpContract
             // 
             tpContract.BackColor = Color.Snow;
-            tpContract.Controls.Add(chkActions);
-            tpContract.Controls.Add(gbActions);
-            tpContract.Controls.Add(pnlNonEditableData);
+            tpContract.Controls.Add(panel2);
+            tpContract.Controls.Add(panel1);
             tpContract.Controls.Add(lblNotesTitle);
             tpContract.Controls.Add(txtContractNotes);
-            tpContract.Controls.Add(pnlCashContractData);
+            tpContract.Controls.Add(pnlNonEditableData);
             tpContract.Location = new Point(4, 24);
             tpContract.Name = "tpContract";
             tpContract.Padding = new Padding(3);
@@ -154,269 +134,90 @@
             tpContract.TabIndex = 1;
             tpContract.Text = "بيانات العقد";
             // 
-            // chkActions
+            // panel2
             // 
-            chkActions.AutoSize = true;
-            chkActions.Location = new Point(928, 93);
-            chkActions.Name = "chkActions";
-            chkActions.Size = new Size(98, 19);
-            chkActions.TabIndex = 211;
-            chkActions.Text = "تفعيل الإجراءت";
-            chkActions.UseVisualStyleBackColor = true;
-            chkActions.CheckedChanged += chkActions_CheckedChanged;
-            // 
-            // gbActions
-            // 
-            gbActions.Controls.Add(label15);
-            gbActions.Controls.Add(dtpFirstDueDate);
-            gbActions.Controls.Add(label13);
-            gbActions.Controls.Add(txtDepositRefundedAmount);
-            gbActions.Controls.Add(lblDepositSettlement);
-            gbActions.Controls.Add(label14);
-            gbActions.Controls.Add(dtpDepositSettlement);
-            gbActions.Controls.Add(rbDepositSettlement);
-            gbActions.Controls.Add(rbTerminate);
-            gbActions.Controls.Add(rbReturn);
-            gbActions.Controls.Add(rbDeliver);
-            gbActions.Controls.Add(lblActualTerminationDate);
-            gbActions.Controls.Add(lblReturnDate);
-            gbActions.Controls.Add(lblDeliveryDate);
-            gbActions.Controls.Add(label12);
-            gbActions.Controls.Add(dtpActualTerminationDate);
-            gbActions.Controls.Add(label9);
-            gbActions.Controls.Add(dtpReturnDate);
-            gbActions.Controls.Add(label3);
-            gbActions.Controls.Add(dtpDeliveryDate);
-            gbActions.Enabled = false;
-            gbActions.Location = new Point(575, 117);
-            gbActions.Name = "gbActions";
-            gbActions.RightToLeft = RightToLeft.Yes;
-            gbActions.Size = new Size(451, 253);
-            gbActions.TabIndex = 210;
-            gbActions.TabStop = false;
-            gbActions.Text = "الإجراءات";
+            panel2.BorderStyle = BorderStyle.FixedSingle;
+            panel2.Controls.Add(label15);
+            panel2.Controls.Add(dtpFirstDueDate);
+            panel2.Controls.Add(dtpContractDate);
+            panel2.Controls.Add(label4);
+            panel2.Controls.Add(label7);
+            panel2.Controls.Add(dtpStartDate);
+            panel2.Location = new Point(575, 145);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(451, 171);
+            panel2.TabIndex = 219;
             // 
             // label15
             // 
             label15.AllowDrop = true;
             label15.AutoSize = true;
             label15.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label15.Location = new Point(295, 45);
+            label15.Location = new Point(282, 128);
             label15.Margin = new Padding(4, 0, 4, 0);
             label15.Name = "label15";
             label15.Size = new Size(139, 20);
-            label15.TabIndex = 215;
+            label15.TabIndex = 217;
             label15.Text = "تاريخ أول دقع مستحق";
             // 
             // dtpFirstDueDate
             // 
-            dtpFirstDueDate.Location = new Point(19, 44);
+            dtpFirstDueDate.Location = new Point(27, 127);
             dtpFirstDueDate.Name = "dtpFirstDueDate";
             dtpFirstDueDate.Size = new Size(234, 23);
-            dtpFirstDueDate.TabIndex = 216;
+            dtpFirstDueDate.TabIndex = 218;
             // 
-            // label13
+            // dtpContractDate
             // 
-            label13.AllowDrop = true;
-            label13.AutoSize = true;
-            label13.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label13.Location = new Point(296, 224);
-            label13.Margin = new Padding(4, 0, 4, 0);
-            label13.Name = "label13";
-            label13.Size = new Size(139, 20);
-            label13.TabIndex = 214;
-            label13.Text = "القيمة المستردة للعميل";
+            dtpContractDate.Location = new Point(27, 15);
+            dtpContractDate.Name = "dtpContractDate";
+            dtpContractDate.Size = new Size(234, 23);
+            dtpContractDate.TabIndex = 214;
             // 
-            // txtDepositRefundedAmount
+            // label4
             // 
-            txtDepositRefundedAmount.Location = new Point(21, 223);
-            txtDepositRefundedAmount.Name = "txtDepositRefundedAmount";
-            txtDepositRefundedAmount.Size = new Size(234, 23);
-            txtDepositRefundedAmount.TabIndex = 212;
+            label4.AllowDrop = true;
+            label4.AutoSize = true;
+            label4.BackColor = Color.Snow;
+            label4.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label4.Location = new Point(313, 16);
+            label4.Margin = new Padding(4, 0, 4, 0);
+            label4.Name = "label4";
+            label4.Size = new Size(76, 20);
+            label4.TabIndex = 215;
+            label4.Text = "تاريخ العقد";
             // 
-            // lblDepositSettlement
+            // label7
             // 
-            lblDepositSettlement.AllowDrop = true;
-            lblDepositSettlement.AutoSize = true;
-            lblDepositSettlement.BackColor = Color.AntiqueWhite;
-            lblDepositSettlement.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDepositSettlement.Location = new Point(179, 189);
-            lblDepositSettlement.Margin = new Padding(4, 0, 4, 0);
-            lblDepositSettlement.Name = "lblDepositSettlement";
-            lblDepositSettlement.Size = new Size(76, 20);
-            lblDepositSettlement.TabIndex = 213;
-            lblDepositSettlement.Text = "مبلغ التأمين";
+            label7.AllowDrop = true;
+            label7.AutoSize = true;
+            label7.BackColor = Color.Snow;
+            label7.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label7.Location = new Point(308, 72);
+            label7.Margin = new Padding(4, 0, 4, 0);
+            label7.Name = "label7";
+            label7.Size = new Size(86, 20);
+            label7.TabIndex = 211;
+            label7.Text = "بداية الإيجار";
             // 
-            // label14
+            // dtpStartDate
             // 
-            label14.AllowDrop = true;
-            label14.AutoSize = true;
-            label14.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label14.Location = new Point(306, 151);
-            label14.Margin = new Padding(4, 0, 4, 0);
-            label14.Name = "label14";
-            label14.Size = new Size(129, 20);
-            label14.TabIndex = 211;
-            label14.Text = "تاريخ الإنهاء المبكر";
+            dtpStartDate.Location = new Point(27, 71);
+            dtpStartDate.Name = "dtpStartDate";
+            dtpStartDate.Size = new Size(234, 23);
+            dtpStartDate.TabIndex = 210;
             // 
-            // dtpDepositSettlement
+            // panel1
             // 
-            dtpDepositSettlement.Location = new Point(21, 188);
-            dtpDepositSettlement.Name = "dtpDepositSettlement";
-            dtpDepositSettlement.Size = new Size(234, 23);
-            dtpDepositSettlement.TabIndex = 212;
-            // 
-            // rbDepositSettlement
-            // 
-            rbDepositSettlement.AutoSize = true;
-            rbDepositSettlement.Location = new Point(145, 23);
-            rbDepositSettlement.Name = "rbDepositSettlement";
-            rbDepositSettlement.Size = new Size(92, 19);
-            rbDepositSettlement.TabIndex = 210;
-            rbDepositSettlement.TabStop = true;
-            rbDepositSettlement.Text = "تسوية التأمين";
-            rbDepositSettlement.UseVisualStyleBackColor = true;
-            // 
-            // rbTerminate
-            // 
-            rbTerminate.AutoSize = true;
-            rbTerminate.Location = new Point(34, 23);
-            rbTerminate.Name = "rbTerminate";
-            rbTerminate.Size = new Size(85, 19);
-            rbTerminate.TabIndex = 209;
-            rbTerminate.TabStop = true;
-            rbTerminate.Text = "الإنهاء المبكر";
-            rbTerminate.UseVisualStyleBackColor = true;
-            // 
-            // rbReturn
-            // 
-            rbReturn.AutoSize = true;
-            rbReturn.Location = new Point(263, 23);
-            rbReturn.Name = "rbReturn";
-            rbReturn.Size = new Size(63, 19);
-            rbReturn.TabIndex = 208;
-            rbReturn.TabStop = true;
-            rbReturn.Text = "الاستلام";
-            rbReturn.UseVisualStyleBackColor = true;
-            // 
-            // rbDeliver
-            // 
-            rbDeliver.AutoSize = true;
-            rbDeliver.Location = new Point(352, 23);
-            rbDeliver.Name = "rbDeliver";
-            rbDeliver.Size = new Size(61, 19);
-            rbDeliver.TabIndex = 207;
-            rbDeliver.TabStop = true;
-            rbDeliver.Text = "التسليم";
-            rbDeliver.UseVisualStyleBackColor = true;
-            // 
-            // lblActualTerminationDate
-            // 
-            lblActualTerminationDate.AllowDrop = true;
-            lblActualTerminationDate.AutoSize = true;
-            lblActualTerminationDate.BackColor = Color.AntiqueWhite;
-            lblActualTerminationDate.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblActualTerminationDate.Location = new Point(179, 151);
-            lblActualTerminationDate.Margin = new Padding(4, 0, 4, 0);
-            lblActualTerminationDate.Name = "lblActualTerminationDate";
-            lblActualTerminationDate.Size = new Size(76, 20);
-            lblActualTerminationDate.TabIndex = 206;
-            lblActualTerminationDate.Text = "مبلغ التأمين";
-            // 
-            // lblReturnDate
-            // 
-            lblReturnDate.AllowDrop = true;
-            lblReturnDate.AutoSize = true;
-            lblReturnDate.BackColor = Color.AntiqueWhite;
-            lblReturnDate.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblReturnDate.Location = new Point(179, 113);
-            lblReturnDate.Margin = new Padding(4, 0, 4, 0);
-            lblReturnDate.Name = "lblReturnDate";
-            lblReturnDate.Size = new Size(76, 20);
-            lblReturnDate.TabIndex = 205;
-            lblReturnDate.Text = "مبلغ التأمين";
-            // 
-            // lblDeliveryDate
-            // 
-            lblDeliveryDate.AllowDrop = true;
-            lblDeliveryDate.AutoSize = true;
-            lblDeliveryDate.BackColor = Color.AntiqueWhite;
-            lblDeliveryDate.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDeliveryDate.Location = new Point(179, 75);
-            lblDeliveryDate.Margin = new Padding(4, 0, 4, 0);
-            lblDeliveryDate.Name = "lblDeliveryDate";
-            lblDeliveryDate.Size = new Size(76, 20);
-            lblDeliveryDate.TabIndex = 204;
-            lblDeliveryDate.Text = "مبلغ التأمين";
-            // 
-            // label12
-            // 
-            label12.AllowDrop = true;
-            label12.AutoSize = true;
-            label12.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label12.Location = new Point(306, 189);
-            label12.Margin = new Padding(4, 0, 4, 0);
-            label12.Name = "label12";
-            label12.Size = new Size(128, 20);
-            label12.TabIndex = 198;
-            label12.Text = "تاريخ تسوية التأمين";
-            // 
-            // dtpActualTerminationDate
-            // 
-            dtpActualTerminationDate.Location = new Point(21, 150);
-            dtpActualTerminationDate.Name = "dtpActualTerminationDate";
-            dtpActualTerminationDate.Size = new Size(234, 23);
-            dtpActualTerminationDate.TabIndex = 199;
-            // 
-            // label9
-            // 
-            label9.AllowDrop = true;
-            label9.AutoSize = true;
-            label9.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label9.Location = new Point(279, 113);
-            label9.Margin = new Padding(4, 0, 4, 0);
-            label9.Name = "label9";
-            label9.Size = new Size(156, 20);
-            label9.TabIndex = 196;
-            label9.Text = "تاريخ الاستلام من العميل";
-            // 
-            // dtpReturnDate
-            // 
-            dtpReturnDate.Location = new Point(21, 112);
-            dtpReturnDate.Name = "dtpReturnDate";
-            dtpReturnDate.Size = new Size(234, 23);
-            dtpReturnDate.TabIndex = 197;
-            // 
-            // label3
-            // 
-            label3.AllowDrop = true;
-            label3.AutoSize = true;
-            label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(308, 75);
-            label3.Margin = new Padding(4, 0, 4, 0);
-            label3.Name = "label3";
-            label3.Size = new Size(127, 20);
-            label3.TabIndex = 194;
-            label3.Text = "تاريخ التسليم للعميل";
-            // 
-            // dtpDeliveryDate
-            // 
-            dtpDeliveryDate.Location = new Point(21, 74);
-            dtpDeliveryDate.Name = "dtpDeliveryDate";
-            dtpDeliveryDate.Size = new Size(234, 23);
-            dtpDeliveryDate.TabIndex = 195;
-            // 
-            // pnlNonEditableData
-            // 
-            pnlNonEditableData.BorderStyle = BorderStyle.FixedSingle;
-            pnlNonEditableData.Controls.Add(lblEndDate);
-            pnlNonEditableData.Controls.Add(lblContractId);
-            pnlNonEditableData.Controls.Add(label10);
-            pnlNonEditableData.Controls.Add(label11);
-            pnlNonEditableData.Location = new Point(575, 6);
-            pnlNonEditableData.Name = "pnlNonEditableData";
-            pnlNonEditableData.Size = new Size(451, 81);
-            pnlNonEditableData.TabIndex = 192;
+            panel1.BorderStyle = BorderStyle.FixedSingle;
+            panel1.Controls.Add(lblEndDate);
+            panel1.Controls.Add(lblContractId);
+            panel1.Controls.Add(label10);
+            panel1.Controls.Add(label11);
+            panel1.Location = new Point(575, 29);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(451, 101);
+            panel1.TabIndex = 192;
             // 
             // lblEndDate
             // 
@@ -436,7 +237,7 @@
             lblContractId.AutoSize = true;
             lblContractId.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblContractId.ForeColor = Color.Red;
-            lblContractId.Location = new Point(212, 51);
+            lblContractId.Location = new Point(216, 67);
             lblContractId.Margin = new Padding(4, 0, 4, 0);
             lblContractId.Name = "lblContractId";
             lblContractId.Size = new Size(25, 20);
@@ -460,7 +261,7 @@
             label11.AllowDrop = true;
             label11.AutoSize = true;
             label11.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label11.Location = new Point(316, 51);
+            label11.Location = new Point(320, 67);
             label11.Margin = new Padding(4, 0, 4, 0);
             label11.Name = "label11";
             label11.Size = new Size(58, 20);
@@ -472,7 +273,7 @@
             lblNotesTitle.AllowDrop = true;
             lblNotesTitle.AutoSize = true;
             lblNotesTitle.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblNotesTitle.Location = new Point(952, 373);
+            lblNotesTitle.Location = new Point(964, 329);
             lblNotesTitle.Margin = new Padding(4, 0, 4, 0);
             lblNotesTitle.Name = "lblNotesTitle";
             lblNotesTitle.Size = new Size(62, 20);
@@ -481,81 +282,50 @@
             // 
             // txtContractNotes
             // 
-            txtContractNotes.Location = new Point(575, 394);
+            txtContractNotes.Location = new Point(575, 352);
             txtContractNotes.Multiline = true;
             txtContractNotes.Name = "txtContractNotes";
-            txtContractNotes.Size = new Size(439, 75);
+            txtContractNotes.Size = new Size(451, 99);
             txtContractNotes.TabIndex = 192;
             // 
-            // pnlCashContractData
+            // pnlNonEditableData
             // 
-            pnlCashContractData.BackColor = Color.AntiqueWhite;
-            pnlCashContractData.BorderStyle = BorderStyle.FixedSingle;
-            pnlCashContractData.Controls.Add(label8);
-            pnlCashContractData.Controls.Add(dtpContractDate);
-            pnlCashContractData.Controls.Add(nudMonthsCount);
-            pnlCashContractData.Controls.Add(label4);
-            pnlCashContractData.Controls.Add(dtpStartDate);
-            pnlCashContractData.Controls.Add(cbBuildings);
-            pnlCashContractData.Controls.Add(label7);
-            pnlCashContractData.Controls.Add(label1);
-            pnlCashContractData.Controls.Add(txtSecurityDeposit);
-            pnlCashContractData.Controls.Add(label5);
-            pnlCashContractData.Controls.Add(txtRentAmount);
-            pnlCashContractData.Controls.Add(cbApartments);
-            pnlCashContractData.Controls.Add(label2);
-            pnlCashContractData.Controls.Add(label6);
-            pnlCashContractData.Dock = DockStyle.Left;
-            pnlCashContractData.Location = new Point(3, 3);
-            pnlCashContractData.Name = "pnlCashContractData";
-            pnlCashContractData.Size = new Size(536, 469);
-            pnlCashContractData.TabIndex = 163;
+            pnlNonEditableData.BackColor = Color.AntiqueWhite;
+            pnlNonEditableData.BorderStyle = BorderStyle.FixedSingle;
+            pnlNonEditableData.Controls.Add(label8);
+            pnlNonEditableData.Controls.Add(nudMonthsCount);
+            pnlNonEditableData.Controls.Add(cbBuildings);
+            pnlNonEditableData.Controls.Add(label22);
+            pnlNonEditableData.Controls.Add(txtSecurityDeposit);
+            pnlNonEditableData.Controls.Add(label5);
+            pnlNonEditableData.Controls.Add(txtRentAmount);
+            pnlNonEditableData.Controls.Add(cbApartments);
+            pnlNonEditableData.Controls.Add(label2);
+            pnlNonEditableData.Controls.Add(label6);
+            pnlNonEditableData.Dock = DockStyle.Left;
+            pnlNonEditableData.Location = new Point(3, 3);
+            pnlNonEditableData.Name = "pnlNonEditableData";
+            pnlNonEditableData.Size = new Size(536, 469);
+            pnlNonEditableData.TabIndex = 163;
             // 
             // label8
             // 
             label8.AllowDrop = true;
             label8.AutoSize = true;
             label8.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label8.Location = new Point(388, 378);
+            label8.Location = new Point(391, 352);
             label8.Margin = new Padding(4, 0, 4, 0);
             label8.Name = "label8";
             label8.Size = new Size(78, 20);
             label8.TabIndex = 188;
             label8.Text = "عدد الشهور";
             // 
-            // dtpContractDate
-            // 
-            dtpContractDate.Location = new Point(114, 263);
-            dtpContractDate.Name = "dtpContractDate";
-            dtpContractDate.Size = new Size(234, 23);
-            dtpContractDate.TabIndex = 214;
-            // 
             // nudMonthsCount
             // 
-            nudMonthsCount.Location = new Point(262, 377);
+            nudMonthsCount.Location = new Point(262, 351);
             nudMonthsCount.Name = "nudMonthsCount";
             nudMonthsCount.Size = new Size(86, 23);
             nudMonthsCount.TabIndex = 184;
-            // 
-            // label4
-            // 
-            label4.AllowDrop = true;
-            label4.AutoSize = true;
-            label4.BackColor = Color.AntiqueWhite;
-            label4.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(389, 264);
-            label4.Margin = new Padding(4, 0, 4, 0);
-            label4.Name = "label4";
-            label4.Size = new Size(76, 20);
-            label4.TabIndex = 215;
-            label4.Text = "تاريخ العقد";
-            // 
-            // dtpStartDate
-            // 
-            dtpStartDate.Location = new Point(114, 320);
-            dtpStartDate.Name = "dtpStartDate";
-            dtpStartDate.Size = new Size(234, 23);
-            dtpStartDate.TabIndex = 210;
             // 
             // cbBuildings
             // 
@@ -563,43 +333,30 @@
             cbBuildings.DropDownStyle = ComboBoxStyle.DropDownList;
             cbBuildings.FormattingEnabled = true;
             cbBuildings.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
-            cbBuildings.Location = new Point(62, 35);
+            cbBuildings.Location = new Point(62, 83);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
             cbBuildings.Name = "cbBuildings";
             cbBuildings.Size = new Size(286, 23);
             cbBuildings.TabIndex = 197;
             cbBuildings.SelectedIndexChanged += cbBuildings_SelectedIndexChanged;
             // 
-            // label7
+            // label22
             // 
-            label7.AllowDrop = true;
-            label7.AutoSize = true;
-            label7.BackColor = Color.AntiqueWhite;
-            label7.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label7.Location = new Point(384, 321);
-            label7.Margin = new Padding(4, 0, 4, 0);
-            label7.Name = "label7";
-            label7.Size = new Size(86, 20);
-            label7.TabIndex = 211;
-            label7.Text = "بداية الإيجار";
-            // 
-            // label1
-            // 
-            label1.AllowDrop = true;
-            label1.AutoSize = true;
-            label1.BackColor = Color.AntiqueWhite;
-            label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(402, 36);
-            label1.Margin = new Padding(4, 0, 4, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(51, 20);
-            label1.TabIndex = 199;
-            label1.Text = "العمارة";
+            label22.AllowDrop = true;
+            label22.AutoSize = true;
+            label22.BackColor = Color.AntiqueWhite;
+            label22.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label22.Location = new Point(405, 84);
+            label22.Margin = new Padding(4, 0, 4, 0);
+            label22.Name = "label22";
+            label22.Size = new Size(51, 20);
+            label22.TabIndex = 199;
+            label22.Text = "العمارة";
             // 
             // txtSecurityDeposit
             // 
             txtSecurityDeposit.BackColor = SystemColors.Info;
-            txtSecurityDeposit.Location = new Point(165, 206);
+            txtSecurityDeposit.Location = new Point(165, 217);
             txtSecurityDeposit.Name = "txtSecurityDeposit";
             txtSecurityDeposit.Size = new Size(183, 23);
             txtSecurityDeposit.TabIndex = 207;
@@ -611,7 +368,7 @@
             label5.AutoSize = true;
             label5.BackColor = Color.AntiqueWhite;
             label5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(387, 150);
+            label5.Location = new Point(390, 218);
             label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
             label5.Size = new Size(80, 20);
@@ -621,7 +378,7 @@
             // txtRentAmount
             // 
             txtRentAmount.BackColor = SystemColors.Info;
-            txtRentAmount.Location = new Point(165, 149);
+            txtRentAmount.Location = new Point(165, 284);
             txtRentAmount.Name = "txtRentAmount";
             txtRentAmount.Size = new Size(183, 23);
             txtRentAmount.TabIndex = 206;
@@ -632,7 +389,7 @@
             cbApartments.AllowDrop = true;
             cbApartments.DropDownStyle = ComboBoxStyle.DropDownList;
             cbApartments.FormattingEnabled = true;
-            cbApartments.Location = new Point(62, 92);
+            cbApartments.Location = new Point(62, 150);
             cbApartments.Margin = new Padding(4, 3, 4, 3);
             cbApartments.Name = "cbApartments";
             cbApartments.Size = new Size(286, 23);
@@ -645,7 +402,7 @@
             label2.AutoSize = true;
             label2.BackColor = Color.AntiqueWhite;
             label2.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(406, 93);
+            label2.Location = new Point(409, 151);
             label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
             label2.Size = new Size(42, 20);
@@ -658,7 +415,7 @@
             label6.AutoSize = true;
             label6.BackColor = Color.AntiqueWhite;
             label6.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label6.Location = new Point(389, 207);
+            label6.Location = new Point(392, 285);
             label6.Margin = new Padding(4, 0, 4, 0);
             label6.Name = "label6";
             label6.Size = new Size(76, 20);
@@ -724,12 +481,12 @@
             tpPerson.ResumeLayout(false);
             tpContract.ResumeLayout(false);
             tpContract.PerformLayout();
-            gbActions.ResumeLayout(false);
-            gbActions.PerformLayout();
+            panel2.ResumeLayout(false);
+            panel2.PerformLayout();
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             pnlNonEditableData.ResumeLayout(false);
             pnlNonEditableData.PerformLayout();
-            pnlCashContractData.ResumeLayout(false);
-            pnlCashContractData.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)nudMonthsCount).EndInit();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
@@ -745,7 +502,6 @@
         private Button btnSave;
         private Button btnClose;
         private Label lblTitle;
-        private DateTimePicker dtpReturnDate;
         private TabPage tpContract;
         private Label lblNotesTitle;
         private TextBox txtContractNotes;
@@ -756,40 +512,22 @@
         private DateTimePicker dtpStartDate;
         private Label label7;
         private Label label10;
-        private Panel pnlCashContractData;
+        private Panel pnlNonEditableData;
         private DateTimePicker dtpContractDate;
         private Label label4;
         private ComboBox cbBuildings;
-        private Label label1;
+        private Label label22;
         private TextBox txtSecurityDeposit;
         private Label label5;
         private TextBox txtRentAmount;
         private ComboBox cbApartments;
         private Label label2;
         private Label label6;
-        private Panel pnlNonEditableData;
-        private Label label9;
-        private Label label3;
-        private DateTimePicker dtpDeliveryDate;
-        private Label label12;
-        private DateTimePicker dtpActualTerminationDate;
-        private Label lblActualTerminationDate;
-        private Label lblReturnDate;
-        private Label lblDeliveryDate;
-        private RadioButton rbTerminate;
-        private RadioButton rbReturn;
-        private RadioButton rbDeliver;
-        private CheckBox chkActions;
-        private GroupBox gbActions;
-        private RadioButton rbDepositSettlement;
+        private Panel panel1;
         private Label lblEndDate;
-        private Label lblDepositSettlement;
-        private Label label14;
-        private DateTimePicker dtpDepositSettlement;
         private ErrorProvider errorProvider1;
-        private TextBox txtDepositRefundedAmount;
-        private Label label13;
         private Label label15;
         private DateTimePicker dtpFirstDueDate;
+        private Panel panel2;
     }
 }

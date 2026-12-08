@@ -64,20 +64,11 @@ namespace RealEstate.Contracts
             nudMonthsCount.Value = 1;
             txtContractNotes.Clear();
             txtRentAmount.Clear();
-            txtSecurityDeposit.Clear();
-            dtpActualTerminationDate.Value = DateTime.UtcNow;
-            dtpDeliveryDate.Value = DateTime.UtcNow;
-            dtpReturnDate.Value = DateTime.UtcNow;
-            dtpContractDate.Value = DateTime.UtcNow;
-            dtpDeliveryDate.Value = DateTime.UtcNow;
-            dtpReturnDate.Value = DateTime.UtcNow;
+            txtSecurityDeposit.Clear(); 
+            dtpContractDate.Value = DateTime.UtcNow;  
             lblEndDate.Text = DateTime.UtcNow.AddMonths(12).ToString();
             lblContractId.Text = Messages.NotAvailable;
-            pnlNonEditableData.Enabled = false;
-            lblActualTerminationDate.Visible = false;
-            lblDeliveryDate.Visible = false;
-            lblReturnDate.Visible = false;
-            chkActions.Checked = false;
+            pnlNonEditableData.Enabled = false; 
             SetTitle();
             await FillBuildingsInCombobox(cbBuildings);
             await FillAvailableApartmentsInCombobox();
@@ -121,61 +112,11 @@ namespace RealEstate.Contracts
             cbApartments.SelectedValue = contract.ApartmentId;
             dtpContractDate.Value = contract.ContractDate.ToDateTime(TimeOnly.MinValue);
             txtContractNotes.Text = contract?.Notes;
-            pnlCashContractData.Enabled = false;
+            pnlNonEditableData.Enabled = false;
             ctrlSearchPerson1.SearchEnabled = false;
-            pnlCashContractData.Enabled = false;
-            HandleRadioButtons(contract);
+            pnlNonEditableData.Enabled = false; 
         }
-
-        private void HandleRadioButtons(GetRentalContractByIdResponse? contract = null)
-        {
-            if (contract == null)
-            {
-                gbActions.Enabled = true;
-                rbDeliver.Enabled = true;
-                rbDepositSettlement.Enabled = false;
-                rbReturn.Enabled = false;
-                rbTerminate.Enabled = false;
-
-                dtpDeliveryDate.Enabled = false;
-                dtpDepositSettlement.Enabled = false;
-                dtpReturnDate.Enabled = false;
-                dtpActualTerminationDate.Enabled = false;
-                return;
-            }
-            bool stillWithCustomer = contract.ReturnDate == null && contract.ActualTerminationDate == null;
-            gbActions.Enabled = !stillWithCustomer && contract.DepositSettlementDate != null;//Only allow deposit settlement after delivering or termenate
-            rbTerminate.Enabled = stillWithCustomer;
-            rbReturn.Enabled = stillWithCustomer;
-            rbDeliver.Enabled = contract.DeliveryDate == null && !stillWithCustomer;
-            rbDepositSettlement.Enabled = contract.DepositSettlementDate == null && !stillWithCustomer;
-
-            if (contract.DeliveryDate != null)
-            {
-                lblDeliveryDate.Visible = true;
-                lblDeliveryDate.Text = contract.DeliveryDate.ToString();
-                dtpDeliveryDate.Visible = false;
-            }
-            if (contract.DepositSettlementDate != null)
-            {
-                lblDepositSettlement.Visible = true;
-                lblDepositSettlement.Text = contract.DeliveryDate.ToString();
-                dtpDepositSettlement.Visible = false;
-            }
-            if (contract.ActualTerminationDate != null)
-            {
-                lblActualTerminationDate.Visible = true;
-                lblActualTerminationDate.Text = contract.DeliveryDate.ToString();
-                dtpActualTerminationDate.Visible = false;
-            }
-            if (contract.ReturnDate != null)
-            {
-                lblReturnDate.Visible = true;
-                lblReturnDate.Text = contract.DeliveryDate.ToString();
-                dtpReturnDate.Visible = false;
-            }
-        }
-
+         
 
         private void SetTitle()
         {
@@ -205,11 +146,11 @@ namespace RealEstate.Contracts
                     ApartmentId = cbApartments.MapLookUpValue().Value, 
                     RentAmount=Convert.ToInt64(txtRentAmount.Text.Trim()),
                     SecurityDepositAgreed=Convert.ToInt64(txtSecurityDeposit.Text.Trim()),
-                    ContractDate=DateOnly.FromDateTime(dtpContractDate.Value),
-                    DeliveryDate= DateOnly.FromDateTime(dtpDeliveryDate.Value),
+                    ContractDate=DateOnly.FromDateTime(dtpContractDate.Value), 
                     DurationMonths=Convert.ToInt32(nudMonthsCount.Value),
                     FirstDueDate = DateOnly.FromDateTime(dtpFirstDueDate.Value),
                     StartDate = DateOnly.FromDateTime(dtpStartDate.Value),
+                    PersonId=_personId
                 };
                 var addResponse = await _rentalContractService.AddAsync(addRequest);
                 if (!addResponse.IsSuccess)
@@ -234,16 +175,12 @@ namespace RealEstate.Contracts
             var editRequest = new UpdateRentalContractRequest
             {
                 UserId = Session.User.UserId,
-                Notes = txtContractNotes.Text.Trim(),  
-                DeliveryDate = DateOnly.FromDateTime(dtpDeliveryDate.Value), 
+                Notes = txtContractNotes.Text.Trim(),   
                 FirstDueDate=DateOnly.FromDateTime(dtpFirstDueDate.Value),
-                StartDate = DateOnly.FromDateTime(dtpStartDate.Value),
-                ActualTerminationDate=DateOnly.FromDateTime(dtpActualTerminationDate.Value),
-                DepositSettlementDate= DateOnly.FromDateTime(dtpDepositSettlement.Value),
-                ReturnDate = DateOnly.FromDateTime(dtpReturnDate.Value),
-                DepositRefundedAmount= Convert.ToInt64(txtDepositRefundedAmount.Text.Trim()),
+                StartDate = DateOnly.FromDateTime(dtpStartDate.Value), 
                 RentalContractId =_rentalContractId 
             };
+
             var editResponse = await _rentalContractService.UpdateAsync(editRequest);
             if (!editResponse.IsSuccess)
             {
@@ -277,12 +214,7 @@ namespace RealEstate.Contracts
                 await _apartmentService.GetBuildingApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value);
             cbApartments.FillLookUpItems(apartments);
         }
-
-        private void chkActions_CheckedChanged(object sender, EventArgs e)
-        {
-            gbActions.Enabled = chkActions.Checked;
-        }
-
+         
         private void cbApartments_Validating(object sender, CancelEventArgs e)
         {
             if (cbApartments.Items.Count == 0 || cbApartments.SelectedItem == null)

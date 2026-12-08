@@ -249,7 +249,7 @@
             pictureBox1.Image = Properties.Resources.people;
             pictureBox1.Location = new Point(468, 11);
             pictureBox1.Margin = new Padding(4, 3, 4, 3);
-            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Name = "pbAction";
             pictureBox1.Size = new Size(265, 226);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 25;

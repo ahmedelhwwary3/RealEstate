@@ -356,7 +356,7 @@
             pictureBox1.Image = Properties.Resources.phone;
             pictureBox1.Location = new Point(178, 117);
             pictureBox1.Margin = new Padding(4, 3, 4, 3);
-            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Name = "pbAction";
             pictureBox1.Size = new Size(32, 32);
             pictureBox1.SizeMode = PictureBoxSizeMode.AutoSize;
             pictureBox1.TabIndex = 115;

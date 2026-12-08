@@ -8,5 +8,6 @@ namespace RepositoryLayer.Repositories.RentalContracts
     {
         Task<List<RentalContractItemResponse>> SearchRentalContractsAsync(SearchRentalInstallmentsRequest request);
         Task<GetRentalContractByIdResponse?> GetContractByIdAsync(long rentalContractId);
+        Task<GetRentalContractActionsResponse?> GetContractActionsByIdAsync(long Id);
     }
 }
