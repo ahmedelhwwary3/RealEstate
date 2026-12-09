@@ -3,6 +3,7 @@ using PresentationLayer.Core;
 using PresentationLayer.Users;
 using RealEstate.Buildings;
 using RealEstate.Contracts;
+using RealEstate.Contracts.RentalContracts;
 using RealEstate.Dashboards;
 using RealEstate.Expenses;
 using RealEstate.Global.Helpers;
@@ -223,9 +224,21 @@ namespace RealEstate.Core
             frm.ShowDialog();
         }
 
-        private void rentalContractsToolStripMenuItem_Click(object sender, EventArgs e)
+        private void rentalContractToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmRentalContractsManagement frm = new frmRentalContractsManagement();
+            frm.ShowDialog();
+        }
+
+        private void rentalInstallmentsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmRentalInstallmentsManagement frm = new frmRentalInstallmentsManagement();
+            frm.ShowDialog();
+        }
+
+        private void addRentalContractToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddEditRentalContract frm = new frmAddEditRentalContract();
             frm.ShowDialog();
         }
     }

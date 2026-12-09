@@ -49,6 +49,10 @@
             toolStripMenuItem7 = new ToolStripSeparator();
             addSaleContractToolStripMenuItem = new ToolStripMenuItem();
             rentalContractsToolStripMenuItem = new ToolStripMenuItem();
+            إدارةعقودالأيجارToolStripMenuItem = new ToolStripMenuItem();
+            rentalInstallmentsToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuItem3 = new ToolStripSeparator();
+            addRentalContractToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem5 = new ToolStripSeparator();
             receiptsToolStripMenuItem = new ToolStripMenuItem();
             materialIssuesToolStripMenuItem = new ToolStripMenuItem();
@@ -168,7 +172,7 @@
             buildingsToolStripMenuItem.Image = Properties.Resources.building32;
             buildingsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             buildingsToolStripMenuItem.Name = "buildingsToolStripMenuItem";
-            buildingsToolStripMenuItem.Size = new Size(196, 38);
+            buildingsToolStripMenuItem.Size = new Size(155, 38);
             buildingsToolStripMenuItem.Text = "المباني";
             buildingsToolStripMenuItem.Click += buildingsToolStripMenuItem_Click;
             // 
@@ -185,7 +189,7 @@
             apartmentManagementToolStripMenuItem.Image = Properties.Resources.apartment;
             apartmentManagementToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             apartmentManagementToolStripMenuItem.Name = "apartmentManagementToolStripMenuItem";
-            apartmentManagementToolStripMenuItem.Size = new Size(196, 38);
+            apartmentManagementToolStripMenuItem.Size = new Size(155, 38);
             apartmentManagementToolStripMenuItem.Text = "الشقق";
             apartmentManagementToolStripMenuItem.Click += apartmentManagementToolStripMenuItem_Click;
             // 
@@ -242,12 +246,38 @@
             // 
             // rentalContractsToolStripMenuItem
             // 
+            rentalContractsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { إدارةعقودالأيجارToolStripMenuItem, rentalInstallmentsToolStripMenuItem, toolStripMenuItem3, addRentalContractToolStripMenuItem });
             rentalContractsToolStripMenuItem.Image = Properties.Resources.installments;
             rentalContractsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             rentalContractsToolStripMenuItem.Name = "rentalContractsToolStripMenuItem";
             rentalContractsToolStripMenuItem.Size = new Size(220, 38);
             rentalContractsToolStripMenuItem.Text = "عقود الإيجار";
-            rentalContractsToolStripMenuItem.Click += rentalContractsToolStripMenuItem_Click;
+            // 
+            // إدارةعقودالأيجارToolStripMenuItem
+            // 
+            إدارةعقودالأيجارToolStripMenuItem.Name = "إدارةعقودالأيجارToolStripMenuItem";
+            إدارةعقودالأيجارToolStripMenuItem.Size = new Size(228, 30);
+            إدارةعقودالأيجارToolStripMenuItem.Text = "إدارة عقود الأيجار";
+            إدارةعقودالأيجارToolStripMenuItem.Click += rentalContractToolStripMenuItem_Click;
+            // 
+            // rentalInstallmentsToolStripMenuItem
+            // 
+            rentalInstallmentsToolStripMenuItem.Name = "rentalInstallmentsToolStripMenuItem";
+            rentalInstallmentsToolStripMenuItem.Size = new Size(228, 30);
+            rentalInstallmentsToolStripMenuItem.Text = "إدارة أقساط الإيجار";
+            rentalInstallmentsToolStripMenuItem.Click += rentalInstallmentsToolStripMenuItem_Click;
+            // 
+            // toolStripMenuItem3
+            // 
+            toolStripMenuItem3.Name = "toolStripMenuItem3";
+            toolStripMenuItem3.Size = new Size(225, 6);
+            // 
+            // addRentalContractToolStripMenuItem
+            // 
+            addRentalContractToolStripMenuItem.Name = "addRentalContractToolStripMenuItem";
+            addRentalContractToolStripMenuItem.Size = new Size(228, 30);
+            addRentalContractToolStripMenuItem.Text = "إضافة عقد أيجار";
+            addRentalContractToolStripMenuItem.Click += addRentalContractToolStripMenuItem_Click;
             // 
             // toolStripMenuItem5
             // 
@@ -476,7 +506,6 @@
         private ToolStripMenuItem changePasswordoolStripMenuItem;
         private ToolStripSeparator toolStripMenuItem5;
         private ToolStripSeparator toolStripMenuItem4;
-        private ToolStripSeparator toolStripMenuItem3;
         private ToolStripMenuItem exitAppoolStripMenuItem;
         private ToolStripMenuItem المصروفاتToolStripMenuItem;
         private ToolStripSeparator toolStripMenuItem6; 
@@ -490,5 +519,9 @@
         private ToolStripSeparator toolStripMenuItem7;
         private ToolStripMenuItem addSaleContractToolStripMenuItem;
         private ToolStripMenuItem addApartmentToolStripMenuItemToolStripMenuItem;
+        private ToolStripMenuItem إدارةعقودالأيجارToolStripMenuItem;
+        private ToolStripMenuItem rentalInstallmentsToolStripMenuItem;
+        private ToolStripSeparator toolStripMenuItem3;
+        private ToolStripMenuItem addRentalContractToolStripMenuItem;
     }
 }

@@ -277,8 +277,11 @@ namespace RealEstate.Global.Helpers
                 nameof(RentalContractItemResponse.RentalContractStatus)
                      => typeof(enRentalContractStatus),
 
-                nameof(RentalContractInstallmentItemResponse.PayStatus)
+                nameof(RentalContractInstallmentItemResponse.PayStatus) 
                 => typeof(enInstallmentPaymentStatus),
+
+                nameof(RentalInstallmentInPeriodItemResponse.Status)
+                 => typeof(enInstallmentPaymentStatus),
 
                 _ => null
             };
