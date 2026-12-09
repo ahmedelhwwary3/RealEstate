@@ -11,6 +11,7 @@ namespace RepositoryLayer.Repositories.RentalContracts
         Task<GetRentalContractByIdResponse?> GetContractByIdAsync(long rentalContractId);
         Task<GetRentalContractActionDataResponse?> GetContractActionDataByIdAsync(long rentalContractId);
         Task<RentalContract?> GetWithRecieptAndInstallmentsAsync(long rentalContractId);
-        Task<enRentalContractStatus?> GetContractStatusAsync(long rentalContractId);
+        Task<enRentalContractStatus?> GetContractStatusAsync(long rentalContractId); 
+        Task<GetRentalContractWithInstallmentsResponse?> GetContractWithInstallmentsAsync(long rentalContractId);
     }
 }

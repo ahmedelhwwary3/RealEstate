@@ -1,6 +1,7 @@
 ﻿using DataAccessLayer.DTOs;
 using DataAccessLayer.Repositories.RentalContracts.DTOs;
 using DataAccessLayer.Repositories.RentalContracts.Enums;
+using DataAccessLayer.Repositories.SalesContracts.DTOs;
 
 namespace BusinessLayer.RentalContract;
 
@@ -17,4 +18,5 @@ public interface IRentalContractService
     Task<IsSuccessResponse> TerminateAsync(TerminateRentalContarctRequest request);
     Task<IsSuccessResponse> DeleteWithRecieptsAndInstalllmentsAsync(long rentalContractId,long userId); 
     Task<enRentalContractStatus?> GetContractStatusAsync(long rentalContractId);
+    Task<GetRentalContractWithInstallmentsResponse?> GetContractWithInstallmentsAsync(long rentalContractId);
 }

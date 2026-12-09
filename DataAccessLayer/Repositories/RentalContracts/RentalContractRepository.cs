@@ -1,7 +1,9 @@
 ﻿using DataAccessLayer;
-using DataAccessLayer.Repositories.RentalContracts.Enums;
 using DataAccessLayer.Entities;
+using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.RentalContracts.DTOs;
+using DataAccessLayer.Repositories.RentalContracts.Enums;
+using DataAccessLayer.Repositories.RentalInstallments.DTOs;
 using Microsoft.EntityFrameworkCore;
 
 namespace RepositoryLayer.Repositories.RentalContracts
@@ -27,7 +29,8 @@ namespace RepositoryLayer.Repositories.RentalContracts
                     StartDate = c.StartDate,
                     RentAmount = c.RentAmount,
                     EndDate = c.EndDate , 
-                    BuildingId=c.Apartment.BuildingId
+                    BuildingId=c.Apartment.BuildingId,
+                    IsDelivered=c.DeliveryDate!=null
                 })
                 .SingleOrDefaultAsync();
         }
@@ -78,10 +81,11 @@ namespace RepositoryLayer.Repositories.RentalContracts
 
             return await query.Select(c => new RentalContractItemResponse
             {
+                ApartmentId=c.ApartmentId,
                 PersonId = c.PersonId,
                 PersonName = c.Person.FullName,
                 BuildingName = c.Apartment.Building.BuildingName,
-                BuildingId = c.Apartment.Building.BuildingId,
+                BuildingId = c.Apartment.BuildingId,
                 ApartmentNumber = c.Apartment.ApartmentNumber,
                 RentalContractId = c.RentalContractId,
                 StartDate = c.StartDate,
@@ -125,6 +129,66 @@ namespace RepositoryLayer.Repositories.RentalContracts
                 c.ActualTerminationDate != null ? enRentalContractStatus.Terminated :
                 c.DeliveryDate != null ? enRentalContractStatus.Active :
                 enRentalContractStatus.Upcoming)
+                .SingleOrDefaultAsync();
+        }
+
+        public async Task<GetRentalContractWithInstallmentsResponse?> GetContractWithInstallmentsAsync(long rentalContractId)
+        {
+            var today = DateOnly.FromDateTime(DateTime.UtcNow);
+            return await Context.RentalContracts
+                .Where(c => c.RentalContractId == rentalContractId)
+                .Select(c => new GetRentalContractWithInstallmentsResponse
+                {
+                    ApartmentId = c.ApartmentId,
+                    ApartmentNumber = c.Apartment.ApartmentNumber,
+                    BuildingId = c.Apartment.BuildingId,
+                    BuildingName = c.Apartment.Building.BuildingName,
+                    ActualTerminationDate = c.ActualTerminationDate,
+                    DeliveryDate = c.DeliveryDate,
+                    DepositSettlementDate = c.DepositSettlementDate,
+                    DepositRefundedAmount= c.DepositRefundedAmount,
+                    ReturnDate = c.ReturnDate,
+                    SecurityDepositAgreed = c.SecurityDepositAgreed,
+                    Notes = c.Notes,
+                    FirstDueDate = c.FirstDueDate,
+                    DurationMonths = c.DurationMonths,
+                    ContractDate = c.ContractDate,
+                    StartDate = c.StartDate,
+                    EndDate = c.EndDate,
+                    CustomerName = c.Person.FullName,
+                    TotalDueAmount = c.RentalInstallments.Select(i => i.Amount).Sum(),
+                    TotalPaid = c.RentalInstallments.SelectMany(i => i.ReceiptAllocations).Select(a => a.Amount).Sum(),
+                    RentAmount = c.RentAmount,
+                    Status = c.DepositSettlementDate != null ? enRentalContractStatus.DepositSettled :
+                         c.ReturnDate != null ? enRentalContractStatus.Returned :
+                         c.EndDate <= today ? enRentalContractStatus.Expired :
+                         c.ActualTerminationDate != null ? enRentalContractStatus.Terminated :
+                         c.DeliveryDate != null ? enRentalContractStatus.Active :
+                         enRentalContractStatus.Upcoming,
+
+                    Installments = c.RentalInstallments.Select(i =>
+                    new RentalContractInstallmentItemResponse
+                    {
+                        DueAmount = i.Amount,
+                        PaidAmount = i.ReceiptAllocations.Select(a => a.Amount).Sum(),
+                        DueDate = i.DueDate,
+                        InstallmentNumber = i.InstallmentNumber,
+                        PeriodStartDate = i.PeriodStartDate,
+                        PeriodEndDate = i.PeriodEndDate,
+                        PayStatus =
+                             i.ReceiptAllocations.Sum(r => r.Amount) >= i.Amount
+                                 ? enInstallmentPaymentStatus.Paid
+
+                             : i.DueDate >= today
+                                 ? i.ReceiptAllocations.Sum(r => r.Amount) > 0
+                                     ? enInstallmentPaymentStatus.PartiallyPaid
+                                     : enInstallmentPaymentStatus.Pending
+
+                             : i.ReceiptAllocations.Sum(r => r.Amount) > 0
+                                 ? enInstallmentPaymentStatus.PartiallyPaidOverdue
+                                 : enInstallmentPaymentStatus.Overdue
+                    }).ToList()
+                })
                 .SingleOrDefaultAsync();
         }
     }

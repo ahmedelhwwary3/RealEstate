@@ -11,6 +11,7 @@ using DataAccessLayer.Repositories.People.DTOs;
 using DataAccessLayer.Repositories.People.Enums;
 using DataAccessLayer.Repositories.RentalContracts.DTOs;
 using DataAccessLayer.Repositories.RentalContracts.Enums;
+using DataAccessLayer.Repositories.RentalInstallments.DTOs;
 using DataAccessLayer.Repositories.Reports.DTOs;
 using DataAccessLayer.Repositories.SaleInstallments.DTOs;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
@@ -134,6 +135,11 @@ namespace RealEstate.Global.Extensions
 
                 case nameof(RentalContractItemResponse.RentalContractStatus):
                     SetEnumText(e, typeof(enRentalContractStatus));
+                    break;
+
+
+                case nameof(RentalContractInstallmentItemResponse.PayStatus):
+                    SetEnumText(e, typeof(enInstallmentPaymentStatus));
                     break;
             }
 

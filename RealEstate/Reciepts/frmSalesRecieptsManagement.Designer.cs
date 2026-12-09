@@ -1,6 +1,6 @@
 ﻿namespace RealEstate.Reciepts
 {
-    partial class frmRecieptsManagement
+    partial class frmSalesRecieptsManagement
     {
         /// <summary>
         /// Required designer variable.

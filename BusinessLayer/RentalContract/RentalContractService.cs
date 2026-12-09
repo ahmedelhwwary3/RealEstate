@@ -299,4 +299,9 @@ public class RentalContractService : IRentalContractService
     {
         return await _repo.GetContractStatusAsync(rentalContractId);
     }
+
+    public async Task<GetRentalContractWithInstallmentsResponse?> GetContractWithInstallmentsAsync(long rentalContractId)
+    {
+        return await _repo.GetContractWithInstallmentsAsync(rentalContractId);
+    }
 }

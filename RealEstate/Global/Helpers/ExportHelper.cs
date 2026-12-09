@@ -12,6 +12,7 @@ using DataAccessLayer.Repositories.People.DTOs;
 using DataAccessLayer.Repositories.People.Enums;
 using DataAccessLayer.Repositories.RentalContracts.DTOs;
 using DataAccessLayer.Repositories.RentalContracts.Enums;
+using DataAccessLayer.Repositories.RentalInstallments.DTOs;
 using DataAccessLayer.Repositories.Reports.DTOs;
 using DataAccessLayer.Repositories.SaleInstallments.DTOs;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
@@ -274,7 +275,10 @@ namespace RealEstate.Global.Helpers
                     => typeof(enInstallmentPaymentStatus),
 
                 nameof(RentalContractItemResponse.RentalContractStatus)
-            => typeof(enRentalContractStatus),
+                     => typeof(enRentalContractStatus),
+
+                nameof(RentalContractInstallmentItemResponse.PayStatus)
+                => typeof(enInstallmentPaymentStatus),
 
                 _ => null
             };

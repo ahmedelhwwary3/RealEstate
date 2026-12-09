@@ -9,8 +9,9 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
-        public const string FirstDueDateCannotBeLessThanStartDate = "تاريخ استحقاق أول دفعة لا يمكن أن يكون قبل تاريخ بداية العقد";
-
+        public const string PeriodStartDate = "تاريخ بداية الفترة";
+        public const string PeriodEndDate = "تاريخ نهاية الفترة";
+        public const string FirstDueDateCannotBeLessThanStartDate = "تاريخ استحقاق أول دفعة لا يمكن أن يكون قبل تاريخ بداية العقد"; 
         public const string StartDateCannotBeLessThanContractDate = "تاريخ بداية العقد لا يمكن أن يكون قبل تاريخ تحرير العقد";
         public const string RentalContractNotFoundText = "عقد الإيجار  غير موجود";
         public const string AddRentalContract = "إضافة عقد إيجار";

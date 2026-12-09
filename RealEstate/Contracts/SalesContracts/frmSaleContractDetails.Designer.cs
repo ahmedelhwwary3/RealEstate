@@ -53,6 +53,8 @@
             lblInstallments = new Label();
             btnExportExcel = new Button();
             btnRefresh = new Button();
+            llApartmentDetails = new LinkLabel();
+            llBuildingDetails = new LinkLabel();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvSaleInstallments).BeginInit();
@@ -82,7 +84,7 @@
             lblPaymentType.ForeColor = Color.Green;
             lblPaymentType.Location = new Point(17, 189);
             lblPaymentType.Margin = new Padding(4, 0, 4, 0);
-            lblPaymentType.Name = "lblPaymentType";
+            lblPaymentType.Name = "lblRentalContractStatus";
             lblPaymentType.Size = new Size(70, 20);
             lblPaymentType.TabIndex = 212;
             lblPaymentType.Text = "اسم المبنى";
@@ -321,7 +323,7 @@
             dgvSaleInstallments.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvSaleInstallments.Location = new Point(15, 396);
             dgvSaleInstallments.Margin = new Padding(4, 3, 4, 3);
-            dgvSaleInstallments.Name = "dgvContracts";
+            dgvSaleInstallments.Name = "dgvSaleInstallments";
             dgvSaleInstallments.ReadOnly = true;
             dgvSaleInstallments.Size = new Size(739, 339);
             dgvSaleInstallments.TabIndex = 224;
@@ -367,11 +369,41 @@
             btnRefresh.UseVisualStyleBackColor = true;
             btnRefresh.Click += btnRefresh_Click;
             // 
-            // frmContractDetails
+            // llApartmentDetails
+            // 
+            llApartmentDetails.AutoSize = true;
+            llApartmentDetails.Font = new Font("Microsoft Sans Serif", 12F);
+            llApartmentDetails.LinkBehavior = LinkBehavior.AlwaysUnderline;
+            llApartmentDetails.Location = new Point(343, 354);
+            llApartmentDetails.Margin = new Padding(4, 0, 4, 0);
+            llApartmentDetails.Name = "llApartmentDetails";
+            llApartmentDetails.Size = new Size(80, 20);
+            llApartmentDetails.TabIndex = 228;
+            llApartmentDetails.TabStop = true;
+            llApartmentDetails.Text = "تفاصيل الشقة";
+            llApartmentDetails.LinkClicked += llApartmentDetails_LinkClicked;
+            // 
+            // llBuildingDetails
+            // 
+            llBuildingDetails.AutoSize = true;
+            llBuildingDetails.Font = new Font("Microsoft Sans Serif", 12F);
+            llBuildingDetails.LinkBehavior = LinkBehavior.AlwaysUnderline;
+            llBuildingDetails.Location = new Point(238, 354);
+            llBuildingDetails.Margin = new Padding(4, 0, 4, 0);
+            llBuildingDetails.Name = "llBuildingDetails";
+            llBuildingDetails.Size = new Size(81, 20);
+            llBuildingDetails.TabIndex = 229;
+            llBuildingDetails.TabStop = true;
+            llBuildingDetails.Text = "تفاصيل المبنى";
+            llBuildingDetails.LinkClicked += llBuildingDetails_LinkClicked;
+            // 
+            // frmSaleContractDetails
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(765, 795);
+            Controls.Add(llBuildingDetails);
+            Controls.Add(llApartmentDetails);
             Controls.Add(dgvSaleInstallments);
             Controls.Add(lblInstallments);
             Controls.Add(btnExportExcel);
@@ -383,7 +415,7 @@
             Controls.Add(llReciepts);
             Controls.Add(btnClose);
             Controls.Add(lblTitle);
-            Name = "frmContractDetails";
+            Name = "frmSaleContractDetails";
             Text = "frmContractDetails";
             Load += frmContractDetails_Load;
             panel1.ResumeLayout(false);
@@ -423,5 +455,7 @@
         private Label lblInstallments;
         private Button btnExportExcel;
         private Button btnRefresh;
+        private LinkLabel llApartmentDetails;
+        private LinkLabel llBuildingDetails;
     }
 }

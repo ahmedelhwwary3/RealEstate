@@ -8,6 +8,7 @@ namespace DataAccessLayer.Repositories.RentalContracts.DTOs
 {
     public class GetRentalContractByIdResponse
     { 
+        public bool IsDelivered { get; set; }
         public long BuildingId { get; set; }
 
         public DateOnly ContractDate { get; set; }

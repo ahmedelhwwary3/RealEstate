@@ -25,7 +25,8 @@ namespace RealEstate.Buildings
         private long _buildingId;
         public frmApartmentDetails(long apartmentId)
         {
-            InitializeComponent(); 
+            InitializeComponent();
+            _apartmentId = apartmentId;
         }
 
         private async void frmApartmentDetails_Load(object sender, EventArgs e)

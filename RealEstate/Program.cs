@@ -160,7 +160,7 @@ namespace RealEstate
             services.AddTransient<frmReportsCenter>();
             services.AddTransient<frmSalesContrantsManagement>();
             services.AddTransient<frmSupplierPayments>();
-            services.AddTransient<frmRecieptsManagement>();
+            services.AddTransient<frmSalesRecieptsManagement>();
             services.AddTransient<frmInventoryStock>();
             services.AddTransient<frmPurchasesDashboard>();
             services.AddTransient<frmAddEditExpense>();

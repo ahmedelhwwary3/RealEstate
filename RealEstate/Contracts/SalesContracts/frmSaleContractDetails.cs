@@ -2,6 +2,7 @@
 using DataAccessLayer.Repositories.RentalContracts.Enums;
 using DataAccessLayer.Repositories.SaleInstallments.DTOs;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
+using RealEstate.Buildings;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
@@ -20,16 +21,20 @@ namespace RealEstate.Contracts
 {
     public partial class frmSaleContractDetails : frmBase
     {
-        private long _saleContractId; 
-        public frmSaleContractDetails(long saleContractId)
+        private long _saleContractId;
+        private long _apartmentId;
+        private long _buildingId;
+        public frmSaleContractDetails(long saleContractId, long apartmentId, long buildingId)
         {
             InitializeComponent();
             _saleContractId = saleContractId;
+            _apartmentId = apartmentId;
+            _buildingId = buildingId;
         }
 
         private void llReciepts_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmRecieptsManagement frm = new frmRecieptsManagement();
+            frmSalesRecieptsManagement frm = new frmSalesRecieptsManagement(_saleContractId);
             frm.ShowDialog();
         }
 
@@ -63,7 +68,7 @@ namespace RealEstate.Contracts
                 btnRefresh.Enabled = false;
                 lblInstallments.Enabled = false;
             }
-            lblApartmentInBuilding.Text = contract.ApartmentNumber+"\n"+contract.BuildingName;
+            lblApartmentInBuilding.Text = contract.ApartmentNumber + "\n" + contract.BuildingName;
             lblContractAmount.Text = contract.DueAmount.ToString("N0");
             lblContractDate.Text = contract.ContractDate.ToString();
             lblCustomerName.Text = contract.CustomerName;
@@ -146,6 +151,20 @@ namespace RealEstate.Contracts
         private void btnExportExcel_Click(object sender, EventArgs e)
         {
             ExportHelper.ExportExcel(dgvSaleInstallments);
+        }
+
+        private void llApartmentDetails_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            frmApartmentDetails frm = new frmApartmentDetails(_apartmentId);
+            frm.ShowDialog();
+            frmContractDetails_Load(sender, e);
+        }
+
+        private void llBuildingDetails_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            frmBuildingDetails frm = new frmBuildingDetails(_buildingId);
+            frm.ShowDialog();
+            frmContractDetails_Load(sender, e);
         }
     }
 }

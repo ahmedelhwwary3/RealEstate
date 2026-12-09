@@ -105,10 +105,11 @@ namespace RealEstate.Contracts
 
         private void dgvRentalContracts_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
-            if (dgvContracts.Columns.Count != 13)
+            if (dgvContracts.Columns.Count != 14)
                 throw new Exception();
 
             dgvContracts.Columns[nameof(RentalContractItemResponse.BuildingId)].Visible = false;
+            dgvContracts.Columns[nameof(RentalContractItemResponse.ApartmentId)].Visible = false;
 
             dgvContracts.Columns[nameof(RentalContractItemResponse.PersonId)].HeaderText = Messages.PersonId;
             dgvContracts.Columns[nameof(RentalContractItemResponse.RentalContractId)].HeaderText = Messages.RentalContractId;
@@ -176,8 +177,11 @@ namespace RealEstate.Contracts
 
         private void detailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            long contractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.RentalContractId)].Value);
-            frmRentalContractDetails frm = new frmRentalContractDetails(contractId);
+            var cells = dgvContracts.CurrentRow.Cells;
+            long contractId = Convert.ToInt64(cells[nameof(RentalContractItemResponse.RentalContractId)].Value);
+            long apartmentId = Convert.ToInt64(cells[nameof(RentalContractItemResponse.ApartmentId)].Value);
+            long buildingId = Convert.ToInt64(cells[nameof(RentalContractItemResponse.BuildingId)].Value);
+            frmRentalContractDetails frm = new frmRentalContractDetails(contractId,apartmentId,buildingId);
             frm.ShowDialog();
             frmRentalContractsManagement_Load(sender, e);
         }

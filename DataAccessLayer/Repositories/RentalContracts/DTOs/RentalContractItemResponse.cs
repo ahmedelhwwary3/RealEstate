@@ -10,6 +10,7 @@ namespace DataAccessLayer.Repositories.RentalContracts.DTOs
     public class RentalContractItemResponse
     {
         public long PersonId { get; set; }
+        public long ApartmentId { get; set; }
 
         public string PersonName { get; set; } = string.Empty;
 

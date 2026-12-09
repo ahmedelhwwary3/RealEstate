@@ -11,11 +11,13 @@ using System.Windows.Forms;
 
 namespace RealEstate.Reciepts
 {
-    public partial class frmRecieptsManagement : frmBase
+    public partial class frmRentalRecieptsManagement : frmBase
     {
-        public frmRecieptsManagement()
+        private long _rentalContractId;
+        public frmRentalRecieptsManagement(long rentalContractId)
         {
             InitializeComponent();
+            _rentalContractId = rentalContractId;
         }
     }
 }

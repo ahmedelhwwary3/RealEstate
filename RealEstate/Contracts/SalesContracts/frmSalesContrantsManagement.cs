@@ -250,7 +250,9 @@ namespace RealEstate.Contracts
         private void detailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             long saleContractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.SaleContractId)].Value);
-            frmSaleContractDetails frm = new frmSaleContractDetails(saleContractId);
+            long apartmentId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.ApartmentId)].Value);
+            long buildingId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.BuildingId)].Value);
+            frmSaleContractDetails frm = new frmSaleContractDetails(saleContractId, apartmentId, buildingId);
             frm.ShowDialog();
         }
     }
