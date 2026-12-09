@@ -64,7 +64,7 @@ namespace RealEstate.Contracts.RentalContracts
                         }
                     case enAction.DepositSettlement:
                         {
-                            pbAction.Image = Resources.Deliver;
+                            pbAction.Image = Resources.deposit256;
                             lblAction.Text = "تاريخ التسوية";
                             lblDepositRefundedAmount.Visible = true;
                             txtDepositRefundedAmount.Visible = true;
@@ -72,13 +72,13 @@ namespace RealEstate.Contracts.RentalContracts
                         }
                     case enAction.Return:
                         {
-                            pbAction.Image = Resources.Deliver;
+                            pbAction.Image = Resources.return256;
                             lblAction.Text = "تاريخ الإرجاع";
                             break;
                         }
                     case enAction.Terminate:
                         {
-                            pbAction.Image = Resources.Deliver;
+                            pbAction.Image = Resources.Terminate;
                             lblAction.Text = "تاريخ الأيقاف";
                             break;
                         }

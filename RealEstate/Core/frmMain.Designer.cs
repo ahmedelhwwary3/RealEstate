@@ -34,6 +34,7 @@
             purchasesToolStripMenuItem = new ToolStripMenuItem();
             expensesToolStripMenuItem = new ToolStripMenuItem();
             addExpenseToolStripMenuItem = new ToolStripMenuItem();
+            rentalDepositsToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem6 = new ToolStripSeparator();
             reportsCenterToolStripMenuItem = new ToolStripMenuItem();
             buildingProfitabilityReportToolStripMenuItem = new ToolStripMenuItem();
@@ -92,7 +93,7 @@
             // 
             // dashboardToolStripMenuItem
             // 
-            dashboardToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { salesToolStripMenuItem, purchasesToolStripMenuItem, expensesToolStripMenuItem, toolStripMenuItem6, reportsCenterToolStripMenuItem, buildingProfitabilityReportToolStripMenuItem });
+            dashboardToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { salesToolStripMenuItem, purchasesToolStripMenuItem, expensesToolStripMenuItem, rentalDepositsToolStripMenuItem, toolStripMenuItem6, reportsCenterToolStripMenuItem, buildingProfitabilityReportToolStripMenuItem });
             dashboardToolStripMenuItem.Image = Properties.Resources.home;
             dashboardToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             dashboardToolStripMenuItem.Name = "dashboardToolStripMenuItem";
@@ -133,6 +134,15 @@
             addExpenseToolStripMenuItem.Size = new Size(201, 30);
             addExpenseToolStripMenuItem.Text = "إضافة مصروف";
             addExpenseToolStripMenuItem.Click += addExpenseToolStripMenuItem_Click;
+            // 
+            // rentalDepositsToolStripMenuItem
+            // 
+            rentalDepositsToolStripMenuItem.Image = Properties.Resources.deposit;
+            rentalDepositsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            rentalDepositsToolStripMenuItem.Name = "rentalDepositsToolStripMenuItem";
+            rentalDepositsToolStripMenuItem.Size = new Size(246, 38);
+            rentalDepositsToolStripMenuItem.Text = "تأمينات الإيجارات";
+            rentalDepositsToolStripMenuItem.Click += rentalDepositsToolStripMenuItem_Click;
             // 
             // toolStripMenuItem6
             // 
@@ -523,5 +533,6 @@
         private ToolStripMenuItem rentalInstallmentsToolStripMenuItem;
         private ToolStripSeparator toolStripMenuItem3;
         private ToolStripMenuItem addRentalContractToolStripMenuItem;
+        private ToolStripMenuItem rentalDepositsToolStripMenuItem;
     }
 }

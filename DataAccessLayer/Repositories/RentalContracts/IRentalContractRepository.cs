@@ -13,5 +13,6 @@ namespace RepositoryLayer.Repositories.RentalContracts
         Task<RentalContract?> GetWithRecieptAndInstallmentsAsync(long rentalContractId);
         Task<enRentalContractStatus?> GetContractStatusAsync(long rentalContractId); 
         Task<GetRentalContractWithInstallmentsResponse?> GetContractWithInstallmentsAsync(long rentalContractId);
+        Task<GetDepositsSummaryResponse?> GetDepositsSummaryAsync();
     }
 }

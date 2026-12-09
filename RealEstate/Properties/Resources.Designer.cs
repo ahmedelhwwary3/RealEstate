@@ -323,6 +323,26 @@ namespace RealEstate.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap deposit {
+            get {
+                object obj = ResourceManager.GetObject("deposit", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap deposit256 {
+            get {
+                object obj = ResourceManager.GetObject("deposit256", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap details32 {
             get {
                 object obj = ResourceManager.GetObject("details32", resourceCulture);
@@ -806,6 +826,16 @@ namespace RealEstate.Properties {
         internal static System.Drawing.Bitmap reportCenter {
             get {
                 object obj = ResourceManager.GetObject("reportCenter", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap return256 {
+            get {
+                object obj = ResourceManager.GetObject("return256", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

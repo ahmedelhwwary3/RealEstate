@@ -191,5 +191,31 @@ namespace RepositoryLayer.Repositories.RentalContracts
                 })
                 .SingleOrDefaultAsync();
         }
+
+        public async Task<GetDepositsSummaryResponse?> GetDepositsSummaryAsync()
+        {
+            return await Context.RentalContracts.Select(c =>
+            new GetDepositsSummaryResponse
+            {
+                RentalContractsCount = Context.RentalContracts.Count(),
+                TotalRentalContractsDepositsAmount = Context.RentalContracts.Select(c => c.SecurityDepositAgreed).Sum(),
+
+                RefundedDepositContractsCount = Context.RentalContracts
+                    .Where(c => c.DepositRefundedAmount == c.SecurityDepositAgreed).Count(),
+                TotalContractsRefundedDepositsAmount = Context.RentalContracts
+                    .Where(c => c.DepositRefundedAmount == c.SecurityDepositAgreed).Select(c => c.DepositRefundedAmount).Sum().Value,
+
+                ContractsNotRefundedDepositCount = Context.RentalContracts
+                    .Where(c => c.DepositRefundedAmount <= 0).Count(),
+                TotalContractsNotRefundedDepositAmount = Context.RentalContracts
+                    .Where(c => c.DepositRefundedAmount <= 0).Select(c => c.SecurityDepositAgreed).Sum(),
+
+                TotalContractsPartiallyRefundedDepositAmount = Context.RentalContracts
+                    .Where(c => c.DepositRefundedAmount < c.SecurityDepositAgreed).Select(c => c.DepositRefundedAmount).Sum().Value,
+
+                ContractsPartiallyRefundedDepositCount = Context.RentalContracts
+                    .Where(c => c.DepositRefundedAmount < c.SecurityDepositAgreed).Count(),
+            }).FirstOrDefaultAsync();
+        }
     }
 }

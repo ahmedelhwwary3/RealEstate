@@ -19,4 +19,5 @@ public interface IRentalContractService
     Task<IsSuccessResponse> DeleteWithRecieptsAndInstalllmentsAsync(long rentalContractId,long userId); 
     Task<enRentalContractStatus?> GetContractStatusAsync(long rentalContractId);
     Task<GetRentalContractWithInstallmentsResponse?> GetContractWithInstallmentsAsync(long rentalContractId);
+    Task<GetDepositsSummaryResponse?> GetDepositsSummaryAsync();
 }

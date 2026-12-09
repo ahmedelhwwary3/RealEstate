@@ -41,11 +41,9 @@ namespace RealEstate.Contracts
 
 
         private async Task SetComboboxesToDefault()
-        {
-            _isLoading = true;
+        { 
             await FillBuildingsInCombobox(cbBuildings);
-            cbPayementType.FillComboBox<enSalePaymentType>(Messages.AllSalePaymentTypes);
-            _isLoading = false;
+            cbPayementType.FillComboBox<enSalePaymentType>(Messages.AllSalePaymentTypes); 
         }
 
         private async Task RefreshSaleContractsAsync()

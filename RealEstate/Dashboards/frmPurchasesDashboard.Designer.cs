@@ -137,7 +137,7 @@
             // 
             btnRefresh.AllowDrop = true;
             btnRefresh.Image = Properties.Resources.refresh;
-            btnRefresh.Location = new Point(187, 51);
+            btnRefresh.Location = new Point(772, 60);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(71, 64);
             btnRefresh.TabIndex = 33;

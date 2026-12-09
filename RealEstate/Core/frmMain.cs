@@ -241,5 +241,11 @@ namespace RealEstate.Core
             frmAddEditRentalContract frm = new frmAddEditRentalContract();
             frm.ShowDialog();
         }
+
+        private void rentalDepositsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmRentalDepositsDashboard frm = new frmRentalDepositsDashboard();
+            frm.ShowDialog();
+        }
     }
 }
