@@ -1,5 +1,5 @@
 ﻿using DataAccessLayer;
-using DataAccessLayer.Entities;
+using DataAccessLayer.Entities; 
 
 namespace RepositoryLayer.Repositories.Receipts
 {
@@ -8,5 +8,6 @@ namespace RepositoryLayer.Repositories.Receipts
         public ReceiptRepository(RealEstateDbContext context) : base(context)
         {
         }
+         
     }
 }

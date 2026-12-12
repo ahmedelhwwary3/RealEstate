@@ -3,6 +3,7 @@ using DataAccessLayer.Entities;
 using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.RentalContracts.DTOs;
 using DataAccessLayer.Repositories.RentalContracts.Enums;
+using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
 using DataAccessLayer.Repositories.RentalInstallments.DTOs;
 using Microsoft.EntityFrameworkCore;
 
@@ -216,6 +217,16 @@ namespace RepositoryLayer.Repositories.RentalContracts
                 ContractsPartiallyRefundedDepositCount = Context.RentalContracts
                     .Where(c => c.DepositRefundedAmount < c.SecurityDepositAgreed).Count(),
             }).FirstOrDefaultAsync();
+        }
+
+        public async Task<long?> GetUnpaidDepositContractIdByApartmentIdAsync(long apartmentId)
+        {
+            return await Context.RentalContracts
+                .Where(c => c.ApartmentId == apartmentId && 
+                c.ReceiptAllocations.Where(a=>a.AllocationType==enReceiptAllocationType.RentalDeposit).Select(a=>a.Amount).Sum()<c.SecurityDepositAgreed)
+                .OrderBy(c=>c.FirstDueDate)
+                .Select(c => c.RentalContractId)
+                .SingleOrDefaultAsync();
         }
     }
 }

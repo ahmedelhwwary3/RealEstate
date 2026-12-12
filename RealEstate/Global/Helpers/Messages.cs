@@ -9,6 +9,12 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string AmountCanNotExceedRemaining = "المبلغ لا يمكن أن يكون أكبر من المتبقي.";
+        public const string ReceiptAllocationId = "الإيصال Id";
+        public const string ReceiptNumber = "رقم الإيصال";
+        public const string RecieptDate = "تاريخ الإيصال";
+        public const string AllocationType = "نوع الإيصال";
+        public const string AllRecieptTypes = "كل أنواع الوصولات";
         public const string PeriodStartDate = "تاريخ بداية الفترة";
         public const string PeriodEndDate = "تاريخ نهاية الفترة";
         public const string FirstDueDateCannotBeLessThanStartDate = "تاريخ استحقاق أول دفعة لا يمكن أن يكون قبل تاريخ بداية العقد"; 

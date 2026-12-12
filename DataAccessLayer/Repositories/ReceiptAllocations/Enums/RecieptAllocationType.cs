@@ -9,9 +9,10 @@ namespace DataAccessLayer.Repositories.ReceiptAllocations.Enums
 {
     public enum enReceiptAllocationType : byte
     {
-        [Display(Name = "مقدم / كاش")] SaleDownPayment = 1,
-        [Display(Name = "قسط بيع")] SaleInstallment = 2,
-        [Display(Name = "قسط إيجار")] RentalInstallment = 3,
-        [Display(Name = "تأمين إيجار")] RentalDeposit = 4
+        [Display(Name = "مقدم البيع بالتقسيط")] SaleDownPayment = 1,
+        [Display(Name = "قسط البيع بالتقسيط")] SaleInstallment = 2,
+        [Display(Name = "البيع الكاش بدون مقدم")] SaleCashPayment = 3,
+        [Display(Name = "قسط إيجار")] RentalInstallment =4,
+        [Display(Name = "تأمين إيجار")] RentalDeposit = 5
     }
 }

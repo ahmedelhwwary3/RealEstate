@@ -48,6 +48,8 @@ public partial class Apartment
 
     public virtual ICollection<Expense> Expenses { get; set; } = new List<Expense>();
 
+    public virtual ICollection<ReceiptAllocation> ReceiptAllocations { get; set; } = new List<ReceiptAllocation>();
+
     public virtual ICollection<MaterialIssue> MaterialIssues { get; set; } = new List<MaterialIssue>();
 
     public virtual User? ModifiedByNavigation { get; set; }

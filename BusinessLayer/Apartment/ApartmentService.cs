@@ -3,7 +3,9 @@ using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Apartments.DTOs;
-using DataAccessLayer.Repositories.Expenses.DTOs; 
+using DataAccessLayer.Repositories.Expenses.DTOs;
+using DataAccessLayer.Repositories.ReceiptAllocations.DTOs;
+using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
 using RepositoryLayer.Repositories.Apartments;
 
 namespace BusinessLayer.Apartment;
@@ -179,8 +181,18 @@ public class ApartmentService : IApartmentService
         return await _repo.GetDetailsAsync(Id);
     }
 
-    public async Task<List<LookupDTO>> GetAvailableBuildingApartmentsLookUpItemsAsync(long buildingId)
+    public async Task<List<LookupDTO>> GetAvailableApartmentsLookUpItemsAsync(long buildingId)
     {
-        return await _repo.GetAvailableBuildingApartmentsLookUpItemsAsync(buildingId);
+        return await _repo.GetAvailableApartmentsLookUpItemsAsync(buildingId);
+    }
+
+    public async Task<List<LookupDTO>> GetBlockedApartmentsLookUpItemsAsync(long buildingId)
+    {
+        return await _repo.GetUnpaidContractApartmentsLookUpItemsAsync(buildingId);
+    }
+
+    public async Task<GetAllocationTypeResponse?> GetAllocationTypeAsync(long apartmentId)
+    {
+        return await _repo.GetAllocationTypeAsync(apartmentId);
     }
 }

@@ -4,6 +4,7 @@ using DataAccessLayer.Repositories.SaleInstallments.DTOs;
 using Microsoft.EntityFrameworkCore;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Enums;
+using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
 
 namespace RepositoryLayer.Repositories.SaleInstallments
 {
@@ -11,6 +12,18 @@ namespace RepositoryLayer.Repositories.SaleInstallments
     {
         public SaleInstallmentRepository(RealEstateDbContext context) : base(context)
         {
+        }
+
+        public async Task<long?> GetUnpaidInstallmentIdByApartmentIdAsync(long apartmentId)
+        {
+            return await Context.SaleInstallments
+                .Where(i => i.SalesContract.ApartmentId == apartmentId &&
+                i.ReceiptAllocations.Where(a=>a.AllocationType==enReceiptAllocationType.SaleInstallment)
+                .Select(a=>a.Amount).Sum()<i.Amount)
+                .OrderBy(i => i.DueDate) // old one firstly
+                .Select(i => i.SaleInstallmentId)
+                .FirstOrDefaultAsync();
+
         }
 
         public Task<List<SaleContractInstallmentItemResponse>> GetInstallmentsBySaleContractIdAsync(long saleContractId)

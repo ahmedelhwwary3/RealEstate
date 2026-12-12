@@ -1,12 +1,15 @@
 ﻿using DataAccessLayer.DTOs;
 using DataAccessLayer.Repositories.Apartments.DTOs;
 using DataAccessLayer.Repositories.Expenses.DTOs;
+using DataAccessLayer.Repositories.ReceiptAllocations.DTOs;
+using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
 
 namespace BusinessLayer.Apartment;
 
 public interface IApartmentService
 {
-    Task<List<LookupDTO>> GetAvailableBuildingApartmentsLookUpItemsAsync(long buildingId);
+    Task<List<LookupDTO>> GetAvailableApartmentsLookUpItemsAsync(long buildingId);
+    Task<List<LookupDTO>> GetBlockedApartmentsLookUpItemsAsync(long buildingId);
     Task<List<LookupDTO>> GetBuildingApartmentsLookUpItemsAsync(long buildingId);
     Task<List<ApartmentItemResponse>> SearchApartmentsAsync(SearchApartmentsRequest request);
     Task<IsSuccessResponse> ChangeActivityStatusByIdAsync(long Id);
@@ -15,5 +18,6 @@ public interface IApartmentService
     Task<IsSuccessAddResponse> AddAsync(AddApartmentRequest request);
     Task<IsSuccessResponse> UpdateAsync(UpdateApartmentRequest request);
     IsSuccessResponse IsUniqueByApartmentNumber(string ApartmentNumber,long buildingId,long? _apartmentId=null);
-    Task<GetDetailsResponse?> GetDetailsAsync(long Id);
+    Task<GetDetailsResponse?> GetDetailsAsync(long Id); 
+    Task<GetAllocationTypeResponse?> GetAllocationTypeAsync(long apartmentId);
 }

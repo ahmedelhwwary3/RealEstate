@@ -18,6 +18,8 @@ public partial class Receipt
     public long CreatedBy { get; set; }
 
     public DateTime? ModifiedAt { get; set; }
+     
+    public string ReceiptNumber { get; set; }
 
     public long? ModifiedBy { get; set; }
 

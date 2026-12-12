@@ -189,7 +189,7 @@ namespace RealEstate.Dashboards
 
         private void llReciepts_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmSalesRecieptsManagement frm = new frmSalesRecieptsManagement();
+            frmRecieptsManagement frm = new frmRecieptsManagement();
             frm.ShowDialog();
         }
 

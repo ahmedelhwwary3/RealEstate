@@ -10,6 +10,8 @@ using DataAccessLayer.Repositories.Expenses.Enums;
 using DataAccessLayer.Repositories.Items.Enums;
 using DataAccessLayer.Repositories.People.DTOs;
 using DataAccessLayer.Repositories.People.Enums;
+using DataAccessLayer.Repositories.ReceiptAllocations.DTOs;
+using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
 using DataAccessLayer.Repositories.RentalContracts.DTOs;
 using DataAccessLayer.Repositories.RentalContracts.Enums;
 using DataAccessLayer.Repositories.RentalInstallments.DTOs;
@@ -282,6 +284,9 @@ namespace RealEstate.Global.Helpers
 
                 nameof(RentalInstallmentInPeriodItemResponse.Status)
                  => typeof(enInstallmentPaymentStatus),
+
+                 nameof(RecieptItemResponse.AllocationType)
+                 =>typeof(enReceiptAllocationType),
 
                 _ => null
             };

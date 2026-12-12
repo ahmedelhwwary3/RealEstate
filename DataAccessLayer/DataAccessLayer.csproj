@@ -26,6 +26,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Repositories\Receipts\DTOs\" />
     <Folder Include="Repositories\Users\Results\" />
   </ItemGroup>
 

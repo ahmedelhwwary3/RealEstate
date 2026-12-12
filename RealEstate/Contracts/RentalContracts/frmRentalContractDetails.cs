@@ -181,7 +181,7 @@ namespace RealEstate.Contracts.RentalContracts
 
         private void llReciepts_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmRentalRecieptsManagement frm = new frmRentalRecieptsManagement(_rentalContractId);
+            frmRecieptsManagement frm = new frmRecieptsManagement(_rentalContractId);
             frm.ShowDialog();
         } 
 

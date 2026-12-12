@@ -1,5 +1,6 @@
 ﻿using DataAccessLayer;
 using DataAccessLayer.Entities;
+using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
 using DataAccessLayer.Repositories.RentalInstallments.DTOs;
 using DataAccessLayer.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -10,6 +11,16 @@ namespace RepositoryLayer.Repositories.RentalInstallments
     {
         public RentalInstallmentRepository(RealEstateDbContext context) : base(context)
         {
+        }
+
+        public async Task<long?> GetUnpaidInstallmentIdByApartmentIdAsync(long apartmentId)
+        {
+            return await Context.RentalInstallments
+                .Where(i => i.RentalContract.ApartmentId == apartmentId &&
+                i.ReceiptAllocations.Where(a=>a.AllocationType==enReceiptAllocationType.RentalInstallment).Select(a => a.Amount).Sum() < i.Amount)
+                .OrderBy(i => i.DueDate)
+                .Select(i => i.RentalInstallmentId)
+                .FirstOrDefaultAsync();
         }
 
         public async Task<List<RentalInstallmentInPeriodItemResponse>> SearchInstallmentsInPeriodAsync(SearchRentalInstallmentsInPeriodRequest request)

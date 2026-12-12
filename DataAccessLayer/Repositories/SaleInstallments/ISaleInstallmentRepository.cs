@@ -10,5 +10,6 @@ namespace RepositoryLayer.Repositories.SaleInstallments
     {
         Task<List<SaleContractInstallmentItemResponse>> GetInstallmentsBySaleContractIdAsync(long saleContractId);
         Task<GetPeriodResponse?> GetPeriodAsync(GetSaleInstallmentsPeriodRequest request);
+        Task<long?> GetUnpaidInstallmentIdByApartmentIdAsync(long apartmentId);
     }
 }

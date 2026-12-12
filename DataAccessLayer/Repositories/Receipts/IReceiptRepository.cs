@@ -1,5 +1,5 @@
 ﻿using DataAccessLayer;
-using DataAccessLayer.Entities;
+using DataAccessLayer.Entities; 
 
 namespace RepositoryLayer.Repositories.Receipts
 {

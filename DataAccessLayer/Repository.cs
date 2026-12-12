@@ -1,4 +1,5 @@
-﻿using DataAccessLayer;
+﻿using Azure.Core;
+using DataAccessLayer;
 using Microsoft.EntityFrameworkCore; 
 
 namespace DataAccessLayer

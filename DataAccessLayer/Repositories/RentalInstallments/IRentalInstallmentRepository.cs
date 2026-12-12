@@ -9,5 +9,6 @@ namespace RepositoryLayer.Repositories.RentalInstallments
     public interface IRentalInstallmentRepository : IRepository<RentalInstallment>
     {
         Task<List<RentalInstallmentInPeriodItemResponse>> SearchInstallmentsInPeriodAsync(SearchRentalInstallmentsInPeriodRequest request);
+        Task<long?> GetUnpaidInstallmentIdByApartmentIdAsync(long apartmentId);
     }
 }

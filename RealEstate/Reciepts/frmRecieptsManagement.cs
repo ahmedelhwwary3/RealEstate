@@ -1,0 +1,175 @@
+﻿using DataAccessLayer.Repositories.ReceiptAllocations.DTOs;
+using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
+using DataAccessLayer.Repositories.SalesContracts.DTOs;
+using DataAccessLayer.Repositories.User.DTOs;
+using RealEstate.Buildings;
+using RealEstate.Global.Controls;
+using RealEstate.Global.Extensions;
+using RealEstate.Global.Helpers;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace RealEstate.Reciepts
+{
+    public partial class frmRecieptsManagement : frmBase
+    {
+        private long _contractId;
+        private SearchRecieptRequest _search = new SearchRecieptRequest();
+        public frmRecieptsManagement(long contractId)
+        {
+            InitializeComponent();
+            _contractId = contractId;
+        }
+
+        public frmRecieptsManagement()
+        {
+            InitializeComponent();
+        }
+
+        private async void frmRecieptsManagement_Load(object sender, EventArgs e)
+        {
+            await SetComboboxesAsDefault();
+            await SearchRecieptsAsync();
+        }
+
+        private async Task SearchRecieptsAsync()
+        {
+            if (_isLoading)
+                return;
+
+            _isLoading = true;
+            var reciepts = await _receiptAllocationService.SearchReceiptsAsync(_search);
+            _isLoading = false;
+            dgvReciepts.DataSource = reciepts;
+            RefreshCount();
+        }
+
+        private void RefreshCount()
+        {
+            lblCount.Text = dgvReciepts.Rows.Count.ToString("N0");
+        }
+
+        private async Task SetComboboxesAsDefault()
+        {
+            await FillBuildingsInCombobox(cbBuildings);
+            cbRecieptType.FillComboBox<enReceiptAllocationType>(Messages.AllRecieptTypes);
+        }
+
+        private void btnAddNewReciept_Click(object sender, EventArgs e)
+        {
+            frmAddReceipt frm = new frmAddReceipt();
+            frm.ShowDialog();
+        }
+
+        private async void btnRefresh_Click(object sender, EventArgs e)
+        {
+            await SearchRecieptsAsync();
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private async void txtFilterValue_TextChanged(object sender, EventArgs e)
+        {
+            _search.SearchText = txtFilterValue.Text.Trim();
+            await SearchRecieptsAsync();
+        }
+
+        private async void cbRecieptType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            _search.RecieptAllocationType = cbRecieptType.MapEnumValue<enReceiptAllocationType>();
+            await SearchRecieptsAsync();
+        }
+
+        private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            _search.BuildingId = cbBuildings.MapLookUpValue();
+            await SearchRecieptsAsync();
+        }
+
+        private void dgvReciepts_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            dgvReciepts.SetEnumFormatting(e);
+        }
+
+        private void dgvReciepts_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            if (dgvReciepts.Columns.Count != 11)
+                throw new Exception();
+
+            dgvReciepts.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+
+            dgvReciepts.Columns[nameof(RecieptItemResponse.BuildingId)].Visible = false;
+            dgvReciepts.Columns[nameof(RecieptItemResponse.ApartmentId)].Visible = false;
+
+            dgvReciepts.Columns[nameof(RecieptItemResponse.AllocationType)].HeaderText = Messages.AllocationType;
+            dgvReciepts.Columns[nameof(RecieptItemResponse.ApartmentNumber)].HeaderText = Messages.ApartmentNumber;
+            dgvReciepts.Columns[nameof(RecieptItemResponse.Amount)].HeaderText = Messages.Amount;
+            dgvReciepts.Columns[nameof(RecieptItemResponse.BuildingName)].HeaderText = Messages.BuildingName;
+            dgvReciepts.Columns[nameof(RecieptItemResponse.FullName)].HeaderText = Messages.FullName;
+            dgvReciepts.Columns[nameof(RecieptItemResponse.ReceiptDate)].HeaderText = Messages.RecieptDate;
+            dgvReciepts.Columns[nameof(RecieptItemResponse.ReceiptNumber)].HeaderText = Messages.ReceiptNumber;
+            dgvReciepts.Columns[nameof(RecieptItemResponse.PersonId)].HeaderText = Messages.PersonId;
+            dgvReciepts.Columns[nameof(RecieptItemResponse.ReceiptAllocationId)].HeaderText = Messages.ReceiptAllocationId;
+
+            // Column Widths
+            dgvReciepts.Columns[nameof(RecieptItemResponse.AllocationType)].Width = 100;
+            dgvReciepts.Columns[nameof(RecieptItemResponse.Amount)].Width = 90;
+            dgvReciepts.Columns[nameof(RecieptItemResponse.BuildingName)].Width = 90;
+            dgvReciepts.Columns[nameof(RecieptItemResponse.FullName)].Width = 120;
+            dgvReciepts.Columns[nameof(RecieptItemResponse.ReceiptDate)].Width = 100;
+            dgvReciepts.Columns[nameof(RecieptItemResponse.ReceiptNumber)].Width = 120;
+            dgvReciepts.Columns[nameof(RecieptItemResponse.PersonId)].Width = 70;
+            dgvReciepts.Columns[nameof(RecieptItemResponse.ReceiptAllocationId)].Width = 70;
+
+            //dgvReciepts.Columns[nameof(RecieptItemResponse.ReceiptDate)].f
+            dgvReciepts.SetCountFormat(
+                nameof(RecieptItemResponse.Amount),
+                nameof(RecieptItemResponse.PersonId),
+                nameof(RecieptItemResponse.ReceiptAllocationId));
+
+            // Date Format
+            dgvReciepts.Columns[nameof(RecieptItemResponse.ReceiptDate)]
+                .DefaultCellStyle.Format = GlobalFormats.DataGridViewDate;
+        }
+
+        private void btnExportExcel_Click(object sender, EventArgs e)
+        {
+            ExportHelper.ExportExcel(dgvReciepts);
+        }
+
+        private void apartmentDetailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var cells = dgvReciepts.CurrentRow.Cells;
+            long apartmentId = Convert.ToInt64(cells[nameof(RecieptItemResponse.ApartmentId)].Value);
+            frmApartmentDetails frm = new frmApartmentDetails(apartmentId);
+            frm.ShowDialog();
+            frmRecieptsManagement_Load(sender, e);
+        }
+
+        private void addToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            btnAddNewReciept.PerformClick();
+        }
+
+        private void cmsSaleContracts_Opening(object sender, CancelEventArgs e)
+        {
+            if(dgvReciepts.Rows.Count==0 || dgvReciepts.CurrentRow == null)
+            {
+                e.Cancel = true;
+                return;
+            }
+
+            e.Cancel = false; 
+        }
+    }
+}

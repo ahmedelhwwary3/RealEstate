@@ -34,7 +34,7 @@ namespace RealEstate.Contracts
 
         private void llReciepts_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmSalesRecieptsManagement frm = new frmSalesRecieptsManagement(_saleContractId);
+            frmRecieptsManagement frm = new frmRecieptsManagement(_saleContractId);
             frm.ShowDialog();
         }
 

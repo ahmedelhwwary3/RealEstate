@@ -80,7 +80,7 @@
             dgvUsers.ContextMenuStrip = cmsModifyUser;
             dgvUsers.Location = new Point(12, 342);
             dgvUsers.Margin = new Padding(4, 3, 4, 3);
-            dgvUsers.Name = "dgvUsers";
+            dgvUsers.Name = "dgvReciepts";
             dgvUsers.ReadOnly = true;
             dgvUsers.Size = new Size(1178, 439);
             dgvUsers.TabIndex = 21;

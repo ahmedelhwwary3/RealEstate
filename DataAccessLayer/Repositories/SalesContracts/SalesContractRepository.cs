@@ -4,6 +4,7 @@ using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.SaleInstallments.DTOs;
+using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
 using DataAccessLayer.Repositories.SalesContracts.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -148,6 +149,26 @@ namespace RepositoryLayer.Repositories.SalesContracts
                     TotalPaid = c.ReceiptAllocations.Select(r => r.Amount).Sum(),
                     SaleInstallmentPaymentType = c.InstallmentCount != null ? enSalePaymentType.Installments : enSalePaymentType.Cash
                 }).SingleOrDefaultAsync();
+        }
+
+        public async Task<long?> GetUnpaidCashContractIdByApartmentIdAsync(long apartmentId)
+        {
+            return await Context.SalesContracts
+                .Where(c => c.ApartmentId == apartmentId &&
+                c.ReceiptAllocations.Where(a=>a.AllocationType==enReceiptAllocationType.SaleCashPayment)
+                .Select(a=>a.Amount).Sum()<c.ContractPrice)
+                .Select(c=>c.SalesContractId)
+                .SingleOrDefaultAsync();
+        }
+
+        public async Task<long?> GetUnpaidDownPaymentContractIdByApartmentIdAsync(long apartmentId)
+        {
+            return await Context.SalesContracts
+               .Where(c => c.ApartmentId == apartmentId &&
+               c.ReceiptAllocations.Where(a=>a.AllocationType==enReceiptAllocationType.SaleDownPayment)
+               .Select(a => a.Amount).Sum() < c.DownPayment)
+               .Select(c => c.SalesContractId)
+               .SingleOrDefaultAsync();
         }
     }
 }

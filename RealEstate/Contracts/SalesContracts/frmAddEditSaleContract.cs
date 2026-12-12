@@ -317,7 +317,7 @@ namespace RealEstate.Contracts
                 return;
 
             var apartments = new List<LookupDTO>();
-            apartments = _mode == enFormMode.Add ? await _apartmentService.GetAvailableBuildingApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value) :
+            apartments = _mode == enFormMode.Add ? await _apartmentService.GetAvailableApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value) :
                 await _apartmentService.GetBuildingApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value);
             cbApartments.FillLookUpItems(apartments); 
         } 
