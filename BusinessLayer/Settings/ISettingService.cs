@@ -5,6 +5,6 @@ namespace BusinessLayer.Settings;
 
 public interface ISettingService
 {
-    Task<GetSettingsResponse?> GetSettingsAsync();
-    Task<IsSuccessResponse> SaveAsync(SaveSettingsRequest request);
+    GetSettingsResponse? GetSettings();
+    IsSuccessResponse Save(SaveSettingsRequest request);
 }

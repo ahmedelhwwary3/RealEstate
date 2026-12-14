@@ -1,4 +1,4 @@
-﻿using Dapper;
+using Dapper;
 using DataAccessLayer.Repositories.Purchases;
 using DataAccessLayer.Repositories.Purchases.DTOs;
 using System.Data;
@@ -14,20 +14,20 @@ namespace DataAccessLayer.Repositories.Purchases
             _cn = connection;
         }
 
-        public async Task<GetPurchasesOverviewResponse> GetPurchaseOverviewAsync()
+        public GetPurchasesOverviewResponse GetPurchaseOverview()
         {
             if (_cn.State == ConnectionState.Closed)
             {
                 _cn.Open();
             }
 
-            var result = await _cn.QueryMultipleAsync(
+            var result = _cn.QueryMultiple(
                 sql: "sp_GetPurchasesOverview",
                 commandType: CommandType.StoredProcedure);
 
-            var purchasing=await result.ReadSingleAsync<PurchasingOverviewDto>();
-            var supplier = await result.ReadSingleAsync<SupplierPaymentsOverviewDto>();  
-            var inventory = await result.ReadSingleAsync<InventoryOverviewDto>();
+            var purchasing=result.ReadSingle<PurchasingOverviewDto>();
+            var supplier = result.ReadSingle<SupplierPaymentsOverviewDto>();
+            var inventory = result.ReadSingle<InventoryOverviewDto>();
 
             return new GetPurchasesOverviewResponse
             {

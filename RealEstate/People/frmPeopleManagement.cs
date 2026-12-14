@@ -16,7 +16,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.People
@@ -31,14 +30,14 @@ namespace RealEstate.People
             _openingFilter = openingFilter;
         }
 
-        private async void frmPeopleManagement_Load(object sender, EventArgs e)
+        private void frmPeopleManagement_Load(object sender, EventArgs e)
         {
             _isLoading = true;
             SetComboBoxesToDefault();
             _isLoading = false;
             cbPersonType.SelectedIndex = _openingFilter.HasValue ? 
                 cbPersonType.FindString(_openingFilter.GetDisplayName()) :cbPersonType.FindString(Messages.AllPersonTypes);
-            await SearchPeopleAsync();
+            SearchPeople();
 
         }
 
@@ -48,13 +47,13 @@ namespace RealEstate.People
             cbStatus.FillComboBox<enActivityStatus>(Messages.AllStatuses);
         }
 
-        private async Task SearchPeopleAsync()
+        private void SearchPeople()
         {
             if (_isLoading)
                 return;
 
             _isLoading = true;
-            var response = await _personService.SearchPeopleAsync(_searchRequest);
+            var response = _personService.SearchPeople(_searchRequest);
             dgvPeople.DataSource = response;
             RefressCount();
             _isLoading = false;
@@ -71,9 +70,9 @@ namespace RealEstate.People
             frmPeopleManagement_Load(sender, e);
         }
 
-        private async void btnRefresh_Click(object sender, EventArgs e)
+        private void btnRefresh_Click(object sender, EventArgs e)
         {
-            await SearchPeopleAsync();
+            SearchPeople();
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -81,22 +80,22 @@ namespace RealEstate.People
             this.Close();
         }
 
-        private async void cbStatus_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
             _searchRequest.IsActive = cbStatus.MapActivityStatus();
-            await SearchPeopleAsync();
+            SearchPeople();
         }
 
-        private async void cbPersonType_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbPersonType_SelectedIndexChanged(object sender, EventArgs e)
         {
             _searchRequest.PersonType = cbPersonType.MapEnumValue<enPersonType>();
-            await SearchPeopleAsync();
+            SearchPeople();
         }
 
-        private async void txtFilterValue_TextChanged(object sender, EventArgs e)
+        private void txtFilterValue_TextChanged(object sender, EventArgs e)
         {
             _searchRequest.SearchText = txtFilterValue.Text.Trim();
-            await SearchPeopleAsync();
+            SearchPeople();
         }
 
 
@@ -142,7 +141,7 @@ namespace RealEstate.People
             changeStatusToolStripMenuItem.Text = isActive ? Messages.Deactivate : Messages.Activate;
         }
 
-        private async void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var cells = dgvPeople.CurrentRow.Cells;
             long personId = (long)cells[nameof(SearchPeopleItemResponse.PersonId)].Value;
@@ -154,7 +153,7 @@ namespace RealEstate.People
                  MessageBoxIcon.Warning) == DialogResult.No)
                 return;
 
-            var response = await _personService.DeleteByIdAsync(personId);
+            var response = _personService.DeleteById(personId);
 
             if (!response.IsSuccess)
             {
@@ -169,7 +168,7 @@ namespace RealEstate.People
                     Messages.SuccessCaption,
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
-            await SearchPeopleAsync();
+            SearchPeople();
         }
 
         private void AddToolStripMenuItem_Click(object sender, EventArgs e)
@@ -186,7 +185,7 @@ namespace RealEstate.People
             frmPeopleManagement_Load(sender, e);
         }
 
-        private async void changeStatusToolStripMenuItem_Click(object sender, EventArgs e)
+        private void changeStatusToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var cells = dgvPeople.CurrentRow.Cells;
             long personId = (long)cells[nameof(SearchPeopleItemResponse.PersonId)].Value;
@@ -198,7 +197,7 @@ namespace RealEstate.People
                  MessageBoxIcon.Warning) == DialogResult.No)
                 return;
 
-            var response = await _personService.ChangeActivityStatusAsync(personId);
+            var response = _personService.ChangeActivityStatus(personId);
 
             if (!response.IsSuccess)
             {
@@ -214,7 +213,7 @@ namespace RealEstate.People
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 
-            await SearchPeopleAsync();
+            SearchPeople();
         }
 
         private void dgvPeople_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)

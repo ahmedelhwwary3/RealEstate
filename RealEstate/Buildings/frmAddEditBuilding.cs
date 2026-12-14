@@ -19,7 +19,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Buildings
@@ -41,16 +40,16 @@ namespace RealEstate.Buildings
             _mode = enFormMode.Edit;  
         }
 
-        private async void frmAddEditBuilding_Load(object sender, EventArgs e)
+        private void frmAddEditBuilding_Load(object sender, EventArgs e)
         {
-            await SetDefaultValues();
+            SetDefaultValues();
             if (_mode == enFormMode.Edit)
             {
-                await LoadData();
+                LoadData();
             }
         }
 
-        private async void btnSave_Click(object sender, EventArgs e)
+        private void btnSave_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren())
                 return;
@@ -67,7 +66,7 @@ namespace RealEstate.Buildings
                     Notes = txtNotes.Text.Trim(),
                     UserId = Session.User.UserId
                 };
-                var addResponse = await _buildingService.AddAsync(addRequest);
+                var addResponse = _buildingService.Add(addRequest);
                 if (!addResponse.IsSuccess)
                 {
                     MessageBox.Show(addResponse.Message,
@@ -98,7 +97,7 @@ namespace RealEstate.Buildings
                 Notes = txtNotes.Text.Trim(),
                 UserId = Session.User.UserId
             };
-            var editResponse = await _buildingService.UpdateAsync(editRequest);
+            var editResponse = _buildingService.Update(editRequest);
             if (!editResponse.IsSuccess)
             {
                 MessageBox.Show(editResponse.Message,
@@ -116,9 +115,9 @@ namespace RealEstate.Buildings
             return;
         }
 
-        private async Task LoadData()
+        private void LoadData()
         {
-            var building = await _buildingService.GetBuildingByIdAsync(_buildingId);
+            var building = _buildingService.GetBuildingById(_buildingId);
             if (building == null)
             {
                 MessageBox.Show(
@@ -138,7 +137,7 @@ namespace RealEstate.Buildings
             cbConstructionStatus.SelectedIndex = cbConstructionStatus.FindString(building.ConstructionStatus.GetDisplayName());
         }
 
-        private async Task SetDefaultValues()
+        private void SetDefaultValues()
         {
             string? startDate = Program.Configuration.GetSection("Application").GetSection("StartDate").Value;
             if (string.IsNullOrEmpty(startDate))

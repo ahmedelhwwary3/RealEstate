@@ -83,7 +83,7 @@ namespace DataAccessLayer.Repositories.People
                   .SingleOrDefault();
         }
 
-        public async Task<List<SearchPeopleItemResponse>> SearchPeopleAsync(
+        public List<SearchPeopleItemResponse> SearchPeople(
             SearchPeopleRequest request)
         {
             var query = Context.People
@@ -132,7 +132,7 @@ namespace DataAccessLayer.Repositories.People
                 );
             }
 
-            return await classifiedQuery.ToListAsync();
+            return classifiedQuery.ToList();
         }
 
     }

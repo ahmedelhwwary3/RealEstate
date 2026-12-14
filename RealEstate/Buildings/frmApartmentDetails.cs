@@ -14,7 +14,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Buildings
@@ -29,9 +28,9 @@ namespace RealEstate.Buildings
             _apartmentId = apartmentId;
         }
 
-        private async void frmApartmentDetails_Load(object sender, EventArgs e)
+        private void frmApartmentDetails_Load(object sender, EventArgs e)
         {
-            var details = await _apartmentService.GetDetailsAsync(_apartmentId);
+            var details = _apartmentService.GetDetails(_apartmentId);
             if (details == null)
             {
                 MessageBox.Show(

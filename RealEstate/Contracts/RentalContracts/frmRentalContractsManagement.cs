@@ -16,7 +16,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using static RealEstate.Contracts.RentalContracts.ctrlRentalContractActions;
 
@@ -30,21 +29,21 @@ namespace RealEstate.Contracts
             InitializeComponent();
         }
 
-        private async void frmRentalContractsManagement_Load(object sender, EventArgs e)
+        private void frmRentalContractsManagement_Load(object sender, EventArgs e)
         {
-            await SetComboboxesToDefault();
-            await SearchRentalContractsAsync();
+            SetComboboxesToDefault();
+            SearchRentalContracts();
         }
 
-        private async Task SetComboboxesToDefault()
+        private void SetComboboxesToDefault()
         {
             FillBuildingsInCombobox(cbBuildings, true);
             cbContractStatus.FillComboBox<enRentalContractStatus>(Messages.AllRentalContractStatuses); 
         }
 
-        private async void btnRefresh_Click(object sender, EventArgs e)
+        private void btnRefresh_Click(object sender, EventArgs e)
         {
-            await SearchRentalContractsAsync();
+            SearchRentalContracts();
         }
 
         private void btnExportExcel_Click(object sender, EventArgs e)
@@ -52,22 +51,22 @@ namespace RealEstate.Contracts
             ExportHelper.ExportExcel(dgvContracts);
         }
 
-        private async void txtFilterValue_TextChanged(object sender, EventArgs e)
+        private void txtFilterValue_TextChanged(object sender, EventArgs e)
         {
             if (_isLoading)
                 return;
 
             _searchRequest.SearchText = txtFilterValue.Text.Trim();
-            await SearchRentalContractsAsync();
+            SearchRentalContracts();
         }
 
-        private async Task SearchRentalContractsAsync()
+        private void SearchRentalContracts()
         {
             if (_isLoading)
                 return;
 
             _isLoading = true;
-            var contracts = await _rentalContractService.SearchRentalContractsAsync(_searchRequest);
+            var contracts = _rentalContractService.SearchRentalContracts(_searchRequest);
             dgvContracts.DataSource = contracts;
             RefreshCount();
             _isLoading = false;
@@ -75,22 +74,22 @@ namespace RealEstate.Contracts
 
         private void RefreshCount() => lblCount.Text = dgvContracts.Rows.Count.ToString("N0");
 
-        private async void cbContractStatus_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbContractStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_isLoading)
                 return;
 
             _searchRequest.ContractStatus = cbContractStatus.MapEnumValue<enRentalContractStatus>();
-            await SearchRentalContractsAsync();
+            SearchRentalContracts();
         }
 
-        private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_isLoading)
                 return;
 
             _searchRequest.BuildingId = cbBuildings.MapLookUpValue();
-            await SearchRentalContractsAsync();
+            SearchRentalContracts();
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -195,7 +194,7 @@ namespace RealEstate.Contracts
             frmRentalContractsManagement_Load(sender, e);
         }
 
-        private async void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
             long contractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.RentalContractId)].Value);
             if (MessageBox.Show(
@@ -205,7 +204,7 @@ namespace RealEstate.Contracts
                  MessageBoxIcon.Warning) == DialogResult.No)
                 return;
 
-            var response = await _rentalContractService.DeleteWithRecieptsAndInstalllmentsAsync(contractId, Session.User.UserId);
+            var response = _rentalContractService.DeleteWithRecieptsAndInstalllments(contractId, Session.User.UserId);
 
             if (!response.IsSuccess)
             {
@@ -224,7 +223,7 @@ namespace RealEstate.Contracts
             frmRentalContractsManagement_Load(sender, e);
         }
 
-        private async void cmsSaleContracts_Opening(object sender, CancelEventArgs e)
+        private void cmsSaleContracts_Opening(object sender, CancelEventArgs e)
         {
             if (dgvContracts.CurrentRow == null || dgvContracts.Rows.Count == 0)
             {
@@ -232,7 +231,7 @@ namespace RealEstate.Contracts
                 return;
             }
             long contractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.RentalContractId)].Value);
-            var status = await _rentalContractService.GetContractStatusAsync(contractId);
+            var status = _rentalContractService.GetContractStatus(contractId);
             bool isAdmin = Session.User.UserType == enUserType.Admin;
             editToolStripMenuItem.Enabled = isAdmin;
             deleteToolStripMenuItem.Enabled = isAdmin;

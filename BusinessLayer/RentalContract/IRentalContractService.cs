@@ -1,4 +1,4 @@
-﻿using DataAccessLayer.DTOs;
+using DataAccessLayer.DTOs;
 using DataAccessLayer.Repositories.RentalContracts.DTOs;
 using DataAccessLayer.Repositories.RentalContracts.Enums;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
@@ -7,17 +7,17 @@ namespace BusinessLayer.RentalContract;
 
 public interface IRentalContractService
 {
-    Task<List<RentalContractItemResponse>> SearchRentalContractsAsync(SearchRentalInstallmentsRequest request);
-    Task<GetRentalContractByIdResponse?> GetContractByIdAsync(long rentalContractId);
-    Task<IsSuccessAddResponse> AddAsync(AddRentalContractRequest request);
-    Task<IsSuccessResponse> UpdateAsync(UpdateRentalContractRequest request);
-    Task<GetRentalContractActionDataResponse?> GetContractActionDataByIdAsync(long Id); 
-    Task<IsSuccessResponse> DeliverApartmentAsync(DeliverRentalContarctApartmentRequest request);
-    Task<IsSuccessResponse> SettleDepositAsync(RentalContractDepositSettlementRequest request);
-    Task<IsSuccessResponse> ReturnApartmentAsync(ReturnRentalContractRequest request);
-    Task<IsSuccessResponse> TerminateAsync(TerminateRentalContarctRequest request);
-    Task<IsSuccessResponse> DeleteWithRecieptsAndInstalllmentsAsync(long rentalContractId,long userId); 
-    Task<enRentalContractStatus?> GetContractStatusAsync(long rentalContractId);
-    Task<GetRentalContractWithInstallmentsResponse?> GetContractWithInstallmentsAsync(long rentalContractId);
-    Task<GetDepositsSummaryResponse?> GetDepositsSummaryAsync();
+    List<RentalContractItemResponse> SearchRentalContracts(SearchRentalInstallmentsRequest request);
+    GetRentalContractByIdResponse? GetContractById(long rentalContractId);
+    IsSuccessAddResponse Add(AddRentalContractRequest request);
+    IsSuccessResponse Update(UpdateRentalContractRequest request);
+    GetRentalContractActionDataResponse? GetContractActionDataById(long Id);
+    IsSuccessResponse DeliverApartment(DeliverRentalContarctApartmentRequest request);
+    IsSuccessResponse SettleDeposit(RentalContractDepositSettlementRequest request);
+    IsSuccessResponse ReturnApartment(ReturnRentalContractRequest request);
+    IsSuccessResponse Terminate(TerminateRentalContarctRequest request);
+    IsSuccessResponse DeleteWithRecieptsAndInstalllments(long rentalContractId,long userId);
+    enRentalContractStatus? GetContractStatus(long rentalContractId);
+    GetRentalContractWithInstallmentsResponse? GetContractWithInstallments(long rentalContractId);
+    GetDepositsSummaryResponse? GetDepositsSummary();
 }

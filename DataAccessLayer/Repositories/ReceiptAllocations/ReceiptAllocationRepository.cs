@@ -13,32 +13,32 @@ namespace RepositoryLayer.Repositories.ReceiptAllocations
         public ReceiptAllocationRepository(RealEstateDbContext context) : base(context)
         {
         }
-        public async Task<long?> GetNextSequence()
+        public long? GetNextSequence()
         {
             var connection = Context.Database.GetDbConnection();
 
-            await using var command = connection.CreateCommand();
+            using var command = connection.CreateCommand();
 
             command.CommandText = "SELECT NEXT VALUE FOR dbo.ReceiptNumberSequence";
 
             if (connection.State != System.Data.ConnectionState.Open)
-                await connection.OpenAsync();
+                connection.Open();
 
-            var result = await command.ExecuteScalarAsync();
+            var result = command.ExecuteScalar();
 
             return result == null || result == DBNull.Value
                 ? null
                 : Convert.ToInt64(result);
         }
 
-        public async Task<enReceiptAllocationType?> GetAllocationTypeAsync(long apartmentId)
+        public enReceiptAllocationType? GetAllocationType(long apartmentId)
         {
-            return await Context.ReceiptAllocations
+            return Context.ReceiptAllocations
                 .Where(a => a.ApartmentId == apartmentId)
                 .Select(a => a.AllocationType)
-                .FirstOrDefaultAsync();
+                .FirstOrDefault();
         }
-        public async Task<List<RecieptItemResponse>> SearchReceiptsAsync(SearchRecieptRequest request)
+        public List<RecieptItemResponse> SearchReceipts(SearchRecieptRequest request)
         {
             var query = Context.ReceiptAllocations
                 .AsNoTracking()
@@ -64,7 +64,7 @@ namespace RepositoryLayer.Repositories.ReceiptAllocations
                     )
                 );
 
-            return await query
+            return query
                 .Select(a => new RecieptItemResponse
                 {
                     ReceiptAllocationId = a.ReceiptAllocationId,
@@ -85,7 +85,7 @@ namespace RepositoryLayer.Repositories.ReceiptAllocations
                 .OrderByDescending(a => a.ReceiptDate)
                 .ThenBy(a => a.BuildingName)
                 .ThenBy(a => a.FullName)
-                .ToListAsync();
+                .ToList();
         }
     }
 }

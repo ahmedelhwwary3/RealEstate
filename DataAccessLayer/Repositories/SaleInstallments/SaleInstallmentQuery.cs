@@ -7,7 +7,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace DataAccessLayer.Repositories.SaleInstallments
 {
@@ -19,7 +18,7 @@ namespace DataAccessLayer.Repositories.SaleInstallments
             _dbManager = dbManager;
         }
          
-        public async Task<List<SearchSaleInstallmentItemResponse>> SearchInstallmentsBySaleContractIdAsync(SearchSaleInstallmentsRequest request)
+        public List<SearchSaleInstallmentItemResponse> SearchInstallmentsBySaleContractId(SearchSaleInstallmentsRequest request)
         {
             var parameters = new HashSet<SqlParameter>();
             parameters.AddSQLParameter("@BuildingId", request.BuildingId.HasValue ? request.BuildingId : DBNull.Value);
@@ -28,7 +27,7 @@ namespace DataAccessLayer.Repositories.SaleInstallments
 
             parameters.AddSQLParameter("@MinDate", request.MinDate);
             parameters.AddSQLParameter("@MaxDate", request.MaxDate);
-            var report = await _dbManager.ExecuteListAsync<SearchSaleInstallmentItemResponse>("sp_GetSaleInstallments", parameters);
+            var report = _dbManager.ExecuteList<SearchSaleInstallmentItemResponse>("sp_GetSaleInstallments", parameters);
             return report;
         }
     }

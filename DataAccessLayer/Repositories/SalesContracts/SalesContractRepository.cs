@@ -1,4 +1,4 @@
-﻿using Azure.Core;
+using Azure.Core;
 using DataAccessLayer;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
@@ -17,7 +17,7 @@ namespace RepositoryLayer.Repositories.SalesContracts
         {
         }
 
-        public async Task<List<SaleContractItemResponse>> SearchSalesContractsInPeriodAsync(SearchSalesContractsRequest request)
+        public List<SaleContractItemResponse> SearchSalesContractsInPeriod(SearchSalesContractsRequest request)
         {
             var query = Context.SalesContracts
                 .AsNoTracking()
@@ -38,7 +38,7 @@ namespace RepositoryLayer.Repositories.SalesContracts
                 _ => query
             };
 
-            return await query
+            return query
                 .Select(c => new SaleContractItemResponse
                 {
                     ApartmentNumber = c.Apartment.ApartmentNumber,
@@ -59,10 +59,10 @@ namespace RepositoryLayer.Repositories.SalesContracts
             .OrderBy(c => c.ContractDate)
             .ThenBy(c => c.BuildingName)
             .ThenBy(c => c.PersonName)
-            .ToListAsync();
+            .ToList();
         }
 
-        public async Task<GetPeriodResponse?> GetPeriodAsync(GetSaleContractsPeriondRequest request)
+        public GetPeriodResponse? GetPeriod(GetSaleContractsPeriondRequest request)
         {
             var query =   Context.SalesContracts
                 .AsNoTracking()
@@ -74,25 +74,25 @@ namespace RepositoryLayer.Repositories.SalesContracts
             c.Person.NationalId.Contains(request.SearchText))
             );
                 
-            return await query.Select(c => new GetPeriodResponse
+            return query.Select(c => new GetPeriodResponse
             {
                 MinDate = query.Min(c => c.ContractDate),
                 MaxDate = query.Max(c => c.ContractDate)
-            }).FirstOrDefaultAsync();
+            }).FirstOrDefault();
         }
 
-        public async Task<SalesContract?> GetWithRecieptAndInstallmentsAsync(long Id)
+        public SalesContract? GetWithRecieptAndInstallments(long Id)
         {
-            return await Context.SalesContracts 
+            return Context.SalesContracts
                 .Include(c => c.SaleInstallments)
                 .ThenInclude(i => i.ReceiptAllocations)
                 .ThenInclude(a=>a.Receipt)
-                .SingleOrDefaultAsync(c => c.SalesContractId == Id);
+                .SingleOrDefault(c => c.SalesContractId == Id);
         }
 
-        public async Task<GetContractByIdResponse?> GetContractByIdAsync(long Id)
+        public GetContractByIdResponse? GetContractById(long Id)
         {
-            return await Context.SalesContracts
+            return Context.SalesContracts
                 .Where(c => c.SalesContractId == Id)
                 .Select(c => new GetContractByIdResponse
                 {
@@ -106,14 +106,14 @@ namespace RepositoryLayer.Repositories.SalesContracts
                     FirstDueDate = c.FirstDueDate,
                     ExpectedHandoverDate = c.ExpectedHandoverDate,
                     InstallmentCount = c.InstallmentCount
-                }).SingleOrDefaultAsync();
+                }).SingleOrDefault();
         }
 
-        public async Task<GetSaleContractWithInstallmentsResponse?> GetContractWithInstallmentsAsync(long saleContractId)
+        public GetSaleContractWithInstallmentsResponse? GetContractWithInstallments(long saleContractId)
         {
             var today = DateOnly.FromDateTime(DateTime.UtcNow); 
 
-            return await Context.SalesContracts
+            return Context.SalesContracts
                 .Where(c => c.SalesContractId == saleContractId)
                 .Select(c => new GetSaleContractWithInstallmentsResponse
                 {
@@ -149,27 +149,27 @@ namespace RepositoryLayer.Repositories.SalesContracts
                     CustomerName = c.Person.FullName,
                     TotalPaid = c.ReceiptAllocations.Select(r => r.Amount).Sum(),
                     SaleInstallmentPaymentType = c.InstallmentCount != null ? enSalePaymentType.Installments : enSalePaymentType.Cash
-                }).SingleOrDefaultAsync();
+                }).SingleOrDefault();
         }
 
-        public async Task<long?> GetUnpaidCashContractIdByApartmentIdAsync(long apartmentId)
+        public long? GetUnpaidCashContractIdByApartmentId(long apartmentId)
         {
-            return await Context.SalesContracts
+            return Context.SalesContracts
                 .Where(c => c.ApartmentId == apartmentId &&
                 c.ReceiptAllocations.Where(a=>a.AllocationType==enReceiptAllocationType.SaleCashPayment)
                 .Select(a=>a.Amount).Sum()<c.ContractPrice)
                 .Select(c=>c.SalesContractId)
-                .SingleOrDefaultAsync();
+                .SingleOrDefault();
         }
 
-        public async Task<long?> GetUnpaidDownPaymentContractIdByApartmentIdAsync(long apartmentId)
+        public long? GetUnpaidDownPaymentContractIdByApartmentId(long apartmentId)
         {
-            return await Context.SalesContracts
+            return Context.SalesContracts
                .Where(c => c.ApartmentId == apartmentId &&
                c.ReceiptAllocations.Where(a=>a.AllocationType==enReceiptAllocationType.SaleDownPayment)
                .Select(a => a.Amount).Sum() < c.DownPayment)
                .Select(c => c.SalesContractId)
-               .SingleOrDefaultAsync();
+               .SingleOrDefault();
         }
     }
 }

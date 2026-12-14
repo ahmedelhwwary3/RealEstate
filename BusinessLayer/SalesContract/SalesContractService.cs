@@ -1,4 +1,4 @@
-﻿
+
 
 using Azure.Core;
 using BusinessLayer.Helpers;
@@ -43,7 +43,7 @@ public class SalesContractService : ISalesContractService
         _userRepo = userRepo;
     }
 
-    public async Task<IsSuccessAddResponse> AddAsync(AddSaleContractRequest request)
+    public IsSuccessAddResponse Add(AddSaleContractRequest request)
     {
         if ((request.FirstDueDate < request.ContractDate) ||
             (request.ContractPrice <= 0) ||
@@ -59,7 +59,7 @@ public class SalesContractService : ISalesContractService
         }
         DateOnly? expectedHandoverDate = request.FirstDueDate.HasValue ? request.FirstDueDate.Value.AddMonths(request.InstallmentCount.Value):null;
          
-        var apartmentBlockStatus = await _apartmentRepo.IsBlocked(request.ApartmentId);
+        var apartmentBlockStatus = _apartmentRepo.IsBlocked(request.ApartmentId);
         if (apartmentBlockStatus == null)
         {
             return new IsSuccessAddResponse
@@ -110,8 +110,8 @@ public class SalesContractService : ISalesContractService
             }
         }
 
-        await _repo.AddAsync(contract);
-        int rowsAffected = await _repo.SaveChangesAsync();
+        _repo.Add(contract);
+        int rowsAffected = _repo.SaveChanges();
         return new IsSuccessAddResponse
         {
             Id = contract.SalesContractId,
@@ -120,9 +120,9 @@ public class SalesContractService : ISalesContractService
         }; 
     }
 
-    public async Task<IsSuccessResponse> DeleteWithRecieptsAndInstalllmentsAsync(long contractId,long userId)
+    public IsSuccessResponse DeleteWithRecieptsAndInstalllments(long contractId,long userId)
     {
-        bool isAdmin = await _userRepo.GetUserTypeAsync(userId) == enUserType.Admin;
+        bool isAdmin = _userRepo.GetUserType(userId) == enUserType.Admin;
         if (!isAdmin)
             return new IsSuccessResponse
             {
@@ -132,7 +132,7 @@ public class SalesContractService : ISalesContractService
 
         try
         {
-            var contract = await _repo.GetWithRecieptAndInstallmentsAsync(contractId);
+            var contract = _repo.GetWithRecieptAndInstallments(contractId);
             if(contract == null)
             {
                 return new IsSuccessResponse
@@ -155,7 +155,7 @@ public class SalesContractService : ISalesContractService
             _repo.Delete(contract);
 
             _repo.ChangeAutoDetectChangesStatus(true);
-            await _repo.SaveChangesAsync();
+            _repo.SaveChanges();
             return new IsSuccessResponse
             {
                 IsSuccess = true,
@@ -172,29 +172,29 @@ public class SalesContractService : ISalesContractService
         } 
     }
 
-    public async Task<GetContractByIdResponse?> GetContractByIdAsync(long Id)
+    public GetContractByIdResponse? GetContractById(long Id)
     {
-        return await _repo.GetContractByIdAsync(Id);
+        return _repo.GetContractById(Id);
     }
 
-    public async Task<GetSaleContractWithInstallmentsResponse?> GetContractWithInstallmentsAsync(long saleContractId)
+    public GetSaleContractWithInstallmentsResponse? GetContractWithInstallments(long saleContractId)
     {
-        return await _repo.GetContractWithInstallmentsAsync(saleContractId);
+        return _repo.GetContractWithInstallments(saleContractId);
     }
 
-    public async Task<GetPeriodResponse?> GetPeriodAsync(GetSaleContractsPeriondRequest request)
+    public GetPeriodResponse? GetPeriod(GetSaleContractsPeriondRequest request)
     {
-        return await _repo.GetPeriodAsync(request);
+        return _repo.GetPeriod(request);
     }
 
-    public async Task<List<SaleContractItemResponse>> SearchSalesContractsInPeriodAsync(SearchSalesContractsRequest request)
+    public List<SaleContractItemResponse> SearchSalesContractsInPeriod(SearchSalesContractsRequest request)
     {
-        return await _repo.SearchSalesContractsInPeriodAsync(request);
+        return _repo.SearchSalesContractsInPeriod(request);
     }
 
-    public async Task<IsSuccessResponse> UpdateAsync(UpdateSaleContractRequest request)
+    public IsSuccessResponse Update(UpdateSaleContractRequest request)
     {  
-        var contract = await _repo.FindAsync(request.SaleContractId); 
+        var contract = _repo.Find(request.SaleContractId);
         contract.ModifiedAt = DateTime.UtcNow;
         contract.ModifiedBy = request.UserId;
         contract.Notes = request.Notes;
@@ -219,7 +219,7 @@ public class SalesContractService : ISalesContractService
         }
         contract.ExpectedHandoverDate= request.FirstDueDate.AddMonths(request.InstallmentIntervalMonths);
         _repo.ChangeAutoDetectChangesStatus(true);
-        int rowsAffected = await _repo.SaveChangesAsync();
+        int rowsAffected = _repo.SaveChanges();
         return new IsSuccessResponse
         { 
             IsSuccess = true,

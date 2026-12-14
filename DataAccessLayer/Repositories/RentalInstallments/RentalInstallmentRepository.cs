@@ -13,17 +13,17 @@ namespace RepositoryLayer.Repositories.RentalInstallments
         {
         }
 
-        public async Task<long?> GetUnpaidInstallmentIdByApartmentIdAsync(long apartmentId)
+        public long? GetUnpaidInstallmentIdByApartmentId(long apartmentId)
         {
-            return await Context.RentalInstallments
+            return Context.RentalInstallments
                 .Where(i => i.RentalContract.ApartmentId == apartmentId &&
                 i.ReceiptAllocations.Where(a=>a.AllocationType==enReceiptAllocationType.RentalInstallment).Select(a => a.Amount).Sum() < i.Amount)
                 .OrderBy(i => i.DueDate)
                 .Select(i => i.RentalInstallmentId)
-                .FirstOrDefaultAsync();
+                .FirstOrDefault();
         }
 
-        public async Task<List<RentalInstallmentInPeriodItemResponse>> SearchInstallmentsInPeriodAsync(SearchRentalInstallmentsInPeriodRequest request)
+        public List<RentalInstallmentInPeriodItemResponse> SearchInstallmentsInPeriod(SearchRentalInstallmentsInPeriodRequest request)
         {
             var today = DateOnly.FromDateTime(DateTime.UtcNow);
             var query = Context.RentalInstallments.Where(i =>
@@ -54,7 +54,7 @@ namespace RepositoryLayer.Repositories.RentalInstallments
                 _ => query
             };
 
-            return await query.Select(i =>
+            return query.Select(i =>
             new RentalInstallmentInPeriodItemResponse
             {
                 Amount = i.Amount,
@@ -71,7 +71,7 @@ namespace RepositoryLayer.Repositories.RentalInstallments
                 Status = i.ReceiptAllocations.Select(a => a.Amount).Sum() >= i.Amount ? enInstallmentPaymentStatus.Paid :
                 i.ReceiptAllocations.Select(a => a.Amount).Sum() > 0 ? (i.DueDate > today ? enInstallmentPaymentStatus.PartiallyPaid : enInstallmentPaymentStatus.PartiallyPaidOverdue) :
                 i.DueDate > today ? enInstallmentPaymentStatus.Pending : enInstallmentPaymentStatus.Overdue
-            }).ToListAsync();
+            }).ToList();
 
         }
     }

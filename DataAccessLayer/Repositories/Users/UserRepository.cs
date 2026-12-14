@@ -51,50 +51,9 @@ namespace DataAccessLayer.Repositories.User
                 }).SingleOrDefault(),
             };
         }
-        public async Task<Entities.User?> GetByUserNameAsync(string userName)
+        public GetUserById? GetById(long userId)
         {
-            return await Context.Users.AsNoTracking()
-                .Where(u => u.Username == userName)
-                .SingleOrDefaultAsync();
-        }
-
-        public async Task<LoginSessionResponse?> GetLoginSessionAsync(long userId)
-        {
-            var query = Context.Users.AsNoTracking().Where(u => u.UserId == userId);
-
-            var userType = await query
-                .Select(u => u.UserType)
-                .SingleOrDefaultAsync();
-
-            return userType switch
-            {
-                enUserType.Admin
-                => await query
-                .Select(u => new LoginSessionResponse
-                {
-                    AutoLockSetting = Context.Settings.AsNoTracking()
-                    .Select(u => u.AdminAutoLockMinutes)
-                    .FirstOrDefault(),
-                    UserId = u.UserId,
-                    UserName = u.Username,
-                    UserType = u.UserType
-                }).SingleOrDefaultAsync(),
-                _ => await query
-                .Select(u => new LoginSessionResponse
-                {
-                    AutoLockSetting = Context.Settings.AsNoTracking()
-                    .Select(u => u.EmployeeAutoLockMinutes)
-                    .FirstOrDefault(),
-                    UserId = u.UserId,
-                    UserName = u.Username,
-                    UserType = u.UserType
-                }).SingleOrDefaultAsync(),
-            }; 
-        }
-
-        public async Task<GetUserById?> GetByIdAsync(long userId)
-        {
-            return await Context.Users.AsNoTracking()
+            return Context.Users.AsNoTracking()
                 .Where(u => u.UserId == userId)
                 .Select(u => new GetUserById
                 {
@@ -102,10 +61,10 @@ namespace DataAccessLayer.Repositories.User
                     FullName = u.FullName,
                     UserName = u.Username,
                     UserType = u.UserType
-                }).SingleOrDefaultAsync();
+                }).SingleOrDefault();
         }
           
-        public async Task<List<SearchUsersItemResponse>> SearchUsersAsync(SearchUsersRequest request)
+        public List<SearchUsersItemResponse> SearchUsers(SearchUsersRequest request)
         {  
             var query = Context.Users.AsNoTracking().Where(
                 u => u.FullName.Contains(request.SearchText)
@@ -115,7 +74,7 @@ namespace DataAccessLayer.Repositories.User
                 .Where(u => request.IsActive == null || u.IsActive == request.IsActive)
                 .Where(u => request.UserType == null || u.UserType == request.UserType);
 
-            var result = await query
+            var result = query
             .Select(u => new SearchUsersItemResponse
             {
                 CreatedDate = u.CreatedAt,
@@ -127,29 +86,29 @@ namespace DataAccessLayer.Repositories.User
             })
             .OrderBy(u=>u.FullName)
             .ThenBy(u=>u.CreatedDate)
-            .ToListAsync();
+            .ToList();
             return result;
         }
 
-        public async Task<bool> IsUniqueUserNameAsync(string userName)
+        public bool IsUniqueUserName(string userName)
         {
-            return await Context.Users.AsNoTracking().AllAsync(u => u.Username != userName);
+            return Context.Users.AsNoTracking().All(u => u.Username != userName);
         }
 
-        public async Task<string?> GetUserNameByIdAsync(long userId)
+        public string? GetUserNameById(long userId)
         {
-            return await Context.Users.AsNoTracking()
+            return Context.Users.AsNoTracking()
                 .Where(u => u.UserId == userId)
                 .Select(u => u.Username)
-                .SingleOrDefaultAsync();
+                .SingleOrDefault();
         }
 
-        public async Task<enUserType> GetUserTypeAsync(long Id)
+        public enUserType GetUserType(long Id)
         {
-            return await Context.Users
+            return Context.Users
                 .Where(u => u.UserId == Id)
                 .Select(u=>u.UserType)
-                .SingleOrDefaultAsync();
+                .SingleOrDefault();
         }
     }
 }

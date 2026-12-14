@@ -7,8 +7,8 @@ namespace RepositoryLayer.Repositories.ReceiptAllocations
 {
     public interface IReceiptAllocationRepository : IRepository<ReceiptAllocation>
     {
-        Task<List<RecieptItemResponse>> SearchReceiptsAsync(SearchRecieptRequest request);
-        Task<enReceiptAllocationType?> GetAllocationTypeAsync(long apartmentId);
-        Task<long?> GetNextSequence();
+        List<RecieptItemResponse> SearchReceipts(SearchRecieptRequest request);
+        enReceiptAllocationType? GetAllocationType(long apartmentId);
+        long? GetNextSequence();
     }
 }

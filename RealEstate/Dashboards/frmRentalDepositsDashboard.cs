@@ -11,7 +11,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Dashboards
@@ -23,18 +22,18 @@ namespace RealEstate.Dashboards
             InitializeComponent();
         }
 
-        private async void frmRentalDepositsDashboard_Load(object sender, EventArgs e)
+        private void frmRentalDepositsDashboard_Load(object sender, EventArgs e)
         {
-            var summary = await _rentalContractService.GetDepositsSummaryAsync();
+            var summary = _rentalContractService.GetDepositsSummary();
             if (summary == null)
             {
                 SetDefaultValues();
                 return;
             }
-            LoadDataAsync(summary);
+            LoadData(summary);
         }
 
-        private void LoadDataAsync(GetDepositsSummaryResponse summary)
+        private void LoadData(GetDepositsSummaryResponse summary)
         {
             lblNotRefundedContractsCount.Text = summary.ContractsNotRefundedDepositCount.ToString("N0");
             lblNotRefundedContractValue.Text = summary.TotalContractsNotRefundedDepositAmount.ToString("N0");

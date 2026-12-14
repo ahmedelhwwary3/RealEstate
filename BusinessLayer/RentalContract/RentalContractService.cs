@@ -36,7 +36,7 @@ public class RentalContractService : IRentalContractService
         _userRepo = userRepo;
     }
 
-    public async Task<IsSuccessAddResponse> AddAsync(AddRentalContractRequest request)
+    public IsSuccessAddResponse Add(AddRentalContractRequest request)
     {
         bool invalidContractDate =
           request.FirstDueDate < request.StartDate ||
@@ -80,8 +80,8 @@ public class RentalContractService : IRentalContractService
                 });
         }
         _repo.ChangeAutoDetectChangesStatus(true); 
-        await _repo.AddAsync(contract);
-        int affectedRows = await _repo.SaveChangesAsync();
+        _repo.Add(contract);
+        int affectedRows = _repo.SaveChanges();
         return new IsSuccessAddResponse
         {
             Id = contract.RentalContractId,
@@ -90,7 +90,7 @@ public class RentalContractService : IRentalContractService
         };
     }
      
-    public async Task<IsSuccessResponse> UpdateAsync(UpdateRentalContractRequest request)
+    public IsSuccessResponse Update(UpdateRentalContractRequest request)
     {
         bool invalidContractDate =
             request.FirstDueDate < request.StartDate ||
@@ -102,7 +102,7 @@ public class RentalContractService : IRentalContractService
                 Message = "فشل إضافة عقد الإيجار.بيانات الإدخال غير صحيحة."
             };
 
-        var contract = await _repo.GetWithRecieptAndInstallmentsAsync(request.RentalContractId);
+        var contract = _repo.GetWithRecieptAndInstallments(request.RentalContractId);
         if (contract == null)
             return new IsSuccessResponse
             {
@@ -157,7 +157,7 @@ public class RentalContractService : IRentalContractService
             }
 
             _repo.ChangeAutoDetectChangesStatus(true);
-            int affectedRows = await _repo.SaveChangesAsync();
+            int affectedRows = _repo.SaveChanges();
             return new IsSuccessResponse
             {
                 IsSuccess = true,
@@ -174,29 +174,29 @@ public class RentalContractService : IRentalContractService
         } 
     }
 
-    public async Task<GetRentalContractByIdResponse?> GetContractByIdAsync(long rentalContractId)
+    public GetRentalContractByIdResponse? GetContractById(long rentalContractId)
     {
-        return await _repo.GetContractByIdAsync(rentalContractId);
+        return _repo.GetContractById(rentalContractId);
     
     }
 
-    public async Task<List<RentalContractItemResponse>> SearchRentalContractsAsync(SearchRentalInstallmentsRequest request)
+    public List<RentalContractItemResponse> SearchRentalContracts(SearchRentalInstallmentsRequest request)
     {
-        return await _repo.SearchRentalContractsAsync(request);
+        return _repo.SearchRentalContracts(request);
     }
 
-    public async Task<GetRentalContractActionDataResponse?> GetContractActionDataByIdAsync(long Id)
+    public GetRentalContractActionDataResponse? GetContractActionDataById(long Id)
     {
-        return await _repo.GetContractActionDataByIdAsync(Id);
+        return _repo.GetContractActionDataById(Id);
     }
       
-    public async Task<IsSuccessResponse> DeliverApartmentAsync(DeliverRentalContarctApartmentRequest request)
+    public IsSuccessResponse DeliverApartment(DeliverRentalContarctApartmentRequest request)
     {
-        var contract = await _repo.FindAsync(request.RentalContractId);
+        var contract = _repo.Find(request.RentalContractId);
         contract.DeliveryDate = request.DeliveryDate;
         contract.ModifiedBy = request.UserId;
         contract.ModifiedAt = DateTime.UtcNow;
-        int affectedRows = await _repo.SaveChangesAsync();
+        int affectedRows = _repo.SaveChanges();
         return new IsSuccessResponse
         {
             IsSuccess=true,
@@ -204,14 +204,14 @@ public class RentalContractService : IRentalContractService
         };
     }
 
-    public async Task<IsSuccessResponse> SettleDepositAsync(RentalContractDepositSettlementRequest request)
+    public IsSuccessResponse SettleDeposit(RentalContractDepositSettlementRequest request)
     {
-        var contract = await _repo.FindAsync(request.RentalContractId);
+        var contract = _repo.Find(request.RentalContractId);
         contract.DepositSettlementDate = request.DepositSettlementDate;
         contract.DepositRefundedAmount = request.DepositRefundedAmount;
         contract.ModifiedBy = request.UserId;
         contract.ModifiedAt = DateTime.UtcNow; 
-        int affectedRows = await _repo.SaveChangesAsync();
+        int affectedRows = _repo.SaveChanges();
         return new IsSuccessResponse
         {
             IsSuccess = true,
@@ -219,13 +219,13 @@ public class RentalContractService : IRentalContractService
         };
     }
 
-    public async Task<IsSuccessResponse> ReturnApartmentAsync(ReturnRentalContractRequest request)
+    public IsSuccessResponse ReturnApartment(ReturnRentalContractRequest request)
     {
-        var contract = await _repo.FindAsync(request.RentalContractId);
+        var contract = _repo.Find(request.RentalContractId);
         contract.ReturnDate = request.ReturnDate;
         contract.ModifiedBy = request.UserId;
         contract.ModifiedAt = DateTime.UtcNow;
-        int affectedRows = await _repo.SaveChangesAsync();
+        int affectedRows = _repo.SaveChanges();
         return new IsSuccessResponse
         {
             IsSuccess = true,
@@ -233,13 +233,13 @@ public class RentalContractService : IRentalContractService
         };
     }
 
-    public async Task<IsSuccessResponse> TerminateAsync(TerminateRentalContarctRequest request)
+    public IsSuccessResponse Terminate(TerminateRentalContarctRequest request)
     {
-        var contract = await _repo.FindAsync(request.RentalContractId);
+        var contract = _repo.Find(request.RentalContractId);
         contract.ActualTerminationDate = request.ActualTerminateDate;
         contract.ModifiedBy = request.UserId;
         contract.ModifiedAt = DateTime.UtcNow;
-        int affectedRows = await _repo.SaveChangesAsync();
+        int affectedRows = _repo.SaveChanges();
         return new IsSuccessResponse
         {
             IsSuccess = true,
@@ -247,9 +247,9 @@ public class RentalContractService : IRentalContractService
         };
     }
 
-    public async Task<IsSuccessResponse> DeleteWithRecieptsAndInstalllmentsAsync(long rentalContractId, long userId)
+    public IsSuccessResponse DeleteWithRecieptsAndInstalllments(long rentalContractId, long userId)
     {
-        bool isAdmin =await _userRepo.GetUserTypeAsync(userId)==enUserType.Admin;
+        bool isAdmin =_userRepo.GetUserType(userId)==enUserType.Admin;
         if(!isAdmin)
             return new IsSuccessResponse
             {
@@ -258,7 +258,7 @@ public class RentalContractService : IRentalContractService
             };
         try
         {
-            var contract = await _repo.GetWithRecieptAndInstallmentsAsync(rentalContractId);
+            var contract = _repo.GetWithRecieptAndInstallments(rentalContractId);
             if (contract == null)
                 return new IsSuccessResponse
                 {
@@ -278,7 +278,7 @@ public class RentalContractService : IRentalContractService
             }
             _repo.Delete(contract);
             _repo.ChangeAutoDetectChangesStatus(true);
-            int affectedRows = await _repo.SaveChangesAsync();
+            int affectedRows = _repo.SaveChanges();
             return new IsSuccessResponse
             {
                 IsSuccess = true,
@@ -295,18 +295,18 @@ public class RentalContractService : IRentalContractService
         }
     }
 
-    public async Task<enRentalContractStatus?> GetContractStatusAsync(long rentalContractId)
+    public enRentalContractStatus? GetContractStatus(long rentalContractId)
     {
-        return await _repo.GetContractStatusAsync(rentalContractId);
+        return _repo.GetContractStatus(rentalContractId);
     }
 
-    public async Task<GetRentalContractWithInstallmentsResponse?> GetContractWithInstallmentsAsync(long rentalContractId)
+    public GetRentalContractWithInstallmentsResponse? GetContractWithInstallments(long rentalContractId)
     {
-        return await _repo.GetContractWithInstallmentsAsync(rentalContractId);
+        return _repo.GetContractWithInstallments(rentalContractId);
     }
 
-    public async Task<GetDepositsSummaryResponse?> GetDepositsSummaryAsync()
+    public GetDepositsSummaryResponse? GetDepositsSummary()
     {
-        return await _repo.GetDepositsSummaryAsync();
+        return _repo.GetDepositsSummary();
     }
 }

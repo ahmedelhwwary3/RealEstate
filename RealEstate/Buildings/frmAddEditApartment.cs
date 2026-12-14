@@ -20,7 +20,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Buildings
@@ -41,18 +40,18 @@ namespace RealEstate.Buildings
             _apartmentId = apartmentId;
         }
 
-        private async void frmAddEditApartment_Load(object sender, EventArgs e)
+        private void frmAddEditApartment_Load(object sender, EventArgs e)
         {
             SetDefaultValues();
             if (_mode == enFormMode.Edit)
             {
-                await LoadData();
+                LoadData();
             }
         }
 
-        private async Task LoadData()
+        private void LoadData()
         {
-            var apartment = await _apartmentService.GetApartmentByIdAsync(_apartmentId);
+            var apartment = _apartmentService.GetApartmentById(_apartmentId);
             if (apartment == null)
             {
                 MessageBox.Show(
@@ -114,7 +113,7 @@ namespace RealEstate.Buildings
             this.Close();
         }
 
-        private async void btnSave_Click(object sender, EventArgs e)
+        private void btnSave_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren())
                 return;
@@ -135,7 +134,7 @@ namespace RealEstate.Buildings
                     Notes = txtNotes.Text.Trim(),
                     UserId = Session.User.UserId
                 };
-                var addResponse = await _apartmentService.AddAsync(addRequest);
+                var addResponse = _apartmentService.Add(addRequest);
                 if (!addResponse.IsSuccess)
                 {
                     MessageBox.Show(addResponse.Message,
@@ -169,7 +168,7 @@ namespace RealEstate.Buildings
                 Notes = txtNotes.Text.Trim(),
                 UserId = Session.User.UserId
             };
-            var editResponse = await _apartmentService.UpdateAsync(editRequest);
+            var editResponse = _apartmentService.Update(editRequest);
             if (!editResponse.IsSuccess)
             {
                 MessageBox.Show(editResponse.Message,

@@ -6,11 +6,11 @@ namespace BusinessLayer.Building;
 public interface IBuildingService
 {
     List<LookupDTO> GetBuildingsLookUp();
-    Task<List<BuildingItemResponse>> SearchBuildingsAsync(SearchBuildingsRequest request);
-    Task<GetBuildingByIdResponse?> GetBuildingByIdAsync(long Id);
-    Task<IsSuccessAddResponse> AddAsync(AddBuildingRequest request);
-    Task<IsSuccessResponse> UpdateAsync(UpdateBuildingRequest request);
-    Task<IsSuccessResponse> DeleteByIdAsync(long Id);
-    Task<IsSuccessResponse> ChangeActivityStatusByIdAsync(long Id);
-    Task<GetBuildingDetailsResponse?> GetDetailsAsync(long Id);
+    List<BuildingItemResponse> SearchBuildings(SearchBuildingsRequest request);
+    GetBuildingByIdResponse? GetBuildingById(long Id);
+    IsSuccessAddResponse Add(AddBuildingRequest request);
+    IsSuccessResponse Update(UpdateBuildingRequest request);
+    IsSuccessResponse DeleteById(long Id);
+    IsSuccessResponse ChangeActivityStatusById(long Id);
+    GetBuildingDetailsResponse? GetDetails(long Id);
 }

@@ -17,7 +17,6 @@ using System.Drawing;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using DataAccessLayer.Repositories.SalesContracts.Enums;
 using BusinessLayer.Helpers;
@@ -48,17 +47,17 @@ namespace RealEstate.Contracts
             _personId = personId;
         }
 
-        private async void frmAddEditSaleContract_Load(object sender, EventArgs e)
+        private void frmAddEditSaleContract_Load(object sender, EventArgs e)
         {
             btnNext.Enabled = false;
             btnSave.Enabled = false;
             tpContract.Enabled = false;
             this.AcceptButton = ctrlSearchPerson1.SearchButton;
-            await SetDefaultContractValues();
+            SetDefaultContractValues();
             if (_mode == enFormMode.Edit)
             {
                 ctrlSearchPerson1.LoadData(_personId);
-                await LoadContractDataAsync();
+                LoadContractData();
             }
         }
 
@@ -71,13 +70,13 @@ namespace RealEstate.Contracts
             btnSave.Enabled = true;
         }
 
-        private async void btnNext_Click(object sender, EventArgs e)
+        private void btnNext_Click(object sender, EventArgs e)
         {
             tcContract.SelectedIndex = (int)enTabIndex.Contract;
             this.AcceptButton = btnSave;
         }
 
-        private async Task SetDefaultContractValues()
+        private void SetDefaultContractValues()
         {
             nudInstallmentIntervalMonths.Minimum = 1;
             nudInstallmentIntervalMonths.Value = 1;
@@ -103,9 +102,9 @@ namespace RealEstate.Contracts
         }
 
 
-        private async Task LoadContractDataAsync()
+        private void LoadContractData()
         {
-            var contract = await _saleContractService.GetContractByIdAsync(_saleContractId);
+            var contract = _saleContractService.GetContractById(_saleContractId);
             if (contract == null)
             {
                 MessageBox.Show(
@@ -143,7 +142,7 @@ namespace RealEstate.Contracts
             }
         }
 
-        private async void btnSave_Click(object sender, EventArgs e)
+        private void btnSave_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren())
                 return;
@@ -165,7 +164,7 @@ namespace RealEstate.Contracts
                     FirstDueDate = !_isCash ? DateOnly.FromDateTime(dtpFirstDueDate.Value) : null,
                     InstallmentCount = !_isCash ? (int)nudInstallmentIntervalMonths.Value : null
                 };
-                var addResponse = await _saleContractService.AddAsync(addRequest);
+                var addResponse = _saleContractService.Add(addRequest);
                 if (!addResponse.IsSuccess)
                 {
                     MessageBox.Show(addResponse.Message,
@@ -193,7 +192,7 @@ namespace RealEstate.Contracts
                 FirstDueDate = DateOnly.FromDateTime(dtpFirstDueDate.Value),
                 InstallmentIntervalMonths = (int)nudInstallmentIntervalMonths.Value
             };
-            var editResponse = await _saleContractService.UpdateAsync(editRequest);
+            var editResponse = _saleContractService.Update(editRequest);
             if (!editResponse.IsSuccess)
             {
                 MessageBox.Show(editResponse.Message,
@@ -308,14 +307,14 @@ namespace RealEstate.Contracts
             }
         }
 
-        private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_isLoading)
                 return;
 
             var apartments = new List<LookupDTO>();
-            apartments = _mode == enFormMode.Add ? await _apartmentService.GetAvailableApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value) :
-                await _apartmentService.GetBuildingApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value);
+            apartments = _mode == enFormMode.Add ? _apartmentService.GetAvailableApartmentsLookUpItems(cbBuildings.MapLookUpValue().Value) :
+                _apartmentService.GetBuildingApartmentsLookUpItems(cbBuildings.MapLookUpValue().Value);
             cbApartments.FillLookUpItems(apartments);
         }
 

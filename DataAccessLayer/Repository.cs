@@ -12,9 +12,9 @@ namespace DataAccessLayer
         {
             Context = context;
         }
-        public async Task AddAsync(T entity)
+        public void Add(T entity)
         {
-            await Context.AddAsync(entity);
+            Context.Add(entity);
         }
 
         public bool CanConnect()
@@ -29,26 +29,14 @@ namespace DataAccessLayer
             }
         }
 
-        public async Task<bool> CanConnectAsync()
-        {
-            try
-            {
-                return await Context.Database.CanConnectAsync();
-            }
-            catch
-            {
-                return false;
-            }
-        }
-
         public void ChangeAutoDetectChangesStatus(bool enabled = false)
         {
             Context.ChangeTracker.AutoDetectChangesEnabled = enabled;
         }
          
-        public async Task DeleteAsync(long Id)
+        public void Delete(long Id)
         {
-            var entity = await FindAsync(Id);
+            var entity = Find(Id);
             if (entity != null)
                 Context.Remove(entity);
         }
@@ -59,15 +47,11 @@ namespace DataAccessLayer
                 Context.Remove(entity);
         }
          
-        public async Task<T?> FindAsync(long Id)
-        {
-            return await Context.FindAsync<T>(Id);
-        }
-
         public T? Find(long Id)
         {
             return Context.Find<T>(Id);
         }
+
          
 
         public EntityState GetEntityState(T entity)
@@ -75,9 +59,9 @@ namespace DataAccessLayer
             return Context.Entry(entity).State;
         }
 
-        public async Task<int> SaveChangesAsync()
+        public int SaveChanges()
         {
-            return await Context.SaveChangesAsync();
+            return Context.SaveChanges();
         } 
     }
 }

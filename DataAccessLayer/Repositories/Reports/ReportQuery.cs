@@ -13,7 +13,7 @@ namespace DataAccessLayer.Repositories.Reports
             _dbManager = dbManager;
         }
 
-        public async Task<List<ApartmentStatusReportItemResponse>> GetApartmentStatusReportAsync(GetReportRequest request)
+        public List<ApartmentStatusReportItemResponse> GetApartmentStatusReport(GetReportRequest request)
         {
             var parameters = new HashSet<SqlParameter>();
             if (request.BuildingId.HasValue)
@@ -26,11 +26,11 @@ namespace DataAccessLayer.Repositories.Reports
             }
             parameters.AddSQLParameter("@StartDate", request.StartDate);
             parameters.AddSQLParameter("@EndDate", request.EndDate);
-            var report = await _dbManager.ExecuteListAsync<ApartmentStatusReportItemResponse>("sp_GetApartmentStatusReport", parameters);
+            var report = _dbManager.ExecuteList<ApartmentStatusReportItemResponse>("sp_GetApartmentStatusReport", parameters);
             return report;
         }
 
-        public async Task<List<BuildingProfitabilityReportItemResponse>> GetBuildingProfitabilityReportAsync(GetReportRequest request)
+        public List<BuildingProfitabilityReportItemResponse> GetBuildingProfitabilityReport(GetReportRequest request)
         {
             var parameters = new HashSet<SqlParameter>();
             if (request.BuildingId.HasValue)
@@ -43,11 +43,11 @@ namespace DataAccessLayer.Repositories.Reports
             }
             parameters.AddSQLParameter("@StartDate", request.StartDate);
             parameters.AddSQLParameter("@EndDate", request.EndDate);
-            var report = await _dbManager.ExecuteListAsync<BuildingProfitabilityReportItemResponse>("sp_GetBuildingProfitabilityReport", parameters);
+            var report = _dbManager.ExecuteList<BuildingProfitabilityReportItemResponse>("sp_GetBuildingProfitabilityReport", parameters);
             return report;
         }
 
-        public async Task<List<ItemMovementItemResponse>> GetItemMovementsReportAsync(GetReportRequest request)
+        public List<ItemMovementItemResponse> GetItemMovementsReport(GetReportRequest request)
         {
             var parameters = new HashSet<SqlParameter>();
             if (request.BuildingId.HasValue)
@@ -60,11 +60,11 @@ namespace DataAccessLayer.Repositories.Reports
             }
             parameters.AddSQLParameter("@StartDate", request.StartDate);
             parameters.AddSQLParameter("@EndDate", request.EndDate);
-            var report = await _dbManager.ExecuteListAsync<ItemMovementItemResponse>("sp_GetItemMovementsReport", parameters);
+            var report = _dbManager.ExecuteList<ItemMovementItemResponse>("sp_GetItemMovementsReport", parameters);
             return report;
         }
 
-        public async Task<List<PurchaseInvoiceBalancesReportItemResponse>> GetPurchaseInvoiceBalancesReportAsync(GetReportRequest request)
+        public List<PurchaseInvoiceBalancesReportItemResponse> GetPurchaseInvoiceBalancesReport(GetReportRequest request)
         {
             var parameters = new HashSet<SqlParameter>();
             if (request.BuildingId.HasValue)
@@ -77,11 +77,11 @@ namespace DataAccessLayer.Repositories.Reports
             }
             parameters.AddSQLParameter("@StartDate", request.StartDate);
             parameters.AddSQLParameter("@EndDate", request.EndDate);
-            var report = await _dbManager.ExecuteListAsync<PurchaseInvoiceBalancesReportItemResponse>("sp_GetPurchaseInvoiceBalancesReport", parameters);
+            var report = _dbManager.ExecuteList<PurchaseInvoiceBalancesReportItemResponse>("sp_GetPurchaseInvoiceBalancesReport", parameters);
             return report;
         }
 
-        public async Task<List<RentalInstallmentBalancesReportItemResponse>> GetRentalInstallmentBalancesReportAsync(GetReportRequest request)
+        public List<RentalInstallmentBalancesReportItemResponse> GetRentalInstallmentBalancesReport(GetReportRequest request)
         {
             var parameters = new HashSet<SqlParameter>();
             if (request.BuildingId.HasValue)
@@ -94,12 +94,12 @@ namespace DataAccessLayer.Repositories.Reports
             }
             parameters.AddSQLParameter("@StartDate", request.StartDate);
             parameters.AddSQLParameter("@EndDate", request.EndDate);
-            var report = await _dbManager.ExecuteListAsync<RentalInstallmentBalancesReportItemResponse>("sp_GetRentalInstallmentBalancesReport", parameters);
+            var report = _dbManager.ExecuteList<RentalInstallmentBalancesReportItemResponse>("sp_GetRentalInstallmentBalancesReport", parameters);
             return report;
         }
          
 
-        public async Task<List<SalesContractBalancesReportItemResponse>> GetSalesContractBalancesReportAsync(GetReportRequest request)
+        public List<SalesContractBalancesReportItemResponse> GetSalesContractBalancesReport(GetReportRequest request)
         {
             var parameters = new HashSet<SqlParameter>();
             if (request.BuildingId.HasValue)
@@ -112,12 +112,12 @@ namespace DataAccessLayer.Repositories.Reports
             }
             parameters.AddSQLParameter("@StartDate", request.StartDate);
             parameters.AddSQLParameter("@EndDate", request.EndDate);
-            var report = await _dbManager.ExecuteListAsync<SalesContractBalancesReportItemResponse>("sp_GetSalesContractBalancesReport", parameters);
+            var report = _dbManager.ExecuteList<SalesContractBalancesReportItemResponse>("sp_GetSalesContractBalancesReport", parameters);
             return report;
         }
 
 
-        public async Task<DataAccessLayer.DTOs.GetPeriodResponse?> GetReportPeriodAsync(GetReportPeriodRequest request)
+        public DataAccessLayer.DTOs.GetPeriodResponse? GetReportPeriod(GetReportPeriodRequest request)
         {
             var parameters = new HashSet<SqlParameter>();
             if (request.BuildingId.HasValue)
@@ -129,7 +129,7 @@ namespace DataAccessLayer.Repositories.Reports
                 parameters.AddSQLParameter("@BuildingId", DBNull.Value);
             }
             parameters.AddSQLParameter("@ReportType", request.ReportType);
-            var period = await _dbManager.ExecuteObjectAsync<DataAccessLayer.DTOs.GetPeriodResponse>("sp_GetReportDateRange", parameters);
+            var period = _dbManager.ExecuteObject<DataAccessLayer.DTOs.GetPeriodResponse>("sp_GetReportDateRange", parameters);
             return period;
         }
     }

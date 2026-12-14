@@ -1,4 +1,4 @@
-﻿using DataAccessLayer.DTOs;
+using DataAccessLayer.DTOs;
 using DataAccessLayer.Repositories.Expenses.DTOs;
 using DataAccessLayer.Repositories.Reports.DTOs;
 
@@ -6,10 +6,10 @@ namespace BusinessLayer.Expense;
 
 public interface IExpenseService
 {
-    Task<GetPeriodResponse?> GetPeriodAsync(GetExpensePeriodRequest request);
-    Task<List<ExpensesItemResponse>> SearchExpensesInPeriodAsync(SearchExpensesInPeriodRequest request); 
-    Task<GetExpenseResponse?> GetExpenseByIdAsync(long Id);
-    Task<IsSuccessAddResponse> AddAsync(AddExpenseRequest request); 
-    Task<IsSuccessAddResponse> UpdateAsync(UpdateExpenseRequest request);
-    Task<IsSuccessResponse> DeleteByIdAsync(long Id);
+    GetPeriodResponse? GetPeriod(GetExpensePeriodRequest request);
+    List<ExpensesItemResponse> SearchExpensesInPeriod(SearchExpensesInPeriodRequest request);
+    GetExpenseResponse? GetExpenseById(long Id);
+    IsSuccessAddResponse Add(AddExpenseRequest request);
+    IsSuccessAddResponse Update(UpdateExpenseRequest request);
+    IsSuccessResponse DeleteById(long Id);
 }

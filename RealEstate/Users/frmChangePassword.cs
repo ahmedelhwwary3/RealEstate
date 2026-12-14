@@ -11,7 +11,6 @@ using DataAccessLayer.Repositories.User.DTOs;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using BusinessLayer.Users;
 using DataAccessLayer.Repositories.Users.Enums;
@@ -35,7 +34,7 @@ namespace RealEstate.Users
             _userId = Session.User.UserId;  
         }
 
-        private async void btnSave_Click(object sender, EventArgs e)
+        private void btnSave_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren())
                 return;
@@ -48,7 +47,7 @@ namespace RealEstate.Users
                 NewPassword=txtPassword.Text,
                 UserId=_userId
             };
-            var response = await _userService.ChangePasswordAsync(request);
+            var response = _userService.ChangePassword(request);
             if (!response.IsSuccess)
             {
                 MessageBox.Show(
@@ -72,9 +71,9 @@ namespace RealEstate.Users
             this.Close();
         }
 
-        private async void frmChangePassword_Load(object sender, EventArgs e)
+        private void frmChangePassword_Load(object sender, EventArgs e)
         {
-            string? userName = await _userService.GetUserNameByIdAsync(_userId);
+            string? userName = _userService.GetUserNameById(_userId);
             if (string.IsNullOrEmpty(userName))
             {
                 if (MessageBox.Show(

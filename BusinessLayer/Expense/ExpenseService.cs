@@ -1,4 +1,4 @@
-﻿
+
 using Azure.Core;
 using BusinessLayer.Helpers;
 using DataAccessLayer.DTOs;
@@ -18,7 +18,7 @@ public class ExpenseService : IExpenseService
         _repo = repo;
     } 
 
-    public async Task<IsSuccessAddResponse> AddAsync(AddExpenseRequest request)
+    public IsSuccessAddResponse Add(AddExpenseRequest request)
     {
         if (request.Amount <= 0)
             return new IsSuccessAddResponse
@@ -39,8 +39,8 @@ public class ExpenseService : IExpenseService
             ExpenseDate = request.ExpenseDate
         };
 
-        await _repo.AddAsync(expense);
-        int rowsAffected =await _repo.SaveChangesAsync();
+        _repo.Add(expense);
+        int rowsAffected =_repo.SaveChanges();
         return new IsSuccessAddResponse
         {
             Id=expense.ExpenseId,
@@ -49,7 +49,7 @@ public class ExpenseService : IExpenseService
         };
     }
 
-    public async Task<IsSuccessAddResponse> UpdateAsync(UpdateExpenseRequest request)
+    public IsSuccessAddResponse Update(UpdateExpenseRequest request)
     {
         if (request.Amount <= 0)
             return new IsSuccessAddResponse
@@ -58,7 +58,7 @@ public class ExpenseService : IExpenseService
                 Message = "يجب أن يكون المبلغ أكبر من صفر."
             };
 
-        var expense = await _repo.FindAsync(request.ExpenseId);
+        var expense = _repo.Find(request.ExpenseId);
         expense.Amount = request.Amount;
         expense.ApartmentId = request.ApartmentId;
         expense.ModifiedAt = DateTime.UtcNow;
@@ -68,7 +68,7 @@ public class ExpenseService : IExpenseService
         expense.Category = request.Category;
         expense.ExpenseDate = request.ExpenseDate;
          
-        int rowsAffected = await _repo.SaveChangesAsync();
+        int rowsAffected = _repo.SaveChanges();
         return new IsSuccessAddResponse
         {
             Id = expense.ExpenseId,
@@ -77,27 +77,27 @@ public class ExpenseService : IExpenseService
         }; 
     }
 
-    public async Task<GetExpenseResponse?> GetExpenseByIdAsync(long Id) 
+    public GetExpenseResponse? GetExpenseById(long Id)
     {
-        return await _repo.GetExpenseByIdAsync(Id); 
+        return _repo.GetExpenseById(Id);
     }
 
-    public async Task<List<ExpensesItemResponse>> SearchExpensesInPeriodAsync(SearchExpensesInPeriodRequest request)
+    public List<ExpensesItemResponse> SearchExpensesInPeriod(SearchExpensesInPeriodRequest request)
     {
-        return await _repo.SearchExpensesInPeriodAsync(request);
+        return _repo.SearchExpensesInPeriod(request);
     }
 
-    public async Task<GetPeriodResponse?> GetPeriodAsync(GetExpensePeriodRequest request)
+    public GetPeriodResponse? GetPeriod(GetExpensePeriodRequest request)
     {
-        return await _repo.GetPeriodAsync(request);
+        return _repo.GetPeriod(request);
     }
 
-    public async Task<IsSuccessResponse> DeleteByIdAsync(long Id)
+    public IsSuccessResponse DeleteById(long Id)
     {
         try
         {
-            await _repo.DeleteAsync(Id);
-            int rowsAffected = await _repo.SaveChangesAsync();
+            _repo.Delete(Id);
+            int rowsAffected = _repo.SaveChanges();
             return new IsSuccessResponse
             {
                 IsSuccess = true,

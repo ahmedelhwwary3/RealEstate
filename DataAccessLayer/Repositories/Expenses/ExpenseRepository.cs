@@ -13,7 +13,7 @@ namespace RepositoryLayer.Repositories.Expenses
         {
         }
 
-        public Task<GetExpenseResponse?> GetExpenseByIdAsync(long Id)
+        public GetExpenseResponse? GetExpenseById(long Id)
         {
             return Context.Expenses
                 .AsNoTracking()
@@ -26,10 +26,10 @@ namespace RepositoryLayer.Repositories.Expenses
                     Category = e.Category,
                     Description = e.Description,
                     ExpenseDate = e.ExpenseDate
-                }).SingleOrDefaultAsync();
+                }).SingleOrDefault();
         }
 
-        public async Task<List<ExpensesItemResponse>> SearchExpensesInPeriodAsync(SearchExpensesInPeriodRequest request)
+        public List<ExpensesItemResponse> SearchExpensesInPeriod(SearchExpensesInPeriodRequest request)
         {
             var query = Context.Expenses
                 .AsNoTracking()
@@ -41,7 +41,7 @@ namespace RepositoryLayer.Repositories.Expenses
                e.Apartment.FloorNumber.ToString().Contains(request.SearchText)) &&
                e.ExpenseDate >= request.MinDate && e.ExpenseDate <= request.MaxDate);
 
-            return await query.Select(e => new ExpensesItemResponse
+            return query.Select(e => new ExpensesItemResponse
             {
                 ApartmentId = e.ApartmentId,
                 BuildingId = e.BuildingId,
@@ -59,10 +59,10 @@ namespace RepositoryLayer.Repositories.Expenses
                 .OrderBy(e=>e.BuildingName)
                 .ThenBy(e=>e.ExpenseCategory)
                 .ThenBy(e=>e.ExpenseDate)
-                .ToListAsync();
+                .ToList();
         }
 
-        public async Task<GetPeriodResponse?> GetPeriodAsync(GetExpensePeriodRequest request)
+        public GetPeriodResponse? GetPeriod(GetExpensePeriodRequest request)
         {
             var query = Context.Expenses
                 .AsNoTracking()
@@ -72,11 +72,11 @@ namespace RepositoryLayer.Repositories.Expenses
                e.Building.BuildingName.Contains(request.SearchText) ||
                e.Apartment.ApartmentNumber.Contains(request.SearchText)));
 
-            return await query.Select(e => new GetPeriodResponse
+            return query.Select(e => new GetPeriodResponse
             {
                 MaxDate = query.Select(e => e.ExpenseDate).Max(),
                 MinDate = query.Select(e => e.ExpenseDate).Min()
-            }).FirstOrDefaultAsync();
+            }).FirstOrDefault();
         }
     }
 }

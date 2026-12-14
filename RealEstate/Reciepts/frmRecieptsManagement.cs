@@ -13,7 +13,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Reciepts
@@ -33,21 +32,21 @@ namespace RealEstate.Reciepts
             InitializeComponent();
         }
 
-        private async void frmRecieptsManagement_Load(object sender, EventArgs e)
+        private void frmRecieptsManagement_Load(object sender, EventArgs e)
         {
             _isLoading = true;
             SetComboboxesAsDefault();
             _isLoading = false;
-            await SearchRecieptsAsync();
+            SearchReciepts();
         }
 
-        private async Task SearchRecieptsAsync()
+        private void SearchReciepts()
         {
             if (_isLoading)
                 return;
 
             _isLoading = true;
-            var reciepts = await _receiptAllocationService.SearchReceiptsAsync(_search);
+            var reciepts = _receiptAllocationService.SearchReceipts(_search);
             _isLoading = false;
             dgvReciepts.DataSource = reciepts;
             RefreshCount(); 
@@ -71,9 +70,9 @@ namespace RealEstate.Reciepts
             frmRecieptsManagement_Load(sender, e);
         }
 
-        private async void btnRefresh_Click(object sender, EventArgs e)
+        private void btnRefresh_Click(object sender, EventArgs e)
         {
-            await SearchRecieptsAsync();
+            SearchReciepts();
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -81,22 +80,22 @@ namespace RealEstate.Reciepts
             this.Close();
         }
 
-        private async void txtFilterValue_TextChanged(object sender, EventArgs e)
+        private void txtFilterValue_TextChanged(object sender, EventArgs e)
         {
             _search.SearchText = txtFilterValue.Text.Trim();
-            await SearchRecieptsAsync();
+            SearchReciepts();
         }
 
-        private async void cbRecieptType_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbRecieptType_SelectedIndexChanged(object sender, EventArgs e)
         {
             _search.RecieptAllocationType = cbRecieptType.MapEnumValue<enReceiptAllocationType>();
-            await SearchRecieptsAsync();
+            SearchReciepts();
         }
 
-        private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
             _search.BuildingId = cbBuildings.MapLookUpValue();
-            await SearchRecieptsAsync();
+            SearchReciepts();
         }
 
         private void dgvReciepts_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)

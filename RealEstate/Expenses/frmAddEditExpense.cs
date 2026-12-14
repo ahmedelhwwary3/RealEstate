@@ -21,7 +21,6 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Expenses
@@ -43,18 +42,18 @@ namespace RealEstate.Expenses
             _mode = enFormMode.Edit;
         }
 
-        private async void frmAddEditExpense_Load(object sender, EventArgs e)
+        private void frmAddEditExpense_Load(object sender, EventArgs e)
         {
-            await SetDefaultValues();
+            SetDefaultValues();
             if (_mode == enFormMode.Edit)
             {
-                await LoadData();
+                LoadData();
             }
         }
 
-        private async Task LoadData()
+        private void LoadData()
         {
-            var expense = await _expenseService.GetExpenseByIdAsync(_expenseId);
+            var expense = _expenseService.GetExpenseById(_expenseId);
             if (expense == null)
             {
                 MessageBox.Show(
@@ -70,12 +69,12 @@ namespace RealEstate.Expenses
             dtpExpenseDate.Value = expense.ExpenseDate.ToDateTime(TimeOnly.MinValue);
 
             cbBuildings.SelectedValue = expense.BuidlingId;
-            await FillApartmentsInCombobox();
+            FillApartmentsInCombobox();
             cbCategories.SelectedValue = (long)expense.Category;
             cbApartments.SelectedValue = expense.ApartmentId.HasValue ? expense.ApartmentId : 0; 
         }
 
-        private async Task SetDefaultValues()
+        private void SetDefaultValues()
         {
             _isLoading = true;
             string? startDate = Program.Configuration.GetSection("Application").GetSection("StartDate").Value;
@@ -91,7 +90,7 @@ namespace RealEstate.Expenses
             txtDescription.Clear();
             SetTitle();
             FillBuildingsInCombobox(cbBuildings, false);
-            await FillApartmentsInCombobox();
+            FillApartmentsInCombobox();
             cbCategories.FillComboBox<enExpenseCategory>(Messages.AllCategories);
             _isLoading = false;
         }
@@ -102,10 +101,10 @@ namespace RealEstate.Expenses
                 Messages.AddExpense : Messages.EditExpense;
         }
 
-        private async Task FillApartmentsInCombobox()
+        private void FillApartmentsInCombobox()
         {
             long buildingId =cbBuildings.MapLookUpValue().Value;
-            var apartments = await _apartmentService.GetBuildingApartmentsLookUpItemsAsync(buildingId);
+            var apartments = _apartmentService.GetBuildingApartmentsLookUpItems(buildingId);
             cbApartments.FillLookUpItems(apartments);
         }
            
@@ -114,7 +113,7 @@ namespace RealEstate.Expenses
             this.Close();
         }
 
-        private async void btnSave_Click(object sender, EventArgs e)
+        private void btnSave_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren())
                 return;
@@ -131,7 +130,7 @@ namespace RealEstate.Expenses
                     ExpenseDate = DateOnly.FromDateTime(dtpExpenseDate.Value),
                     UserId = Session.User.UserId
                 };
-                var addResponse = await _expenseService.AddAsync(addRequest);
+                var addResponse = _expenseService.Add(addRequest);
                 if (!addResponse.IsSuccess)
                 {
                     MessageBox.Show(addResponse.Message,
@@ -162,7 +161,7 @@ namespace RealEstate.Expenses
                 ExpenseDate = DateOnly.FromDateTime(dtpExpenseDate.Value),
                 UserId = Session.User.UserId
             };
-            var editResponse = await _expenseService.UpdateAsync(editRequest);
+            var editResponse = _expenseService.Update(editRequest);
             if (!editResponse.IsSuccess)
             {
                 MessageBox.Show(editResponse.Message,
@@ -182,12 +181,12 @@ namespace RealEstate.Expenses
         }
          
 
-        private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_isLoading)
                 return;
 
-            await FillApartmentsInCombobox();
+            FillApartmentsInCombobox();
         }
 
         private void txtAmount_KeyPress(object sender, KeyPressEventArgs e)

@@ -13,8 +13,8 @@ public class RentalInstallmentService : IRentalInstallmentService
         _repo = repo;
     }
 
-    public async Task<List<RentalInstallmentInPeriodItemResponse>> SearchInstallmentsInPeriodAsync(SearchRentalInstallmentsInPeriodRequest request)
+    public List<RentalInstallmentInPeriodItemResponse> SearchInstallmentsInPeriod(SearchRentalInstallmentsInPeriodRequest request)
     {
-        return await _repo.SearchInstallmentsInPeriodAsync(request);
+        return _repo.SearchInstallmentsInPeriod(request);
     }
 }

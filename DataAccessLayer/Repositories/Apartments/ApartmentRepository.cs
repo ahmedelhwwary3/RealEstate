@@ -24,9 +24,9 @@ namespace RepositoryLayer.Repositories.Apartments
             return exists;
         }
 
-        public async Task<GetApartmentByIdResponse?> GetApartmentByIdAsync(long Id)
+        public GetApartmentByIdResponse? GetApartmentById(long Id)
         {
-            return await Context.Apartments
+            return Context.Apartments
                    .AsNoTracking()
                 .Where(a => a.ApartmentId == Id)
                 .Select(a => new GetApartmentByIdResponse
@@ -42,12 +42,12 @@ namespace RepositoryLayer.Repositories.Apartments
                     Notes=a.Notes,
                     RoomsCount=a.RoomsCount,
                     UserId=a.CreatedBy
-                }).SingleOrDefaultAsync();
+                }).SingleOrDefault();
         }
 
-        public async Task<List<LookupDTO>> GetBuildingApartmentsLookUpItemsAsync(long buildingId)
+        public List<LookupDTO> GetBuildingApartmentsLookUpItems(long buildingId)
         {
-            return await Context.Apartments
+            return Context.Apartments
                 .AsNoTracking()
                 .Where(a => a.BuildingId == buildingId) 
                 .OrderBy(a => a.Building.BuildingName)
@@ -56,10 +56,10 @@ namespace RepositoryLayer.Repositories.Apartments
                     Id = a.ApartmentId,
                     Name = $"الدور {a.FloorNumber} - الشقة {a.ApartmentNumber}"
                 })
-                .ToListAsync();
+                .ToList();
         }
 
-        public async Task<List<ApartmentItemResponse>> SearchApartmentsAsync(SearchApartmentsRequest request)
+        public List<ApartmentItemResponse> SearchApartments(SearchApartmentsRequest request)
         { 
             var query = Context.Apartments.Where(a =>
             (request.ApartmentConstructionStatus == null ||
@@ -85,7 +85,7 @@ namespace RepositoryLayer.Repositories.Apartments
                 _ => query
             };
 
-            return await query
+            return query
                    .AsNoTracking()
                    .Select(a => new ApartmentItemResponse
                    {
@@ -106,10 +106,10 @@ namespace RepositoryLayer.Repositories.Apartments
                        BuildingName = a.Building.BuildingName
                    })
                 .OrderBy(a => a.CreatedAt)
-                .ToListAsync();
+                .ToList();
         }
 
-        public async Task<GetDetailsResponse?> GetDetailsAsync(long Id)
+        public GetDetailsResponse? GetDetails(long Id)
         {
             var query = Context.Apartments
                 .AsNoTracking()
@@ -117,7 +117,7 @@ namespace RepositoryLayer.Repositories.Apartments
 
 
 
-            var apartment = await query
+            var apartment = query
                 .Select(a => new
                 {
                     a.ApartmentNumber,
@@ -156,7 +156,7 @@ namespace RepositoryLayer.Repositories.Apartments
                             ContractType = enContractType.Sale
                         }
                 })
-                .SingleOrDefaultAsync();
+                .SingleOrDefault();
 
             if (apartment == null)
                 return null;
@@ -185,13 +185,13 @@ namespace RepositoryLayer.Repositories.Apartments
 
 
         }
-        public async Task<List<LookupDTO>> GetUnpaidContractApartmentsLookUpItemsAsync(
+        public List<LookupDTO> GetUnpaidContractApartmentsLookUpItems(
     long buildingId,
     long personId)
         {
             var today = DateOnly.FromDateTime(DateTime.Today);
 
-            var apartments = await Context.Apartments
+            var apartments = Context.Apartments
                 .AsNoTracking()
                 .Where(a =>
                     a.BuildingId == buildingId
@@ -252,7 +252,7 @@ namespace RepositoryLayer.Repositories.Apartments
                 .OrderBy(a => a.FloorNumber)
                 .ThenBy(a => a.ApartmentNumber)
                 .Select(a => new { a.ApartmentId, a.FloorNumber, a.ApartmentNumber })
-                .ToListAsync();
+                .ToList();
 
             // The text is built in memory (not translated to SQL).
             return apartments
@@ -265,9 +265,9 @@ namespace RepositoryLayer.Repositories.Apartments
         }
 
 
-        public async Task<List<LookupDTO>> GetAvailableApartmentsLookUpItemsAsync(long buildingId)
+        public List<LookupDTO> GetAvailableApartmentsLookUpItems(long buildingId)
         {
-            return await Context.Apartments
+            return Context.Apartments
                .AsNoTracking()
                .Where(a => 
                (a.BuildingId == buildingId) &&
@@ -280,12 +280,12 @@ namespace RepositoryLayer.Repositories.Apartments
                    Id = a.ApartmentId,
                    Name = $"الدور {a.FloorNumber} - الشقة {a.ApartmentNumber}"
                })
-               .ToListAsync();
+               .ToList();
         }
 
-        public async Task<enIsBlockStatus?> IsBlocked(long id)
+        public enIsBlockStatus? IsBlocked(long id)
         {
-            return await Context.Apartments
+            return Context.Apartments
                 .Where(a => a.ApartmentId == id)
                 .Select(a =>
                     a.SalesContract != null
@@ -299,12 +299,12 @@ namespace RepositoryLayer.Repositories.Apartments
 
                     : enIsBlockStatus.Available
                 )
-                .FirstOrDefaultAsync();
+                .FirstOrDefault();
         }
 
 
 
-        public async Task<GetAllocationTypeResponse?> GetAllocationTypeAsync(long apartmentId)
+        public GetAllocationTypeResponse? GetAllocationType(long apartmentId)
         {
             var today = DateOnly.FromDateTime(DateTime.Today);
 
@@ -370,7 +370,7 @@ namespace RepositoryLayer.Repositories.Apartments
                                 .Sum(r => (decimal?)r.Amount) ?? 0m)
                     }));
 
-            var result = await candidates
+            var result = candidates
                 .Where(x => x.RemainingAmount > 0)
                 .OrderBy(x => x.Priority)
                 .ThenBy(x => x.SortDate)
@@ -380,7 +380,7 @@ namespace RepositoryLayer.Repositories.Apartments
                     AllocationType = x.AllocationType,
                     RemainingAmount = x.RemainingAmount
                 })
-                .FirstOrDefaultAsync();
+                .FirstOrDefault();
 
             return result;
         }

@@ -1,4 +1,4 @@
-﻿using BusinessLayer.Building;
+using BusinessLayer.Building;
 using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Apartments.DTOs;
 using DataAccessLayer.Repositories.Buildings.DTOs;
@@ -16,7 +16,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Buildings
@@ -29,19 +28,19 @@ namespace RealEstate.Buildings
             InitializeComponent(); 
         }
 
-        private async void frmBuildingsManagement_Load(object sender, EventArgs e)
+        private void frmBuildingsManagement_Load(object sender, EventArgs e)
         { 
             SetDefaultComboboxValues();
-            await SearchBuildingAsync(); 
+            SearchBuilding();
         }
 
-        private async Task SearchBuildingAsync()
+        private void SearchBuilding()
         {
             if (_isLoading)
                 return;
 
             _isLoading = true;
-            var buildings = await _buildingService.SearchBuildingsAsync(_request);
+            var buildings = _buildingService.SearchBuildings(_request);
             dgvBuildings.DataSource = buildings;
             RefreshCount();
             _isLoading = false;
@@ -58,7 +57,7 @@ namespace RealEstate.Buildings
             _isLoading = false;
         }
 
-        private async void btnRefresh_Click(object sender, EventArgs e)
+        private void btnRefresh_Click(object sender, EventArgs e)
         {
             frmBuildingsManagement_Load(null, null);
         }
@@ -75,22 +74,22 @@ namespace RealEstate.Buildings
             ExportHelper.ExportExcel(dgvBuildings);
         }
 
-        private async void cbStatus_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbStatus_SelectedIndexChanged(object sender, EventArgs e)
         { 
             _request.IsActive = cbStatus.MapActivityStatus();
-            await SearchBuildingAsync();
+            SearchBuilding();
         }
 
-        private async void cbConstructionStatus_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbConstructionStatus_SelectedIndexChanged(object sender, EventArgs e)
         { 
             _request.ConstructionStatus = cbConstructionStatus.MapEnumValue<enBuildingConstructionStatus>();
-            await SearchBuildingAsync();
+            SearchBuilding();
         }
 
-        private async void txtFilterValue_TextChanged(object sender, EventArgs e)
+        private void txtFilterValue_TextChanged(object sender, EventArgs e)
         { 
             _request.BuildingName = txtFilterValue.Text.Trim();
-            await SearchBuildingAsync(); 
+            SearchBuilding();
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -167,7 +166,7 @@ namespace RealEstate.Buildings
             frmBuildingsManagement_Load(sender, e);
         }
 
-        private async void changeBuildingStatusToolStripMenuItem_Click(object sender, EventArgs e)
+        private void changeBuildingStatusToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var cells = dgvBuildings.CurrentRow.Cells;
             long buildingId = (long)cells[nameof(BuildingItemResponse.BuildingId)].Value;
@@ -179,7 +178,7 @@ namespace RealEstate.Buildings
                  MessageBoxIcon.Warning) == DialogResult.No)
                 return;
 
-            var response = await _buildingService.ChangeActivityStatusByIdAsync(buildingId);
+            var response = _buildingService.ChangeActivityStatusById(buildingId);
 
             if (!response.IsSuccess)
             {
@@ -195,10 +194,10 @@ namespace RealEstate.Buildings
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 
-            await SearchBuildingAsync();
+            SearchBuilding();
         }
 
-        private async void deleteBuildingToolStripMenuItem_Click(object sender, EventArgs e)
+        private void deleteBuildingToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var cells = dgvBuildings.CurrentRow.Cells;
             long buildingId = (long)cells[nameof(BuildingItemResponse.BuildingId)].Value;
@@ -209,7 +208,7 @@ namespace RealEstate.Buildings
                 MessageBoxIcon.Warning) == DialogResult.No)
                 return;
 
-            var response = await _buildingService.DeleteByIdAsync(buildingId);
+            var response = _buildingService.DeleteById(buildingId);
 
             if (!response.IsSuccess)
             {
@@ -225,7 +224,7 @@ namespace RealEstate.Buildings
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 
-            await SearchBuildingAsync();
+            SearchBuilding();
         }
 
         private void cmsBuildings_Opening(object sender, CancelEventArgs e)

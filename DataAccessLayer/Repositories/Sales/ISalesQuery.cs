@@ -6,6 +6,6 @@ namespace DataAccessLayer.Repositories.Sales
 {
     public interface ISalesQuery
     {
-        Task<GetSalesOverviewResponse> GetSalesOverviewAsync(GetSalesOverviewRequest request);
+        GetSalesOverviewResponse GetSalesOverview(GetSalesOverviewRequest request);
     }
 }

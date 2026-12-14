@@ -1,4 +1,4 @@
-﻿using Dapper;
+using Dapper;
 using DataAccessLayer.Helpers;
 using DataAccessLayer.Repositories.Reports.DTOs;
 using DataAccessLayer.Repositories.Sales.DTOs;
@@ -16,19 +16,19 @@ namespace DataAccessLayer.Repositories.Sales
         //    _cn = connection;
         //}
 
-        //public async Task<GetSalesOverviewResponse> GetSalesOverviewAsync(GetSalesOverviewRequest filter)
+        //public GetSalesOverviewResponse GetSalesOverview(GetSalesOverviewRequest filter)
         //{
         //    if (_cn.State != ConnectionState.Open)
         //        _cn.Open();
 
-        //    var result = await _cn.QueryMultipleAsync(
+        //    var result = _cn.QueryMultiple(
         //           sql: "sp_GetSalesOverview",
         //           param: filter,
         //           commandType: CommandType.StoredProcedure);
 
-        //    var salesAndCollections = await result.ReadFirstOrDefaultAsync<SalesSummaryDto>();
-        //    var installments = await result.ReadFirstOrDefaultAsync<InstallmentsSummaryDto>(); 
-        //    var topOverdueInstallments = (await result.ReadAsync<OverdueInstallmentItemDto>()).ToList();
+        //    var salesAndCollections = result.ReadFirstOrDefault<SalesSummaryDto>();
+        //    var installments = result.ReadFirstOrDefault<InstallmentsSummaryDto>();
+        //    var topOverdueInstallments = (result.Read<OverdueInstallmentItemDto>()).ToList();
         //    return new GetSalesOverviewResponse()
         //    { 
         //        Installments = installments,
@@ -44,11 +44,11 @@ namespace DataAccessLayer.Repositories.Sales
             _dbManager = dbManager;
         }
           
-        public async Task<GetSalesOverviewResponse> GetSalesOverviewAsync(GetSalesOverviewRequest request)
+        public GetSalesOverviewResponse GetSalesOverview(GetSalesOverviewRequest request)
         {
             var parameters = new HashSet<SqlParameter>();
             parameters.AddSQLParameter("@BuildingId", request.BuildingId.HasValue?request.BuildingId: DBNull.Value);
-            var report = await _dbManager.ExecuteMultipleObjectAsync<GetSalesOverviewResponse>("sp_GetSalesOverview", parameters);
+            var report = _dbManager.ExecuteMultipleObject<GetSalesOverviewResponse>("sp_GetSalesOverview", parameters);
             return report;
         }
     }

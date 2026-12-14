@@ -8,8 +8,8 @@ namespace RepositoryLayer.Repositories.SaleInstallments
 {
     public interface ISaleInstallmentRepository : IRepository<SaleInstallment>
     {
-        Task<List<SaleContractInstallmentItemResponse>> GetInstallmentsBySaleContractIdAsync(long saleContractId);
-        Task<GetPeriodResponse?> GetPeriodAsync(GetSaleInstallmentsPeriodRequest request);
-        Task<long?> GetUnpaidInstallmentIdByApartmentIdAsync(long apartmentId);
+        List<SaleContractInstallmentItemResponse> GetInstallmentsBySaleContractId(long saleContractId);
+        GetPeriodResponse? GetPeriod(GetSaleInstallmentsPeriodRequest request);
+        long? GetUnpaidInstallmentIdByApartmentId(long apartmentId);
     }
 }

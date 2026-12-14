@@ -6,6 +6,6 @@ using DataAccessLayer.Repositories.SaleInstallments.DTOs;
 
 public interface ISaleInstallmentService
 {
-    Task<List<SearchSaleInstallmentItemResponse>> SearchInstallmentsBySaleContractIdAsync(SearchSaleInstallmentsRequest request);
-    Task<GetPeriodResponse?> GetPeriodAsync(GetSaleInstallmentsPeriodRequest request);
+    List<SearchSaleInstallmentItemResponse> SearchInstallmentsBySaleContractId(SearchSaleInstallmentsRequest request);
+    GetPeriodResponse? GetPeriod(GetSaleInstallmentsPeriodRequest request);
 }

@@ -31,14 +31,12 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Global.Controls
 {
     public partial class frmBase : Form
-    {
-        protected bool _isLoading=false;
+    { 
         protected bool _isReportAvailable = false;
 
         protected readonly ISalesContractService _saleContractService;
@@ -88,16 +86,11 @@ namespace RealEstate.Global.Controls
 
         }
 
-        protected async Task RefreshDateTimePickersAsync(
-            Func<Task<GetPeriodResponse?>> getPeriodMethod,DateTimePicker dtpMin,
+        protected void RefreshDateTimePickers(
+            Func<GetPeriodResponse?> getPeriodMethod,DateTimePicker dtpMin,
             DateTimePicker dtpMax,Button? btnRefresh=null,Button? btnExportExcel=null)
-        {
-            if (_isLoading)
-                return;
-
-            _isLoading = true;
-            var period= await getPeriodMethod.Invoke();
-            _isLoading = false;
+        { 
+            var period= getPeriodMethod.Invoke(); 
             if (period == null)
             {
                 dtpMax.Enabled = false;

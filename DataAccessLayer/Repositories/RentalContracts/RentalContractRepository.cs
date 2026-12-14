@@ -15,9 +15,9 @@ namespace RepositoryLayer.Repositories.RentalContracts
         {
         }
 
-        public async Task<GetRentalContractByIdResponse?> GetContractByIdAsync(long rentalContractId)
+        public GetRentalContractByIdResponse? GetContractById(long rentalContractId)
         {
-            return await Context.RentalContracts
+            return Context.RentalContracts
                 .Where(c => c.RentalContractId == rentalContractId)
                 .Select(c =>new GetRentalContractByIdResponse
                 {
@@ -33,13 +33,13 @@ namespace RepositoryLayer.Repositories.RentalContracts
                     BuildingId=c.Apartment.BuildingId,
                     IsDelivered=c.DeliveryDate!=null
                 })
-                .SingleOrDefaultAsync();
+                .SingleOrDefault();
         }
 
-        public async Task<GetRentalContractActionDataResponse?> GetContractActionDataByIdAsync(long Id)
+        public GetRentalContractActionDataResponse? GetContractActionDataById(long Id)
         {
             var today = DateOnly.FromDateTime(DateTime.UtcNow);
-            return await Context.RentalContracts
+            return Context.RentalContracts
                 .Where(c => c.RentalContractId == Id)
                 .Select(c => new GetRentalContractActionDataResponse
                 {
@@ -54,10 +54,10 @@ namespace RepositoryLayer.Repositories.RentalContracts
                       c.DeliveryDate != null ? enRentalContractStatus.Active :
                       enRentalContractStatus.Upcoming
                 })
-                .SingleOrDefaultAsync();
+                .SingleOrDefault();
         }
 
-        public async Task<List<RentalContractItemResponse>> SearchRentalContractsAsync(SearchRentalInstallmentsRequest request)
+        public List<RentalContractItemResponse> SearchRentalContracts(SearchRentalInstallmentsRequest request)
         {
             var today = DateOnly.FromDateTime(DateTime.UtcNow);
             var query = Context.RentalContracts
@@ -80,7 +80,7 @@ namespace RepositoryLayer.Repositories.RentalContracts
                 _ => query
             };
 
-            return await query.Select(c => new RentalContractItemResponse
+            return query.Select(c => new RentalContractItemResponse
             {
                 ApartmentId=c.ApartmentId,
                 PersonId = c.PersonId,
@@ -106,23 +106,23 @@ namespace RepositoryLayer.Repositories.RentalContracts
             .OrderBy(c => c.StartDate)
             .ThenBy(c => c.BuildingName)
             .ThenBy(c => c.PersonName)
-            .ToListAsync();
+            .ToList();
         }
 
-        public async Task<RentalContract?> GetWithRecieptAndInstallmentsAsync(long rentalContractId)
+        public RentalContract? GetWithRecieptAndInstallments(long rentalContractId)
         {
-            return await Context.RentalContracts
+            return Context.RentalContracts
                 .Where(c => c.RentalContractId == rentalContractId)
                 .Include(c => c.RentalInstallments)
                 .Include(c => c.ReceiptAllocations)
                 .ThenInclude(c => c.Receipt)
-                .SingleOrDefaultAsync();
+                .SingleOrDefault();
         }
 
-        public async Task<enRentalContractStatus?> GetContractStatusAsync(long rentalContractId)
+        public enRentalContractStatus? GetContractStatus(long rentalContractId)
         {
             var today = DateOnly.FromDateTime(DateTime.UtcNow);
-            return await Context.RentalContracts
+            return Context.RentalContracts
                 .Where(c => c.RentalContractId == rentalContractId)
                 .Select(c => c.DepositSettlementDate != null ? enRentalContractStatus.DepositSettled :
                 c.ReturnDate != null ? enRentalContractStatus.Returned :
@@ -130,13 +130,13 @@ namespace RepositoryLayer.Repositories.RentalContracts
                 c.ActualTerminationDate != null ? enRentalContractStatus.Terminated :
                 c.DeliveryDate != null ? enRentalContractStatus.Active :
                 enRentalContractStatus.Upcoming)
-                .SingleOrDefaultAsync();
+                .SingleOrDefault();
         }
 
-        public async Task<GetRentalContractWithInstallmentsResponse?> GetContractWithInstallmentsAsync(long rentalContractId)
+        public GetRentalContractWithInstallmentsResponse? GetContractWithInstallments(long rentalContractId)
         {
             var today = DateOnly.FromDateTime(DateTime.UtcNow);
-            return await Context.RentalContracts
+            return Context.RentalContracts
                 .Where(c => c.RentalContractId == rentalContractId)
                 .Select(c => new GetRentalContractWithInstallmentsResponse
                 {
@@ -190,12 +190,12 @@ namespace RepositoryLayer.Repositories.RentalContracts
                                  : enInstallmentPaymentStatus.Overdue
                     }).ToList()
                 })
-                .SingleOrDefaultAsync();
+                .SingleOrDefault();
         }
 
-        public async Task<GetDepositsSummaryResponse?> GetDepositsSummaryAsync()
+        public GetDepositsSummaryResponse? GetDepositsSummary()
         {
-            return await Context.RentalContracts.Select(c =>
+            return Context.RentalContracts.Select(c =>
             new GetDepositsSummaryResponse
             {
                 RentalContractsCount = Context.RentalContracts.Count(),
@@ -216,17 +216,17 @@ namespace RepositoryLayer.Repositories.RentalContracts
 
                 ContractsPartiallyRefundedDepositCount = Context.RentalContracts
                     .Where(c => c.DepositRefundedAmount < c.SecurityDepositAgreed).Count(),
-            }).FirstOrDefaultAsync();
+            }).FirstOrDefault();
         }
 
-        public async Task<long?> GetUnpaidDepositContractIdByApartmentIdAsync(long apartmentId)
+        public long? GetUnpaidDepositContractIdByApartmentId(long apartmentId)
         {
-            return await Context.RentalContracts
+            return Context.RentalContracts
                 .Where(c => c.ApartmentId == apartmentId && 
                 c.ReceiptAllocations.Where(a=>a.AllocationType==enReceiptAllocationType.RentalDeposit).Select(a=>a.Amount).Sum()<c.SecurityDepositAgreed)
                 .OrderBy(c=>c.FirstDueDate)
                 .Select(c => c.RentalContractId)
-                .SingleOrDefaultAsync();
+                .SingleOrDefault();
         }
     }
 }

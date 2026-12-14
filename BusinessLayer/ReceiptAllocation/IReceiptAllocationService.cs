@@ -7,6 +7,6 @@ using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
 
 public interface IReceiptAllocationService
 {
-    Task<List<RecieptItemResponse>> SearchReceiptsAsync(SearchRecieptRequest request);
-    Task<AddReceiptAllocationResponse> AddAsync(AddReceiptAllocationRequest request);
+    List<RecieptItemResponse> SearchReceipts(SearchRecieptRequest request);
+    AddReceiptAllocationResponse Add(AddReceiptAllocationRequest request);
 }

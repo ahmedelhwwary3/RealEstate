@@ -17,7 +17,7 @@ public class BuildingService : IBuildingService
         _repo = repo;
     }
 
-    public async Task<IsSuccessAddResponse> AddAsync(AddBuildingRequest request)
+    public IsSuccessAddResponse Add(AddBuildingRequest request)
     {
         if (string.IsNullOrEmpty(request.Address)||string.IsNullOrEmpty(request.BuildingName) )
             return new IsSuccessAddResponse
@@ -38,8 +38,8 @@ public class BuildingService : IBuildingService
             CreatedAt=DateTime.UtcNow 
         };
 
-        await _repo.AddAsync(building);
-        int rowsAffected = await _repo.SaveChangesAsync();
+        _repo.Add(building);
+        int rowsAffected = _repo.SaveChanges();
         return new IsSuccessAddResponse
         {
             Id = building.BuildingId,
@@ -48,9 +48,9 @@ public class BuildingService : IBuildingService
         };
     }
 
-    public async Task<IsSuccessResponse> ChangeActivityStatusByIdAsync(long Id)
+    public IsSuccessResponse ChangeActivityStatusById(long Id)
     {
-        var building = await _repo.FindAsync(Id);
+        var building = _repo.Find(Id);
         if (building == null)
             return new IsSuccessResponse
             {
@@ -61,13 +61,13 @@ public class BuildingService : IBuildingService
         bool isActive = building.IsActive;
         string newStatus = isActive ? "تعطيل" : "تنشيط";
         building.IsActive = !isActive;
-        int rowsAffected = await _repo.SaveChangesAsync();
+        int rowsAffected = _repo.SaveChanges();
         return new IsSuccessResponse { IsSuccess = true, Message = $"تم {newStatus} المبنى بنجاح." };
     }
 
-    public async Task<IsSuccessResponse> DeleteByIdAsync(long Id)
+    public IsSuccessResponse DeleteById(long Id)
     {
-        var building = await _repo.FindAsync(Id);
+        var building = _repo.Find(Id);
           
         if (building == null)
             return new IsSuccessResponse
@@ -79,7 +79,7 @@ public class BuildingService : IBuildingService
         _repo.Delete(building);
         try
         {
-            int rowsAffected = await _repo.SaveChangesAsync();
+            int rowsAffected = _repo.SaveChanges();
         }
         catch
         {
@@ -96,14 +96,14 @@ public class BuildingService : IBuildingService
         };
     }
 
-    public async Task<GetBuildingByIdResponse?> GetBuildingByIdAsync(long Id)
+    public GetBuildingByIdResponse? GetBuildingById(long Id)
     {
-        return await _repo.GetBuildingByIdAsync(Id);
+        return _repo.GetBuildingById(Id);
     }
 
-    public async Task<List<BuildingItemResponse>> SearchBuildingsAsync(SearchBuildingsRequest request)
+    public List<BuildingItemResponse> SearchBuildings(SearchBuildingsRequest request)
     {
-        return await _repo.SearchBuildingsAsync(request);
+        return _repo.SearchBuildings(request);
     }
 
     public List<LookupDTO> GetBuildingsLookUp()
@@ -111,7 +111,7 @@ public class BuildingService : IBuildingService
         return _repo.GetBuildingsLookUp();
     }
 
-    public async Task<IsSuccessResponse> UpdateAsync(UpdateBuildingRequest request)
+    public IsSuccessResponse Update(UpdateBuildingRequest request)
     {
         if (string.IsNullOrEmpty(request.Address) || string.IsNullOrEmpty(request.BuildingName))
             return new IsSuccessResponse
@@ -120,7 +120,7 @@ public class BuildingService : IBuildingService
                 Message = "يجب إدخال اسم المبنى و العنوان."
             };
 
-        var building = await _repo.FindAsync(request.BuildingId);
+        var building = _repo.Find(request.BuildingId);
         building.Address = request.Address;
         building.IsActive = request.IsActive;
         building.BuildingName = request.BuildingName;
@@ -130,7 +130,7 @@ public class BuildingService : IBuildingService
         building.CreatedBy = request.UserId;
         building.CreatedAt = DateTime.UtcNow;
 
-        int rowsAffected = await _repo.SaveChangesAsync();
+        int rowsAffected = _repo.SaveChanges();
         return new IsSuccessResponse
         { 
             IsSuccess = true,
@@ -138,8 +138,8 @@ public class BuildingService : IBuildingService
         };
     }
 
-    public async Task<GetBuildingDetailsResponse?> GetDetailsAsync(long Id)
+    public GetBuildingDetailsResponse? GetDetails(long Id)
     {
-        return await _repo.GetDetailsAsync(Id);
+        return _repo.GetDetails(Id);
     }
 }

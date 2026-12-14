@@ -20,13 +20,13 @@ public class SaleInstallmentService : ISaleInstallmentService
         _query = query;
     }
 
-    public async Task<GetPeriodResponse?> GetPeriodAsync(GetSaleInstallmentsPeriodRequest request)
+    public GetPeriodResponse? GetPeriod(GetSaleInstallmentsPeriodRequest request)
     {
-        return await _repo.GetPeriodAsync(request);
+        return _repo.GetPeriod(request);
     }
 
-    public async Task<List<SearchSaleInstallmentItemResponse>> SearchInstallmentsBySaleContractIdAsync(SearchSaleInstallmentsRequest request)
+    public List<SearchSaleInstallmentItemResponse> SearchInstallmentsBySaleContractId(SearchSaleInstallmentsRequest request)
     {
-        return await _query.SearchInstallmentsBySaleContractIdAsync(request);
+        return _query.SearchInstallmentsBySaleContractId(request);
     }
 }

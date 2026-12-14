@@ -16,7 +16,6 @@ using System.Drawing;
 using DataAccessLayer.Repositories.People.Enums;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Dashboards
@@ -33,15 +32,15 @@ namespace RealEstate.Dashboards
             frmPurchasesDashboard_Load(null, null);
         }
 
-        private async void frmPurchasesDashboard_Load(object sender, EventArgs e)
+        private void frmPurchasesDashboard_Load(object sender, EventArgs e)
         {
             SetDefalutValues();
-            await SearchPurchasesAsync();
+            SearchPurchases();
         }
 
-        private async Task SearchPurchasesAsync()
+        private void SearchPurchases()
         {
-            var purchases = await _purchaseService.GetPurchaseOverviewAsync();
+            var purchases = _purchaseService.GetPurchaseOverview();
 
             lblTotalPurchaseInvoicesCount.Text = purchases.PurchasingOverview.TotalPurchaseInvoicesCount.ToString("N0");
             lblTotalPurchaseInvoicesValue.Text = purchases.PurchasingOverview.TotalPurchaseInvoicesValue.ToString("N0");

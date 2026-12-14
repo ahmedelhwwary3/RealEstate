@@ -35,7 +35,7 @@ public class ReceiptAllocationService : IReceiptAllocationService
         _rentalInstallmentRepo = rentalInstallmentRepo;
     }
 
-    public async Task<AddReceiptAllocationResponse> AddAsync(AddReceiptAllocationRequest request)
+    public AddReceiptAllocationResponse Add(AddReceiptAllocationRequest request)
     {
         var allocation = new DataAccessLayer.Entities.ReceiptAllocation
         {
@@ -49,7 +49,7 @@ public class ReceiptAllocationService : IReceiptAllocationService
             case enReceiptAllocationType.SaleCashPayment:
             default:
                 {
-                    var saleContractId= await _salesContractRepo.GetUnpaidCashContractIdByApartmentIdAsync(request.ApartmentId);
+                    var saleContractId= _salesContractRepo.GetUnpaidCashContractIdByApartmentId(request.ApartmentId);
                     if (saleContractId == null)
                         return new AddReceiptAllocationResponse
                         {
@@ -63,7 +63,7 @@ public class ReceiptAllocationService : IReceiptAllocationService
 
             case enReceiptAllocationType.SaleDownPayment:
                 {
-                    var saleContractId = await _salesContractRepo.GetUnpaidDownPaymentContractIdByApartmentIdAsync(request.ApartmentId);
+                    var saleContractId = _salesContractRepo.GetUnpaidDownPaymentContractIdByApartmentId(request.ApartmentId);
                     if (saleContractId == null)
                         return new AddReceiptAllocationResponse
                         {
@@ -76,7 +76,7 @@ public class ReceiptAllocationService : IReceiptAllocationService
                 }
             case enReceiptAllocationType.SaleInstallment:
                 {
-                    var saleInstallmentId = await _saleInstallmentRepo.GetUnpaidInstallmentIdByApartmentIdAsync(request.ApartmentId);
+                    var saleInstallmentId = _saleInstallmentRepo.GetUnpaidInstallmentIdByApartmentId(request.ApartmentId);
                     if (saleInstallmentId == null)
                         return new AddReceiptAllocationResponse
                         {
@@ -88,7 +88,7 @@ public class ReceiptAllocationService : IReceiptAllocationService
                 }
             case enReceiptAllocationType.RentalDeposit:
                 {
-                    var rentalContractId = await _rentalContractRepo.GetUnpaidDepositContractIdByApartmentIdAsync(request.ApartmentId);
+                    var rentalContractId = _rentalContractRepo.GetUnpaidDepositContractIdByApartmentId(request.ApartmentId);
                     if (rentalContractId == null)
                         return new AddReceiptAllocationResponse
                         {
@@ -100,7 +100,7 @@ public class ReceiptAllocationService : IReceiptAllocationService
                 }
             case enReceiptAllocationType.RentalInstallment:
                 {
-                    var rentalInstallmentId = await _rentalInstallmentRepo.GetUnpaidInstallmentIdByApartmentIdAsync(request.ApartmentId);
+                    var rentalInstallmentId = _rentalInstallmentRepo.GetUnpaidInstallmentIdByApartmentId(request.ApartmentId);
                     if (rentalInstallmentId == null)
                         return new AddReceiptAllocationResponse
                         {
@@ -111,7 +111,7 @@ public class ReceiptAllocationService : IReceiptAllocationService
                     break;
                 }
           }
-        var sequence = await _repo.GetNextSequence();
+        var sequence = _repo.GetNextSequence();
         if (sequence == null)
             return new AddReceiptAllocationResponse
             {
@@ -130,8 +130,8 @@ public class ReceiptAllocationService : IReceiptAllocationService
             PersonId = request.PersonId,
             ReceiptDate = request.ReceiptDate
         };
-        await _repo.AddAsync(allocation);
-        int affectedRows = await _repo.SaveChangesAsync();
+        _repo.Add(allocation);
+        int affectedRows = _repo.SaveChanges();
         return new AddReceiptAllocationResponse
         {
             Id = allocation.ReceiptAllocationId,
@@ -141,8 +141,8 @@ public class ReceiptAllocationService : IReceiptAllocationService
         };
     }
       
-    public async Task<List<RecieptItemResponse>> SearchReceiptsAsync(SearchRecieptRequest request)
+    public List<RecieptItemResponse> SearchReceipts(SearchRecieptRequest request)
     {
-        return await _repo.SearchReceiptsAsync(request);
+        return _repo.SearchReceipts(request);
     }
 }

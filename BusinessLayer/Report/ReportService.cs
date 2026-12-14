@@ -6,7 +6,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace BusinessLayer.Report
 {
@@ -18,40 +17,40 @@ namespace BusinessLayer.Report
             _query = repo;
         }
 
-        public async Task<List<ApartmentStatusReportItemResponse>> GetApartmentStatusReportAsync(GetReportRequest request)
+        public List<ApartmentStatusReportItemResponse> GetApartmentStatusReport(GetReportRequest request)
         {
-            return await _query.GetApartmentStatusReportAsync(request);
+            return _query.GetApartmentStatusReport(request);
         }
 
-        public async Task<List<BuildingProfitabilityReportItemResponse>> GetBuildingProfitabilityReportAsync(GetReportRequest request)
+        public List<BuildingProfitabilityReportItemResponse> GetBuildingProfitabilityReport(GetReportRequest request)
         {
-            return await _query.GetBuildingProfitabilityReportAsync(request);
+            return _query.GetBuildingProfitabilityReport(request);
         }
 
-        public async Task<List<ItemMovementItemResponse>> GetItemMovementReportAsync(GetReportRequest request)
+        public List<ItemMovementItemResponse> GetItemMovementReport(GetReportRequest request)
         {
-            return await _query.GetItemMovementsReportAsync(request);
+            return _query.GetItemMovementsReport(request);
         }
 
-        public async Task<List<PurchaseInvoiceBalancesReportItemResponse>> GetPurchaseInvoiceBalancesReportAsync(GetReportRequest request)
+        public List<PurchaseInvoiceBalancesReportItemResponse> GetPurchaseInvoiceBalancesReport(GetReportRequest request)
         {
-            return await _query.GetPurchaseInvoiceBalancesReportAsync(request);
+            return _query.GetPurchaseInvoiceBalancesReport(request);
         }
          
-        public async Task<GetPeriodResponse?> GetReportPeriodAsync(GetReportPeriodRequest request)
+        public GetPeriodResponse? GetReportPeriod(GetReportPeriodRequest request)
         {
-            return await _query.GetReportPeriodAsync(request);
+            return _query.GetReportPeriod(request);
         }
 
-        public async Task<List<RentalInstallmentBalancesReportItemResponse>> GetRentalInstallmentBalancesReportAsync(GetReportRequest request)
+        public List<RentalInstallmentBalancesReportItemResponse> GetRentalInstallmentBalancesReport(GetReportRequest request)
         {
-            return await _query.GetRentalInstallmentBalancesReportAsync(request);
+            return _query.GetRentalInstallmentBalancesReport(request);
         }
 
 
-        public async Task<List<SalesContractBalancesReportItemResponse>> GetSalesContractBalancesReportAsync(GetReportRequest request)
+        public List<SalesContractBalancesReportItemResponse> GetSalesContractBalancesReport(GetReportRequest request)
         {
-            return await _query.GetSalesContractBalancesReportAsync(request);
+            return _query.GetSalesContractBalancesReport(request);
         }
     }
 }

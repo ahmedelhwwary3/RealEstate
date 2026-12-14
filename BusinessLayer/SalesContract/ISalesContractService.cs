@@ -6,11 +6,11 @@ namespace BusinessLayer.SalesContract;
 
 public interface ISalesContractService
 {
-    Task<List<SaleContractItemResponse>> SearchSalesContractsInPeriodAsync(SearchSalesContractsRequest request);
-    Task<GetPeriodResponse?> GetPeriodAsync(GetSaleContractsPeriondRequest request);
-    Task<IsSuccessResponse> DeleteWithRecieptsAndInstalllmentsAsync(long Id,long userId);
-    Task<IsSuccessAddResponse>AddAsync(AddSaleContractRequest request);
-    Task<IsSuccessResponse> UpdateAsync(UpdateSaleContractRequest request);
-    Task<GetContractByIdResponse?> GetContractByIdAsync(long Id);
-    Task<GetSaleContractWithInstallmentsResponse?> GetContractWithInstallmentsAsync(long saleContractId);
+    List<SaleContractItemResponse> SearchSalesContractsInPeriod(SearchSalesContractsRequest request);
+    GetPeriodResponse? GetPeriod(GetSaleContractsPeriondRequest request);
+    IsSuccessResponse DeleteWithRecieptsAndInstalllments(long Id,long userId);
+    IsSuccessAddResponse Add(AddSaleContractRequest request);
+    IsSuccessResponse Update(UpdateSaleContractRequest request);
+    GetContractByIdResponse? GetContractById(long Id);
+    GetSaleContractWithInstallmentsResponse? GetContractWithInstallments(long saleContractId);
 }

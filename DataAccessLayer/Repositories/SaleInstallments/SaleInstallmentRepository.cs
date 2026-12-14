@@ -14,19 +14,19 @@ namespace RepositoryLayer.Repositories.SaleInstallments
         {
         }
 
-        public async Task<long?> GetUnpaidInstallmentIdByApartmentIdAsync(long apartmentId)
+        public long? GetUnpaidInstallmentIdByApartmentId(long apartmentId)
         {
-            return await Context.SaleInstallments
+            return Context.SaleInstallments
                 .Where(i => i.SalesContract.ApartmentId == apartmentId &&
                 i.ReceiptAllocations.Where(a=>a.AllocationType==enReceiptAllocationType.SaleInstallment)
                 .Select(a=>a.Amount).Sum()<i.Amount)
                 .OrderBy(i => i.DueDate) // old one firstly
                 .Select(i => i.SaleInstallmentId)
-                .FirstOrDefaultAsync();
+                .FirstOrDefault();
 
         }
 
-        public Task<List<SaleContractInstallmentItemResponse>> GetInstallmentsBySaleContractIdAsync(long saleContractId)
+        public List<SaleContractInstallmentItemResponse> GetInstallmentsBySaleContractId(long saleContractId)
         {
             var today = DateOnly.FromDateTime(DateTime.UtcNow);
             return Context.SaleInstallments
@@ -50,10 +50,10 @@ namespace RepositoryLayer.Repositories.SaleInstallments
                              : i.ReceiptAllocations.Sum(r => r.Amount) > 0
                                  ? enInstallmentPaymentStatus.PartiallyPaidOverdue
                                  : enInstallmentPaymentStatus.Overdue
-                }).ToListAsync();
+                }).ToList();
         }
 
-        public async Task<GetPeriodResponse?> GetPeriodAsync(GetSaleInstallmentsPeriodRequest request)
+        public GetPeriodResponse? GetPeriod(GetSaleInstallmentsPeriodRequest request)
         {
             var today = DateOnly.FromDateTime(DateTime.UtcNow);
 
@@ -100,11 +100,11 @@ namespace RepositoryLayer.Repositories.SaleInstallments
                 _ => query
             };
 
-            return await query.Select(e => new GetPeriodResponse
+            return query.Select(e => new GetPeriodResponse
             {
                 MaxDate = query.Select(e => e.DueDate).Max(),
                 MinDate = query.Select(e => e.DueDate).Min()
-            }).FirstOrDefaultAsync();
+            }).FirstOrDefault();
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using BusinessLayer.Apartment;
+using BusinessLayer.Apartment;
 using BusinessLayer.Building;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Enums;
@@ -18,7 +18,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Buildings
@@ -36,13 +35,13 @@ namespace RealEstate.Buildings
             this.Close();
         }
 
-        private async void frmApartmentsManagement_Load(object sender, EventArgs e)
+        private void frmApartmentsManagement_Load(object sender, EventArgs e)
         { 
-            await SetDefaultComboboxValues();
-            await SearchApartmentsAsync(); 
+            SetDefaultComboboxValues();
+            SearchApartments();
         }
 
-        private async Task SetDefaultComboboxValues()
+        private void SetDefaultComboboxValues()
         { 
             cbApartmentConstructionStatus.FillComboBox<enApartmentConstructionStatus>(Messages.AllConstructionStatuses);
             cbFinishingTypes.FillComboBox<enFinishingType>(Messages.AllFinishingTypes);
@@ -53,17 +52,17 @@ namespace RealEstate.Buildings
             cbBuildings.Enabled = buildings.Count > 0; 
         }
 
-        private async Task SearchApartmentsAsync()
+        private void SearchApartments()
         {
             if (_isLoading)
                 return;
 
-            var apartments = await _apartmentService.SearchApartmentsAsync(_request);
+            var apartments = _apartmentService.SearchApartments(_request);
             dgvApartments.DataSource = apartments;
-            RefreshCountAsync(); 
+            RefreshCount();
         }
 
-        private void RefreshCountAsync() => lblCount.Text = dgvApartments.Rows.Count.ToString("N0");
+        private void RefreshCount() => lblCount.Text = dgvApartments.Rows.Count.ToString("N0");
 
         private void btnExportExcel_Click(object sender, EventArgs e)
         {
@@ -77,7 +76,7 @@ namespace RealEstate.Buildings
             frmApartmentsManagement_Load(sender, e);
         }
 
-        private async void btnRefresh_Click(object sender, EventArgs e)
+        private void btnRefresh_Click(object sender, EventArgs e)
         {
             frmApartmentsManagement_Load(null, null);
         }
@@ -97,7 +96,7 @@ namespace RealEstate.Buildings
             frmApartmentsManagement_Load(sender, e);
         }
 
-        private async void changeApartmentStatusToolStripMenuItem_Click(object sender, EventArgs e)
+        private void changeApartmentStatusToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var cells = dgvApartments.CurrentRow.Cells;
             long apartmentId = (long)cells[nameof(ApartmentItemResponse.ApartmentId)].Value;
@@ -109,7 +108,7 @@ namespace RealEstate.Buildings
                  MessageBoxIcon.Warning) == DialogResult.No)
                 return;
 
-            var response = await _apartmentService.ChangeActivityStatusByIdAsync(apartmentId);
+            var response = _apartmentService.ChangeActivityStatusById(apartmentId);
 
             if (!response.IsSuccess)
             {
@@ -125,10 +124,10 @@ namespace RealEstate.Buildings
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 
-            await SearchApartmentsAsync();
+            SearchApartments();
         }
 
-        private async void deleteApartmentToolStripMenuItem_Click(object sender, EventArgs e)
+        private void deleteApartmentToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var cells = dgvApartments.CurrentRow.Cells;
             long apartmentId = (long)cells[nameof(ApartmentItemResponse.ApartmentId)].Value;
@@ -140,7 +139,7 @@ namespace RealEstate.Buildings
                  MessageBoxIcon.Warning) == DialogResult.No)
                 return;
 
-            var response = await _apartmentService.DeleteByIdAsync(apartmentId);
+            var response = _apartmentService.DeleteById(apartmentId);
 
             if (!response.IsSuccess)
             {
@@ -155,7 +154,7 @@ namespace RealEstate.Buildings
                     Messages.SuccessCaption,
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
-            await SearchApartmentsAsync();
+            SearchApartments();
         }
 
         private void dgvApartments_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
@@ -226,35 +225,35 @@ namespace RealEstate.Buildings
             dgvApartments.SetEnumFormatting(e);
         }
 
-        private async void txtFilterValue_TextChanged(object sender, EventArgs e)
+        private void txtFilterValue_TextChanged(object sender, EventArgs e)
         { 
             _request.Search = txtFilterValue.Text.Trim();
-            await SearchApartmentsAsync();
+            SearchApartments();
         }
 
-        private async void cbApartmentConstructionStatus_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbApartmentConstructionStatus_SelectedIndexChanged(object sender, EventArgs e)
         { 
             _request.ApartmentConstructionStatus = cbApartmentConstructionStatus.MapEnumValue<enApartmentConstructionStatus>();
-            await SearchApartmentsAsync();
+            SearchApartments();
         }
 
-        private async void cbIsActive_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbIsActive_SelectedIndexChanged(object sender, EventArgs e)
         {
             _request.IsActive = cbIsActive.MapActivityStatus();
-            await SearchApartmentsAsync();
+            SearchApartments();
         }
 
 
-        private async void cbBlockStatus_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbBlockStatus_SelectedIndexChanged(object sender, EventArgs e)
         { 
             _request.BlockStatus = cbBlockStatus.MapEnumValue<enBlockStatus>();
-            await SearchApartmentsAsync();
+            SearchApartments();
         }
 
-        private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         { 
             _request.BuildingId = cbBuildings.MapLookUpValue();
-            await SearchApartmentsAsync();
+            SearchApartments();
         }
 
         private void cmsApartments_Opening(object sender, CancelEventArgs e)
@@ -271,13 +270,13 @@ namespace RealEstate.Buildings
             changeApartmentStatusToolStripMenuItem.Text = isActive ? Messages.Deactivate : Messages.Activate;
         }
 
-        private async void cbFinishingTypes_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbFinishingTypes_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_isLoading)
                 return;
 
             _request.FinishingType = cbFinishingTypes.MapEnumValue<enFinishingType>();
-            await SearchApartmentsAsync();
+            SearchApartments();
         }
 
         private void detailsToolStripMenuItem_Click(object sender, EventArgs e)

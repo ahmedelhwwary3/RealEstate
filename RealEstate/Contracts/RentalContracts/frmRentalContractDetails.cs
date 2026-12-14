@@ -13,7 +13,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Contracts.RentalContracts
@@ -31,10 +30,10 @@ namespace RealEstate.Contracts.RentalContracts
             _apartmentId = apartmentId;
         }
 
-        private async void frmRentalContractDetails_Load(object sender, EventArgs e)
+        private void frmRentalContractDetails_Load(object sender, EventArgs e)
         {
             SetDefaultValues();
-            await LoadSaleContractAsync();
+            LoadSaleContract();
         }
 
         private void SetDefaultValues()
@@ -58,10 +57,10 @@ namespace RealEstate.Contracts.RentalContracts
         }
 
 
-        private async Task LoadSaleContractAsync()
+        private void LoadSaleContract()
         {
             _isLoading = true;
-            var contract = await _rentalContractService.GetContractWithInstallmentsAsync(_rentalContractId);
+            var contract = _rentalContractService.GetContractWithInstallments(_rentalContractId);
             _isLoading = false;
             if (contract == null)
             {

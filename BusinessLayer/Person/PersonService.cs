@@ -17,7 +17,7 @@ public class PersonService : IPersonService
         _repo = repo;
     }
 
-    public async Task<IsSuccessAddResponse> AddAsync(AddPersonRequest request)
+    public IsSuccessAddResponse Add(AddPersonRequest request)
     {    
         if (string.IsNullOrEmpty(request.FullName) || string.IsNullOrEmpty(request.Phone))
         {
@@ -84,8 +84,8 @@ public class PersonService : IPersonService
             Phone = request.Phone 
         };
 
-        await _repo.AddAsync(person);
-        int rowsAffected = await _repo.SaveChangesAsync();
+        _repo.Add(person);
+        int rowsAffected = _repo.SaveChanges();
         return new IsSuccessAddResponse
         {
             IsSuccess = true,
@@ -94,9 +94,9 @@ public class PersonService : IPersonService
         };
     }
 
-    public async Task<IsSuccessResponse> ChangeActivityStatusAsync(long personId)
+    public IsSuccessResponse ChangeActivityStatus(long personId)
     {
-        var person = await _repo.FindAsync(personId);
+        var person = _repo.Find(personId);
         if (person == null)
             return new IsSuccessResponse
             {
@@ -107,13 +107,13 @@ public class PersonService : IPersonService
         bool isActive = person.IsActive;
         string newStatus = isActive ? "تعطيل" : "تنشيط";
         person.IsActive = !isActive;
-        int rowsAffected = await _repo.SaveChangesAsync();
+        int rowsAffected = _repo.SaveChanges();
         return new IsSuccessResponse { IsSuccess = true, Message = $"تم {newStatus} الشخص بنجاح." };
     }
 
-    public async Task<IsSuccessResponse> DeleteByIdAsync(long personId)
+    public IsSuccessResponse DeleteById(long personId)
     {
-        var person = await _repo.FindAsync(personId);
+        var person = _repo.Find(personId);
           
         if (person == null)
             return new IsSuccessResponse
@@ -125,7 +125,7 @@ public class PersonService : IPersonService
         _repo.Delete(person);
         try
         {
-            int rowsAffected = await _repo.SaveChangesAsync();
+            int rowsAffected = _repo.SaveChanges();
         }
         catch
         {
@@ -216,12 +216,12 @@ public class PersonService : IPersonService
         };
     }
 
-    public async Task<List<SearchPeopleItemResponse>> SearchPeopleAsync(SearchPeopleRequest request)
+    public List<SearchPeopleItemResponse> SearchPeople(SearchPeopleRequest request)
     {
-        return await _repo.SearchPeopleAsync(request);
+        return _repo.SearchPeople(request);
     }
 
-    public async Task<IsSuccessResponse> UpdateAsync(UpdatePersonRequest request)
+    public IsSuccessResponse Update(UpdatePersonRequest request)
     {
         if (string.IsNullOrEmpty(request.FullName) || string.IsNullOrEmpty(request.Phone))
         {
@@ -275,7 +275,7 @@ public class PersonService : IPersonService
             }
         }
 
-        var person = await _repo.FindAsync(request.PersonId);
+        var person = _repo.Find(request.PersonId);
         if (person == null)
             return new IsSuccessResponse
             {
@@ -292,7 +292,7 @@ public class PersonService : IPersonService
         person.Notes = request.Notes;
         person.Phone = request.Phone;
         person.NationalId = request.NationalId;
-        int rowsAffected = await _repo.SaveChangesAsync();
+        int rowsAffected = _repo.SaveChanges();
         return new IsSuccessResponse
         {
             IsSuccess = true,

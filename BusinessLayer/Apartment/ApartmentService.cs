@@ -19,7 +19,7 @@ public class ApartmentService : IApartmentService
         _repo = repo;
     }
 
-    public async Task<IsSuccessAddResponse> AddAsync(AddApartmentRequest request)
+    public IsSuccessAddResponse Add(AddApartmentRequest request)
     {
         if (string.IsNullOrEmpty(request.ApartmentNumber) ||request.Area<50 || request.BathroomCounts<1 || request.RoomsCount<2)
             return new IsSuccessAddResponse
@@ -44,8 +44,8 @@ public class ApartmentService : IApartmentService
             BuildingId=request.BuildingId 
         };
 
-        await _repo.AddAsync(apartment);
-        int rowsAffected = await _repo.SaveChangesAsync();
+        _repo.Add(apartment);
+        int rowsAffected = _repo.SaveChanges();
         return new IsSuccessAddResponse
         {
             Id = apartment.ApartmentId,
@@ -54,9 +54,9 @@ public class ApartmentService : IApartmentService
         };
     }
 
-    public async Task<IsSuccessResponse> ChangeActivityStatusByIdAsync(long Id)
+    public IsSuccessResponse ChangeActivityStatusById(long Id)
     {
-        var apartment = await _repo.FindAsync(Id);
+        var apartment = _repo.Find(Id);
         if (apartment == null)
             return new IsSuccessResponse
             {
@@ -67,13 +67,13 @@ public class ApartmentService : IApartmentService
         bool isActive = apartment.IsActive;
         string newStatus = isActive ? "تعطيل" : "تنشيط";
         apartment.IsActive = !isActive;
-        int rowsAffected = await _repo.SaveChangesAsync();
+        int rowsAffected = _repo.SaveChanges();
         return new IsSuccessResponse { IsSuccess = true, Message = $"تم {newStatus} الشقة بنجاح." };
     }
 
-    public async Task<IsSuccessResponse> DeleteByIdAsync(long Id)
+    public IsSuccessResponse DeleteById(long Id)
     {
-        var building = await _repo.FindAsync(Id);
+        var building = _repo.Find(Id);
 
         if (building == null)
             return new IsSuccessResponse
@@ -85,7 +85,7 @@ public class ApartmentService : IApartmentService
         _repo.Delete(building);
         try
         {
-            int rowsAffected = await _repo.SaveChangesAsync();
+            int rowsAffected = _repo.SaveChanges();
         }
         catch
         {
@@ -129,22 +129,22 @@ public class ApartmentService : IApartmentService
         };
     }
 
-    public async Task<GetApartmentByIdResponse?> GetApartmentByIdAsync(long Id)
+    public GetApartmentByIdResponse? GetApartmentById(long Id)
     {
-        return await _repo.GetApartmentByIdAsync(Id);
+        return _repo.GetApartmentById(Id);
     }
 
-    public async Task<List<LookupDTO>> GetBuildingApartmentsLookUpItemsAsync(long buildingId)
+    public List<LookupDTO> GetBuildingApartmentsLookUpItems(long buildingId)
     {
-        return await _repo.GetBuildingApartmentsLookUpItemsAsync(buildingId);
+        return _repo.GetBuildingApartmentsLookUpItems(buildingId);
     }
 
-    public async Task<List<ApartmentItemResponse>> SearchApartmentsAsync(SearchApartmentsRequest request)
+    public List<ApartmentItemResponse> SearchApartments(SearchApartmentsRequest request)
     {
-        return await _repo.SearchApartmentsAsync(request);
+        return _repo.SearchApartments(request);
     }
 
-    public async Task<IsSuccessResponse> UpdateAsync(UpdateApartmentRequest request)
+    public IsSuccessResponse Update(UpdateApartmentRequest request)
     {
         if (string.IsNullOrEmpty(request.ApartmentNumber) || request.Area < 50 || request.BathroomCounts < 1 || request.RoomsCount < 2)
             return new IsSuccessResponse
@@ -153,7 +153,7 @@ public class ApartmentService : IApartmentService
                 Message = "بيانات الإدخال غير صحيحة."
             };
 
-        var apartment = await _repo.FindAsync(request.ApartmentId);
+        var apartment = _repo.Find(request.ApartmentId);
         apartment.ConstructionStatus = request.ConstructionStatus; 
         apartment.ApartmentNumber = request.ApartmentNumber;
         apartment.Area = request.Area;
@@ -168,7 +168,7 @@ public class ApartmentService : IApartmentService
         apartment.ModifiedBy = request.UserId; 
 
 
-        int rowsAffected = await _repo.SaveChangesAsync();
+        int rowsAffected = _repo.SaveChanges();
         return new IsSuccessResponse
         {
             IsSuccess = true,
@@ -176,23 +176,23 @@ public class ApartmentService : IApartmentService
         };
     }
 
-    public async Task<GetDetailsResponse?> GetDetailsAsync(long Id)
+    public GetDetailsResponse? GetDetails(long Id)
     {
-        return await _repo.GetDetailsAsync(Id);
+        return _repo.GetDetails(Id);
     }
 
-    public async Task<List<LookupDTO>> GetAvailableApartmentsLookUpItemsAsync(long buildingId)
+    public List<LookupDTO> GetAvailableApartmentsLookUpItems(long buildingId)
     {
-        return await _repo.GetAvailableApartmentsLookUpItemsAsync(buildingId);
+        return _repo.GetAvailableApartmentsLookUpItems(buildingId);
     }
 
-    public async Task<List<LookupDTO>> GetBlockedApartmentsLookUpItemsAsync(long buildingId,long personId)
+    public List<LookupDTO> GetBlockedApartmentsLookUpItems(long buildingId,long personId)
     {
-        return await _repo.GetUnpaidContractApartmentsLookUpItemsAsync(buildingId, personId);
+        return _repo.GetUnpaidContractApartmentsLookUpItems(buildingId, personId);
     }
 
-    public async Task<GetAllocationTypeResponse?> GetAllocationTypeAsync(long apartmentId)
+    public GetAllocationTypeResponse? GetAllocationType(long apartmentId)
     {
-        return await _repo.GetAllocationTypeAsync(apartmentId);
+        return _repo.GetAllocationType(apartmentId);
     }
 }

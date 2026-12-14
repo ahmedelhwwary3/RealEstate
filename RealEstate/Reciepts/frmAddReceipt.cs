@@ -1,4 +1,4 @@
-﻿using BusinessLayer.Helpers;
+using BusinessLayer.Helpers;
 using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.ReceiptAllocations.DTOs;
 using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
@@ -14,7 +14,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Reciepts
@@ -65,7 +64,7 @@ namespace RealEstate.Reciepts
             }
         }
 
-        private async void btnSave_Click(object sender, EventArgs e)
+        private void btnSave_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren())
                 return;
@@ -80,7 +79,7 @@ namespace RealEstate.Reciepts
                 Notes = txtNotes.Text.Trim(),
                 ReceiptDate = DateOnly.FromDateTime(dtpReceiptDate.Value)
             };
-            var addResponse = await _receiptAllocationService.AddAsync(addRequest);
+            var addResponse = _receiptAllocationService.Add(addRequest);
             if (!addResponse.IsSuccess)
             {
                 MessageBox.Show(addResponse.Message,
@@ -133,24 +132,24 @@ namespace RealEstate.Reciepts
             _personId = e.PersonId;
         }
 
-        private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_isLoading)
                 return;
 
             _isLoading = true;  
-            var apartments = await _apartmentService.GetBlockedApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value,_personId); 
+            var apartments = _apartmentService.GetBlockedApartmentsLookUpItems(cbBuildings.MapLookUpValue().Value,_personId);
             cbApartments.FillLookUpItems(apartments);
             _isLoading = false; 
         }
 
-        private async void cbApartments_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbApartments_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_isLoading)
                 return;
 
             _isLoading = true;
-            var allocation = await _apartmentService.GetAllocationTypeAsync(cbApartments.MapLookUpValue().Value);
+            var allocation = _apartmentService.GetAllocationType(cbApartments.MapLookUpValue().Value);
             _isLoading = false;
             if (allocation == null)
             {

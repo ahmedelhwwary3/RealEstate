@@ -4,7 +4,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace BusinessLayer.Sales
 {
@@ -16,9 +15,9 @@ namespace BusinessLayer.Sales
             _query = query;
         }
 
-        public async Task<GetSalesOverviewResponse> GetSalesOverviewAsync(GetSalesOverviewRequest request)
+        public GetSalesOverviewResponse GetSalesOverview(GetSalesOverviewRequest request)
         {
-            return await _query.GetSalesOverviewAsync(request);
+            return _query.GetSalesOverview(request);
         }
     }
 }

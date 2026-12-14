@@ -15,7 +15,6 @@ using System.Drawing;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Contracts
@@ -43,18 +42,18 @@ namespace RealEstate.Contracts
             _mode = enFormMode.Edit;
         }
 
-        private async void frmAddEditRentalContract_Load(object sender, EventArgs e)
+        private void frmAddEditRentalContract_Load(object sender, EventArgs e)
         {
             this.AcceptButton = ctrlSearchPerson1.SearchButton;
-            await SetDefaultContractValues();
+            SetDefaultContractValues();
             if (_mode == enFormMode.Edit)
             {
                 ctrlSearchPerson1.LoadData(_personId);
-                await LoadContractDataAsync();
+                LoadContractData();
             }
         }
 
-        private async Task SetDefaultContractValues()
+        private void SetDefaultContractValues()
         {
             btnNext.Enabled = false;
             btnSave.Enabled = false;
@@ -71,9 +70,9 @@ namespace RealEstate.Contracts
             FillBuildingsInCombobox(cbBuildings, false);
         }
 
-        private async Task LoadContractDataAsync()
+        private void LoadContractData()
         {
-            var contract = await _rentalContractService.GetContractByIdAsync(_rentalContractId);
+            var contract = _rentalContractService.GetContractById(_rentalContractId);
             if (contract == null)
             {
                 MessageBox.Show(
@@ -123,7 +122,7 @@ namespace RealEstate.Contracts
             btnSave.Enabled = true;
         }
 
-        private async void btnSave_Click(object sender, EventArgs e)
+        private void btnSave_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren())
                 return;
@@ -143,7 +142,7 @@ namespace RealEstate.Contracts
                     StartDate = DateOnly.FromDateTime(dtpStartDate.Value),
                     PersonId = _personId
                 };
-                var addResponse = await _rentalContractService.AddAsync(addRequest);
+                var addResponse = _rentalContractService.Add(addRequest);
                 if (!addResponse.IsSuccess)
                 {
                     MessageBox.Show(addResponse.Message,
@@ -173,7 +172,7 @@ namespace RealEstate.Contracts
                 RentalContractId = _rentalContractId
             };
 
-            var editResponse = await _rentalContractService.UpdateAsync(editRequest);
+            var editResponse = _rentalContractService.Update(editRequest);
             if (!editResponse.IsSuccess)
             {
                 MessageBox.Show(editResponse.Message,
@@ -196,14 +195,14 @@ namespace RealEstate.Contracts
             this.Close();
         }
 
-        private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_isLoading)
                 return;
 
             var apartments = new List<LookupDTO>();
-            apartments = _mode == enFormMode.Add ? await _apartmentService.GetAvailableApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value) :
-                await _apartmentService.GetBuildingApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value);
+            apartments = _mode == enFormMode.Add ? _apartmentService.GetAvailableApartmentsLookUpItems(cbBuildings.MapLookUpValue().Value) :
+                _apartmentService.GetBuildingApartmentsLookUpItems(cbBuildings.MapLookUpValue().Value);
             cbApartments.FillLookUpItems(apartments);
         }
 

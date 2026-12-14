@@ -14,7 +14,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Contracts.RentalContracts
@@ -99,11 +98,11 @@ namespace RealEstate.Contracts.RentalContracts
 
         private long _rentalContractId;
 
-        public async Task LoadActionData(enAction action, long rentalContractId)
+        public void LoadActionData(enAction action, long rentalContractId)
         {
             _rentalContractId = rentalContractId;
             Action = action;
-            var actionData = await _rentalContractService.GetContractActionDataByIdAsync(rentalContractId);
+            var actionData = _rentalContractService.GetContractActionDataById(rentalContractId);
             if (actionData == null)
             {
                 MessageBox.Show(
@@ -147,7 +146,7 @@ namespace RealEstate.Contracts.RentalContracts
             }
         }
 
-        private async void btnSave_Click(object sender, EventArgs e)
+        private void btnSave_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren())
                 return;
@@ -165,7 +164,7 @@ namespace RealEstate.Contracts.RentalContracts
                             UserId = Session.User.UserId,
                             RentalContractId=_rentalContractId
                         };
-                        response = await _rentalContractService.DeliverApartmentAsync(request);
+                        response = _rentalContractService.DeliverApartment(request);
                         break;
                     }
                 case enAction.DepositSettlement:
@@ -177,7 +176,7 @@ namespace RealEstate.Contracts.RentalContracts
                             RentalContractId = _rentalContractId,
                             DepositRefundedAmount = Convert.ToInt64(txtDepositRefundedAmount.Text.Trim())
                         };
-                        response = await _rentalContractService.SettleDepositAsync(request);
+                        response = _rentalContractService.SettleDeposit(request);
                         break;
                     }
                 case enAction.Return:
@@ -188,7 +187,7 @@ namespace RealEstate.Contracts.RentalContracts
                             UserId = Session.User.UserId,
                             RentalContractId = _rentalContractId
                         };
-                        response = await _rentalContractService.ReturnApartmentAsync(request);
+                        response = _rentalContractService.ReturnApartment(request);
                         break;
                     }
                 case enAction.Terminate:
@@ -199,7 +198,7 @@ namespace RealEstate.Contracts.RentalContracts
                             UserId = Session.User.UserId,
                             RentalContractId = _rentalContractId
                         };
-                        response = await _rentalContractService.TerminateAsync(request);
+                        response = _rentalContractService.Terminate(request);
                         break;
                     }
             }
@@ -217,7 +216,7 @@ namespace RealEstate.Contracts.RentalContracts
                     Messages.SuccessCaption,
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
-            await LoadActionData(_action, _rentalContractId);
+            LoadActionData(_action, _rentalContractId);
             btnSave.Enabled = false;
         }
     }

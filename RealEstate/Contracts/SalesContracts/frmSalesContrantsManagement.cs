@@ -20,7 +20,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Contracts
@@ -33,11 +32,11 @@ namespace RealEstate.Contracts
             InitializeComponent();
         }
 
-        private async void frmSalesContrants_Load(object sender, EventArgs e)
+        private void frmSalesContrants_Load(object sender, EventArgs e)
         {
             SetComboboxesToDefault();
-            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
-            await RefreshSaleContractsAsync();
+            RefreshDateTimePickers(GetPeriod, dtpMin, dtpMax, btnRefresh, btnExportExcel);
+            RefreshSaleContracts();
         }
 
 
@@ -47,13 +46,13 @@ namespace RealEstate.Contracts
             cbPayementType.FillComboBox<enSalePaymentType>(Messages.AllSalePaymentTypes);
         }
 
-        private async Task RefreshSaleContractsAsync()
+        private void RefreshSaleContracts()
         {
             if (_isLoading)
                 return;
 
             _isLoading = true;
-            var contracts = await _saleContractService.SearchSalesContractsInPeriodAsync(_searchRequest);
+            var contracts = _saleContractService.SearchSalesContractsInPeriod(_searchRequest);
             dgvContracts.DataSource = contracts;
             RefreshCount();
             _isLoading = false;
@@ -61,10 +60,10 @@ namespace RealEstate.Contracts
 
         private void RefreshCount() => lblCount.Text = dgvContracts.Rows.Count.ToString("N0");
 
-        private async Task<GetPeriodResponse?> GetPeriodAsync()
+        private GetPeriodResponse? GetPeriod()
         {
             _isLoading = true;
-            var period = await _saleContractService.GetPeriodAsync(new GetSaleContractsPeriondRequest
+            var period = _saleContractService.GetPeriod(new GetSaleContractsPeriondRequest
             {
                 BuildingId = cbBuildings.MapLookUpValue(),
                 SearchText = txtFilterValue.Text.Trim()
@@ -73,42 +72,42 @@ namespace RealEstate.Contracts
             return period;
         }
 
-        private async void txtFilterValue_TextChanged(object sender, EventArgs e)
+        private void txtFilterValue_TextChanged(object sender, EventArgs e)
         {
             _searchRequest.SearchText = txtFilterValue.Text.Trim();
-            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
-            await RefreshSaleContractsAsync();
+            RefreshDateTimePickers(GetPeriod, dtpMin, dtpMax, btnRefresh, btnExportExcel);
+            RefreshSaleContracts();
         }
 
-        private async void dtpStart_ValueChanged(object sender, EventArgs e)
+        private void dtpStart_ValueChanged(object sender, EventArgs e)
         {
             _searchRequest.MinDate = DateOnly.FromDateTime(dtpMin.Value);
-            await RefreshSaleContractsAsync();
+            RefreshSaleContracts();
         }
 
-        private async void dtpEnd_ValueChanged(object sender, EventArgs e)
+        private void dtpEnd_ValueChanged(object sender, EventArgs e)
         {
             _searchRequest.MaxDate = DateOnly.FromDateTime(dtpMax.Value);
-            await RefreshSaleContractsAsync();
+            RefreshSaleContracts();
         }
 
-        private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
             _searchRequest.BuildingId = cbBuildings.MapLookUpValue();
-            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
-            await RefreshSaleContractsAsync();
+            RefreshDateTimePickers(GetPeriod, dtpMin, dtpMax, btnRefresh, btnExportExcel);
+            RefreshSaleContracts();
         }
 
 
-        private async void cbPayementType_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbPayementType_SelectedIndexChanged(object sender, EventArgs e)
         {
             _searchRequest.PaymentType = cbPayementType.MapEnumValue<enSalePaymentType>();
-            await RefreshSaleContractsAsync();
+            RefreshSaleContracts();
         }
 
-        private async void btnRefresh_Click(object sender, EventArgs e)
+        private void btnRefresh_Click(object sender, EventArgs e)
         {
-            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
+            RefreshDateTimePickers(GetPeriod, dtpMin, dtpMax, btnRefresh, btnExportExcel);
         }
 
         private void btnAddExpense_Click(object sender, EventArgs e)
@@ -193,7 +192,7 @@ namespace RealEstate.Contracts
             dgvContracts.SetEnumFormatting(e);
         }
 
-        private async void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
             long saleContractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.SaleContractId)].Value);
             if (MessageBox.Show(
@@ -203,7 +202,7 @@ namespace RealEstate.Contracts
                  MessageBoxIcon.Warning) == DialogResult.No)
                 return;
 
-            var response = await _saleContractService.DeleteWithRecieptsAndInstalllmentsAsync(saleContractId, Session.User.UserId);
+            var response = _saleContractService.DeleteWithRecieptsAndInstalllments(saleContractId, Session.User.UserId);
 
             if (!response.IsSuccess)
             {

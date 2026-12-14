@@ -13,7 +13,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Buildings
@@ -27,9 +26,9 @@ namespace RealEstate.Buildings
             _buildingId = buildingId;
         }
 
-        private async void frmBuildingDetails_Load(object sender, EventArgs e)
+        private void frmBuildingDetails_Load(object sender, EventArgs e)
         {
-            var details = await _buildingService.GetDetailsAsync(_buildingId);
+            var details = _buildingService.GetDetails(_buildingId);
             if (details == null)
             {
                 MessageBox.Show(

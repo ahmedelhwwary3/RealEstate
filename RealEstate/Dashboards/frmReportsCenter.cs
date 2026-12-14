@@ -18,7 +18,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Dashboards
@@ -31,17 +30,17 @@ namespace RealEstate.Dashboards
             InitializeComponent(); 
         }
 
-        private async void frmReportsCenter_Load(object sender, EventArgs e)
+        private void frmReportsCenter_Load(object sender, EventArgs e)
         {
             _isLoading = true;
             FillReportTypesInCombobox();
             FillBuildingsInCombobox(cbBuildings);
             _isLoading = false;
-            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpStart, dtpEnd, btnRefresh, btnExportExcel);
+            RefreshDateTimePickers(GetPeriod, dtpStart, dtpEnd, btnRefresh, btnExportExcel);
 
         }
          
-        private async void btnRefresh_Click(object sender, EventArgs e)
+        private void btnRefresh_Click(object sender, EventArgs e)
         {
             if (dtpEnd.Value.Date < dtpStart.Value.Date)
             {
@@ -66,28 +65,28 @@ namespace RealEstate.Dashboards
                 case enReportTypeFilter.ApartmentStatus:
                     {
                         _reportType = enReportTypeFilter.ApartmentStatus;
-                        var report = await _reportService.GetApartmentStatusReportAsync(request);
+                        var report = _reportService.GetApartmentStatusReport(request);
                         dgvReport.DataSource = report;
                         break;
                     }
                 case enReportTypeFilter.BuildingProfitability:
                     {
                         _reportType = enReportTypeFilter.BuildingProfitability;
-                        var report = await _reportService.GetBuildingProfitabilityReportAsync(request);
+                        var report = _reportService.GetBuildingProfitabilityReport(request);
                         dgvReport.DataSource = report;
                         break;
                     }
                 case enReportTypeFilter.ItemMovement:
                     {
                         _reportType = enReportTypeFilter.ItemMovement;
-                        var report = await _reportService.GetItemMovementReportAsync(request);
+                        var report = _reportService.GetItemMovementReport(request);
                         dgvReport.DataSource = report;
                         break;
                     }
                 case enReportTypeFilter.PurchaseInvoiceBalances:
                     {
                         _reportType = enReportTypeFilter.PurchaseInvoiceBalances;
-                        var report = await _reportService.GetPurchaseInvoiceBalancesReportAsync(request);
+                        var report = _reportService.GetPurchaseInvoiceBalancesReport(request);
                         dgvReport.DataSource = report;
                         break;
                     }
@@ -95,7 +94,7 @@ namespace RealEstate.Dashboards
                 case enReportTypeFilter.RentalInstallmentBalances:
                     {
                         _reportType = enReportTypeFilter.RentalInstallmentBalances;
-                        var report = await _reportService.GetRentalInstallmentBalancesReportAsync(request);
+                        var report = _reportService.GetRentalInstallmentBalancesReport(request);
                         dgvReport.DataSource = report;
                         break;
                     }
@@ -103,16 +102,16 @@ namespace RealEstate.Dashboards
                 default:
                     {
                         _reportType = enReportTypeFilter.SalesContractBalances;
-                        var report = await _reportService.GetSalesContractBalancesReportAsync(request);
+                        var report = _reportService.GetSalesContractBalancesReport(request);
                         dgvReport.DataSource = report;
                         break;
                     }
             }
         } 
 
-        private async Task<GetPeriodResponse?> GetPeriodAsync()
+        private GetPeriodResponse? GetPeriod()
         {
-            var period = await _reportService.GetReportPeriodAsync(new GetReportPeriodRequest
+            var period = _reportService.GetReportPeriod(new GetReportPeriodRequest
             {
                 BuildingId = cbBuildings.MapLookUpValue(),
                 ReportType = (enReportTypeFilter)cbReportType.SelectedValue
@@ -143,9 +142,9 @@ namespace RealEstate.Dashboards
             this.Close();
         }
 
-        private async void cbFilters_SelectedValueChanged(object sender, EventArgs e)
+        private void cbFilters_SelectedValueChanged(object sender, EventArgs e)
         {
-            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpStart, dtpEnd, btnRefresh, btnExportExcel);
+            RefreshDateTimePickers(GetPeriod, dtpStart, dtpEnd, btnRefresh, btnExportExcel);
         }
 
         private void dgvReport_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)

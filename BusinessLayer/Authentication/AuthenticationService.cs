@@ -2,7 +2,6 @@
 using DataAccessLayer.Repositories.User.DTOs;
 using DataAccessLayer.Repositories.Users; 
 using System.Text;
-using System.Threading.Tasks;
 
 namespace BusinessLayer.Authentication
 {
@@ -14,11 +13,11 @@ namespace BusinessLayer.Authentication
         {
             _repo = repo; 
         }
-        public async Task<bool> IsServerAvailableAsync()
+        public bool IsServerAvailable()
         {
             try
             {
-                return await _repo.CanConnectAsync();
+                return _repo.CanConnect();
             }
             catch
             {

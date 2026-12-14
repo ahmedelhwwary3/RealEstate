@@ -16,12 +16,12 @@ public class SettingService : ISettingService
         _repo = repo;
     }
 
-    public async Task<GetSettingsResponse?> GetSettingsAsync()
+    public GetSettingsResponse? GetSettings()
     {
-        return await _repo.GetSettingsAsync();
+        return _repo.GetSettings();
     }
 
-    public async Task<IsSuccessResponse> SaveAsync(SaveSettingsRequest request)
+    public IsSuccessResponse Save(SaveSettingsRequest request)
     { 
         if (request.BackupTime.Hour > 23 || request.BackupTime.Hour < 0)
             return new IsSuccessResponse
@@ -35,7 +35,7 @@ public class SettingService : ISettingService
                 IsSuccess = false,
                 Message = "يجب إدخال اسم الشركة / المقاول."
             };
-        bool isInitialSettings = await _repo.IsInitialSettingsAsync();
+        bool isInitialSettings = _repo.IsInitialSettings();
         if (isInitialSettings)
         {
             var settings = new Setting
@@ -52,8 +52,8 @@ public class SettingService : ISettingService
                 SecondaryPhone=request.SecondaryPhone 
             };
 
-            await _repo.AddAsync(settings);
-            int rowsAffected0 = await _repo.SaveChangesAsync();
+            _repo.Add(settings);
+            int rowsAffected0 = _repo.SaveChanges();
             return new IsSuccessResponse
             { 
                 IsSuccess=true,
@@ -61,7 +61,7 @@ public class SettingService : ISettingService
             };
         }
 
-        var prevSettings = await _repo.GetFullSettingsAsync();
+        var prevSettings = _repo.GetFullSettings();
         prevSettings.AdminAutoLockMinutes = request.AdminAutoLockMinutes;   
         prevSettings.EmployeeAutoLockMinutes = request.EmployeeAutoLockMinutes;
         prevSettings.ModifiedAt = DateTime.UtcNow;
@@ -72,7 +72,7 @@ public class SettingService : ISettingService
         prevSettings.MainPhone = request.MainPhone;
         prevSettings.ModifiedBy = request.ModifiedBy;
         prevSettings.SecondaryPhone = request.SecondaryPhone;
-        int rowsAffected = await _repo.SaveChangesAsync();
+        int rowsAffected = _repo.SaveChanges();
         return new IsSuccessResponse
         {
             IsSuccess = true,

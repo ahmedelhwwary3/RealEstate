@@ -49,13 +49,6 @@ namespace DataAccessLayer
                 setContextCmd.ExecuteNonQuery();
         }
 
-        private async Task ExecuteSessionContextAsync(
-            SqlCommand setContextCmd)
-        {
-            if (setContextCmd.Parameters.Count > 0)
-                await setContextCmd.ExecuteNonQueryAsync();
-        }
-
         // =========================
         // Scalar
         // =========================
@@ -70,18 +63,6 @@ namespace DataAccessLayer
             cmd.CommandType = CommandType.StoredProcedure;
 
             return cmd.ExecuteScalar();
-        }
-
-        public async Task<object?> ExecuteScalarAsync(string spName)
-        {
-            using var CN = new SqlConnection(_connectionString);
-            using var cmd = new SqlCommand(spName, CN);
-
-            await CN.OpenAsync();
-
-            cmd.CommandType = CommandType.StoredProcedure;
-
-            return await cmd.ExecuteScalarAsync();
         }
 
         public object? ExecuteScalar(
@@ -105,27 +86,6 @@ namespace DataAccessLayer
             return cmd.ExecuteScalar();
         }
 
-        public async Task<object?> ExecuteScalarAsync(
-            string spName,
-            HashSet<SqlParameter> Parameters)
-        {
-            using var CN = new SqlConnection(_connectionString);
-            using var cmd = new SqlCommand(spName, CN);
-            using var setContextCmd =
-                new SqlCommand(SessionContextSP, CN);
-
-            await CN.OpenAsync();
-
-            cmd.CommandType = CommandType.StoredProcedure;
-            setContextCmd.CommandType = CommandType.StoredProcedure;
-
-            AddParameters(cmd, setContextCmd, Parameters);
-
-            await ExecuteSessionContextAsync(setContextCmd);
-
-            return await cmd.ExecuteScalarAsync();
-        }
-
         // =========================
         // NonQuery
         // =========================
@@ -140,18 +100,6 @@ namespace DataAccessLayer
             cmd.CommandType = CommandType.StoredProcedure;
 
             return cmd.ExecuteNonQuery() > 0;
-        }
-
-        public async Task<bool> ExecuteNonQueryAsync(string spName)
-        {
-            using var CN = new SqlConnection(_connectionString);
-            using var cmd = new SqlCommand(spName, CN);
-
-            await CN.OpenAsync();
-
-            cmd.CommandType = CommandType.StoredProcedure;
-
-            return await cmd.ExecuteNonQueryAsync() > 0;
         }
 
         public bool ExecuteNonQuery(
@@ -173,27 +121,6 @@ namespace DataAccessLayer
             ExecuteSessionContext(setContextCmd);
 
             return cmd.ExecuteNonQuery() > 0;
-        }
-
-        public async Task<bool> ExecuteNonQueryAsync(
-            string spName,
-            HashSet<SqlParameter> Parameters)
-        {
-            using var CN = new SqlConnection(_connectionString);
-            using var cmd = new SqlCommand(spName, CN);
-            using var setContextCmd =
-                new SqlCommand(SessionContextSP, CN);
-
-            await CN.OpenAsync();
-
-            cmd.CommandType = CommandType.StoredProcedure;
-            setContextCmd.CommandType = CommandType.StoredProcedure;
-
-            AddParameters(cmd, setContextCmd, Parameters);
-
-            await ExecuteSessionContextAsync(setContextCmd);
-
-            return await cmd.ExecuteNonQueryAsync() > 0;
         }
 
         // =========================
@@ -280,7 +207,7 @@ namespace DataAccessLayer
                 CultureInfo.InvariantCulture);
         }
 
-        public async Task<T?> ExecuteMultipleObjectAsync<T>(
+        public T? ExecuteMultipleObject<T>(
     string spName,
     HashSet<SqlParameter> parameters)
     where T : class, new()
@@ -290,16 +217,16 @@ namespace DataAccessLayer
             using var cmd = new SqlCommand(spName, CN);
             using var setContextCmd = new SqlCommand(SessionContextSP, CN);
 
-            await CN.OpenAsync();
+            CN.Open();
 
             cmd.CommandType = CommandType.StoredProcedure;
             setContextCmd.CommandType = CommandType.StoredProcedure;
 
             AddParameters(cmd, setContextCmd, parameters);
 
-            await ExecuteSessionContextAsync(setContextCmd);
+            ExecuteSessionContext(setContextCmd);
 
-            using var reader = await cmd.ExecuteReaderAsync();
+            using var reader = cmd.ExecuteReader();
 
             var result = new T();
 
@@ -339,7 +266,7 @@ namespace DataAccessLayer
 
                     var list = (IList)property.GetValue(result)!;
 
-                    while (await reader.ReadAsync())
+                    while (reader.Read())
                     {
                         var item = MapToObject(elementType, reader);
                         list.Add(item);
@@ -347,7 +274,7 @@ namespace DataAccessLayer
                 }
                 else
                 {
-                    if (await reader.ReadAsync())
+                    if (reader.Read())
                     {
                         var value = MapToObject(property.PropertyType, reader);
 
@@ -355,14 +282,14 @@ namespace DataAccessLayer
                     }
 
                     // Consume remaining rows if this is an object Result Set.
-                    while (await reader.ReadAsync())
+                    while (reader.Read())
                     {
                     }
                 }
 
                 propertyIndex++;
 
-            } while (await reader.NextResultAsync());
+            } while (reader.NextResult());
 
             return result;
         }
@@ -428,24 +355,6 @@ namespace DataAccessLayer
             return MapToObject<T>(reader);
         }
 
-        public async Task<T?> ExecuteObjectAsync<T>(string spName)
-            where T : class, new()
-        {
-            using var CN = new SqlConnection(_connectionString);
-            using var cmd = new SqlCommand(spName, CN);
-
-            await CN.OpenAsync();
-
-            cmd.CommandType = CommandType.StoredProcedure;
-
-            using var reader = await cmd.ExecuteReaderAsync();
-
-            if (!await reader.ReadAsync())
-                return null;
-
-            return MapToObject<T>(reader);
-        }
-
         public T? ExecuteObject<T>(
             string spName,
             HashSet<SqlParameter> Parameters)
@@ -473,33 +382,6 @@ namespace DataAccessLayer
             return MapToObject<T>(reader);
         }
 
-        public async Task<T?> ExecuteObjectAsync<T>(
-            string spName,
-            HashSet<SqlParameter> Parameters)
-            where T : class, new()
-        {
-            using var CN = new SqlConnection(_connectionString);
-            using var cmd = new SqlCommand(spName, CN);
-            using var setContextCmd =
-                new SqlCommand(SessionContextSP, CN);
-
-            await CN.OpenAsync();
-
-            cmd.CommandType = CommandType.StoredProcedure;
-            setContextCmd.CommandType = CommandType.StoredProcedure;
-
-            AddParameters(cmd, setContextCmd, Parameters);
-
-            await ExecuteSessionContextAsync(setContextCmd);
-
-            using var reader = await cmd.ExecuteReaderAsync();
-
-            if (!await reader.ReadAsync())
-                return null;
-
-            return MapToObject<T>(reader);
-        }
-
         // =========================
         // Execute List
         // =========================
@@ -519,27 +401,6 @@ namespace DataAccessLayer
             using var reader = cmd.ExecuteReader();
 
             while (reader.Read())
-                result.Add(MapToObject<T>(reader));
-
-            return result;
-        }
-
-        public async Task<List<T>> ExecuteListAsync<T>(
-            string spName)
-            where T : class, new()
-        {
-            List<T> result = new();
-
-            using var CN = new SqlConnection(_connectionString);
-            using var cmd = new SqlCommand(spName, CN);
-
-            await CN.OpenAsync();
-
-            cmd.CommandType = CommandType.StoredProcedure;
-
-            using var reader = await cmd.ExecuteReaderAsync();
-
-            while (await reader.ReadAsync())
                 result.Add(MapToObject<T>(reader));
 
             return result;
@@ -574,34 +435,6 @@ namespace DataAccessLayer
             return result;
         }
 
-        public async Task<List<T>> ExecuteListAsync<T>(
-            string spName,
-            HashSet<SqlParameter> Parameters)
-            where T : class, new()
-        {
-            List<T> result = new();
-
-            using var CN = new SqlConnection(_connectionString);
-            using var cmd = new SqlCommand(spName, CN);
-            using var setContextCmd =
-                new SqlCommand(SessionContextSP, CN);
-
-            await CN.OpenAsync();
-
-            cmd.CommandType = CommandType.StoredProcedure;
-            setContextCmd.CommandType = CommandType.StoredProcedure;
-
-            AddParameters(cmd, setContextCmd, Parameters);
-
-            await ExecuteSessionContextAsync(setContextCmd);
-
-            using var reader = await cmd.ExecuteReaderAsync();
-
-            while (await reader.ReadAsync())
-                result.Add(MapToObject<T>(reader));
-
-            return result;
-        }
          
     }
 }

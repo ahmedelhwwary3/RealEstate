@@ -9,7 +9,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.People.Controls
@@ -94,7 +93,7 @@ namespace RealEstate.People.Controls
         private void llEditPerson_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             frmAddEditPerson frm = new frmAddEditPerson(_person.PersonId);
-            frm.OnPersonDataSaved += async (sender, e) => { LoadData(e.PersonId); };
+            frm.OnPersonDataSaved += (sender, e) => { LoadData(e.PersonId); };
             frm.ShowDialog();
             LoadData(_person);
         }

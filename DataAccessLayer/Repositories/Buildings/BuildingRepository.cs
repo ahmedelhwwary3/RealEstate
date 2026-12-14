@@ -11,9 +11,9 @@ namespace RepositoryLayer.Repositories.Buildings
     {
         public BuildingRepository(RealEstateDbContext context) : base(context) { }
 
-        public async Task<GetBuildingByIdResponse?> GetBuildingByIdAsync(long Id)
+        public GetBuildingByIdResponse? GetBuildingById(long Id)
         {
-            return await Context.Buildings
+            return Context.Buildings
                 .AsNoTracking()
                 .Where(b => b.BuildingId == Id)
                 .Select(b => new GetBuildingByIdResponse
@@ -24,10 +24,10 @@ namespace RepositoryLayer.Repositories.Buildings
                     ConstructionStatus = b.ConstructionStatus,
                     ConstructionDate=b.ConstructionDate,
                     Notes=b.Notes
-                }).SingleOrDefaultAsync();
+                }).SingleOrDefault();
         }
 
-        public async Task<List<BuildingItemResponse>> SearchBuildingsAsync(SearchBuildingsRequest request)
+        public List<BuildingItemResponse> SearchBuildings(SearchBuildingsRequest request)
         {
             var query = Context.Buildings
                    .AsNoTracking()
@@ -36,7 +36,7 @@ namespace RepositoryLayer.Repositories.Buildings
                     (string.IsNullOrEmpty(request.BuildingName) || b.BuildingName.Contains(request.BuildingName)) &&
                      (request.ConstructionStatus == null || b.ConstructionStatus == request.ConstructionStatus));
 
-            return await query.Select(b => new BuildingItemResponse
+            return query.Select(b => new BuildingItemResponse
             {
                 Address = b.Address,
                 BuildingName = b.BuildingName,
@@ -49,7 +49,7 @@ namespace RepositoryLayer.Repositories.Buildings
                 ConstructionDate = b.ConstructionDate
             })
                 .OrderBy(b=>b.ConstructionDate).ThenBy(b=>b.BuildingName)
-                .ToListAsync();
+                .ToList();
         }
 
         public List<LookupDTO> GetBuildingsLookUp()
@@ -65,12 +65,12 @@ namespace RepositoryLayer.Repositories.Buildings
                 .ToList();
         }
 
-        public async Task<GetBuildingDetailsResponse?> GetDetailsAsync(long Id)
+        public GetBuildingDetailsResponse? GetDetails(long Id)
         {
             var query = Context.Buildings
                 .AsNoTracking()
                 .Where(b => b.BuildingId == Id);
-            return await query.Select(b => new GetBuildingDetailsResponse
+            return query.Select(b => new GetBuildingDetailsResponse
             {
                 Address = b.Address, 
                 Notes = b.Notes,
@@ -100,7 +100,7 @@ namespace RepositoryLayer.Repositories.Buildings
                     FinishingType=a.FinishingType,
                     RoomsCount=a.RoomsCount 
                 }).ToList()
-            }).SingleOrDefaultAsync();
+            }).SingleOrDefault();
         }
     }
 }

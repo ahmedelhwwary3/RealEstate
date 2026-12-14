@@ -14,7 +14,6 @@ using System.Drawing;
 using System.Linq;
 using System.Net;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Core
@@ -28,7 +27,7 @@ namespace RealEstate.Core
             InitializeComponent(); 
         }
 
-        private async void btnSave_Click(object sender, EventArgs e)
+        private void btnSave_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren() || !HandlePersonImage())
                 return;
@@ -54,7 +53,7 @@ namespace RealEstate.Core
                 request.EmployeeAutoLockMinutes = (short)nudEmployeeAutoLock.Value;
             }
            
-            var response = await _settingsService.SaveAsync(request);
+            var response = _settingsService.Save(request);
             if (!response.IsSuccess)
             {
                 MessageBox.Show(response.Message,
@@ -117,17 +116,17 @@ namespace RealEstate.Core
             this.Close();
         }
 
-        private async void frmSettings_Load(object sender, EventArgs e)
+        private void frmSettings_Load(object sender, EventArgs e)
         {
             SetDefaultData();
-            var settings = await _settingsService.GetSettingsAsync();
+            var settings = _settingsService.GetSettings();
             if (settings == null)
                 return;
 
-            LoadDataAsync(settings);
+            LoadData(settings);
         }
 
-        private void LoadDataAsync(GetSettingsResponse settings)
+        private void LoadData(GetSettingsResponse settings)
         {
             txtAddress.Text = settings.Address;
             txtCompanyName.Text = settings.CompanyName;

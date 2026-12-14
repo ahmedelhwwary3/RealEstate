@@ -10,14 +10,14 @@ namespace DataAccessLayer.Repositories.Settings
         {
         }
 
-        public async Task< Entities.Setting?> GetFullSettingsAsync()
+        public  Entities.Setting? GetFullSettings()
         {
-            return await Context.Settings.SingleOrDefaultAsync();
+            return Context.Settings.SingleOrDefault();
         }
 
-        public async Task<GetSettingsResponse?> GetSettingsAsync()
+        public GetSettingsResponse? GetSettings()
         {
-            return await Context.Settings
+            return Context.Settings
                 .AsNoTracking()
                 .Select(s=>new GetSettingsResponse
             {
@@ -29,12 +29,12 @@ namespace DataAccessLayer.Repositories.Settings
                     LogoPath=s.LogoPath,
                     MainPhone=s.MainPhone,
                     SecondaryPhone=s.SecondaryPhone
-            }).SingleOrDefaultAsync();
+            }).SingleOrDefault();
         }
 
-        public async Task<bool> IsInitialSettingsAsync()
+        public bool IsInitialSettings()
         {
-            return !await Context.Settings.AnyAsync();
+            return !Context.Settings.Any();
         }
     }
 }

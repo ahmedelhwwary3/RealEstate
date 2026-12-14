@@ -15,7 +15,6 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.People
@@ -47,7 +46,7 @@ namespace RealEstate.People
             _mode = enFormMode.Edit;
         }
 
-        private async void frmAddEditPerson_Load(object sender, EventArgs e)
+        private void frmAddEditPerson_Load(object sender, EventArgs e)
         {
             SetDefaultData();
             if (_mode == enFormMode.Edit)
@@ -95,7 +94,7 @@ namespace RealEstate.People
                 Messages.AddPerson : Messages.UpdatePerson;
         }
 
-        private async void btnSave_Click(object sender, EventArgs e)
+        private void btnSave_Click(object sender, EventArgs e)
         {
             if (_mode == enFormMode.Edit)
             {
@@ -112,7 +111,7 @@ namespace RealEstate.People
                     NationalId = txtNationalId.Text.Trim()
 
                 };
-                var editResponse = await _personService.UpdateAsync(editRequest);
+                var editResponse = _personService.Update(editRequest);
                 if (!editResponse.IsSuccess)
                 {
                     MessageBox.Show(editResponse.Message,
@@ -142,7 +141,7 @@ namespace RealEstate.People
                 NationalId = txtNationalId.Text.Trim(),
                 Notes = txtNotes.Text.Trim()
             };
-            var response = await _personService.AddAsync(addRequest);
+            var response = _personService.Add(addRequest);
             if (!response.IsSuccess)
             {
                 MessageBox.Show(response.Message,

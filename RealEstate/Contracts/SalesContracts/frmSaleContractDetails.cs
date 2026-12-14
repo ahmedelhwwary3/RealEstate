@@ -14,7 +14,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Contracts
@@ -38,16 +37,16 @@ namespace RealEstate.Contracts
             frm.ShowDialog();
         }
 
-        private async void frmContractDetails_Load(object sender, EventArgs e)
+        private void frmContractDetails_Load(object sender, EventArgs e)
         {
             SetDefaultValues();
-            await LoadSaleContractAsync();
+            LoadSaleContract();
         }
 
-        private async Task LoadSaleContractAsync()
+        private void LoadSaleContract()
         {
             _isLoading = true;
-            var contract = await _saleContractService.GetContractWithInstallmentsAsync(_saleContractId);
+            var contract = _saleContractService.GetContractWithInstallments(_saleContractId);
             _isLoading = false;
             if (contract == null)
             {

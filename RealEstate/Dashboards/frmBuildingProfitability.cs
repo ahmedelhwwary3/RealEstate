@@ -16,7 +16,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RealEstate.Dashboards
@@ -37,16 +36,16 @@ namespace RealEstate.Dashboards
         {
             ExportHelper.ExportExcel(dgvReport);
         }
-        private async void frmBuildingProfitability_Load(object sender, EventArgs e)
+        private void frmBuildingProfitability_Load(object sender, EventArgs e)
         {
             FillBuildingsInCombobox(cbBuildings);
-            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpStart, dtpEnd, btnRefresh, btnExportExcel);
-            await SearchBuildingProfitAsync();
+            RefreshDateTimePickers(GetPeriod, dtpStart, dtpEnd, btnRefresh, btnExportExcel);
+            SearchBuildingProfit();
         } 
            
-        private async Task< GetPeriodResponse?> GetPeriodAsync()
+        private  GetPeriodResponse? GetPeriod()
         {
-            var period = await _reportService.GetReportPeriodAsync(new GetReportPeriodRequest
+            var period = _reportService.GetReportPeriod(new GetReportPeriodRequest
             {
                 BuildingId = cbBuildings.MapLookUpValue(),
                 ReportType = enReportTypeFilter.BuildingProfitability
@@ -54,7 +53,7 @@ namespace RealEstate.Dashboards
             return period;
         }
 
-        private async void btnRefresh_Click(object sender, EventArgs e)
+        private void btnRefresh_Click(object sender, EventArgs e)
         {
             if (dtpEnd.Value.Date < dtpStart.Value.Date)
             {
@@ -66,17 +65,17 @@ namespace RealEstate.Dashboards
                 return;
             }
             btnRefresh.Enabled = false;
-            await SearchBuildingProfitAsync();
+            SearchBuildingProfit();
             btnRefresh.Enabled = true;
         }
          
 
-        private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
-            await SearchBuildingProfitAsync();
+            SearchBuildingProfit();
         }
 
-        private async Task SearchBuildingProfitAsync()
+        private void SearchBuildingProfit()
         {
             var request = new GetReportRequest
             {
@@ -84,7 +83,7 @@ namespace RealEstate.Dashboards
                 StartDate=dtpStart.Value,
                 EndDate=dtpEnd.Value
             };
-            var profits = await _reportService.GetBuildingProfitabilityReportAsync(request);
+            var profits = _reportService.GetBuildingProfitabilityReport(request);
             dgvReport.DataSource = profits;
         }
 

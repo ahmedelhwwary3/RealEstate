@@ -12,7 +12,6 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using BusinessLayer.Users;
 using DataAccessLayer.Helpers;
@@ -38,7 +37,7 @@ namespace RealEstate.Users
             _mode = enFormMode.Edit;
         }
 
-        private async void btnSave_Click(object sender, EventArgs e)
+        private void btnSave_Click(object sender, EventArgs e)
         {
             if (_mode == enFormMode.Edit)
             {
@@ -49,7 +48,7 @@ namespace RealEstate.Users
                     FullName = txtFullName.Text.Trim(),
                     UserType = rbEmployee.Checked ? enUserType.Employee : enUserType.Admin
                 };
-                var editResponse = await _userService.UpdateAsync(editRequest);
+                var editResponse = _userService.Update(editRequest);
                 if (!editResponse.IsSuccess)
                 {
                     MessageBox.Show(editResponse.Message,
@@ -78,7 +77,7 @@ namespace RealEstate.Users
                 CreatedByUserId = Session.User.UserId,
                 UserName = txtUserName.Text.Trim()
             };
-            var response = await _userService.AddAsync(addRequest);
+            var response = _userService.Add(addRequest);
             if (!response.IsSuccess)
             {
                 MessageBox.Show(response.Message,
@@ -102,12 +101,12 @@ namespace RealEstate.Users
             this.Close();
         }
 
-        private async void frmAddEditUser_Load(object sender, EventArgs e)
+        private void frmAddEditUser_Load(object sender, EventArgs e)
         {
             SetDefaultData();
             if (_mode == enFormMode.Edit)
             {
-                await LoadDataAsync();
+                LoadData();
             }
         }
 
@@ -137,9 +136,9 @@ namespace RealEstate.Users
             lblTitle.Text = _mode == enFormMode.Add ?
                 Messages.AddUser: Messages.UpdateUser; 
         }
-        private async Task LoadDataAsync()
+        private void LoadData()
         {
-            var user = await _userService.GetByIdAsync(_userId);
+            var user = _userService.GetById(_userId);
             if (user == null)
             {
                 MessageBox.Show(Messages.UserNotFoundText,

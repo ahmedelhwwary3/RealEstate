@@ -19,7 +19,6 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Net.WebRequestMethods;
 
@@ -33,12 +32,12 @@ namespace RealEstate.Dashboards
             InitializeComponent();
         }
 
-        private async void frmSalesDashboard_Load(object sender, EventArgs e)
+        private void frmSalesDashboard_Load(object sender, EventArgs e)
         {
             SetDefaultValues();
             _filter = new GetSalesOverviewRequest();
             FillBuildingsInCombobox(cbBuildings);
-            await SearchSalesAsync(_filter);
+            SearchSales(_filter);
         }
 
         private void SetDefaultValues()
@@ -81,9 +80,9 @@ namespace RealEstate.Dashboards
             lblTotalInstallmentsPercent.Text = Messages.NotAvailable;
         }
 
-        private async Task SearchSalesAsync(GetSalesOverviewRequest filter)
+        private void SearchSales(GetSalesOverviewRequest filter)
         {
-            var sales = await _salesService.GetSalesOverviewAsync(filter);
+            var sales = _salesService.GetSalesOverview(filter);
             //1. contracts 
             lblCashContractsPercent.Text = sales.SalesAndCollections.CashValuePercentage.ToPercentageString();
             lblInstallmentContractsPercent.Text = sales.SalesAndCollections.InstallmentValuePercentage.ToPercentageString();
@@ -125,15 +124,15 @@ namespace RealEstate.Dashboards
 
         }
 
-        private async void btnRefresh_Click(object sender, EventArgs e)
+        private void btnRefresh_Click(object sender, EventArgs e)
         {
-            await SearchSalesAsync(_filter);
+            SearchSales(_filter);
         }
 
-        private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
             _filter.BuildingId = cbBuildings.MapLookUpValue();
-            await SearchSalesAsync(_filter);
+            SearchSales(_filter);
         }
 
         private void dgvTopOverdueInstallments_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)

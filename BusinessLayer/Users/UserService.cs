@@ -19,7 +19,7 @@ public class UserService : IUserService
         _repo = repo;
     }
 
-    public async Task<IsSuccessAddResponse> AddAsync(AddUserRequest request)
+    public IsSuccessAddResponse Add(AddUserRequest request)
     {
         if (request.Password != request.ConfirmPassword)
             return new IsSuccessAddResponse
@@ -28,7 +28,7 @@ public class UserService : IUserService
                 Message = "كلمتا السر غير متطابقتان."
             };
 
-        bool isUniqueUserName = await _repo.IsUniqueUserNameAsync(request.UserName);
+        bool isUniqueUserName = _repo.IsUniqueUserName(request.UserName);
         if (!isUniqueUserName)
             return new IsSuccessAddResponse
             {
@@ -64,8 +64,8 @@ public class UserService : IUserService
             UserType=request.UserType  
         }; 
 
-        await _repo.AddAsync(user);
-        int rowsAffected = await _repo.SaveChangesAsync();
+        _repo.Add(user);
+        int rowsAffected = _repo.SaveChanges();
         return new IsSuccessAddResponse
         {
             IsSuccess = true,
@@ -75,9 +75,9 @@ public class UserService : IUserService
 
     }
 
-    public async Task<IsSuccessResponse> ChangeActivityStatusAsync(long userId)
+    public IsSuccessResponse ChangeActivityStatus(long userId)
     {
-        var user = await _repo.FindAsync(userId);
+        var user = _repo.Find(userId);
         if (user == null)
             return new IsSuccessResponse
             {
@@ -88,14 +88,14 @@ public class UserService : IUserService
         bool isActive = user.IsActive; 
         string newStatus = isActive ? "تعطيل" : "تنشيط";
         user.IsActive = !isActive;
-        int rowsAffected = await _repo.SaveChangesAsync();
+        int rowsAffected = _repo.SaveChanges();
         return new IsSuccessResponse { IsSuccess = true, Message = $"تم {newStatus} المستخدم بنجاح." };
     }
 
-    public async Task<IsSuccessResponse> ChangePasswordAsync(ChangeUserPasswordRequest request)
+    public IsSuccessResponse ChangePassword(ChangeUserPasswordRequest request)
     {
-        var userToUpdate = await _repo.FindAsync(request.UserId);
-        var loggedUser = await _repo.FindAsync(request.LoggedUserId);
+        var userToUpdate = _repo.Find(request.UserId);
+        var loggedUser = _repo.Find(request.LoggedUserId);
 
         if (loggedUser.UserType != enUserType.Admin)
         {
@@ -160,7 +160,7 @@ public class UserService : IUserService
             };
 
         userToUpdate.PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.NewPassword);
-        int rowsAffected = await _repo.SaveChangesAsync();
+        int rowsAffected = _repo.SaveChanges();
         return new IsSuccessResponse
         {
             IsSuccess = true,
@@ -168,9 +168,9 @@ public class UserService : IUserService
         };
     }
 
-    public async Task<IsSuccessResponse> DeleteIfNotLoggedAdminAsync(long userToDeleteId, long loggedAdminId)
+    public IsSuccessResponse DeleteIfNotLoggedAdmin(long userToDeleteId, long loggedAdminId)
     {
-        var user = await _repo.FindAsync(userToDeleteId);
+        var user = _repo.Find(userToDeleteId);
 
         if (userToDeleteId == loggedAdminId)
             return new IsSuccessResponse
@@ -189,7 +189,7 @@ public class UserService : IUserService
         _repo.Delete(user); 
         try
         {
-            int rowsAffected = await _repo.SaveChangesAsync();
+            int rowsAffected = _repo.SaveChanges();
         }
         catch 
         {
@@ -206,25 +206,25 @@ public class UserService : IUserService
         };
     }
 
-    public async Task<GetUserById?> GetByIdAsync(long userId)
+    public GetUserById? GetById(long userId)
     {
-        return await _repo.GetByIdAsync(userId);
+        return _repo.GetById(userId);
     }
 
-    public async Task<string?> GetUserNameByIdAsync(long userId)
+    public string? GetUserNameById(long userId)
     {
-        return await _repo.GetUserNameByIdAsync(userId);
+        return _repo.GetUserNameById(userId);
     }
      
 
-    public async Task<List<SearchUsersItemResponse>> SearchUsersAsync(SearchUsersRequest request)
+    public List<SearchUsersItemResponse> SearchUsers(SearchUsersRequest request)
     {
-        return await _repo.SearchUsersAsync(request);
+        return _repo.SearchUsers(request);
     }
 
-    public async Task<IsSuccessResponse> UpdateAsync(UpdateUserRequest request)
+    public IsSuccessResponse Update(UpdateUserRequest request)
     {
-        var user = await _repo.FindAsync(request.UserId);
+        var user = _repo.Find(request.UserId);
         if (user == null)
             return new IsSuccessResponse
             {
@@ -235,7 +235,7 @@ public class UserService : IUserService
         user.IsActive = request.IsActive;
         user.FullName = request.FullName;
         user.UserType = request.UserType; 
-        int rowsAffected = await _repo.SaveChangesAsync();
+        int rowsAffected = _repo.SaveChanges();
         return new IsSuccessResponse
         {
             IsSuccess = true,

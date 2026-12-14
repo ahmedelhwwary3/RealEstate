@@ -27,41 +27,41 @@ namespace PresentationLayer.Users
         }
 
 
-        private async void frmUsersManagement_Load(object sender, EventArgs e)
+        private void frmUsersManagement_Load(object sender, EventArgs e)
         {
             SetComboBoxesToDefault();
-            await SearchUsersAsync();
+            SearchUsers();
 
         }
 
-        private async Task SearchUsersAsync()
+        private void SearchUsers()
         {
             if (_isLoading)
                 return;
 
             _isLoading = true;
-            var response = await _userService.SearchUsersAsync(_searchRequest);
+            var response = _userService.SearchUsers(_searchRequest);
             dgvUsers.DataSource = response;
             RefressCount();
             _isLoading = false;
         }
 
-        private async void cbUserType_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbUserType_SelectedIndexChanged(object sender, EventArgs e)
         {
             _searchRequest.UserType = cbUserType.MapEnumValue<enUserType>();
-            await SearchUsersAsync();
+            SearchUsers();
         }
 
-        private async void cbStatus_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
             _searchRequest.IsActive = cbStatus.MapActivityStatus();
-            await SearchUsersAsync();
+            SearchUsers();
         }
 
-        private async void txtFilterValue_TextChanged(object sender, EventArgs e)
+        private void txtFilterValue_TextChanged(object sender, EventArgs e)
         {
             _searchRequest.SearchText = txtFilterValue.Text.Trim();
-            await SearchUsersAsync();
+            SearchUsers();
         }
 
         private void SetComboBoxesToDefault()
@@ -77,7 +77,7 @@ namespace PresentationLayer.Users
 
 
 
-        private async void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
+        private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
         {
             if (dgvUsers.CurrentRow == null || dgvUsers.Rows.Count == 0)
             {
@@ -154,7 +154,7 @@ namespace PresentationLayer.Users
             frmUsersManagement_Load(sender, e);
         }
 
-        private async void DeleteUserToolStripMenuItem_Click(object sender, EventArgs e)
+        private void DeleteUserToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var cells = dgvUsers.CurrentRow.Cells;
             long userId = (long)cells[nameof(SearchUsersItemResponse.UserId)].Value;
@@ -166,7 +166,7 @@ namespace PresentationLayer.Users
                  MessageBoxIcon.Warning) == DialogResult.No)
                 return;
 
-            var response = await _userService.DeleteIfNotLoggedAdminAsync(userId, Session.User.UserId);
+            var response = _userService.DeleteIfNotLoggedAdmin(userId, Session.User.UserId);
 
             if (!response.IsSuccess)
             {
@@ -181,11 +181,11 @@ namespace PresentationLayer.Users
                     Messages.SuccessCaption,
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
-            await SearchUsersAsync();
+            SearchUsers();
 
         }
 
-        private async void ChangeUserStatusToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ChangeUserStatusToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var cells = dgvUsers.CurrentRow.Cells;
             long userId = (long)cells[nameof(SearchUsersItemResponse.UserId)].Value;
@@ -197,7 +197,7 @@ namespace PresentationLayer.Users
                  MessageBoxIcon.Warning) == DialogResult.No)
                 return;
 
-            var response = await _userService.ChangeActivityStatusAsync(userId);
+            var response = _userService.ChangeActivityStatus(userId);
 
             if (!response.IsSuccess)
             {
@@ -213,12 +213,12 @@ namespace PresentationLayer.Users
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 
-            await SearchUsersAsync();
+            SearchUsers();
         }
 
-        private async void btnRefresh_Click(object sender, EventArgs e)
+        private void btnRefresh_Click(object sender, EventArgs e)
         {
-            await SearchUsersAsync();
+            SearchUsers();
         }
 
         private void AddUserToolStripMenuItem_Click(object sender, EventArgs e)
