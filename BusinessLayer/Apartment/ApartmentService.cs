@@ -186,9 +186,9 @@ public class ApartmentService : IApartmentService
         return await _repo.GetAvailableApartmentsLookUpItemsAsync(buildingId);
     }
 
-    public async Task<List<LookupDTO>> GetBlockedApartmentsLookUpItemsAsync(long buildingId)
+    public async Task<List<LookupDTO>> GetBlockedApartmentsLookUpItemsAsync(long buildingId,long personId)
     {
-        return await _repo.GetUnpaidContractApartmentsLookUpItemsAsync(buildingId);
+        return await _repo.GetUnpaidContractApartmentsLookUpItemsAsync(buildingId, personId);
     }
 
     public async Task<GetAllocationTypeResponse?> GetAllocationTypeAsync(long apartmentId)

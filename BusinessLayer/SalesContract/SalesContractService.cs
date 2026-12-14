@@ -22,10 +22,10 @@ public class SalesContractService : ISalesContractService
 {
     private readonly ISalesContractRepository _repo;
     private readonly IReceiptAllocationRepository _receiptAllocationService;
-    private readonly ISaleInstallmentRepository _saleInstallmentService;
+    private readonly ISaleInstallmentRepository _saleInstallmentRepo;
     private readonly IApartmentRepository _apartmentRepo;
     private readonly IReceiptRepository _receiptRepo; 
-    private readonly IUserRepository _userRepo;
+    private readonly IUserRepository _userRepo; 
 
     public SalesContractService(
         ISalesContractRepository repo,
@@ -37,7 +37,7 @@ public class SalesContractService : ISalesContractService
     {
         _repo = repo;
         _receiptAllocationService = receiptAllocationRepo;
-        _saleInstallmentService = saleInstallmentRepo;
+        _saleInstallmentRepo = saleInstallmentRepo;
         _apartmentRepo = apartmentRepository;
         _receiptRepo = recieptRepo;
         _userRepo = userRepo;
@@ -57,7 +57,7 @@ public class SalesContractService : ISalesContractService
                 Message = "بيانات الإدخال غير صحيحة."
             };
         }
-        DateOnly? expectedHandoverDate = request?.FirstDueDate.Value.AddMonths(request.InstallmentCount.Value)??null;
+        DateOnly? expectedHandoverDate = request.FirstDueDate.HasValue ? request.FirstDueDate.Value.AddMonths(request.InstallmentCount.Value):null;
          
         var apartmentBlockStatus = await _apartmentRepo.IsBlocked(request.ApartmentId);
         if (apartmentBlockStatus == null)
@@ -95,8 +95,7 @@ public class SalesContractService : ISalesContractService
             ExpectedHandoverDate = expectedHandoverDate,
             FirstDueDate = request?.FirstDueDate
         };
-
-
+        
         if (request.InstallmentCount != null || request.FirstDueDate != null)
         { 
             decimal installmentAmount = (request.ContractPrice - request.DownPayment) / (decimal)request.InstallmentCount;
@@ -151,7 +150,7 @@ public class SalesContractService : ISalesContractService
                     _receiptAllocationService.Delete(allocation);
                     _receiptRepo.Delete(allocation.Receipt);
                 }
-                _saleInstallmentService.Delete(installment);
+                _saleInstallmentRepo.Delete(installment);
             } 
             _repo.Delete(contract);
 
@@ -198,9 +197,28 @@ public class SalesContractService : ISalesContractService
         var contract = await _repo.FindAsync(request.SaleContractId); 
         contract.ModifiedAt = DateTime.UtcNow;
         contract.ModifiedBy = request.UserId;
-        contract.ExpectedHandoverDate= request.ExpectedHandoverDate;
-        contract.Notes = request.Notes; 
+        contract.Notes = request.Notes;
+        _repo.ChangeAutoDetectChangesStatus(false);
+        if (request.InstallmentIntervalMonths != contract.SaleInstallments.Count || request.FirstDueDate != contract.FirstDueDate)
+        {
+            foreach(var i in contract.SaleInstallments)
+            {
+                _saleInstallmentRepo.Delete(i);
+            }
 
+            decimal installmentAmount = (contract.ContractPrice - contract.DownPayment) / (decimal)request.InstallmentIntervalMonths;
+            for (int i = 0; i < request.InstallmentIntervalMonths; i++)
+            {
+                contract.SaleInstallments.Add(new DataAccessLayer.Entities.SaleInstallment
+                {
+                    InstallmentNumber = i + 1,
+                    Amount = installmentAmount,
+                    DueDate = request.FirstDueDate.AddMonths(i)
+                });
+            }
+        }
+        contract.ExpectedHandoverDate= request.FirstDueDate.AddMonths(request.InstallmentIntervalMonths);
+        _repo.ChangeAutoDetectChangesStatus(true);
         int rowsAffected = await _repo.SaveChangesAsync();
         return new IsSuccessResponse
         { 

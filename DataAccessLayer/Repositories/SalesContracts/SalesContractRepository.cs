@@ -53,7 +53,8 @@ namespace RepositoryLayer.Repositories.SalesContracts
                     PersonName = c.Person.FullName,
                     ContractDate = c.ContractDate,
                     SaleContractId = c.SalesContractId,
-                    PaidAmount = c.ReceiptAllocations.Select(r => r.Amount).Sum()
+                    PaidAmount = c.ReceiptAllocations.Select(r => r.Amount).Sum(),
+                    DownPayment= c.DownPayment
                 })
             .OrderBy(c => c.ContractDate)
             .ThenBy(c => c.BuildingName)

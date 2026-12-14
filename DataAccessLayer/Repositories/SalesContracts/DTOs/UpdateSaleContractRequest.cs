@@ -10,7 +10,8 @@ namespace DataAccessLayer.Repositories.SalesContracts.DTOs
     {
         public long UserId { get; set; }
         public long SaleContractId { get; set; }
-        public DateOnly ExpectedHandoverDate { get; set; } 
+        public DateOnly FirstDueDate { get; set; } 
         public string? Notes { get; set; }
+        public int InstallmentIntervalMonths { get; set; }
     }
 }

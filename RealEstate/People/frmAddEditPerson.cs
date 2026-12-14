@@ -52,7 +52,7 @@ namespace RealEstate.People
             SetDefaultData();
             if (_mode == enFormMode.Edit)
             {
-                await LoadDataAsync();
+                LoadData();
             }
         }
 
@@ -68,9 +68,9 @@ namespace RealEstate.People
             chkIsActive.Checked = true;
         }
 
-        private async Task LoadDataAsync()
+        private void LoadData()
         {
-            var person = await _personService.GetByIdAsync(_personId.Value);
+            var person = _personService.GetById(_personId.Value);
             if (person == null)
             {
                 MessageBox.Show(Messages.PersonNotFoundText,

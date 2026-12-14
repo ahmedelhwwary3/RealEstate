@@ -45,10 +45,11 @@ namespace RealEstate.Contracts
 
         private async void frmAddEditRentalContract_Load(object sender, EventArgs e)
         {
+            this.AcceptButton = ctrlSearchPerson1.SearchButton;
             await SetDefaultContractValues();
             if (_mode == enFormMode.Edit)
             {
-                await ctrlSearchPerson1.LoadData(_personId);
+                ctrlSearchPerson1.LoadData(_personId);
                 await LoadContractDataAsync();
             }
         }
@@ -67,7 +68,7 @@ namespace RealEstate.Contracts
             lblEndDate.Text = DateTime.UtcNow.AddMonths(12).ToString();
             lblContractId.Text = Messages.NotAvailable;
             SetTitle();
-            await FillBuildingsInCombobox(cbBuildings, false);
+            FillBuildingsInCombobox(cbBuildings, false);
         }
 
         private async Task LoadContractDataAsync()
@@ -119,6 +120,7 @@ namespace RealEstate.Contracts
             tpContract.Enabled = true;
             this.AcceptButton = btnNext;
             _personId = e.PersonId;
+            btnSave.Enabled = true;
         }
 
         private async void btnSave_Click(object sender, EventArgs e)
@@ -252,7 +254,6 @@ namespace RealEstate.Contracts
         private void btnNext_Click(object sender, EventArgs e)
         {
             tcContract.SelectedIndex = (int)enTabIndex.Contract;
-            btnSave.Enabled = true;
             this.AcceptButton = btnSave;
         }
 

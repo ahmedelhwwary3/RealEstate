@@ -52,17 +52,17 @@ namespace RepositoryLayer.Repositories.Buildings
                 .ToListAsync();
         }
 
-        public async Task<List<LookupDTO>> GetBuildingsLookUpAsync()
+        public List<LookupDTO> GetBuildingsLookUp()
         {
-            return await Context.Buildings
+            return Context.Buildings
                 .AsNoTracking()
                 .OrderBy(b => b.BuildingName)
                 .Select(b => new LookupDTO
                 {
                     Id = b.BuildingId,
                     Name = b.BuildingName
-                }) 
-                .ToListAsync();
+                })
+                .ToList();
         }
 
         public async Task<GetBuildingDetailsResponse?> GetDetailsAsync(long Id)

@@ -37,8 +37,8 @@ namespace RealEstate.Contracts
         }
 
         private async Task SetComboboxesToDefault()
-        { 
-            await FillBuildingsInCombobox(cbBuildings,true);
+        {
+            FillBuildingsInCombobox(cbBuildings, true);
             cbContractStatus.FillComboBox<enRentalContractStatus>(Messages.AllRentalContractStatuses); 
         }
 

@@ -35,7 +35,7 @@ namespace RealEstate.Dashboards
         {
             _isLoading = true;
             FillReportTypesInCombobox();
-            await FillBuildingsInCombobox(cbBuildings);
+            FillBuildingsInCombobox(cbBuildings);
             _isLoading = false;
             await RefreshDateTimePickersAsync(GetPeriodAsync, dtpStart, dtpEnd, btnRefresh, btnExportExcel);
 

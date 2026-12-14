@@ -23,21 +23,46 @@ namespace RealEstate.Reciepts
     {
         private long _personId;
         GetAllocationTypeResponse _allocation;
+        private enum enMode {Fast=1,Slow=2 }
+        private enMode _mode;
+        private long _buildingId;
+        private long _apartmentId; 
         private enum enTabIndex
         {
             Person = 0, Receipt = 1
         }
+
         public frmAddReceipt()
         {
             InitializeComponent();
+            _mode = enMode.Slow;
         }
 
-        private async void frmAddReceipt_Load(object sender, EventArgs e)
-        { 
+        public frmAddReceipt(long buildingId,long apartmentId,long personId)
+        {
+            InitializeComponent();
+            _mode = enMode.Fast;
+            _apartmentId = apartmentId;
+            _personId = personId;
+            _buildingId = buildingId;
+        }
+
+        private void frmAddReceipt_Load(object sender, EventArgs e)
+        {
             btnNext.Enabled = false;
             btnSave.Enabled = false;
             tpReceipt.Enabled = false;
-            await SetDefaultContractValues(); 
+            SetDefaultContractValues();
+            if (_mode == enMode.Fast)
+            {
+                _isLoading = true;
+                ctrlSearchPerson1.SearchText = _personId.ToString();
+                ctrlSearchPerson1.SearchButton.PerformClick();
+                btnNext.PerformClick();
+                _isLoading = false;
+                cbBuildings.SelectedValue = _buildingId;
+                cbApartments.SelectedValue = _apartmentId; 
+            }
         }
 
         private async void btnSave_Click(object sender, EventArgs e)
@@ -82,7 +107,7 @@ namespace RealEstate.Reciepts
             this.Close();
         }
 
-        private async Task SetDefaultContractValues()
+        private void SetDefaultContractValues()
         {
             btnSave.Enabled = false;
             dtpReceiptDate.Value = DateTime.UtcNow;
@@ -91,7 +116,7 @@ namespace RealEstate.Reciepts
             lblReceiptId.Text = Messages.NotAvailable;
             lblReceiptAllocationType.Text = Messages.NotAvailable;
             lblReceiptNumber.Text = Messages.NotAvailable;
-            await FillBuildingsInCombobox(cbBuildings, false);
+            FillBuildingsInCombobox(cbBuildings, false);
         }
 
         private void btnNext_Click(object sender, EventArgs e)
@@ -114,9 +139,9 @@ namespace RealEstate.Reciepts
                 return;
 
             _isLoading = true;  
-            var apartments = await _apartmentService.GetBlockedApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value); 
-            _isLoading = false;
+            var apartments = await _apartmentService.GetBlockedApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value,_personId); 
             cbApartments.FillLookUpItems(apartments);
+            _isLoading = false; 
         }
 
         private async void cbApartments_SelectedIndexChanged(object sender, EventArgs e)
@@ -167,6 +192,7 @@ namespace RealEstate.Reciepts
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtReceiptAmount, Messages.AmountMustBePositive);
+                return;
             }
             else
             {

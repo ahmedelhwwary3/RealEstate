@@ -39,7 +39,7 @@ namespace RealEstate.Dashboards
         }
         private async void frmBuildingProfitability_Load(object sender, EventArgs e)
         {
-            await FillBuildingsInCombobox(cbBuildings);
+            FillBuildingsInCombobox(cbBuildings);
             await RefreshDateTimePickersAsync(GetPeriodAsync, dtpStart, dtpEnd, btnRefresh, btnExportExcel);
             await SearchBuildingProfitAsync();
         } 

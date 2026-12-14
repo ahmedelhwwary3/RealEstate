@@ -114,9 +114,10 @@ namespace RealEstate.Global.Extensions
 
         public static long? MapLookUpValue(this ComboBox cb)
         {
-            if (((LookupDTO)cb.SelectedItem) == null)
+            if (cb.SelectedItem is not LookupDTO item)
                 return null;
-            return ((LookupDTO)cb.SelectedItem ).Id==DefaultIndex?null: ((LookupDTO)cb.SelectedItem).Id;
+
+            return item.Id == DefaultIndex ? null : item.Id;
         }
     }
 }

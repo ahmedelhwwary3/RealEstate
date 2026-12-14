@@ -19,6 +19,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using DataAccessLayer.Repositories.SalesContracts.Enums;
+using BusinessLayer.Helpers;
 
 namespace RealEstate.Contracts
 {
@@ -27,10 +29,11 @@ namespace RealEstate.Contracts
         private enum enTabIndex
         {
             Person = 0, Contract = 1
-        } 
+        }
         private enFormMode _mode;
         private long _saleContractId;
         private long _personId;
+        private bool _isCash;
         public frmAddEditSaleContract()
         {
             InitializeComponent();
@@ -47,17 +50,16 @@ namespace RealEstate.Contracts
 
         private async void frmAddEditSaleContract_Load(object sender, EventArgs e)
         {
-            _isLoading = true;
             btnNext.Enabled = false;
             btnSave.Enabled = false;
             tpContract.Enabled = false;
+            this.AcceptButton = ctrlSearchPerson1.SearchButton;
             await SetDefaultContractValues();
             if (_mode == enFormMode.Edit)
             {
-                await ctrlSearchPerson1.LoadData(_personId);
+                ctrlSearchPerson1.LoadData(_personId);
                 await LoadContractDataAsync();
             }
-            _isLoading = false;
         }
 
         private void ctrlSearchPerson1_OnPersonFound(object sender, ctrlSearchPerson.PersonFoundEventArgs e)
@@ -66,12 +68,12 @@ namespace RealEstate.Contracts
             tpContract.Enabled = true;
             this.AcceptButton = btnNext;
             _personId = e.PersonId;
+            btnSave.Enabled = true;
         }
 
         private async void btnNext_Click(object sender, EventArgs e)
         {
             tcContract.SelectedIndex = (int)enTabIndex.Contract;
-            btnSave.Enabled = true;
             this.AcceptButton = btnSave;
         }
 
@@ -81,19 +83,18 @@ namespace RealEstate.Contracts
             nudInstallmentIntervalMonths.Value = 1;
             dtpFirstDueDate.Value = DateTime.UtcNow.AddMonths(1);
             dtpContractDate.Value = DateTime.UtcNow;
-            dtpExpectedHandoverDate.Value = DateTime.UtcNow.AddMonths(1);
-            dtpExpectedHandoverDate.Visible = false;
+            lblExpectedHandoverDate.Text = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(1)).ToString();
             txtAreaAtContract.Clear();
             txtDownPaymentAmount.Clear();
             txtContractAmount.Clear();
-            rbInstallments.Checked = true;
             btnSave.Enabled = false;
             txtNotes.Visible = true;
             tpContract.Enabled = _mode == enFormMode.Edit;
             txtAreaAtContract.Clear();
             lblId.Text = Messages.NotAvailable;
+            lblExpectedHandoverDate.Text = Messages.NotAvailable;
             SetTitle();
-            await FillBuildingsInCombobox(cbBuildings,false);
+            FillBuildingsInCombobox(cbBuildings, false);
         }
 
         private void SetTitle()
@@ -120,9 +121,7 @@ namespace RealEstate.Contracts
             ctrlSearchPerson1.SearchText = _personId.ToString("N0");
             btnNext.Enabled = true;
             tcContract.Enabled = true;
-            bool isCash = contract.InstallmentCount == null;
-            dtpExpectedHandoverDate.Visible = true;
-            rbCash.Checked = isCash;
+            _isCash = contract.InstallmentCount == null && contract.DownPayment == 0;
             txtAreaAtContract.Text = contract.AreaAtContract.ToString("N0");
             txtContractAmount.Text = contract.ContractPrice.ToString("N0");
             txtDownPaymentAmount.Text = contract.DownPayment.ToString("N0");
@@ -136,10 +135,10 @@ namespace RealEstate.Contracts
             ctrlSearchPerson1.SearchEnabled = false;
             pnlCashContractData.Enabled = false;
             pnlAddInstallmentsData.Enabled = false;
-            if (!isCash)
+            if (!_isCash)
             {
                 nudInstallmentIntervalMonths.Value = contract.InstallmentCount.Value;
-                dtpExpectedHandoverDate.Value = contract.ExpectedHandoverDate.Value.ToDateTime(TimeOnly.MinValue);
+                lblExpectedHandoverDate.Text = contract.ExpectedHandoverDate.Value.ToString();
                 dtpFirstDueDate.Value = contract.FirstDueDate.Value.ToDateTime(TimeOnly.MinValue);
             }
         }
@@ -154,7 +153,7 @@ namespace RealEstate.Contracts
                 var addRequest = new AddSaleContractRequest
                 {
                     UserId = Session.User.UserId,
-                    ApartmentId = cbApartments.MapLookUpValue().Value, 
+                    ApartmentId = cbApartments.MapLookUpValue().Value,
                     AreaAtContract = Convert.ToInt64(txtAreaAtContract.Text.Trim()),
                     ContractDate = DateOnly.FromDateTime(Convert.ToDateTime(dtpContractDate.Value)),
                     ContractPrice = Convert.ToInt64(txtContractAmount.Text.Trim()),
@@ -163,8 +162,8 @@ namespace RealEstate.Contracts
 
                     PersonId = _personId,
 
-                    FirstDueDate = rbInstallments.Checked ? DateOnly.FromDateTime(dtpFirstDueDate.Value) : null,
-                    InstallmentCount = rbInstallments.Checked ? (int)nudInstallmentIntervalMonths.Value : null
+                    FirstDueDate = !_isCash ? DateOnly.FromDateTime(dtpFirstDueDate.Value) : null,
+                    InstallmentCount = !_isCash ? (int)nudInstallmentIntervalMonths.Value : null
                 };
                 var addResponse = await _saleContractService.AddAsync(addRequest);
                 if (!addResponse.IsSuccess)
@@ -191,7 +190,8 @@ namespace RealEstate.Contracts
                 SaleContractId = _saleContractId,
                 UserId = Session.User.UserId,
                 Notes = txtNotes.Text.Trim(),
-                ExpectedHandoverDate = DateOnly.FromDateTime(dtpExpectedHandoverDate.Value)
+                FirstDueDate = DateOnly.FromDateTime(dtpFirstDueDate.Value),
+                InstallmentIntervalMonths = (int)nudInstallmentIntervalMonths.Value
             };
             var editResponse = await _saleContractService.UpdateAsync(editRequest);
             if (!editResponse.IsSuccess)
@@ -213,10 +213,17 @@ namespace RealEstate.Contracts
 
         private void dtpFirstDueDate_ValueChanged(object sender, EventArgs e)
         {
-            if (_mode == enFormMode.Edit)
-                return;
+            UpdateExpectedHoverDate();
+        }
 
-            dtpExpectedHandoverDate.Value = dtpFirstDueDate.Value.AddMonths((int)nudInstallmentIntervalMonths.Value);
+        private void nudInstallmentIntervalMonths_ValueChanged(object sender, EventArgs e)
+        {
+            UpdateExpectedHoverDate();
+        }
+
+        private void UpdateExpectedHoverDate()
+        {
+            lblExpectedHandoverDate.Text = DateOnly.FromDateTime(dtpFirstDueDate.Value.AddMonths((int)nudInstallmentIntervalMonths.Value)).ToString();
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -245,8 +252,8 @@ namespace RealEstate.Contracts
 
         private void txtAreaAtContract_Validating(object sender, CancelEventArgs e)
         {
-            if (string.IsNullOrEmpty(txtAreaAtContract.Text) || !long.TryParse(txtAreaAtContract.Text,
-           NumberStyles.AllowThousands, CultureInfo.InvariantCulture, out long downPayment) || downPayment <= 0)
+            if (string.IsNullOrEmpty(txtAreaAtContract.Text) || !decimal.TryParse(txtAreaAtContract.Text,
+           NumberStyles.AllowThousands, CultureInfo.InvariantCulture, out decimal downPayment) || downPayment <= 0)
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtAreaAtContract, Messages.InvalidArea);
@@ -260,11 +267,11 @@ namespace RealEstate.Contracts
 
         private void txtDownPaymentAmount_Validating(object sender, CancelEventArgs e)
         {
-            if (string.IsNullOrEmpty(txtDownPaymentAmount.Text) || !long.TryParse(txtDownPaymentAmount.Text,
-             NumberStyles.AllowThousands, CultureInfo.InvariantCulture, out long downPayment) || downPayment <= 0)
+            if (string.IsNullOrEmpty(txtDownPaymentAmount.Text) || !decimal.TryParse(txtDownPaymentAmount.Text,
+             NumberStyles.AllowThousands, CultureInfo.InvariantCulture, out decimal downPayment) || downPayment < 0) // can be zero (cash)
             {
                 e.Cancel = true;
-                errorProvider1.SetError(txtDownPaymentAmount, Messages.DownPaymentMustBePositive);
+                errorProvider1.SetError(txtDownPaymentAmount, Messages.DownPaymentCanNotBeNegative);
                 return;
             }
             else
@@ -288,8 +295,8 @@ namespace RealEstate.Contracts
 
         private void txtContractAmount_Validating(object sender, CancelEventArgs e)
         {
-            if (!long.TryParse(txtContractAmount.Text, NumberStyles.AllowThousands,
-                CultureInfo.InvariantCulture, out long amount) || amount <= 0)
+            if (!decimal.TryParse(txtContractAmount.Text, NumberStyles.AllowThousands,
+                CultureInfo.InvariantCulture, out decimal amount) || amount <= 0)
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtContractAmount, Messages.AmountMustBePositive);
@@ -301,16 +308,6 @@ namespace RealEstate.Contracts
             }
         }
 
-        private void rbInstallments_CheckedChanged(object sender, EventArgs e)
-        {
-            gbInstallments.Enabled = true;
-        }
-
-        private void rbCash_CheckedChanged(object sender, EventArgs e)
-        {
-            gbInstallments.Enabled = false;
-        }
-
         private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_isLoading)
@@ -319,7 +316,20 @@ namespace RealEstate.Contracts
             var apartments = new List<LookupDTO>();
             apartments = _mode == enFormMode.Add ? await _apartmentService.GetAvailableApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value) :
                 await _apartmentService.GetBuildingApartmentsLookUpItemsAsync(cbBuildings.MapLookUpValue().Value);
-            cbApartments.FillLookUpItems(apartments); 
-        } 
+            cbApartments.FillLookUpItems(apartments);
+        }
+
+        private void txtDownPaymentAmount_TextChanged(object sender, EventArgs e)
+        { 
+            if (string.IsNullOrEmpty(txtDownPaymentAmount.Text))
+                return;
+
+            decimal amount = Convert.ToDecimal(txtDownPaymentAmount.Text.Trim());
+            _isCash = amount == 0;
+            pnlAddInstallmentsData.Enabled = !_isCash;
+            enSalePaymentType type = _isCash ? enSalePaymentType.Cash : enSalePaymentType.Installments;
+            lblContractPaymentType.Text = type.GetDisplayName();
+        }
+         
     }
 }

@@ -185,62 +185,85 @@ namespace RepositoryLayer.Repositories.Apartments
 
 
         }
-        public async Task<List<LookupDTO>> GetUnpaidContractApartmentsLookUpItemsAsync(long buildingId)
+        public async Task<List<LookupDTO>> GetUnpaidContractApartmentsLookUpItemsAsync(
+    long buildingId,
+    long personId)
         {
-            return await Context.Apartments
+            var today = DateOnly.FromDateTime(DateTime.Today);
+
+            var apartments = await Context.Apartments
                 .AsNoTracking()
                 .Where(a =>
                     a.BuildingId == buildingId
                     &&
                     (
-                        // Rental Contracts
-                        a.RentalContracts.Any(c =>
-                            c.ReceiptAllocations
-                                .Where(r => r.AllocationType == enReceiptAllocationType.RentalInstallment)
-                                .Sum(r =>  r.Amount) < c.RentAmount * c.DurationMonths
+                        // ===== Sales contract of this person =====
+                        (
+                            a.SalesContract != null
+                            && a.SalesContract.PersonId == personId
+                            &&
+                            (
+                                // 1) Down payment not fully paid
+                                a.SalesContract.DownPayment >
+                                    (a.SalesContract.ReceiptAllocations
+                                        .Where(r => r.AllocationType == enReceiptAllocationType.SaleDownPayment)
+                                        .Sum(r => (decimal?)r.Amount) ?? 0m)
 
-                            ||
+                                ||
 
-                            c.ReceiptAllocations
-                                .Where(r => r.AllocationType == enReceiptAllocationType.RentalDeposit)
-                                .Sum(r => (decimal?)r.Amount) < c.SecurityDepositAgreed
+                                // 2) A due sale installment not fully paid
+                                a.SalesContract.SaleInstallments.Any(i =>
+                                    i.DueDate <= today
+                                    && i.Amount >
+                                        (i.ReceiptAllocations.Sum(r => (decimal?)r.Amount) ?? 0m))
+                            )
                         )
 
                         ||
 
-                        // Sales Contract
-                        (
-                            a.SalesContract != null
+                        // ===== Rental contracts of this person =====
+                        a.RentalContracts.Any(c =>
+                            c.PersonId == personId
                             &&
                             (
-                                a.SalesContract.ReceiptAllocations
-                                    .Where(r => r.AllocationType == enReceiptAllocationType.SaleCashPayment)
-                                    .Sum(r => (decimal?)r.Amount) < a.SalesContract.ContractPrice
+                                // 3) A due rental installment not fully paid
+                                c.RentalInstallments.Any(i =>
+                                    i.DueDate <= today
+                                    && i.Amount >
+                                        (i.ReceiptAllocations.Sum(r => (decimal?)r.Amount) ?? 0m))
 
                                 ||
 
-                                a.SalesContract.ReceiptAllocations
-                                    .Where(r => r.AllocationType == enReceiptAllocationType.SaleDownPayment)
-                                    .Sum(r => (decimal?)r.Amount) < a.SalesContract.DownPayment
-
-                                ||
-
-                                a.SalesContract.ReceiptAllocations
-                                    .Where(r => r.AllocationType == enReceiptAllocationType.SaleInstallment)
-                                    .Sum(r => (decimal?)r.Amount) <
-                                    (a.SalesContract.ContractPrice - a.SalesContract.DownPayment)
+                                // 4) Security deposit not fully paid
+                                (
+                                    c.SecurityDepositAgreed > 0
+                                    && !c.RentalInstallments.Any(i =>
+                                        i.Amount >
+                                            (i.ReceiptAllocations.Sum(r => (decimal?)r.Amount) ?? 0m))
+                                    && c.SecurityDepositAgreed >
+                                        (c.ReceiptAllocations
+                                            .Where(r => r.AllocationType == enReceiptAllocationType.RentalDeposit)
+                                            .Sum(r => (decimal?)r.Amount) ?? 0m)
+                                )
                             )
                         )
                     )
                 )
-                .OrderBy(a => a.Building.BuildingName)
+                .OrderBy(a => a.FloorNumber)
+                .ThenBy(a => a.ApartmentNumber)
+                .Select(a => new { a.ApartmentId, a.FloorNumber, a.ApartmentNumber })
+                .ToListAsync();
+
+            // The text is built in memory (not translated to SQL).
+            return apartments
                 .Select(a => new LookupDTO
                 {
                     Id = a.ApartmentId,
                     Name = $"الدور {a.FloorNumber} - الشقة {a.ApartmentNumber}"
                 })
-                .ToListAsync();
+                .ToList();
         }
+
 
         public async Task<List<LookupDTO>> GetAvailableApartmentsLookUpItemsAsync(long buildingId)
         {
@@ -265,18 +288,18 @@ namespace RepositoryLayer.Repositories.Apartments
             return await Context.Apartments
                 .Where(a => a.ApartmentId == id)
                 .Select(a =>
+                    a.SalesContract != null
+                        ? enIsBlockStatus.BlockedForSale :
+
                     a.RentalContracts.Any(r => r.ReturnDate != null)
                         ? enIsBlockStatus.BlockedForRent
-
-                    : a.SalesContract != null
-                        ? enIsBlockStatus.BlockedForSale
 
                     : !a.IsActive
                         ? enIsBlockStatus.Inactive
 
                     : enIsBlockStatus.Available
                 )
-                .FirstOrDefaultAsync( );
+                .FirstOrDefaultAsync();
         }
 
 
@@ -285,105 +308,82 @@ namespace RepositoryLayer.Repositories.Apartments
         {
             var today = DateOnly.FromDateTime(DateTime.Today);
 
-            return await Context.Apartments
-                .Where(a => a.ApartmentId == apartmentId)
-                .Select(a =>
+            // 1. Sale down payment
+            var candidates = Context.SalesContracts
+                .Where(c => c.ApartmentId == apartmentId)
+                .Select(c => new
+                {
+                    Priority = 1,
+                    SortDate = (DateOnly?)null,
+                    InstallmentNumber = (int?)null,
+                    AllocationType = enReceiptAllocationType.SaleDownPayment,
+                    RemainingAmount = c.DownPayment -
+                        (c.ReceiptAllocations
+                            .Where(r => r.AllocationType == enReceiptAllocationType.SaleDownPayment)
+                            .Sum(r => (decimal?)r.Amount) ?? 0m)
+                })
 
-                    // Sale Down Payment
-                    a.SalesContract != null &&
-                    a.SalesContract.DownPayment >
-                    a.SalesContract.ReceiptAllocations
-                        .Where(r => r.AllocationType == enReceiptAllocationType.SaleDownPayment)
-                        .Sum(r => r.Amount)
-
-                    ? new GetAllocationTypeResponse
+                // 2. Sale installments
+                .Concat(Context.SaleInstallments
+                    .Where(i => i.SalesContract.ApartmentId == apartmentId
+                                && i.DueDate <= today)
+                    .Select(i => new
                     {
-                        AllocationType = enReceiptAllocationType.SaleDownPayment,
-                        RemainingAmount = a.SalesContract.DownPayment -
-                            (a.SalesContract.ReceiptAllocations
-                                .Where(r => r.AllocationType == enReceiptAllocationType.SaleDownPayment)
-                                .Sum(r => r.Amount))
-                    }
-
-                    :
-
-                    // Sale Installment
-                    a.SalesContract != null &&
-                    a.SalesContract.SaleInstallments.Any(i =>
-                        i.DueDate <= today &&
-                        i.Amount > i.ReceiptAllocations.Sum(r => r.Amount))
-
-                    ? new GetAllocationTypeResponse
-                    {
+                        Priority = 2,
+                        SortDate = (DateOnly?)i.DueDate,
+                        InstallmentNumber = (int?)i.InstallmentNumber,
                         AllocationType = enReceiptAllocationType.SaleInstallment,
-                        RemainingAmount = a.SalesContract.SaleInstallments
-                            .Where(i => i.DueDate <= today &&
-                                i.Amount > i.ReceiptAllocations.Sum(r => r.Amount))
-                            .OrderBy(i => i.DueDate)// the old overdue one (if more than 1 are overdue)
-                            .Select(i => i.Amount -
-                                (i.ReceiptAllocations.Sum(r => r.Amount)))
-                            .FirstOrDefault()
-                    }
+                        RemainingAmount = i.Amount -
+                            (i.ReceiptAllocations.Sum(r => (decimal?)r.Amount) ?? 0m)
+                    }))
 
-                    :
-
-                    // Rental Installment
-                    a.RentalContracts.Any(c =>
-                        c.RentalInstallments.Any(i =>
-                            i.DueDate <= today &&
-                            i.Amount > i.ReceiptAllocations.Sum(r => r.Amount)))
-
-                    ? new GetAllocationTypeResponse
+                // 3. Rental installments
+                .Concat(Context.RentalInstallments
+                    .Where(i => i.RentalContract.ApartmentId == apartmentId
+                                && i.DueDate <= today)
+                    .Select(i => new
                     {
+                        Priority = 3,
+                        SortDate = (DateOnly?)i.DueDate,
+                        InstallmentNumber = (int?)i.InstallmentNumber,
                         AllocationType = enReceiptAllocationType.RentalInstallment,
-                        RemainingAmount = a.RentalContracts
-                            .SelectMany(c => c.RentalInstallments)
-                            .Where(i => i.DueDate <= today &&
-                                i.Amount > i.ReceiptAllocations.Sum(r => r.Amount))
-                            .OrderBy(i => i.DueDate)
-                            .Select(i => i.Amount -
-                                (i.ReceiptAllocations.Sum(r => r.Amount)))
-                            .FirstOrDefault()
-                    }
+                        RemainingAmount = i.Amount -
+                            (i.ReceiptAllocations.Sum(r => (decimal?)r.Amount) ?? 0m)
+                    }))
 
-                    :
-
-                    // Rental Deposit
-                    a.RentalContracts.Any(c =>
-                        c.SecurityDepositAgreed > 0 &&
-                        !c.RentalInstallments.Any(i =>
-                            i.Amount > i.ReceiptAllocations.Sum(r => r.Amount)) &&
-                        c.SecurityDepositAgreed >
+                // 4. Rental security deposit
+                .Concat(Context.RentalContracts
+                    .Where(c => c.ApartmentId == apartmentId
+                                && c.SecurityDepositAgreed > 0
+                                && !c.RentalInstallments.Any(i =>
+                                    i.Amount >
+                                    (i.ReceiptAllocations.Sum(r => (decimal?)r.Amount) ?? 0m)))
+                    .Select(c => new
+                    {
+                        Priority = 4,
+                        SortDate = (DateOnly?)c.StartDate,
+                        InstallmentNumber = (int?)null,
+                        AllocationType = enReceiptAllocationType.RentalDeposit,
+                        RemainingAmount = c.SecurityDepositAgreed -
                             (c.ReceiptAllocations
                                 .Where(r => r.AllocationType == enReceiptAllocationType.RentalDeposit)
-                                .Sum(r => r.Amount)))
+                                .Sum(r => (decimal?)r.Amount) ?? 0m)
+                    }));
 
-                    ? new GetAllocationTypeResponse
-                    {
-                        AllocationType = enReceiptAllocationType.RentalDeposit,
-                        RemainingAmount = a.RentalContracts
-                            .Where(c => c.SecurityDepositAgreed > 0 &&
-                                !c.RentalInstallments.Any(i =>
-                                    i.Amount > i.ReceiptAllocations.Sum(r => r.Amount)))
-                            .Select(c => c.SecurityDepositAgreed -
-                                (c.ReceiptAllocations
-                                    .Where(r => r.AllocationType == enReceiptAllocationType.RentalDeposit)
-                                    .Sum(r => r.Amount)))
-                            .FirstOrDefault()
-                    }
-
-                    :
-
-                    // Default
-                    new GetAllocationTypeResponse
-                    {
-                        AllocationType = enReceiptAllocationType.SaleCashPayment,
-                        RemainingAmount = a.SalesContract.ContractPrice
-                    } 
-                )
+            var result = await candidates
+                .Where(x => x.RemainingAmount > 0)
+                .OrderBy(x => x.Priority)
+                .ThenBy(x => x.SortDate)
+                .ThenBy(x => x.InstallmentNumber)
+                .Select(x => new GetAllocationTypeResponse
+                {
+                    AllocationType = x.AllocationType,
+                    RemainingAmount = x.RemainingAmount
+                })
                 .FirstOrDefaultAsync();
-        }
 
+            return result;
+        }
 
     }
 }

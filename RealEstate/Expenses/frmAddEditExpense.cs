@@ -90,7 +90,7 @@ namespace RealEstate.Expenses
 
             txtDescription.Clear();
             SetTitle();
-            await FillBuildingsInCombobox(cbBuildings,false);
+            FillBuildingsInCombobox(cbBuildings, false);
             await FillApartmentsInCombobox();
             cbCategories.FillComboBox<enExpenseCategory>(Messages.AllCategories);
             _isLoading = false;

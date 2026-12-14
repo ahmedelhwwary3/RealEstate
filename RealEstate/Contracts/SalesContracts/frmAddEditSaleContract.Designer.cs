@@ -38,41 +38,40 @@
             btnNext = new Button();
             ctrlSearchPerson1 = new RealEstate.People.Controls.ctrlSearchPerson();
             tpContract = new TabPage();
-            lblNotesTitle = new Label();
-            txtNotes = new TextBox();
-            gbInstallments = new GroupBox();
-            lblId = new Label();
-            label11 = new Label();
             pnlAddInstallmentsData = new Panel();
             label9 = new Label();
             label8 = new Label();
             dtpFirstDueDate = new DateTimePicker();
             nudInstallmentIntervalMonths = new NumericUpDown();
-            dtpExpectedHandoverDate = new DateTimePicker();
+            lblNotesTitle = new Label();
+            txtNotes = new TextBox();
+            gbInstallments = new GroupBox();
+            lblExpectedHandoverDate = new Label();
+            lblContractPaymentType = new Label();
+            label12 = new Label();
+            lblId = new Label();
+            label11 = new Label();
             label10 = new Label();
             pnlCashContractData = new Panel();
             dtpContractDate = new DateTimePicker();
-            rbCash = new RadioButton();
             label7 = new Label();
             cbBuildings = new ComboBox();
             txtAreaAtContract = new TextBox();
             label1 = new Label();
             label3 = new Label();
-            label4 = new Label();
             txtDownPaymentAmount = new TextBox();
             label5 = new Label();
             txtContractAmount = new TextBox();
             cbApartments = new ComboBox();
-            rbInstallments = new RadioButton();
             label2 = new Label();
             label6 = new Label();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             tcContract.SuspendLayout();
             tpPerson.SuspendLayout();
             tpContract.SuspendLayout();
-            gbInstallments.SuspendLayout();
             pnlAddInstallmentsData.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudInstallmentIntervalMonths).BeginInit();
+            gbInstallments.SuspendLayout();
             pnlCashContractData.SuspendLayout();
             SuspendLayout();
             // 
@@ -169,6 +168,7 @@
             // tpContract
             // 
             tpContract.BackColor = Color.Snow;
+            tpContract.Controls.Add(pnlAddInstallmentsData);
             tpContract.Controls.Add(lblNotesTitle);
             tpContract.Controls.Add(txtNotes);
             tpContract.Controls.Add(gbInstallments);
@@ -180,75 +180,15 @@
             tpContract.TabIndex = 1;
             tpContract.Text = "بيانات العقد";
             // 
-            // lblNotesTitle
-            // 
-            lblNotesTitle.AllowDrop = true;
-            lblNotesTitle.AutoSize = true;
-            lblNotesTitle.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblNotesTitle.Location = new Point(930, 318);
-            lblNotesTitle.Margin = new Padding(4, 0, 4, 0);
-            lblNotesTitle.Name = "lblNotesTitle";
-            lblNotesTitle.Size = new Size(62, 20);
-            lblNotesTitle.TabIndex = 193;
-            lblNotesTitle.Text = "ملاحظات";
-            // 
-            // txtNotes
-            // 
-            txtNotes.Location = new Point(585, 341);
-            txtNotes.Multiline = true;
-            txtNotes.Name = "txtNotes";
-            txtNotes.Size = new Size(416, 82);
-            txtNotes.TabIndex = 192;
-            // 
-            // gbInstallments
-            // 
-            gbInstallments.BackColor = Color.AntiqueWhite;
-            gbInstallments.Controls.Add(lblId);
-            gbInstallments.Controls.Add(label11);
-            gbInstallments.Controls.Add(pnlAddInstallmentsData);
-            gbInstallments.Controls.Add(dtpExpectedHandoverDate);
-            gbInstallments.Controls.Add(label10);
-            gbInstallments.Location = new Point(556, 6);
-            gbInstallments.Name = "gbInstallments";
-            gbInstallments.Size = new Size(481, 291);
-            gbInstallments.TabIndex = 191;
-            gbInstallments.TabStop = false;
-            gbInstallments.Text = "بيانات الأقساط";
-            // 
-            // lblId
-            // 
-            lblId.AllowDrop = true;
-            lblId.AutoSize = true;
-            lblId.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblId.ForeColor = Color.Red;
-            lblId.Location = new Point(238, 250);
-            lblId.Margin = new Padding(4, 0, 4, 0);
-            lblId.Name = "lblId";
-            lblId.Size = new Size(25, 20);
-            lblId.TabIndex = 196;
-            lblId.Text = "Id";
-            // 
-            // label11
-            // 
-            label11.AllowDrop = true;
-            label11.AutoSize = true;
-            label11.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label11.Location = new Point(340, 250);
-            label11.Margin = new Padding(4, 0, 4, 0);
-            label11.Name = "label11";
-            label11.Size = new Size(58, 20);
-            label11.TabIndex = 195;
-            label11.Text = "العقد Id";
-            // 
             // pnlAddInstallmentsData
             // 
             pnlAddInstallmentsData.Controls.Add(label9);
             pnlAddInstallmentsData.Controls.Add(label8);
             pnlAddInstallmentsData.Controls.Add(dtpFirstDueDate);
             pnlAddInstallmentsData.Controls.Add(nudInstallmentIntervalMonths);
-            pnlAddInstallmentsData.Location = new Point(14, 31);
+            pnlAddInstallmentsData.Location = new Point(556, 193);
             pnlAddInstallmentsData.Name = "pnlAddInstallmentsData";
-            pnlAddInstallmentsData.Size = new Size(451, 133);
+            pnlAddInstallmentsData.Size = new Size(481, 133);
             pnlAddInstallmentsData.TabIndex = 192;
             // 
             // label9
@@ -256,7 +196,7 @@
             label9.AllowDrop = true;
             label9.AutoSize = true;
             label9.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label9.Location = new Point(305, 84);
+            label9.Location = new Point(314, 83);
             label9.Margin = new Padding(4, 0, 4, 0);
             label9.Name = "label9";
             label9.Size = new Size(100, 20);
@@ -268,7 +208,7 @@
             label8.AllowDrop = true;
             label8.AutoSize = true;
             label8.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label8.Location = new Point(314, 21);
+            label8.Location = new Point(323, 20);
             label8.Margin = new Padding(4, 0, 4, 0);
             label8.Name = "label8";
             label8.Size = new Size(83, 20);
@@ -277,7 +217,7 @@
             // 
             // dtpFirstDueDate
             // 
-            dtpFirstDueDate.Location = new Point(14, 83);
+            dtpFirstDueDate.Location = new Point(15, 80);
             dtpFirstDueDate.Name = "dtpFirstDueDate";
             dtpFirstDueDate.Size = new Size(234, 23);
             dtpFirstDueDate.TabIndex = 185;
@@ -285,24 +225,118 @@
             // 
             // nudInstallmentIntervalMonths
             // 
-            nudInstallmentIntervalMonths.Location = new Point(162, 20);
+            nudInstallmentIntervalMonths.Location = new Point(163, 17);
             nudInstallmentIntervalMonths.Name = "nudInstallmentIntervalMonths";
             nudInstallmentIntervalMonths.Size = new Size(86, 23);
             nudInstallmentIntervalMonths.TabIndex = 184;
+            nudInstallmentIntervalMonths.ValueChanged += nudInstallmentIntervalMonths_ValueChanged;
             // 
-            // dtpExpectedHandoverDate
+            // lblNotesTitle
             // 
-            dtpExpectedHandoverDate.Location = new Point(29, 197);
-            dtpExpectedHandoverDate.Name = "dtpExpectedHandoverDate";
-            dtpExpectedHandoverDate.Size = new Size(234, 23);
-            dtpExpectedHandoverDate.TabIndex = 191;
+            lblNotesTitle.AllowDrop = true;
+            lblNotesTitle.AutoSize = true;
+            lblNotesTitle.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblNotesTitle.Location = new Point(930, 344);
+            lblNotesTitle.Margin = new Padding(4, 0, 4, 0);
+            lblNotesTitle.Name = "lblNotesTitle";
+            lblNotesTitle.Size = new Size(62, 20);
+            lblNotesTitle.TabIndex = 193;
+            lblNotesTitle.Text = "ملاحظات";
+            // 
+            // txtNotes
+            // 
+            txtNotes.Location = new Point(585, 367);
+            txtNotes.Multiline = true;
+            txtNotes.Name = "txtNotes";
+            txtNotes.Size = new Size(416, 82);
+            txtNotes.TabIndex = 192;
+            // 
+            // gbInstallments
+            // 
+            gbInstallments.BackColor = Color.AntiqueWhite;
+            gbInstallments.Controls.Add(lblExpectedHandoverDate);
+            gbInstallments.Controls.Add(lblContractPaymentType);
+            gbInstallments.Controls.Add(label12);
+            gbInstallments.Controls.Add(lblId);
+            gbInstallments.Controls.Add(label11);
+            gbInstallments.Controls.Add(label10);
+            gbInstallments.Location = new Point(556, 6);
+            gbInstallments.Name = "gbInstallments";
+            gbInstallments.Size = new Size(481, 174);
+            gbInstallments.TabIndex = 191;
+            gbInstallments.TabStop = false;
+            gbInstallments.Text = "بيانات الأقساط";
+            // 
+            // lblExpectedHandoverDate
+            // 
+            lblExpectedHandoverDate.AllowDrop = true;
+            lblExpectedHandoverDate.AutoSize = true;
+            lblExpectedHandoverDate.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblExpectedHandoverDate.ForeColor = Color.Black;
+            lblExpectedHandoverDate.Location = new Point(177, 31);
+            lblExpectedHandoverDate.Margin = new Padding(4, 0, 4, 0);
+            lblExpectedHandoverDate.Name = "lblExpectedHandoverDate";
+            lblExpectedHandoverDate.Size = new Size(25, 20);
+            lblExpectedHandoverDate.TabIndex = 203;
+            lblExpectedHandoverDate.Text = "Id";
+            // 
+            // lblContractPaymentType
+            // 
+            lblContractPaymentType.AllowDrop = true;
+            lblContractPaymentType.AutoSize = true;
+            lblContractPaymentType.BackColor = Color.AntiqueWhite;
+            lblContractPaymentType.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblContractPaymentType.Location = new Point(172, 129);
+            lblContractPaymentType.Margin = new Padding(4, 0, 4, 0);
+            lblContractPaymentType.Name = "lblContractPaymentType";
+            lblContractPaymentType.Size = new Size(34, 20);
+            lblContractPaymentType.TabIndex = 202;
+            lblContractPaymentType.Text = ".....";
+            // 
+            // label12
+            // 
+            label12.AllowDrop = true;
+            label12.AutoSize = true;
+            label12.BackColor = Color.AntiqueWhite;
+            label12.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label12.Location = new Point(333, 130);
+            label12.Margin = new Padding(4, 0, 4, 0);
+            label12.Name = "label12";
+            label12.Size = new Size(65, 20);
+            label12.TabIndex = 201;
+            label12.Text = "نوع الدفع";
+            // 
+            // lblId
+            // 
+            lblId.AllowDrop = true;
+            lblId.AutoSize = true;
+            lblId.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblId.ForeColor = Color.Red;
+            lblId.Location = new Point(177, 83);
+            lblId.Margin = new Padding(4, 0, 4, 0);
+            lblId.Name = "lblId";
+            lblId.Size = new Size(25, 20);
+            lblId.TabIndex = 196;
+            lblId.Text = "Id";
+            // 
+            // label11
+            // 
+            label11.AllowDrop = true;
+            label11.AutoSize = true;
+            label11.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label11.Location = new Point(336, 83);
+            label11.Margin = new Padding(4, 0, 4, 0);
+            label11.Name = "label11";
+            label11.Size = new Size(58, 20);
+            label11.TabIndex = 195;
+            label11.Text = "العقد Id";
             // 
             // label10
             // 
             label10.AllowDrop = true;
             label10.AutoSize = true;
             label10.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label10.Location = new Point(283, 198);
+            label10.Location = new Point(279, 31);
             label10.Margin = new Padding(4, 0, 4, 0);
             label10.Name = "label10";
             label10.Size = new Size(172, 20);
@@ -314,18 +348,15 @@
             pnlCashContractData.BackColor = Color.AntiqueWhite;
             pnlCashContractData.BorderStyle = BorderStyle.FixedSingle;
             pnlCashContractData.Controls.Add(dtpContractDate);
-            pnlCashContractData.Controls.Add(rbCash);
             pnlCashContractData.Controls.Add(label7);
             pnlCashContractData.Controls.Add(cbBuildings);
             pnlCashContractData.Controls.Add(txtAreaAtContract);
             pnlCashContractData.Controls.Add(label1);
             pnlCashContractData.Controls.Add(label3);
-            pnlCashContractData.Controls.Add(label4);
             pnlCashContractData.Controls.Add(txtDownPaymentAmount);
             pnlCashContractData.Controls.Add(label5);
             pnlCashContractData.Controls.Add(txtContractAmount);
             pnlCashContractData.Controls.Add(cbApartments);
-            pnlCashContractData.Controls.Add(rbInstallments);
             pnlCashContractData.Controls.Add(label2);
             pnlCashContractData.Controls.Add(label6);
             pnlCashContractData.Dock = DockStyle.Left;
@@ -336,22 +367,10 @@
             // 
             // dtpContractDate
             // 
-            dtpContractDate.Location = new Point(113, 330);
+            dtpContractDate.Location = new Point(113, 358);
             dtpContractDate.Name = "dtpContractDate";
             dtpContractDate.Size = new Size(234, 23);
             dtpContractDate.TabIndex = 210;
-            // 
-            // rbCash
-            // 
-            rbCash.AutoSize = true;
-            rbCash.BackColor = Color.AntiqueWhite;
-            rbCash.Location = new Point(197, 389);
-            rbCash.Name = "rbCash";
-            rbCash.Size = new Size(48, 19);
-            rbCash.TabIndex = 204;
-            rbCash.Text = "كاش";
-            rbCash.UseVisualStyleBackColor = false;
-            rbCash.CheckedChanged += rbCash_CheckedChanged;
             // 
             // label7
             // 
@@ -359,7 +378,7 @@
             label7.AutoSize = true;
             label7.BackColor = Color.AntiqueWhite;
             label7.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label7.Location = new Point(390, 331);
+            label7.Location = new Point(390, 359);
             label7.Margin = new Padding(4, 0, 4, 0);
             label7.Name = "label7";
             label7.Size = new Size(76, 20);
@@ -372,7 +391,7 @@
             cbBuildings.DropDownStyle = ComboBoxStyle.DropDownList;
             cbBuildings.FormattingEnabled = true;
             cbBuildings.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
-            cbBuildings.Location = new Point(61, 35);
+            cbBuildings.Location = new Point(61, 63);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
             cbBuildings.Name = "cbBuildings";
             cbBuildings.Size = new Size(286, 23);
@@ -382,10 +401,11 @@
             // txtAreaAtContract
             // 
             txtAreaAtContract.BackColor = SystemColors.Info;
-            txtAreaAtContract.Location = new Point(164, 271);
+            txtAreaAtContract.Location = new Point(164, 299);
             txtAreaAtContract.Name = "txtAreaAtContract";
             txtAreaAtContract.Size = new Size(183, 23);
             txtAreaAtContract.TabIndex = 209;
+            txtAreaAtContract.TextAlign = HorizontalAlignment.Right;
             txtAreaAtContract.KeyPress += NumericValue_KeyPress;
             txtAreaAtContract.Validating += txtAreaAtContract_Validating;
             // 
@@ -395,7 +415,7 @@
             label1.AutoSize = true;
             label1.BackColor = Color.AntiqueWhite;
             label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(415, 36);
+            label1.Location = new Point(415, 64);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new Size(51, 20);
@@ -408,33 +428,23 @@
             label3.AutoSize = true;
             label3.BackColor = Color.AntiqueWhite;
             label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(381, 272);
+            label3.Location = new Point(381, 300);
             label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
             label3.Size = new Size(85, 20);
             label3.TabIndex = 208;
             label3.Text = "مساحة الشقة";
             // 
-            // label4
-            // 
-            label4.AllowDrop = true;
-            label4.AutoSize = true;
-            label4.BackColor = Color.AntiqueWhite;
-            label4.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(401, 390);
-            label4.Margin = new Padding(4, 0, 4, 0);
-            label4.Name = "label4";
-            label4.Size = new Size(65, 20);
-            label4.TabIndex = 200;
-            label4.Text = "نوع الدفع";
-            // 
             // txtDownPaymentAmount
             // 
             txtDownPaymentAmount.BackColor = SystemColors.Info;
-            txtDownPaymentAmount.Location = new Point(164, 212);
+            txtDownPaymentAmount.Location = new Point(164, 240);
             txtDownPaymentAmount.Name = "txtDownPaymentAmount";
             txtDownPaymentAmount.Size = new Size(183, 23);
             txtDownPaymentAmount.TabIndex = 207;
+            txtDownPaymentAmount.Text = "0";
+            txtDownPaymentAmount.TextAlign = HorizontalAlignment.Right;
+            txtDownPaymentAmount.TextChanged += txtDownPaymentAmount_TextChanged;
             txtDownPaymentAmount.KeyPress += NumericValue_KeyPress;
             txtDownPaymentAmount.Validating += txtDownPaymentAmount_Validating;
             // 
@@ -444,7 +454,7 @@
             label5.AutoSize = true;
             label5.BackColor = Color.AntiqueWhite;
             label5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(381, 154);
+            label5.Location = new Point(381, 182);
             label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
             label5.Size = new Size(85, 20);
@@ -454,10 +464,12 @@
             // txtContractAmount
             // 
             txtContractAmount.BackColor = SystemColors.Info;
-            txtContractAmount.Location = new Point(164, 153);
+            txtContractAmount.Location = new Point(164, 181);
             txtContractAmount.Name = "txtContractAmount";
             txtContractAmount.Size = new Size(183, 23);
             txtContractAmount.TabIndex = 206;
+            txtContractAmount.Text = " ";
+            txtContractAmount.TextAlign = HorizontalAlignment.Right; 
             txtContractAmount.KeyPress += NumericValue_KeyPress;
             txtContractAmount.Validating += txtContractAmount_Validating;
             // 
@@ -466,26 +478,12 @@
             cbApartments.AllowDrop = true;
             cbApartments.DropDownStyle = ComboBoxStyle.DropDownList;
             cbApartments.FormattingEnabled = true;
-            cbApartments.Location = new Point(61, 94);
+            cbApartments.Location = new Point(61, 122);
             cbApartments.Margin = new Padding(4, 3, 4, 3);
             cbApartments.Name = "cbApartments";
             cbApartments.Size = new Size(286, 23);
             cbApartments.TabIndex = 198;
             cbApartments.Validating += cbApartments_Validating;
-            // 
-            // rbInstallments
-            // 
-            rbInstallments.AutoSize = true;
-            rbInstallments.BackColor = Color.AntiqueWhite;
-            rbInstallments.Checked = true;
-            rbInstallments.Location = new Point(288, 389);
-            rbInstallments.Name = "rbInstallments";
-            rbInstallments.Size = new Size(59, 19);
-            rbInstallments.TabIndex = 205;
-            rbInstallments.TabStop = true;
-            rbInstallments.Text = "تقسيط";
-            rbInstallments.UseVisualStyleBackColor = false;
-            rbInstallments.CheckedChanged += rbInstallments_CheckedChanged;
             // 
             // label2
             // 
@@ -493,7 +491,7 @@
             label2.AutoSize = true;
             label2.BackColor = Color.AntiqueWhite;
             label2.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(424, 95);
+            label2.Location = new Point(424, 123);
             label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
             label2.Size = new Size(42, 20);
@@ -506,7 +504,7 @@
             label6.AutoSize = true;
             label6.BackColor = Color.AntiqueWhite;
             label6.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label6.Location = new Point(424, 213);
+            label6.Location = new Point(424, 241);
             label6.Margin = new Padding(4, 0, 4, 0);
             label6.Name = "label6";
             label6.Size = new Size(42, 20);
@@ -532,11 +530,11 @@
             tpPerson.ResumeLayout(false);
             tpContract.ResumeLayout(false);
             tpContract.PerformLayout();
-            gbInstallments.ResumeLayout(false);
-            gbInstallments.PerformLayout();
             pnlAddInstallmentsData.ResumeLayout(false);
             pnlAddInstallmentsData.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)nudInstallmentIntervalMonths).EndInit();
+            gbInstallments.ResumeLayout(false);
+            gbInstallments.PerformLayout();
             pnlCashContractData.ResumeLayout(false);
             pnlCashContractData.PerformLayout();
             ResumeLayout(false);
@@ -550,36 +548,35 @@
         private ErrorProvider errorProvider1;
         private TabControl tcContract;
         private TabPage tpPerson;
-        private TabPage tpContract;
         private People.Controls.ctrlSearchPerson ctrlSearchPerson1;
         private Button btnNext;
-        private Label label10;
+        private TabPage tpContract;
+        private Label lblNotesTitle;
+        private TextBox txtNotes;
+        private GroupBox gbInstallments;
+        private Label lblId;
+        private Label label11;
+        private Panel pnlAddInstallmentsData;
         private Label label9;
         private Label label8;
         private DateTimePicker dtpFirstDueDate;
         private NumericUpDown nudInstallmentIntervalMonths;
-        private GroupBox gbInstallments;
-        private Label lblNotesTitle;
-        private TextBox txtNotes;
+        private Label label10;
         private Panel pnlCashContractData;
-        private DateTimePicker dtpExpectedHandoverDate;
-        private Panel pnlAddInstallmentsData;
         private DateTimePicker dtpContractDate;
-        private RadioButton rbCash;
         private Label label7;
         private ComboBox cbBuildings;
         private TextBox txtAreaAtContract;
         private Label label1;
         private Label label3;
-        private Label label4;
         private TextBox txtDownPaymentAmount;
         private Label label5;
         private TextBox txtContractAmount;
         private ComboBox cbApartments;
-        private RadioButton rbInstallments;
         private Label label2;
         private Label label6;
-        private Label lblId;
-        private Label label11;
+        private Label lblContractPaymentType;
+        private Label label12;
+        private Label lblExpectedHandoverDate;
     }
 }

@@ -17,7 +17,7 @@ namespace RepositoryLayer.Repositories.Apartments
         Task<GetDetailsResponse?> GetDetailsAsync(long Id);
         Task<List<LookupDTO>> GetAvailableApartmentsLookUpItemsAsync(long buildingId);
         Task<enIsBlockStatus?> IsBlocked(long Id); 
-        Task<List<LookupDTO>> GetUnpaidContractApartmentsLookUpItemsAsync(long buildingId);
+        Task<List<LookupDTO>> GetUnpaidContractApartmentsLookUpItemsAsync(long buildingId,long personId);
 
         Task<GetAllocationTypeResponse?> GetAllocationTypeAsync(long apartmentId);
     }

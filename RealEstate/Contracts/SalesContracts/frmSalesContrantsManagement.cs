@@ -11,6 +11,7 @@ using RealEstate.Expenses;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
+using RealEstate.Reciepts;
 using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
@@ -25,8 +26,8 @@ using System.Windows.Forms;
 namespace RealEstate.Contracts
 {
     public partial class frmSalesContrantsManagement : frmBase
-    { 
-        private SearchSalesContractsRequest _searchRequest = new SearchSalesContractsRequest(); 
+    {
+        private SearchSalesContractsRequest _searchRequest = new SearchSalesContractsRequest();
         public frmSalesContrantsManagement()
         {
             InitializeComponent();
@@ -34,16 +35,16 @@ namespace RealEstate.Contracts
 
         private async void frmSalesContrants_Load(object sender, EventArgs e)
         {
-            await SetComboboxesToDefault();
+            SetComboboxesToDefault();
             await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             await RefreshSaleContractsAsync();
         }
 
 
-        private async Task SetComboboxesToDefault()
-        { 
-            await FillBuildingsInCombobox(cbBuildings);
-            cbPayementType.FillComboBox<enSalePaymentType>(Messages.AllSalePaymentTypes); 
+        private void SetComboboxesToDefault()
+        {
+            FillBuildingsInCombobox(cbBuildings);
+            cbPayementType.FillComboBox<enSalePaymentType>(Messages.AllSalePaymentTypes);
         }
 
         private async Task RefreshSaleContractsAsync()
@@ -59,9 +60,9 @@ namespace RealEstate.Contracts
         }
 
         private void RefreshCount() => lblCount.Text = dgvContracts.Rows.Count.ToString("N0");
-         
+
         private async Task<GetPeriodResponse?> GetPeriodAsync()
-        { 
+        {
             _isLoading = true;
             var period = await _saleContractService.GetPeriodAsync(new GetSaleContractsPeriondRequest
             {
@@ -71,28 +72,28 @@ namespace RealEstate.Contracts
             _isLoading = false;
             return period;
         }
-         
+
         private async void txtFilterValue_TextChanged(object sender, EventArgs e)
-        { 
+        {
             _searchRequest.SearchText = txtFilterValue.Text.Trim();
-            await RefreshDateTimePickersAsync(GetPeriodAsync,dtpMin,dtpMax,btnRefresh,btnExportExcel);
+            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             await RefreshSaleContractsAsync();
         }
 
         private async void dtpStart_ValueChanged(object sender, EventArgs e)
-        { 
+        {
             _searchRequest.MinDate = DateOnly.FromDateTime(dtpMin.Value);
             await RefreshSaleContractsAsync();
         }
 
         private async void dtpEnd_ValueChanged(object sender, EventArgs e)
-        { 
+        {
             _searchRequest.MaxDate = DateOnly.FromDateTime(dtpMax.Value);
             await RefreshSaleContractsAsync();
         }
 
         private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
-        { 
+        {
             _searchRequest.BuildingId = cbBuildings.MapLookUpValue();
             await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             await RefreshSaleContractsAsync();
@@ -100,13 +101,13 @@ namespace RealEstate.Contracts
 
 
         private async void cbPayementType_SelectedIndexChanged(object sender, EventArgs e)
-        { 
+        {
             _searchRequest.PaymentType = cbPayementType.MapEnumValue<enSalePaymentType>();
             await RefreshSaleContractsAsync();
         }
 
         private async void btnRefresh_Click(object sender, EventArgs e)
-        { 
+        {
             await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
         }
 
@@ -129,7 +130,7 @@ namespace RealEstate.Contracts
 
         private void dgvSaleContracts_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
-            if (dgvContracts.Columns.Count != 13)
+            if (dgvContracts.Columns.Count != 14)
                 throw new Exception();
 
             // Hidden Columns
@@ -144,6 +145,7 @@ namespace RealEstate.Contracts
             dgvContracts.Columns[nameof(SaleContractItemResponse.BuildingName)].HeaderText = Messages.BuildingName;
             dgvContracts.Columns[nameof(SaleContractItemResponse.ContractDate)].HeaderText = Messages.ContractDate;
             dgvContracts.Columns[nameof(SaleContractItemResponse.ContractPrice)].HeaderText = Messages.ContractPrice;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.DownPayment)].HeaderText = Messages.DownPayment;
             dgvContracts.Columns[nameof(SaleContractItemResponse.PaidAmount)].HeaderText = Messages.PaidAmount;
             dgvContracts.Columns[nameof(SaleContractItemResponse.RemainingAmount)].HeaderText = Messages.RemainingAmount;
             dgvContracts.Columns[nameof(SaleContractItemResponse.NationalId)].HeaderText = Messages.NationalId;
@@ -155,22 +157,23 @@ namespace RealEstate.Contracts
             dgvContracts.Columns[nameof(SaleContractItemResponse.PersonName)].DisplayIndex = 3;
             dgvContracts.Columns[nameof(SaleContractItemResponse.NationalId)].DisplayIndex = 4;
             dgvContracts.Columns[nameof(SaleContractItemResponse.ContractPrice)].DisplayIndex = 5;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.PaidAmount)].DisplayIndex = 6;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.RemainingAmount)].DisplayIndex = 7;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.ContractDate)].DisplayIndex = 8;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.SalePaymentType)].DisplayIndex = 9;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.DownPayment)].DisplayIndex = 6;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.PaidAmount)].DisplayIndex = 7;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.RemainingAmount)].DisplayIndex = 8;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.ContractDate)].DisplayIndex = 9;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.SalePaymentType)].DisplayIndex = 10;
 
 
             // Column Widths
-            dgvContracts.Columns[nameof(SaleContractItemResponse.ApartmentNumber)].Width = 90;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.ApartmentNumber)].Width = 65;
             dgvContracts.Columns[nameof(SaleContractItemResponse.BuildingName)].Width = 110;
             dgvContracts.Columns[nameof(SaleContractItemResponse.PersonName)].Width = 150;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.SalePaymentType)].Width = 110;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.SalePaymentType)].Width = 90;
             dgvContracts.Columns[nameof(SaleContractItemResponse.ContractDate)].Width = 100;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.ApartmentNumber)].Width = 90;
             dgvContracts.Columns[nameof(SaleContractItemResponse.ContractPrice)].Width = 120;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.RemainingAmount)].Width = 120;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.PaidAmount)].Width = 120;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.DownPayment)].Width = 110;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.RemainingAmount)].Width = 110;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.PaidAmount)].Width = 110;
 
             // Date Format
             dgvContracts.Columns[nameof(SaleContractItemResponse.ContractDate)]
@@ -180,7 +183,8 @@ namespace RealEstate.Contracts
             dgvContracts.SetCountFormat(
                 nameof(SaleContractItemResponse.ContractPrice),
                 nameof(SaleContractItemResponse.RemainingAmount),
-                nameof(SaleContractItemResponse.PaidAmount)
+                nameof(SaleContractItemResponse.PaidAmount),
+                nameof(SaleContractItemResponse.DownPayment)
             );
         }
 
@@ -242,7 +246,7 @@ namespace RealEstate.Contracts
 
             e.Cancel = false;
             editToolStripMenuItem.Enabled = Session.User.UserType == enUserType.Admin;
-            deleteToolStripMenuItem.Enabled = Session.User.UserType == enUserType.Admin; 
+            deleteToolStripMenuItem.Enabled = Session.User.UserType == enUserType.Admin;
         }
 
         private void detailsToolStripMenuItem_Click(object sender, EventArgs e)
@@ -252,6 +256,16 @@ namespace RealEstate.Contracts
             long buildingId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.BuildingId)].Value);
             frmSaleContractDetails frm = new frmSaleContractDetails(saleContractId, apartmentId, buildingId);
             frm.ShowDialog();
+        }
+
+        private void addReceiptToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            long personId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.PersonId)].Value);
+            long apartmentId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.ApartmentId)].Value);
+            long buildingId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.BuildingId)].Value);
+            frmAddReceipt frm = new frmAddReceipt(buildingId, apartmentId, personId);
+            frm.ShowDialog();
+            frmSalesContrants_Load(sender,e);
         }
     }
 }

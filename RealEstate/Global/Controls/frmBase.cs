@@ -96,7 +96,8 @@ namespace RealEstate.Global.Controls
                 return;
 
             _isLoading = true;
-            var period= await getPeriodMethod.Invoke(); 
+            var period= await getPeriodMethod.Invoke();
+            _isLoading = false;
             if (period == null)
             {
                 dtpMax.Enabled = false;
@@ -110,7 +111,6 @@ namespace RealEstate.Global.Controls
 
                     btnExportExcel.Enabled = false;
                 }
-                _isLoading = false;
                 return;
             }
             _isReportAvailable = period != null && period.MaxDate.HasValue && period.MinDate.HasValue;
@@ -139,19 +139,14 @@ namespace RealEstate.Global.Controls
                 // Set selected values
                 dtpMin.Value = minDate;
                 dtpMax.Value = maxDate;
-            }
-            _isLoading = false;
+            } 
 
         }
 
 
-        protected async Task FillBuildingsInCombobox(ComboBox cb,bool withAll=true)
-        {
-            if (_isLoading)
-                return;
-
-            _isLoading = true;
-            var buildings = await _buildingService.GetBuildingsLookUpAsync();
+        protected void FillBuildingsInCombobox(ComboBox cb,bool withAll=true)
+        { 
+            var buildings = _buildingService.GetBuildingsLookUp(); 
             if (buildings.Count == 0)
             {
                 MessageBox.Show(
@@ -159,12 +154,10 @@ namespace RealEstate.Global.Controls
                     Messages.NotFoundCaption,
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
-                cb.Enabled = false;
-                _isLoading = false;
+                cb.Enabled = false; 
                 return;
             }
             cb.FillLookUpItems(buildings,withAll ? Messages.AllBuildings:null);
-            _isLoading = false;
         }
 
         public void ShowDialogIfAdmin()

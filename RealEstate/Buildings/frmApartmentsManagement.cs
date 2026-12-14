@@ -43,16 +43,14 @@ namespace RealEstate.Buildings
         }
 
         private async Task SetDefaultComboboxValues()
-        {
-            _isLoading = true;
+        { 
             cbApartmentConstructionStatus.FillComboBox<enApartmentConstructionStatus>(Messages.AllConstructionStatuses);
             cbFinishingTypes.FillComboBox<enFinishingType>(Messages.AllFinishingTypes);
             cbBlockStatus.FillComboBox<enBlockStatus>(Messages.AllBlockStatuses);
             cbIsActive.FillComboBox<enActivityStatus>(Messages.AllStatuses);
-            var buildings = await _buildingService.GetBuildingsLookUpAsync();
+            var buildings = _buildingService.GetBuildingsLookUp();
             cbBuildings.FillLookUpItems(buildings, Messages.AllBuildings);
-            cbBuildings.Enabled = buildings.Count > 0;
-            _isLoading = false;
+            cbBuildings.Enabled = buildings.Count > 0; 
         }
 
         private async Task SearchApartmentsAsync()

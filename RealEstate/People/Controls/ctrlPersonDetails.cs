@@ -65,9 +65,9 @@ namespace RealEstate.People.Controls
             llEditPerson.Enabled = true;
         }
 
-        public async Task LoadData(long personId)
+        public void LoadData(long personId)
         {
-            var person = await _personService.GetByIdAsync(personId);
+            var person = _personService.GetById(personId);
             if (person == null)
             {
                 MessageBox.Show(Messages.PersonNotFoundText,
@@ -94,7 +94,7 @@ namespace RealEstate.People.Controls
         private void llEditPerson_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             frmAddEditPerson frm = new frmAddEditPerson(_person.PersonId);
-            frm.OnPersonDataSaved += async (sender, e) => {await LoadData(e.PersonId); };
+            frm.OnPersonDataSaved += async (sender, e) => { LoadData(e.PersonId); };
             frm.ShowDialog();
             LoadData(_person);
         }

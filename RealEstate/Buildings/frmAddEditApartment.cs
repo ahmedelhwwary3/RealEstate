@@ -43,7 +43,7 @@ namespace RealEstate.Buildings
 
         private async void frmAddEditApartment_Load(object sender, EventArgs e)
         {
-            await SetDefaultValues();
+            SetDefaultValues();
             if (_mode == enFormMode.Edit)
             {
                 await LoadData();
@@ -74,7 +74,7 @@ namespace RealEstate.Buildings
             nudRoomsCount.Value = apartment.RoomsCount;
             txtNotes.Text = apartment.Notes;
         }
-        private async Task SetDefaultValues()
+        private   void SetDefaultValues()
         {
             txtArea.Clear();
             nudFloorNumber.Minimum = 0;
@@ -95,7 +95,7 @@ namespace RealEstate.Buildings
             txtApartmentNumber.Clear();
             txtNotes.Clear();
 
-            var buildings = await _buildingService.GetBuildingsLookUpAsync();
+            var buildings = _buildingService.GetBuildingsLookUp();
             cbBuildings.FillLookUpItems(buildings);
             cbBuildings.Enabled = buildings.Count > 0;
             cbConstructionStatus.FillComboBox<enApartmentConstructionStatus>();

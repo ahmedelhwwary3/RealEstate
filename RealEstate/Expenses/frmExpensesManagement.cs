@@ -41,7 +41,7 @@ namespace RealEstate.Expenses
         private async Task SetComboboxesToDefault()
         {
             _isLoading = true;
-            await FillBuildingsInCombobox(cbBuildings);
+            FillBuildingsInCombobox(cbBuildings);
             cbCategory.FillComboBox<enExpenseCategory>(Messages.AllCategories);
             _isLoading = false;
         }

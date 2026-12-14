@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             btnRefresh = new Button();
             label2 = new Label();
             dgvSaleInstallments = new DataGridView();
@@ -44,8 +45,12 @@
             dtpMin = new DateTimePicker();
             label5 = new Label();
             btnExportExcel = new Button();
+            cmsSaleContracts = new ContextMenuStrip(components);
+            toolStripMenuItem2 = new ToolStripSeparator();
+            addReceiptToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)dgvSaleInstallments).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            cmsSaleContracts.SuspendLayout();
             SuspendLayout();
             // 
             // btnRefresh
@@ -79,7 +84,7 @@
             dgvSaleInstallments.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvSaleInstallments.Location = new Point(13, 374);
             dgvSaleInstallments.Margin = new Padding(4, 3, 4, 3);
-            dgvSaleInstallments.Name = "dgvContracts";
+            dgvSaleInstallments.Name = "dgvSaleInstallments";
             dgvSaleInstallments.ReadOnly = true;
             dgvSaleInstallments.Size = new Size(1178, 407);
             dgvSaleInstallments.TabIndex = 33;
@@ -171,7 +176,7 @@
             pictureBox1.Image = Properties.Resources.installments256;
             pictureBox1.Location = new Point(469, 12);
             pictureBox1.Margin = new Padding(4, 3, 4, 3);
-            pictureBox1.Name = "pbAction";
+            pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(265, 226);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 25;
@@ -231,6 +236,26 @@
             btnExportExcel.UseVisualStyleBackColor = true;
             btnExportExcel.Click += btnExportExcel_Click;
             // 
+            // cmsSaleContracts
+            // 
+            cmsSaleContracts.Items.AddRange(new ToolStripItem[] { toolStripMenuItem2, addReceiptToolStripMenuItem });
+            cmsSaleContracts.Name = "cmsExpense";
+            cmsSaleContracts.Size = new Size(197, 70);
+            // 
+            // toolStripMenuItem2
+            // 
+            toolStripMenuItem2.Name = "toolStripMenuItem2";
+            toolStripMenuItem2.Size = new Size(193, 6);
+            // 
+            // addReceiptToolStripMenuItem
+            // 
+            addReceiptToolStripMenuItem.Image = Properties.Resources.payment;
+            addReceiptToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            addReceiptToolStripMenuItem.Name = "addReceiptToolStripMenuItem";
+            addReceiptToolStripMenuItem.Size = new Size(196, 38);
+            addReceiptToolStripMenuItem.Text = "إضافة إيصال دفع";
+            addReceiptToolStripMenuItem.Click += addReceiptToolStripMenuItem_Click;
+            // 
             // frmSaleInstallmentsManagement
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -257,6 +282,7 @@
             Load += frmSaleInstallmentsManagement_Load;
             ((System.ComponentModel.ISupportInitialize)dgvSaleInstallments).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            cmsSaleContracts.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -280,5 +306,8 @@
         private DateTimePicker dtpMin;
         private Label label5;
         private Button btnExportExcel;
+        private ContextMenuStrip cmsSaleContracts;
+        private ToolStripSeparator toolStripMenuItem2;
+        private ToolStripMenuItem addReceiptToolStripMenuItem;
     }
 }

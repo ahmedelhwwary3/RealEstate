@@ -37,7 +37,7 @@ namespace RealEstate.Dashboards
         {
             SetDefaultValues();
             _filter = new GetSalesOverviewRequest();
-            await FillBuildingsInCombobox(cbBuildings);
+            FillBuildingsInCombobox(cbBuildings);
             await SearchSalesAsync(_filter);
         }
 

@@ -141,20 +141,21 @@ public class PersonService : IPersonService
             Message = "تم حذف الشخص بنجاح."
         };
     }
+     
 
-    public async Task<GetPersonByIdResponse?> GetByIdAsync(long personId)
+    public GetPersonByIdResponse? GetById(long personId)
     {
-        return await _repo.GetByIdAsync(personId);
+        return _repo.GetById(personId);
     }
 
-    public async Task<GetPersonByIdResponse?> GetByNationalIdAsync(string nationalId) 
+    public GetPersonByIdResponse? GetByNationalId(string nationalId) 
     {
-        return await _repo.GetByNationalIdAsync(nationalId);
+        return _repo.GetByNationalId(nationalId);
     }
 
-    public async Task<GetPersonByIdResponse?> GetByPhoneAsync(string phone)
+    public GetPersonByIdResponse? GetByPhone(string phone)
     {
-        return await _repo.GetByPhoneAsync(phone);
+        return   _repo.GetByPhone(phone);
     }
 
     public IsSuccessResponse IsNationalIdUnique(string nationalId, long? personId = null)
@@ -298,4 +299,5 @@ public class PersonService : IPersonService
             Message = "تم تعديل الشخص بنجاح."
         };
     }
+     
 }

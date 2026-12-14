@@ -9,6 +9,7 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string DownPayment = "المقدم";
         public const string AmountCanNotExceedRemaining = "المبلغ لا يمكن أن يكون أكبر من المتبقي.";
         public const string ReceiptAllocationId = "الإيصال Id";
         public const string ReceiptNumber = "رقم الإيصال";
@@ -38,7 +39,7 @@ namespace RealEstate.Global.Helpers
         public const string PaymentStatus = "حالة الدفع";
         public const string InstallmentNumber = "رقم القسط";
         public const string DueAmount = "المبلغ المستحق";
-        public const string DownPaymentMustBePositive = "المقدم يجب أن يكون أكبر من صفر";
+        public const string DownPaymentCanNotBeNegative = "المقدم يجب أن يكون أكبر من يساوي صفر.";
         public const string InvalidArea = "المساحة غير صحيحة";
         public const string DownPaymentMustBeLessThenContractAmount = "المقدم يجب أن يكون أقل من قيمة العقد.";
         public const string ApartmentMustBeSelected = "يحب تحديد الشقة في العقد";

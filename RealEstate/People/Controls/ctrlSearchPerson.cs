@@ -58,6 +58,12 @@ namespace RealEstate.People.Controls
                 .GetRequiredService<IPersonService>();
         }
 
+        public Button SearchButton
+        {
+            get => btnSearch;
+            set { btnSearch = value; }
+        }
+
         private void ctrlSearchPerson_Load(object sender, EventArgs e)
         {
             SetDefaultValues();
@@ -68,9 +74,9 @@ namespace RealEstate.People.Controls
             ctrlPersonDetails1.LoadData(person);
         }
 
-        public async Task LoadData(long personId)
+        public void LoadData(long personId)
         {
-            await ctrlPersonDetails1.LoadData(personId);
+            ctrlPersonDetails1.LoadData(personId);
         }
 
         private void SetDefaultValues()
@@ -84,10 +90,11 @@ namespace RealEstate.People.Controls
         }
 
 
-        private async void btnSearch_Click(object sender, EventArgs e)
+        private void btnSearch_Click(object sender, EventArgs e)
         {
             if (_isLoading || string.IsNullOrEmpty(txtSearchText.Text.Trim()))
                 return;
+
             _isLoading = true;
             GetPersonByIdResponse? person;
             string search = txtSearchText.Text.Trim();
@@ -95,17 +102,17 @@ namespace RealEstate.People.Controls
             {
                 case enSearchPersonFilter.NationalId:
                     {
-                        person = await _personService.GetByNationalIdAsync(search);
+                        person = _personService.GetByNationalId(search);
                         break;
                     }
                 case enSearchPersonFilter.Phone:
                     {
-                        person = await _personService.GetByPhoneAsync(search);
+                        person = _personService.GetByPhone(search);
                         break;
                     }
                 default:
                     {
-                        person = await _personService.GetByIdAsync(Convert.ToInt64(txtSearchText.Text.Trim()));
+                        person = _personService.GetById(Convert.ToInt64(txtSearchText.Text.Trim()));
                         break;
                     }
             }

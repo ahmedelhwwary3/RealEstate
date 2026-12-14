@@ -9,6 +9,7 @@ namespace DataAccessLayer.Repositories.SalesContracts.DTOs
 {
     public class SaleContractItemResponse
     { 
+        public decimal? DownPayment { get; set; }
         public long SaleContractId { get; set; }
         public string PersonName { get; set; } = string.Empty;
         public string NationalId { get; set; } = string.Empty;

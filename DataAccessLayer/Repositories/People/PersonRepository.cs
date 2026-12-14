@@ -26,28 +26,28 @@ namespace DataAccessLayer.Repositories.People
                 .Any();
         }
 
-        public async Task<GetPersonByIdResponse?> GetByIdAsync(long personId)
+        public GetPersonByIdResponse? GetById(long personId)
         {
-            return await Context.People
-                .AsNoTracking()
-                .Where(p => p.PersonId == personId)
-                .Select(p => new GetPersonByIdResponse
-                {
-                    PersonId = p.PersonId,
-                    FullName = p.FullName,
-                    Phone = p.Phone,
-                    AlternatePhone = p.AlternatePhone,
-                    Address = p.Address,
-                    IsActive = p.IsActive,
-                    NationalId = p.NationalId,
-                    Notes = p.Notes
-                })
-                .SingleOrDefaultAsync();
-        }
+            return Context.People
+               .AsNoTracking()
+               .Where(p => p.PersonId == personId)
+               .Select(p => new GetPersonByIdResponse
+               {
+                   PersonId = p.PersonId,
+                   FullName = p.FullName,
+                   Phone = p.Phone,
+                   AlternatePhone = p.AlternatePhone,
+                   Address = p.Address,
+                   IsActive = p.IsActive,
+                   NationalId = p.NationalId,
+                   Notes = p.Notes
+               })
+               .SingleOrDefault();
+        } 
 
-        public async Task<GetPersonByIdResponse?> GetByNationalIdAsync(string nationalId)
+        public GetPersonByIdResponse?  GetByNationalId(string nationalId)
         {
-            return await Context.People
+            return Context.People
                 .AsNoTracking()
                 .Where(p => p.NationalId == nationalId)
                 .Select(p => new GetPersonByIdResponse
@@ -61,12 +61,12 @@ namespace DataAccessLayer.Repositories.People
                     NationalId = p.NationalId,
                     Notes = p.Notes
                 })
-                .SingleOrDefaultAsync();
+                .SingleOrDefault();
         }
 
-        public async Task<GetPersonByIdResponse?> GetByPhoneAsync(string phone)
+        public GetPersonByIdResponse? GetByPhone(string phone)
         {
-            return await Context.People
+            return Context.People
                   .AsNoTracking()
                   .Where(p => p.Phone == phone)
                   .Select(p => new GetPersonByIdResponse
@@ -80,7 +80,7 @@ namespace DataAccessLayer.Repositories.People
                       NationalId = p.NationalId,
                       Notes = p.Notes
                   })
-                  .SingleOrDefaultAsync();
+                  .SingleOrDefault();
         }
 
         public async Task<List<SearchPeopleItemResponse>> SearchPeopleAsync(

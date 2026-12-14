@@ -17,22 +17,22 @@ namespace RealEstate.People
 {
     public partial class frmPersonDetails : frmBase
     {
-        private long _personId; 
+        private long _personId;
         public frmPersonDetails(long personId)
         {
             InitializeComponent();
-            _personId = personId; 
-     
+            _personId = personId;
+
         }
 
-        private async void frmPersonDetails_Load(object sender, EventArgs e)
-        { 
-            await LoadDataAsync();
-        }
-
-        private async Task LoadDataAsync()
+        private void frmPersonDetails_Load(object sender, EventArgs e)
         {
-            var person = await _personService.GetByIdAsync(_personId); 
+            LoadData();
+        }
+
+        private void LoadData()
+        {
+            var person = _personService.GetById(_personId);
             ctrlPersonDetails.LoadData(person);
         }
 
@@ -40,6 +40,6 @@ namespace RealEstate.People
         {
             this.Close();
         }
-         
+
     }
 }

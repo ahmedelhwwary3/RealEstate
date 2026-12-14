@@ -35,7 +35,9 @@ namespace RealEstate.Reciepts
 
         private async void frmRecieptsManagement_Load(object sender, EventArgs e)
         {
-            await SetComboboxesAsDefault();
+            _isLoading = true;
+            SetComboboxesAsDefault();
+            _isLoading = false;
             await SearchRecieptsAsync();
         }
 
@@ -48,7 +50,7 @@ namespace RealEstate.Reciepts
             var reciepts = await _receiptAllocationService.SearchReceiptsAsync(_search);
             _isLoading = false;
             dgvReciepts.DataSource = reciepts;
-            RefreshCount();
+            RefreshCount(); 
         }
 
         private void RefreshCount()
@@ -56,9 +58,9 @@ namespace RealEstate.Reciepts
             lblCount.Text = dgvReciepts.Rows.Count.ToString("N0");
         }
 
-        private async Task SetComboboxesAsDefault()
+        private void SetComboboxesAsDefault()
         {
-            await FillBuildingsInCombobox(cbBuildings);
+            FillBuildingsInCombobox(cbBuildings);
             cbRecieptType.FillComboBox<enReceiptAllocationType>(Messages.AllRecieptTypes);
         }
 
@@ -66,6 +68,7 @@ namespace RealEstate.Reciepts
         {
             frmAddReceipt frm = new frmAddReceipt();
             frm.ShowDialog();
+            frmRecieptsManagement_Load(sender, e);
         }
 
         private async void btnRefresh_Click(object sender, EventArgs e)

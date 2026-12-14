@@ -3,9 +3,11 @@ using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Expenses.DTOs;
 using DataAccessLayer.Repositories.Expenses.Enums;
 using DataAccessLayer.Repositories.SaleInstallments.DTOs;
+using DataAccessLayer.Repositories.SalesContracts.DTOs;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
+using RealEstate.Reciepts;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -19,7 +21,7 @@ using System.Windows.Forms;
 namespace RealEstate.Contracts
 {
     public partial class frmSaleInstallmentsManagement : frmBase
-    { 
+    {
 
         private SearchSaleInstallmentsRequest _searchRequest = new SearchSaleInstallmentsRequest();
         public frmSaleInstallmentsManagement()
@@ -34,15 +36,15 @@ namespace RealEstate.Contracts
 
         private async void frmSaleInstallmentsManagement_Load(object sender, EventArgs e)
         {
-            await SetComboboxesToDefault(); 
-            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin,dtpMax,btnRefresh,btnExportExcel);
+            await SetComboboxesToDefault();
+            await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             await SearchInstallmentsAsync();
         }
 
         private async Task<GetPeriodResponse?> GetPeriodAsync()
         {
             _isLoading = true;
-            var period= await _saleInstallmentService.GetPeriodAsync(new GetSaleInstallmentsPeriodRequest
+            var period = await _saleInstallmentService.GetPeriodAsync(new GetSaleInstallmentsPeriodRequest
             {
                 BuildingId = cbBuildings.MapLookUpValue(),
                 SearchText = txtFilterValue.Text.Trim(),
@@ -51,11 +53,11 @@ namespace RealEstate.Contracts
             _isLoading = false;
             return period;
         }
-          
+
         private async Task SetComboboxesToDefault()
-        { 
-            await FillBuildingsInCombobox(cbBuildings);
-            cbPaymentStatus.FillComboBox<enInstallmentPaymentStatus>(Messages.AllPaymentStatuses); 
+        {
+            FillBuildingsInCombobox(cbBuildings);
+            cbPaymentStatus.FillComboBox<enInstallmentPaymentStatus>(Messages.AllPaymentStatuses);
         }
 
         private async Task SearchInstallmentsAsync()
@@ -71,43 +73,43 @@ namespace RealEstate.Contracts
         }
 
         private void RefreshCount() => lblCount.Text = dgvSaleInstallments.Rows.Count.ToString("N0");
-         
-          
+
+
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
         }
 
         private async void txtFilterValue_TextChanged(object sender, EventArgs e)
-        { 
-            _searchRequest.SearchText = txtFilterValue.Text.Trim(); 
+        {
+            _searchRequest.SearchText = txtFilterValue.Text.Trim();
             await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             await SearchInstallmentsAsync();
         }
-         
+
 
         private async void cbPaymentStatus_SelectedIndexChanged(object sender, EventArgs e)
-        { 
-            _searchRequest.InstallmentStatus = cbPaymentStatus.MapEnumValue<enInstallmentPaymentStatus>(); 
+        {
+            _searchRequest.InstallmentStatus = cbPaymentStatus.MapEnumValue<enInstallmentPaymentStatus>();
             await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             await SearchInstallmentsAsync();
         }
 
         private async void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
-        { 
+        {
             _searchRequest.BuildingId = cbBuildings.MapLookUpValue();
             await RefreshDateTimePickersAsync(GetPeriodAsync, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             await SearchInstallmentsAsync();
         }
 
         private async void dtpMin_ValueChanged(object sender, EventArgs e)
-        { 
+        {
             _searchRequest.MinDate = DateOnly.FromDateTime(dtpMin.Value);
-            await SearchInstallmentsAsync(); 
+            await SearchInstallmentsAsync();
         }
 
         private async void dtpMax_ValueChanged(object sender, EventArgs e)
-        { 
+        {
             _searchRequest.MaxDate = DateOnly.FromDateTime(dtpMax.Value);
             await SearchInstallmentsAsync();
         }
@@ -125,7 +127,7 @@ namespace RealEstate.Contracts
             dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.ApartmentId)].Visible = false;
             dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.BuildingId)].Visible = false;
             dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.PersonId)].Visible = false;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.SaleInstallmentId)].Visible=false;
+            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.SaleInstallmentId)].Visible = false;
 
             dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.SalesContractId)].HeaderText = Messages.SaleContractId;
             dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.InstallmentNumber)].HeaderText = Messages.InstallmentNumber;
@@ -164,6 +166,16 @@ namespace RealEstate.Contracts
         private void btnExportExcel_Click(object sender, EventArgs e)
         {
             ExportHelper.ExportExcel(dgvSaleInstallments);
+        }
+
+        private void addReceiptToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            long personId = Convert.ToInt64(dgvSaleInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.PersonId)].Value);
+            long apartmentId = Convert.ToInt64(dgvSaleInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.ApartmentId)].Value);
+            long buildingId = Convert.ToInt64(dgvSaleInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.BuildingId)].Value);
+            frmAddReceipt frm = new frmAddReceipt(buildingId, apartmentId, personId);
+            frm.ShowDialog();
+            frmSaleInstallmentsManagement_Load(sender, e);
         }
     }
 }
