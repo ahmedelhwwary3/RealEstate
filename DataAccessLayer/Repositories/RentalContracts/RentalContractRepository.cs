@@ -180,10 +180,7 @@ namespace RepositoryLayer.Repositories.RentalContracts
                              i.ReceiptAllocations.Sum(r => r.Amount) >= i.Amount
                                  ? enInstallmentPaymentStatus.Paid
 
-                             : i.DueDate >= today
-                                 ? i.ReceiptAllocations.Sum(r => r.Amount) > 0
-                                     ? enInstallmentPaymentStatus.PartiallyPaid
-                                     : enInstallmentPaymentStatus.Pending
+                             : i.DueDate >= today ? enInstallmentPaymentStatus.Pending
 
                              : i.ReceiptAllocations.Sum(r => r.Amount) > 0
                                  ? enInstallmentPaymentStatus.PartiallyPaidOverdue

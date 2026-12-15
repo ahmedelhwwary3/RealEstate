@@ -323,7 +323,7 @@
             dgvSaleInstallments.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvSaleInstallments.Location = new Point(15, 396);
             dgvSaleInstallments.Margin = new Padding(4, 3, 4, 3);
-            dgvSaleInstallments.Name = "dgvSaleInstallments";
+            dgvSaleInstallments.Name = "dgvInstallments";
             dgvSaleInstallments.ReadOnly = true;
             dgvSaleInstallments.Size = new Size(739, 339);
             dgvSaleInstallments.TabIndex = 224;

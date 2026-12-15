@@ -1,4 +1,5 @@
 ﻿
+using DataAccessLayer.DTOs;
 using DataAccessLayer.Repositories.RentalInstallments.DTOs;
 using RepositoryLayer.Repositories.RentalInstallments;
 
@@ -11,6 +12,11 @@ public class RentalInstallmentService : IRentalInstallmentService
     public RentalInstallmentService(IRentalInstallmentRepository repo)
     {
         _repo = repo;
+    }
+
+    public GetPeriodResponse GetPeriod(GetRentalInstallmentPeriodRequest request)
+    {
+        return _repo.GetPeriod(request);
     }
 
     public List<RentalInstallmentInPeriodItemResponse> SearchInstallmentsInPeriod(SearchRentalInstallmentsInPeriodRequest request)

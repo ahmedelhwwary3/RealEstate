@@ -143,7 +143,7 @@ namespace RealEstate.Global.Extensions
                     SetEnumText(e, typeof(enInstallmentPaymentStatus));
                     break;
 
-                case nameof(RentalInstallmentInPeriodItemResponse.Status):
+                case nameof(RentalInstallmentInPeriodItemResponse.PayingStatus):
                     SetEnumText(e, typeof(enInstallmentPaymentStatus));
                     break;
 

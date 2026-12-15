@@ -9,10 +9,7 @@ namespace DataAccessLayer.Enums
     public enum enInstallmentPaymentStatus : byte
     {
         [Display(Name = "في الانتظار")]
-        Pending = 1,
-
-        [Display(Name = "مدفوع جزئياً")]
-        PartiallyPaid = 2,
+        Pending = 1, 
 
         [Display(Name = "مدفوع")]
         Paid = 3,

@@ -125,7 +125,7 @@ namespace RealEstate.Expenses
 
             // Date Format
             dgvExports.Columns[nameof(ExpensesItemResponse.ExpenseDate)]
-                .DefaultCellStyle.Format = RealEstate.Global.Helpers.GlobalFormats.DataGridViewDate; ;
+                .DefaultCellStyle.Format = RealEstate.Global.Helpers.GlobalFormats.DataGridViewDate;  
 
             // Numeric Format
             dgvExports.SetCountFormat(

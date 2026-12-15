@@ -8,6 +8,12 @@ namespace DataAccessLayer.Repositories.RentalInstallments.DTOs
 {
     public class RentalInstallmentInPeriodItemResponse
     {
+        public decimal PaidAmount { get; set; }
+
+        public decimal RemainingAmount => Amount - PaidAmount;
+
+        public long ApartmentId { get; set; }
+
         public long RentalInstallmentId { get; set; }
 
         public long RentalContractId { get; set; }
@@ -25,7 +31,7 @@ namespace DataAccessLayer.Repositories.RentalInstallments.DTOs
         public long PersonId { get; set; }
         public string PersonName { get; set; }
         public string BuildingName { get; set; }
-        public enInstallmentPaymentStatus Status { get; set; }
+        public enInstallmentPaymentStatus PayingStatus { get; set; }
 
     }
 }

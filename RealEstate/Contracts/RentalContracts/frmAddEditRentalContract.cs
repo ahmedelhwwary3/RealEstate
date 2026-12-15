@@ -101,7 +101,7 @@ namespace RealEstate.Contracts
             txtContractNotes.Text = contract?.Notes;
             pnlNonEditableData.Enabled = false;
             ctrlSearchPerson1.SearchEnabled = false;
-            pnlEditableData.Enabled = contract.IsDelivered;
+            pnlEditableData.Enabled = !contract.IsDelivered;
         }
 
 

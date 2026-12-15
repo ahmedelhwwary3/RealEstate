@@ -2,6 +2,7 @@
 using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Expenses.DTOs;
 using DataAccessLayer.Repositories.Expenses.Enums;
+using DataAccessLayer.Repositories.RentalInstallments.DTOs;
 using DataAccessLayer.Repositories.SaleInstallments.DTOs;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
 using RealEstate.Global.Controls;
@@ -60,11 +61,11 @@ namespace RealEstate.Contracts
         private void SearchInstallments()
         { 
             var installments = _saleInstallmentService.SearchInstallmentsBySaleContractId(_searchRequest);
-            dgvSaleInstallments.DataSource = installments;
+            dgvInstallments.DataSource = installments;
             RefreshCount();
         }
 
-        private void RefreshCount() => lblCount.Text = dgvSaleInstallments.Rows.Count.ToString("N0");
+        private void RefreshCount() => lblCount.Text = dgvInstallments.Rows.Count.ToString("N0");
 
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -108,63 +109,63 @@ namespace RealEstate.Contracts
 
         private void dgvUsers_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            dgvSaleInstallments.SetEnumFormatting(e);
+            dgvInstallments.SetEnumFormatting(e);
         }
 
         private void dgvUsers_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
-            if (dgvSaleInstallments.Columns.Count != 15)
+            if (dgvInstallments.Columns.Count != 15)
                 throw new Exception();
 
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.ApartmentId)].Visible = false;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.BuildingId)].Visible = false;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.PersonId)].Visible = false;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.SaleInstallmentId)].Visible = false;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.ApartmentId)].Visible = false;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.BuildingId)].Visible = false;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.PersonId)].Visible = false;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.SaleInstallmentId)].Visible = false;
 
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.SalesContractId)].HeaderText = Messages.SaleContractId;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.InstallmentNumber)].HeaderText = Messages.InstallmentNumber;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.DueDate)].HeaderText = Messages.DueDate;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.DueAmount)].HeaderText = Messages.DueAmount;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.PaidAmount)].HeaderText = Messages.PaidAmount;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.RemainingAmount)].HeaderText = Messages.RemainingAmount;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.PaymentStatus)].HeaderText = Messages.PaymentStatus;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.ApartmentNumber)].HeaderText = Messages.ApartmentNumber;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.BuildingName)].HeaderText = Messages.BuildingName;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.CustomerName)].HeaderText = Messages.CustomerName;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.CustomerPhone)].HeaderText = Messages.Phone;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.SalesContractId)].HeaderText = Messages.SaleContractId;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.InstallmentNumber)].HeaderText = Messages.InstallmentNumber;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.DueDate)].HeaderText = Messages.DueDate;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.DueAmount)].HeaderText = Messages.DueAmount;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.PaidAmount)].HeaderText = Messages.PaidAmount;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.RemainingAmount)].HeaderText = Messages.RemainingAmount;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.PaymentStatus)].HeaderText = Messages.PaymentStatus;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.ApartmentNumber)].HeaderText = Messages.ApartmentNumber;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.BuildingName)].HeaderText = Messages.BuildingName;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.CustomerName)].HeaderText = Messages.CustomerName;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.CustomerPhone)].HeaderText = Messages.Phone;
 
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.InstallmentNumber)].Width = 90;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.DueDate)].Width = 100;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.DueAmount)].Width = 110;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.PaidAmount)].Width = 110;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.RemainingAmount)].Width = 120;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.PaymentStatus)].Width = 140;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.ApartmentNumber)].Width = 100;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.BuildingName)].Width = 120;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.CustomerName)].Width = 150;
-            dgvSaleInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.CustomerPhone)].Width = 110;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.InstallmentNumber)].Width = 90;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.DueDate)].Width = 100;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.DueAmount)].Width = 110;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.PaidAmount)].Width = 110;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.RemainingAmount)].Width = 120;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.PaymentStatus)].Width = 140;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.ApartmentNumber)].Width = 100;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.BuildingName)].Width = 120;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.CustomerName)].Width = 150;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.CustomerPhone)].Width = 110;
 
-            dgvSaleInstallments.SetCountFormat(
+            dgvInstallments.SetCountFormat(
                 nameof(SearchSaleInstallmentItemResponse.InstallmentNumber),
                 nameof(SearchSaleInstallmentItemResponse.DueAmount),
                 nameof(SearchSaleInstallmentItemResponse.PaidAmount),
                 nameof(SearchSaleInstallmentItemResponse.RemainingAmount),
                 nameof(SearchSaleInstallmentItemResponse.SalesContractId));
 
-            dgvSaleInstallments.AutoSizeColumnsMode =
+            dgvInstallments.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.None;
         }
 
         private void btnExportExcel_Click(object sender, EventArgs e)
         {
-            ExportHelper.ExportExcel(dgvSaleInstallments);
+            ExportHelper.ExportExcel(dgvInstallments);
         }
 
         private void addReceiptToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            long personId = Convert.ToInt64(dgvSaleInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.PersonId)].Value);
-            long apartmentId = Convert.ToInt64(dgvSaleInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.ApartmentId)].Value);
-            long buildingId = Convert.ToInt64(dgvSaleInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.BuildingId)].Value);
+            long personId = Convert.ToInt64(dgvInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.PersonId)].Value);
+            long apartmentId = Convert.ToInt64(dgvInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.ApartmentId)].Value);
+            long buildingId = Convert.ToInt64(dgvInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.BuildingId)].Value);
             frmAddReceipt frm = new frmAddReceipt(buildingId, apartmentId, personId);
             frm.ShowDialog();
             frmSaleInstallmentsManagement_Load(sender, e);
@@ -172,15 +173,15 @@ namespace RealEstate.Contracts
 
         private void cmsSaleContracts_Opening(object sender, CancelEventArgs e)
         {
-            if (dgvSaleInstallments.Rows.Count == 0 || dgvSaleInstallments.CurrentRow == null)
+            if (dgvInstallments.Rows.Count == 0 || dgvInstallments.CurrentRow == null)
             {
                 e.Cancel = true;
                 return;
             }
 
             e.Cancel = false;
-            long remainingAmount = Convert.ToInt64(dgvSaleInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.RemainingAmount)].Value);
-            addReceiptToolStripMenuItem.Enabled = remainingAmount > 0;
+            var status = (enInstallmentPaymentStatus)dgvInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.PaymentStatus)].Value;
+            addReceiptToolStripMenuItem.Enabled = (status == enInstallmentPaymentStatus.Overdue || status == enInstallmentPaymentStatus.PartiallyPaidOverdue);
         }
     }
 }

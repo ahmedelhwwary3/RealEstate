@@ -1,4 +1,5 @@
 ﻿using DataAccessLayer;
+using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Repositories.People.DTOs;
 using DataAccessLayer.Repositories.RentalContracts.DTOs;
@@ -10,5 +11,6 @@ namespace RepositoryLayer.Repositories.RentalInstallments
     {
         List<RentalInstallmentInPeriodItemResponse> SearchInstallmentsInPeriod(SearchRentalInstallmentsInPeriodRequest request);
         long? GetUnpaidInstallmentIdByApartmentId(long apartmentId);
+        GetPeriodResponse? GetPeriod(GetRentalInstallmentPeriodRequest request);
     }
 }

@@ -4,6 +4,7 @@ using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
 using DataAccessLayer.Repositories.RentalInstallments.DTOs;
 using DataAccessLayer.Enums;
 using Microsoft.EntityFrameworkCore;
+using DataAccessLayer.DTOs;
 
 namespace RepositoryLayer.Repositories.RentalInstallments
 {
@@ -11,6 +12,40 @@ namespace RepositoryLayer.Repositories.RentalInstallments
     {
         public RentalInstallmentRepository(RealEstateDbContext context) : base(context)
         {
+        }
+
+        public GetPeriodResponse? GetPeriod(GetRentalInstallmentPeriodRequest request)
+        {
+            var today = DateOnly.FromDateTime(DateTime.UtcNow);
+            var query = Context.RentalInstallments.Where(i =>
+           (request.BuildingId == null || i.RentalContract.Apartment.BuildingId == request.BuildingId) &&
+           (string.IsNullOrEmpty(request.SearchText) ||
+           i.RentalContractId.ToString().Contains(request.SearchText) ||
+           i.RentalContract.PersonId.ToString().Contains(request.SearchText) ||
+           i.RentalContract.Person.FullName.Contains(request.SearchText) ||
+           i.RentalContract.Person.Phone.Contains(request.SearchText)));
+
+            query = request.PaymentStatus switch
+            {
+                enInstallmentPaymentStatus.Paid => query.Where(i => i.ReceiptAllocations.Sum(a => a.Amount) >= i.Amount),
+                  
+                enInstallmentPaymentStatus.PartiallyPaidOverdue => query.Where(i => i.ReceiptAllocations.Sum(a => a.Amount) < i.Amount && i.ReceiptAllocations.Sum(a => a.Amount) > 0 && i.DueDate <= today),
+
+                enInstallmentPaymentStatus.Pending => query.Where(i => i.DueDate > today),
+
+                enInstallmentPaymentStatus.Overdue => query.Where(i => i.ReceiptAllocations.Sum(a => a.Amount) == 0 && i.DueDate <= today),
+
+                _=>query
+            };
+
+            return query
+            .GroupBy(i => 1)
+            .Select(g => new GetPeriodResponse
+            {
+                MaxDate = g.Max(i => i.PeriodEndDate),
+                MinDate = g.Min(i => i.PeriodStartDate)
+            })
+            .FirstOrDefault();
         }
 
         public long? GetUnpaidInstallmentIdByApartmentId(long apartmentId)
@@ -48,9 +83,7 @@ namespace RepositoryLayer.Repositories.RentalInstallments
                 enInstallmentPaymentStatus.PartiallyPaidOverdue =>
                 query.Where(i => i.ReceiptAllocations.Select(a => a.Amount).Sum() > 0 && i.DueDate <= today),
 
-                enInstallmentPaymentStatus.PartiallyPaid => query.Where(i => i.ReceiptAllocations.Select(a => a.Amount).Sum() > 0 && i.DueDate > today),
-
-                enInstallmentPaymentStatus.Pending => query.Where(i => i.ReceiptAllocations.Select(a => a.Amount).Sum() == 0 && i.DueDate > today),
+                enInstallmentPaymentStatus.Pending => query.Where(i => i.DueDate > today),
                 _ => query
             };
 
@@ -68,9 +101,11 @@ namespace RepositoryLayer.Repositories.RentalInstallments
                 PersonName = i.RentalContract.Person.FullName,
                 RentalContractId = i.RentalContractId,
                 RentalInstallmentId = i.RentalInstallmentId,
-                Status = i.ReceiptAllocations.Select(a => a.Amount).Sum() >= i.Amount ? enInstallmentPaymentStatus.Paid :
-                i.ReceiptAllocations.Select(a => a.Amount).Sum() > 0 ? (i.DueDate > today ? enInstallmentPaymentStatus.PartiallyPaid : enInstallmentPaymentStatus.PartiallyPaidOverdue) :
-                i.DueDate > today ? enInstallmentPaymentStatus.Pending : enInstallmentPaymentStatus.Overdue
+                PaidAmount = i.ReceiptAllocations.Sum(a => a.Amount),
+                ApartmentId = i.RentalContract.ApartmentId,
+                PayingStatus = i.ReceiptAllocations.Select(a => a.Amount).Sum() >= i.Amount ? enInstallmentPaymentStatus.Paid :
+                i.DueDate > today ? enInstallmentPaymentStatus.Pending: 
+                i.ReceiptAllocations.Sum(a => a.Amount) > 0 ? enInstallmentPaymentStatus.PartiallyPaidOverdue : enInstallmentPaymentStatus.Overdue 
             }).ToList();
 
         }

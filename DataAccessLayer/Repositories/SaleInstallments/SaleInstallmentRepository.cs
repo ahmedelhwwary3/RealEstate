@@ -42,10 +42,7 @@ namespace RepositoryLayer.Repositories.SaleInstallments
                              i.ReceiptAllocations.Sum(r => r.Amount) >= i.Amount
                                  ? enInstallmentPaymentStatus.Paid
 
-                             : i.DueDate >= today
-                                 ? i.ReceiptAllocations.Sum(r => r.Amount) > 0
-                                     ? enInstallmentPaymentStatus.PartiallyPaid
-                                     : enInstallmentPaymentStatus.Pending
+                             : i.DueDate >= today ?  enInstallmentPaymentStatus.Pending 
 
                              : i.ReceiptAllocations.Sum(r => r.Amount) > 0
                                  ? enInstallmentPaymentStatus.PartiallyPaidOverdue
@@ -74,17 +71,10 @@ namespace RepositoryLayer.Repositories.SaleInstallments
                 enInstallmentPaymentStatus.Paid =>
                     query.Where(i =>
                         i.ReceiptAllocations.Sum(r => r.Amount) >= i.Amount),
-
-                enInstallmentPaymentStatus.PartiallyPaid =>
-                    query.Where(i =>
-                        i.DueDate >= today &&
-                        i.ReceiptAllocations.Sum(r => r.Amount) > 0 &&
-                        i.ReceiptAllocations.Sum(r => r.Amount) < i.Amount),
-
+                          
                 enInstallmentPaymentStatus.Pending =>
                     query.Where(i =>
-                        i.DueDate >= today &&
-                        !i.ReceiptAllocations.Any()),
+                        i.DueDate >= today),
 
                 enInstallmentPaymentStatus.PartiallyPaidOverdue =>
                     query.Where(i =>
@@ -99,12 +89,14 @@ namespace RepositoryLayer.Repositories.SaleInstallments
 
                 _ => query
             };
-
-            return query.Select(e => new GetPeriodResponse
-            {
-                MaxDate = query.Select(e => e.DueDate).Max(),
-                MinDate = query.Select(e => e.DueDate).Min()
-            }).FirstOrDefault();
+            return query
+              .GroupBy(i => 1)
+              .Select(g => new GetPeriodResponse
+              {
+                  MaxDate = g.Max(i => i.DueDate),
+                  MinDate = g.Min(i => i.DueDate)
+              })
+              .FirstOrDefault(); 
         }
     }
 }

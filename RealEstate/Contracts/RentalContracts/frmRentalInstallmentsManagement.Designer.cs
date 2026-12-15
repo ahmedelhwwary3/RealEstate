@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             btnExportExcel = new Button();
             dtpMax = new DateTimePicker();
             label4 = new Label();
@@ -35,7 +36,10 @@
             label5 = new Label();
             btnRefresh = new Button();
             label2 = new Label();
-            dgvSaleInstallments = new DataGridView();
+            dgvInstallments = new DataGridView();
+            cmsSaleContracts = new ContextMenuStrip(components);
+            toolStripMenuItem2 = new ToolStripSeparator();
+            addReceiptToolStripMenuItem = new ToolStripMenuItem();
             btnClose = new Button();
             lblCount = new Label();
             label3 = new Label();
@@ -44,7 +48,8 @@
             cbPaymentStatus = new ComboBox();
             txtFilterValue = new TextBox();
             pictureBox1 = new PictureBox();
-            ((System.ComponentModel.ISupportInitialize)dgvSaleInstallments).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvInstallments).BeginInit();
+            cmsSaleContracts.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -128,17 +133,39 @@
             // 
             // dgvSaleInstallments
             // 
-            dgvSaleInstallments.AllowUserToAddRows = false;
-            dgvSaleInstallments.AllowUserToDeleteRows = false;
-            dgvSaleInstallments.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvSaleInstallments.Location = new Point(10, 374);
-            dgvSaleInstallments.Margin = new Padding(4, 3, 4, 3);
-            dgvSaleInstallments.Name = "dgvSaleInstallments";
-            dgvSaleInstallments.ReadOnly = true;
-            dgvSaleInstallments.Size = new Size(1178, 407);
-            dgvSaleInstallments.TabIndex = 178;
-            dgvSaleInstallments.CellFormatting += dgvSaleInstallments_CellFormatting;
-            dgvSaleInstallments.DataBindingComplete += dgvSaleInstallments_DataBindingComplete;
+            dgvInstallments.AllowUserToAddRows = false;
+            dgvInstallments.AllowUserToDeleteRows = false;
+            dgvInstallments.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvInstallments.ContextMenuStrip = cmsSaleContracts;
+            dgvInstallments.Location = new Point(10, 374);
+            dgvInstallments.Margin = new Padding(4, 3, 4, 3);
+            dgvInstallments.Name = "dgvInstallments";
+            dgvInstallments.ReadOnly = true;
+            dgvInstallments.Size = new Size(1178, 407);
+            dgvInstallments.TabIndex = 178;
+            dgvInstallments.CellFormatting += dgvSaleInstallments_CellFormatting;
+            dgvInstallments.DataBindingComplete += dgvSaleInstallments_DataBindingComplete;
+            // 
+            // cmsSaleContracts
+            // 
+            cmsSaleContracts.Items.AddRange(new ToolStripItem[] { toolStripMenuItem2, addReceiptToolStripMenuItem });
+            cmsSaleContracts.Name = "cmsExpense";
+            cmsSaleContracts.Size = new Size(197, 70);
+            cmsSaleContracts.Opening += cmsSaleContracts_Opening;
+            // 
+            // toolStripMenuItem2
+            // 
+            toolStripMenuItem2.Name = "toolStripMenuItem2";
+            toolStripMenuItem2.Size = new Size(193, 6);
+            // 
+            // addReceiptToolStripMenuItem
+            // 
+            addReceiptToolStripMenuItem.Image = Properties.Resources.payment;
+            addReceiptToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            addReceiptToolStripMenuItem.Name = "addReceiptToolStripMenuItem";
+            addReceiptToolStripMenuItem.Size = new Size(196, 38);
+            addReceiptToolStripMenuItem.Text = "إضافة إيصال دفع";
+            addReceiptToolStripMenuItem.Click += addReceiptToolStripMenuItem_Click;
             // 
             // btnClose
             // 
@@ -243,7 +270,7 @@
             Controls.Add(label5);
             Controls.Add(btnRefresh);
             Controls.Add(label2);
-            Controls.Add(dgvSaleInstallments);
+            Controls.Add(dgvInstallments);
             Controls.Add(btnClose);
             Controls.Add(lblCount);
             Controls.Add(label3);
@@ -255,7 +282,8 @@
             Name = "frmRentalInstallmentsManagement";
             Text = "frmRentalInstallmentsManagement";
             Load += frmRentalInstallmentsManagement_Load;
-            ((System.ComponentModel.ISupportInitialize)dgvSaleInstallments).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvInstallments).EndInit();
+            cmsSaleContracts.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -270,7 +298,7 @@
         private Label label5;
         private Button btnRefresh;
         private Label label2;
-        private DataGridView dgvSaleInstallments;
+        private DataGridView dgvInstallments;
         private Button btnClose;
         private Label lblCount;
         private Label label3;
@@ -279,5 +307,8 @@
         private ComboBox cbPaymentStatus;
         private TextBox txtFilterValue;
         private PictureBox pictureBox1;
+        private ContextMenuStrip cmsSaleContracts;
+        private ToolStripSeparator toolStripMenuItem2;
+        private ToolStripMenuItem addReceiptToolStripMenuItem;
     }
 }

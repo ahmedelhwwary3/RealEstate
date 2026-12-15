@@ -151,6 +151,7 @@ namespace RealEstate.Global.Controls
                 return;
             }
             cb.FillLookUpItems(buildings,withAll ? Messages.AllBuildings:null);
+            cb.SelectedIndex = 0;
         }
 
         public void ShowDialogIfAdmin()

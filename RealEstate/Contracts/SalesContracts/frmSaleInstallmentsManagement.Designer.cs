@@ -31,7 +31,7 @@
             components = new System.ComponentModel.Container();
             btnRefresh = new Button();
             label2 = new Label();
-            dgvSaleInstallments = new DataGridView();
+            dgvInstallments = new DataGridView();
             cmsSaleContracts = new ContextMenuStrip(components);
             toolStripMenuItem2 = new ToolStripSeparator();
             addReceiptToolStripMenuItem = new ToolStripMenuItem();
@@ -48,7 +48,7 @@
             dtpMin = new DateTimePicker();
             label5 = new Label();
             btnExportExcel = new Button();
-            ((System.ComponentModel.ISupportInitialize)dgvSaleInstallments).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvInstallments).BeginInit();
             cmsSaleContracts.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
@@ -79,18 +79,18 @@
             // 
             // dgvSaleInstallments
             // 
-            dgvSaleInstallments.AllowUserToAddRows = false;
-            dgvSaleInstallments.AllowUserToDeleteRows = false;
-            dgvSaleInstallments.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvSaleInstallments.ContextMenuStrip = cmsSaleContracts;
-            dgvSaleInstallments.Location = new Point(13, 374);
-            dgvSaleInstallments.Margin = new Padding(4, 3, 4, 3);
-            dgvSaleInstallments.Name = "dgvSaleInstallments";
-            dgvSaleInstallments.ReadOnly = true;
-            dgvSaleInstallments.Size = new Size(1178, 407);
-            dgvSaleInstallments.TabIndex = 33;
-            dgvSaleInstallments.CellFormatting += dgvUsers_CellFormatting;
-            dgvSaleInstallments.DataBindingComplete += dgvUsers_DataBindingComplete;
+            dgvInstallments.AllowUserToAddRows = false;
+            dgvInstallments.AllowUserToDeleteRows = false;
+            dgvInstallments.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvInstallments.ContextMenuStrip = cmsSaleContracts;
+            dgvInstallments.Location = new Point(13, 374);
+            dgvInstallments.Margin = new Padding(4, 3, 4, 3);
+            dgvInstallments.Name = "dgvInstallments";
+            dgvInstallments.ReadOnly = true;
+            dgvInstallments.Size = new Size(1178, 407);
+            dgvInstallments.TabIndex = 33;
+            dgvInstallments.CellFormatting += dgvUsers_CellFormatting;
+            dgvInstallments.DataBindingComplete += dgvUsers_DataBindingComplete;
             // 
             // cmsSaleContracts
             // 
@@ -270,7 +270,7 @@
             Controls.Add(label5);
             Controls.Add(btnRefresh);
             Controls.Add(label2);
-            Controls.Add(dgvSaleInstallments);
+            Controls.Add(dgvInstallments);
             Controls.Add(btnClose);
             Controls.Add(lblCount);
             Controls.Add(label3);
@@ -282,7 +282,7 @@
             Name = "frmSaleInstallmentsManagement";
             Text = "frmInstallmentsContracts";
             Load += frmSaleInstallmentsManagement_Load;
-            ((System.ComponentModel.ISupportInitialize)dgvSaleInstallments).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvInstallments).EndInit();
             cmsSaleContracts.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
@@ -294,7 +294,7 @@
         private Button btnRefresh;
         private Button btnAddNewUser;
         private Label label2;
-        private DataGridView dgvSaleInstallments;
+        private DataGridView dgvInstallments;
         private Button btnClose;
         private Label lblCount;
         private Label label3;
