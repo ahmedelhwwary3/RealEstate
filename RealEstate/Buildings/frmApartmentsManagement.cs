@@ -53,10 +53,7 @@ namespace RealEstate.Buildings
         }
 
         private void SearchApartments()
-        {
-            if (_isLoading)
-                return;
-
+        { 
             var apartments = _apartmentService.SearchApartments(_request);
             dgvApartments.DataSource = apartments;
             RefreshCount();
@@ -271,10 +268,7 @@ namespace RealEstate.Buildings
         }
 
         private void cbFinishingTypes_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             _request.FinishingType = cbFinishingTypes.MapEnumValue<enFinishingType>();
             SearchApartments();
         }

@@ -186,8 +186,8 @@ namespace RepositoryLayer.Repositories.Apartments
 
         }
         public List<LookupDTO> GetUnpaidContractApartmentsLookUpItems(
-    long buildingId,
-    long personId)
+      long buildingId,
+      long personId)
         {
             var today = DateOnly.FromDateTime(DateTime.Today);
 
@@ -196,65 +196,75 @@ namespace RepositoryLayer.Repositories.Apartments
                 .Where(a =>
                     a.BuildingId == buildingId
                     &&
+
                     (
-                        // ===== Sales contract of this person =====
+                        // ===== عقد البيع الخاص بالشخص =====
                         (
                             a.SalesContract != null
                             && a.SalesContract.PersonId == personId
+
                             &&
                             (
-                                // 1) Down payment not fully paid
-                                a.SalesContract.DownPayment >
-                                    (a.SalesContract.ReceiptAllocations
-                                        .Where(r => r.AllocationType == enReceiptAllocationType.SaleDownPayment)
-                                        .Sum(r => (decimal?)r.Amount) ?? 0m)
-
+                                // 1) عقد بيع كاش: المبلغ الإجمالي لم يُسدد بالكامل
+                                (
+                                    a.SalesContract.DownPayment == 0 // cash
+                                    && a.SalesContract.ContractPrice >
+                                        (a.SalesContract.ReceiptAllocations
+                                            .Where(r => r.AllocationType == enReceiptAllocationType.SaleCashPayment)
+                                            .Sum(r => (decimal?)r.Amount) ?? 0m)
+                                )
                                 ||
+                                // عقد بيع بالتقسيط
+                                (
+                                    a.SalesContract.DownPayment > 0
 
-                                // 2) A due sale installment not fully paid
-                                a.SalesContract.SaleInstallments.Any(i =>
-                                    i.DueDate <= today
-                                    && i.Amount >
-                                        (i.ReceiptAllocations.Sum(r => (decimal?)r.Amount) ?? 0m))
+                                    &&
+                                    (
+                                        // 2) المقدم لم يُسدد بالكامل
+                                        a.SalesContract.DownPayment >
+                                            (a.SalesContract.ReceiptAllocations
+                                                .Where(r => r.AllocationType == enReceiptAllocationType.SaleDownPayment)
+                                                .Sum(r => (decimal?)r.Amount) ?? 0m)
+                                        ||
+                                        // 3) قسط مستحق (تاريخه وصل) ولم يُسدد بالكامل
+                                        a.SalesContract.SaleInstallments.Any(i =>
+                                            i.DueDate <= today
+                                            && i.Amount >
+                                                (i.ReceiptAllocations
+                                                    .Where(r => r.AllocationType == enReceiptAllocationType.SaleInstallment)
+                                                    .Sum(r => (decimal?)r.Amount) ?? 0m))
+                                    )
+                                )
                             )
                         )
-
                         ||
-
-                        // ===== Rental contracts of this person =====
+                        // ===== عقود الإيجار الخاصة بالشخص =====
                         a.RentalContracts.Any(c =>
                             c.PersonId == personId
                             &&
                             (
-                                // 3) A due rental installment not fully paid
+                                // 4) مبلغ التأمين لم يُسدد بالكامل (الأولوية قبل الأقساط)
+                                c.SecurityDepositAgreed >
+                                    (c.ReceiptAllocations
+                                        .Where(r => r.AllocationType == enReceiptAllocationType.RentalDeposit)
+                                        .Sum(r => (decimal?)r.Amount) ?? 0m)
+                                ||
+                                // 5) قسط إيجار مستحق بالتاريخ ولم يُسدد بالكامل
                                 c.RentalInstallments.Any(i =>
                                     i.DueDate <= today
                                     && i.Amount >
-                                        (i.ReceiptAllocations.Sum(r => (decimal?)r.Amount) ?? 0m))
-
-                                ||
-
-                                // 4) Security deposit not fully paid
-                                (
-                                    c.SecurityDepositAgreed > 0
-                                    && !c.RentalInstallments.Any(i =>
-                                        i.Amount >
-                                            (i.ReceiptAllocations.Sum(r => (decimal?)r.Amount) ?? 0m))
-                                    && c.SecurityDepositAgreed >
-                                        (c.ReceiptAllocations
-                                            .Where(r => r.AllocationType == enReceiptAllocationType.RentalDeposit)
-                                            .Sum(r => (decimal?)r.Amount) ?? 0m)
-                                )
+                                        (i.ReceiptAllocations
+                                            .Where(r => r.AllocationType == enReceiptAllocationType.RentalInstallment)
+                                            .Sum(r => (decimal?)r.Amount) ?? 0m))
                             )
                         )
-                    )
-                )
+                    ))
                 .OrderBy(a => a.FloorNumber)
                 .ThenBy(a => a.ApartmentNumber)
                 .Select(a => new { a.ApartmentId, a.FloorNumber, a.ApartmentNumber })
-                .ToList();
+                .ToList(); // التنفيذ على قاعدة البيانات هنا
 
-            // The text is built in memory (not translated to SQL).
+            // بناء النص في الذاكرة
             return apartments
                 .Select(a => new LookupDTO
                 {
@@ -262,7 +272,7 @@ namespace RepositoryLayer.Repositories.Apartments
                     Name = $"الدور {a.FloorNumber} - الشقة {a.ApartmentNumber}"
                 })
                 .ToList();
-        }
+        } 
 
 
         public List<LookupDTO> GetAvailableApartmentsLookUpItems(long buildingId)
@@ -302,87 +312,106 @@ namespace RepositoryLayer.Repositories.Apartments
                 .FirstOrDefault();
         }
 
-
-
         public GetAllocationTypeResponse? GetAllocationType(long apartmentId)
         {
             var today = DateOnly.FromDateTime(DateTime.Today);
 
-            // 1. Sale down payment
-            var candidates = Context.SalesContracts
-                .Where(c => c.ApartmentId == apartmentId)
-                .Select(c => new
+            // ريكويست واحد لقاعدة البيانات: صف واحد فيه المتبقي لكل بند
+            var x = Context.Apartments
+                .AsNoTracking()
+                .Where(a => a.ApartmentId == apartmentId)
+                .Select(a => new
                 {
-                    Priority = 1,
-                    SortDate = (DateOnly?)null,
-                    InstallmentNumber = (int?)null,
-                    AllocationType = enReceiptAllocationType.SaleDownPayment,
-                    RemainingAmount = c.DownPayment -
-                        (c.ReceiptAllocations
+                    // 1) عقد بيع: المقدم
+                    DownPayment = (decimal?)a.SalesContract.DownPayment -
+                        (a.SalesContract.ReceiptAllocations
                             .Where(r => r.AllocationType == enReceiptAllocationType.SaleDownPayment)
-                            .Sum(r => (decimal?)r.Amount) ?? 0m)
-                })
+                            .Sum(r => (decimal?)r.Amount) ?? 0m),
 
-                // 2. Sale installments
-                .Concat(Context.SaleInstallments
-                    .Where(i => i.SalesContract.ApartmentId == apartmentId
-                                && i.DueDate <= today)
-                    .Select(i => new
-                    {
-                        Priority = 2,
-                        SortDate = (DateOnly?)i.DueDate,
-                        InstallmentNumber = (int?)i.InstallmentNumber,
-                        AllocationType = enReceiptAllocationType.SaleInstallment,
-                        RemainingAmount = i.Amount -
-                            (i.ReceiptAllocations.Sum(r => (decimal?)r.Amount) ?? 0m)
-                    }))
+                    // 2) عقد بيع: أقدم قسط مستحق غير مسدد
+                    SaleInstallment = a.SalesContract.SaleInstallments
+                        .Where(i => i.DueDate <= today)
+                        .Select(i => new
+                        {
+                            i.DueDate,
+                            i.InstallmentNumber,
+                            Remaining = i.Amount -
+                                (i.ReceiptAllocations
+                                    .Where(r => r.AllocationType == enReceiptAllocationType.SaleInstallment)
+                                    .Sum(r => (decimal?)r.Amount) ?? 0m)
+                        })
+                        .Where(i => i.Remaining > 0)
+                        .OrderBy(i => i.DueDate)
+                        .ThenBy(i => i.InstallmentNumber)
+                        .Select(i => (decimal?)i.Remaining)
+                        .FirstOrDefault(),
 
-                // 3. Rental installments
-                .Concat(Context.RentalInstallments
-                    .Where(i => i.RentalContract.ApartmentId == apartmentId
-                                && i.DueDate <= today)
-                    .Select(i => new
-                    {
-                        Priority = 3,
-                        SortDate = (DateOnly?)i.DueDate,
-                        InstallmentNumber = (int?)i.InstallmentNumber,
-                        AllocationType = enReceiptAllocationType.RentalInstallment,
-                        RemainingAmount = i.Amount -
-                            (i.ReceiptAllocations.Sum(r => (decimal?)r.Amount) ?? 0m)
-                    }))
+                    // 3) عقد إيجار: التأمين
+                    Deposit = a.RentalContracts
+                        .Where(c => c.SecurityDepositAgreed > 0)
+                        .Select(c => new
+                        {
+                            c.StartDate,
+                            Remaining = c.SecurityDepositAgreed -
+                                (c.ReceiptAllocations
+                                    .Where(r => r.AllocationType == enReceiptAllocationType.RentalDeposit)
+                                    .Sum(r => (decimal?)r.Amount) ?? 0m)
+                        })
+                        .Where(c => c.Remaining > 0)
+                        .OrderBy(c => c.StartDate)
+                        .Select(c => (decimal?)c.Remaining)
+                        .FirstOrDefault(),
 
-                // 4. Rental security deposit
-                .Concat(Context.RentalContracts
-                    .Where(c => c.ApartmentId == apartmentId
-                                && c.SecurityDepositAgreed > 0
-                                && !c.RentalInstallments.Any(i =>
-                                    i.Amount >
-                                    (i.ReceiptAllocations.Sum(r => (decimal?)r.Amount) ?? 0m)))
-                    .Select(c => new
-                    {
-                        Priority = 4,
-                        SortDate = (DateOnly?)c.StartDate,
-                        InstallmentNumber = (int?)null,
-                        AllocationType = enReceiptAllocationType.RentalDeposit,
-                        RemainingAmount = c.SecurityDepositAgreed -
-                            (c.ReceiptAllocations
-                                .Where(r => r.AllocationType == enReceiptAllocationType.RentalDeposit)
-                                .Sum(r => (decimal?)r.Amount) ?? 0m)
-                    }));
-
-            var result = candidates
-                .Where(x => x.RemainingAmount > 0)
-                .OrderBy(x => x.Priority)
-                .ThenBy(x => x.SortDate)
-                .ThenBy(x => x.InstallmentNumber)
-                .Select(x => new GetAllocationTypeResponse
-                {
-                    AllocationType = x.AllocationType,
-                    RemainingAmount = x.RemainingAmount
+                    // 4) عقد إيجار: أقدم قسط مستحق غير مسدد
+                    RentalInstallment = a.RentalContracts
+                        .SelectMany(c => c.RentalInstallments)
+                        .Where(i => i.DueDate <= today)
+                        .Select(i => new
+                        {
+                            i.DueDate,
+                            i.InstallmentNumber,
+                            Remaining = i.Amount -
+                                (i.ReceiptAllocations
+                                    .Where(r => r.AllocationType == enReceiptAllocationType.RentalInstallment)
+                                    .Sum(r => (decimal?)r.Amount) ?? 0m)
+                        })
+                        .Where(i => i.Remaining > 0)
+                        .OrderBy(i => i.DueDate)
+                        .ThenBy(i => i.InstallmentNumber)
+                        .Select(i => (decimal?)i.Remaining)
+                        .FirstOrDefault()
                 })
                 .FirstOrDefault();
 
-            return result;
+            if (x == null)
+                return null;
+
+            // الأولويات بالترتيب (في الذاكرة، من غير أي ريكويست إضافي)
+            return x.DownPayment > 0
+                ? new GetAllocationTypeResponse
+                {
+                    AllocationType = enReceiptAllocationType.SaleDownPayment,
+                    RemainingAmount = x.DownPayment!.Value
+                }
+                : x.SaleInstallment > 0
+                ? new GetAllocationTypeResponse
+                {
+                    AllocationType = enReceiptAllocationType.SaleInstallment,
+                    RemainingAmount = x.SaleInstallment!.Value
+                }
+                : x.Deposit > 0
+                ? new GetAllocationTypeResponse
+                {
+                    AllocationType = enReceiptAllocationType.RentalDeposit,
+                    RemainingAmount = x.Deposit!.Value
+                }
+                : x.RentalInstallment > 0
+                ? new GetAllocationTypeResponse
+                {
+                    AllocationType = enReceiptAllocationType.RentalInstallment,
+                    RemainingAmount = x.RentalInstallment!.Value
+                }
+                : null;
         }
 
     }

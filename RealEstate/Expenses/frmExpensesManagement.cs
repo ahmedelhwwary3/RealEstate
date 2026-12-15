@@ -38,37 +38,27 @@ namespace RealEstate.Expenses
         }
 
         private void SetComboboxesToDefault()
-        {
-            _isLoading = true;
+        { 
             FillBuildingsInCombobox(cbBuildings);
-            cbCategory.FillComboBox<enExpenseCategory>(Messages.AllCategories);
-            _isLoading = false;
+            cbCategory.FillComboBox<enExpenseCategory>(Messages.AllCategories); 
         }
 
         private void SearchExpesnes()
-        {
-            if (_isLoading)
-                return;
-
-            _isLoading = true;
+        {  
             var expenses = _expenseService.SearchExpensesInPeriod(_searchRequest);
             dgvExports.DataSource = expenses;
-            RefreshCount();
-            _isLoading = false;
+            RefreshCount(); 
         }
 
         private void RefreshCount() => lblCount.Text = dgvExports.Rows.Count.ToString("N0");
           
         private GetPeriodResponse GetPeriod()
-        { 
-            _isLoading = true;
+        {  
             var period = _expenseService.GetPeriod(new GetExpensePeriodRequest
             {
                 BuildingId = cbBuildings.MapLookUpValue(),
                 SearchText = txtFilterValue.Text.Trim()
-            });
-
-            _isLoading = false;
+            }); 
             return period;
         } 
 

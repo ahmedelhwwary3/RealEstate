@@ -28,7 +28,6 @@ namespace RealEstate.Contracts.RentalContracts
         private void frmRentalInstallmentsManagement_Load(object sender, EventArgs e)
         {
             SetComboboxesToDefault();
-            RefreshDateTimePickers(GetPeriod, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             SearchInstallments();
         }
 
@@ -39,29 +38,23 @@ namespace RealEstate.Contracts.RentalContracts
         }
 
         private void SearchInstallments()
-        {
-            if (_isLoading)
-                return;
-
-            _isLoading = true;
+        { 
             var installments = _rentalInstallmentService.SearchInstallmentsInPeriod(_searchRequest);
+            // _rentalInstallmentService.GetRange()
             dgvSaleInstallments.DataSource = installments;
-            RefreshCount();
-            _isLoading = false;
+            RefreshCount(); 
         }
 
         private void RefreshCount() => lblCount.Text = dgvSaleInstallments.Rows.Count.ToString("N0");
 
         private GetPeriodResponse? GetPeriod()
-        {
-            _isLoading = true;
+        { 
             var period = _saleInstallmentService.GetPeriod(new GetSaleInstallmentsPeriodRequest
             {
                 BuildingId = cbBuildings.MapLookUpValue(),
                 SearchText = txtFilterValue.Text.Trim(),
                 Status = cbPaymentStatus.MapEnumValue<enInstallmentPaymentStatus>()
-            });
-            _isLoading = false;
+            }); 
             return period;
         }
 

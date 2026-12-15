@@ -42,14 +42,12 @@ namespace RealEstate.Contracts
 
         private GetPeriodResponse? GetPeriod()
         {
-            _isLoading = true;
             var period = _saleInstallmentService.GetPeriod(new GetSaleInstallmentsPeriodRequest
             {
                 BuildingId = cbBuildings.MapLookUpValue(),
                 SearchText = txtFilterValue.Text.Trim(),
                 Status = cbPaymentStatus.MapEnumValue<enInstallmentPaymentStatus>()
             });
-            _isLoading = false;
             return period;
         }
 
@@ -60,15 +58,10 @@ namespace RealEstate.Contracts
         }
 
         private void SearchInstallments()
-        {
-            if (_isLoading)
-                return;
-
-            _isLoading = true;
+        { 
             var installments = _saleInstallmentService.SearchInstallmentsBySaleContractId(_searchRequest);
             dgvSaleInstallments.DataSource = installments;
             RefreshCount();
-            _isLoading = false;
         }
 
         private void RefreshCount() => lblCount.Text = dgvSaleInstallments.Rows.Count.ToString("N0");
@@ -175,6 +168,19 @@ namespace RealEstate.Contracts
             frmAddReceipt frm = new frmAddReceipt(buildingId, apartmentId, personId);
             frm.ShowDialog();
             frmSaleInstallmentsManagement_Load(sender, e);
+        }
+
+        private void cmsSaleContracts_Opening(object sender, CancelEventArgs e)
+        {
+            if (dgvSaleInstallments.Rows.Count == 0 || dgvSaleInstallments.CurrentRow == null)
+            {
+                e.Cancel = true;
+                return;
+            }
+
+            e.Cancel = false;
+            long remainingAmount = Convert.ToInt64(dgvSaleInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.RemainingAmount)].Value);
+            addReceiptToolStripMenuItem.Enabled = remainingAmount > 0;
         }
     }
 }

@@ -35,26 +35,19 @@ namespace RealEstate.Buildings
         }
 
         private void SearchBuilding()
-        {
-            if (_isLoading)
-                return;
-
-            _isLoading = true;
+        {  
             var buildings = _buildingService.SearchBuildings(_request);
             dgvBuildings.DataSource = buildings;
-            RefreshCount();
-            _isLoading = false;
+            RefreshCount(); 
         }
 
         private void RefreshCount() => lblCount.Text = dgvBuildings.Rows.Count.ToString("N0");
 
 
         private void SetDefaultComboboxValues()
-        {
-            _isLoading = true;
+        { 
             cbStatus.FillComboBox<enActivityStatus>(Messages.AllStatuses);
-            cbConstructionStatus.FillComboBox<enBuildingConstructionStatus>(Messages.AllConstructionStatuses);
-            _isLoading = false;
+            cbConstructionStatus.FillComboBox<enBuildingConstructionStatus>(Messages.AllConstructionStatuses); 
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)

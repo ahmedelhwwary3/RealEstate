@@ -123,10 +123,8 @@ namespace RealEstate.Contracts
             _isCash = contract.InstallmentCount == null && contract.DownPayment == 0;
             txtAreaAtContract.Text = contract.AreaAtContract.ToString("N0");
             txtContractAmount.Text = contract.ContractPrice.ToString("N0");
-            txtDownPaymentAmount.Text = contract.DownPayment.ToString("N0");
-            _isLoading = false;// temporary enable event (selected)
-            cbBuildings.SelectedValue = contract.BuildingId;//Must be set before apartments set    
-            _isLoading = true;
+            txtDownPaymentAmount.Text = contract.DownPayment.ToString("N0"); // temporary enable event (selected)
+            cbBuildings.SelectedValue = contract.BuildingId;//Must be set before apartments set     
             cbApartments.SelectedValue = contract.ApartmentId;
             dtpContractDate.Value = contract.ContractDate.ToDateTime(TimeOnly.MinValue);
             txtNotes.Text = contract?.Notes;
@@ -308,10 +306,7 @@ namespace RealEstate.Contracts
         }
 
         private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             var apartments = new List<LookupDTO>();
             apartments = _mode == enFormMode.Add ? _apartmentService.GetAvailableApartmentsLookUpItems(cbBuildings.MapLookUpValue().Value) :
                 _apartmentService.GetBuildingApartmentsLookUpItems(cbBuildings.MapLookUpValue().Value);
@@ -326,7 +321,7 @@ namespace RealEstate.Contracts
             decimal amount = Convert.ToDecimal(txtDownPaymentAmount.Text.Trim());
             _isCash = amount == 0;
             pnlAddInstallmentsData.Enabled = !_isCash;
-            enSalePaymentType type = _isCash ? enSalePaymentType.Cash : enSalePaymentType.Installments;
+            enSalePaymentType type = _isCash ? enSalePaymentType.Cash : enSalePaymentType.InstallmentsWithDownpayment;
             lblContractPaymentType.Text = type.GetDisplayName();
         }
          

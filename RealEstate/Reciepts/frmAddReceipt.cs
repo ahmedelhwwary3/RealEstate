@@ -53,13 +53,11 @@ namespace RealEstate.Reciepts
             tpReceipt.Enabled = false;
             SetDefaultContractValues();
             if (_mode == enMode.Fast)
-            {
-                _isLoading = true;
+            { 
                 ctrlSearchPerson1.SearchText = _personId.ToString();
                 ctrlSearchPerson1.SearchButton.PerformClick();
-                btnNext.PerformClick();
-                _isLoading = false;
-                cbBuildings.SelectedValue = _buildingId;
+                btnNext.PerformClick(); 
+                cbBuildings.SelectedValue = _buildingId; 
                 cbApartments.SelectedValue = _apartmentId; 
             }
         }
@@ -93,8 +91,7 @@ namespace RealEstate.Reciepts
             Messages.SuccessCaption,
             MessageBoxButtons.OK,
             MessageBoxIcon.Information);
-            lblReceiptId.Text = addResponse.Id.ToString("N0");
-            lblReceiptNumber.Text = addResponse.ReceiptNumber;
+            lblReceiptId.Text = addResponse.Id.ToString("N0"); 
             lblReceiptNumber.Text = addResponse.ReceiptNumber;
             btnSave.Enabled = false;
             tcContract.Enabled = false;
@@ -133,24 +130,15 @@ namespace RealEstate.Reciepts
         }
 
         private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
-            _isLoading = true;  
+        { 
+            //must set dueDate to past for debugging
             var apartments = _apartmentService.GetBlockedApartmentsLookUpItems(cbBuildings.MapLookUpValue().Value,_personId);
-            cbApartments.FillLookUpItems(apartments);
-            _isLoading = false; 
+            cbApartments.FillLookUpItems(apartments); 
         }
 
         private void cbApartments_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
-            _isLoading = true;
-            var allocation = _apartmentService.GetAllocationType(cbApartments.MapLookUpValue().Value);
-            _isLoading = false;
+        { 
+            var allocation = _apartmentService.GetAllocationType(cbApartments.MapLookUpValue().Value); 
             if (allocation == null)
             {
                 MessageBox.Show(

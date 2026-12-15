@@ -31,11 +31,9 @@ namespace RealEstate.Dashboards
         }
 
         private void frmReportsCenter_Load(object sender, EventArgs e)
-        {
-            _isLoading = true;
+        { 
             FillReportTypesInCombobox();
-            FillBuildingsInCombobox(cbBuildings);
-            _isLoading = false;
+            FillBuildingsInCombobox(cbBuildings); 
             RefreshDateTimePickers(GetPeriod, dtpStart, dtpEnd, btnRefresh, btnExportExcel);
 
         }

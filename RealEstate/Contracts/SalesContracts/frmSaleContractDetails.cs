@@ -44,10 +44,8 @@ namespace RealEstate.Contracts
         }
 
         private void LoadSaleContract()
-        {
-            _isLoading = true;
-            var contract = _saleContractService.GetContractWithInstallments(_saleContractId);
-            _isLoading = false;
+        { 
+            var contract = _saleContractService.GetContractWithInstallments(_saleContractId); 
             if (contract == null)
             {
                 MessageBox.Show(

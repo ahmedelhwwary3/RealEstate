@@ -34,7 +34,7 @@ namespace RepositoryLayer.Repositories.SalesContracts
             query = request.PaymentType switch
             {
                 enSalePaymentType.Cash => query.Where(c => c.InstallmentCount == null),
-                enSalePaymentType.Installments => query.Where(c => c.InstallmentCount != null),
+                enSalePaymentType.InstallmentsWithDownpayment => query.Where(c => c.InstallmentCount != null),
                 _ => query
             };
 
@@ -48,14 +48,18 @@ namespace RepositoryLayer.Repositories.SalesContracts
                     ContractPrice = c.ContractPrice,
                     NationalId = c.Person.NationalId,
                     SalePaymentType = c.InstallmentCount==null?
-                    enSalePaymentType.Cash:enSalePaymentType.Installments,
+                    enSalePaymentType.Cash:enSalePaymentType.InstallmentsWithDownpayment,
                     PersonId = c.PersonId,
                     PersonName = c.Person.FullName,
                     ContractDate = c.ContractDate,
                     SaleContractId = c.SalesContractId,
-                    PaidAmount = c.ReceiptAllocations.Select(r => r.Amount).Sum(),
-                    DownPayment= c.DownPayment
-                })
+                    PaidAmount = c.ReceiptAllocations.Sum(r => r.Amount)
+                    + c.SaleInstallments
+                   .SelectMany(i => i.ReceiptAllocations)
+                   .Sum(a => a.Amount),
+                  
+                        DownPayment = c.DownPayment
+                    })
             .OrderBy(c => c.ContractDate)
             .ThenBy(c => c.BuildingName)
             .ThenBy(c => c.PersonName)
@@ -148,7 +152,7 @@ namespace RepositoryLayer.Repositories.SalesContracts
                     ContractDate = c.ContractDate,
                     CustomerName = c.Person.FullName,
                     TotalPaid = c.ReceiptAllocations.Select(r => r.Amount).Sum(),
-                    SaleInstallmentPaymentType = c.InstallmentCount != null ? enSalePaymentType.Installments : enSalePaymentType.Cash
+                    SaleInstallmentPaymentType = c.InstallmentCount != null ? enSalePaymentType.InstallmentsWithDownpayment : enSalePaymentType.Cash
                 }).SingleOrDefault();
         }
 

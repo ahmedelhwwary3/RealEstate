@@ -64,7 +64,7 @@ namespace RealEstate.Contracts
             txtRentAmount.Clear();
             txtSecurityDeposit.Clear();
             dtpContractDate.Value = DateTime.UtcNow;
-            lblEndDate.Text = DateTime.UtcNow.AddMonths(12).ToString();
+            lblEndDate.Text = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(12)).ToString();
             lblContractId.Text = Messages.NotAvailable;
             SetTitle();
             FillBuildingsInCombobox(cbBuildings, false);
@@ -95,10 +95,8 @@ namespace RealEstate.Contracts
             btnNext.Enabled = true;
             tcContract.Enabled = true;
             lblContractId.Text = _rentalContractId.ToString("N0");
-            lblEndDate.Text = contract.EndDate.ToString();
-            _isLoading = false;// temporary enable event (selected)
-            cbBuildings.SelectedValue = contract.BuildingId;//Must be set before apartments set    
-            _isLoading = true;
+            lblEndDate.Text = contract.EndDate.ToString(); // temporary enable event (selected)
+            cbBuildings.SelectedValue = contract.BuildingId;//Must be set before apartments set     
             cbApartments.SelectedValue = contract.ApartmentId;
             txtContractNotes.Text = contract?.Notes;
             pnlNonEditableData.Enabled = false;
@@ -196,10 +194,7 @@ namespace RealEstate.Contracts
         }
 
         private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             var apartments = new List<LookupDTO>();
             apartments = _mode == enFormMode.Add ? _apartmentService.GetAvailableApartmentsLookUpItems(cbBuildings.MapLookUpValue().Value) :
                 _apartmentService.GetBuildingApartmentsLookUpItems(cbBuildings.MapLookUpValue().Value);

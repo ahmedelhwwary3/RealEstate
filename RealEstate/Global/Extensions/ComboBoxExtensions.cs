@@ -101,8 +101,8 @@ namespace RealEstate.Global.Extensions
                 _ => null
             };
         }
-      
-        private static bool IsAllSelected(ComboBox cb) => ((KeyValuePair<int, string>)cb.SelectedItem).Key == DefaultIndex; 
+
+        private static bool IsAllSelected(ComboBox cb) => cb.SelectedItem == null || ((KeyValuePair<int, string>)cb.SelectedItem).Key == DefaultIndex;
 
         public static T? MapEnumValue<T>(this ComboBox cb)
         where T : struct, Enum

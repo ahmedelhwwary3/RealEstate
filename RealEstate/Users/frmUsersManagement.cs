@@ -35,15 +35,10 @@ namespace PresentationLayer.Users
         }
 
         private void SearchUsers()
-        {
-            if (_isLoading)
-                return;
-
-            _isLoading = true;
+        { 
             var response = _userService.SearchUsers(_searchRequest);
             dgvUsers.DataSource = response;
-            RefressCount();
-            _isLoading = false;
+            RefressCount(); 
         }
 
         private void cbUserType_SelectedIndexChanged(object sender, EventArgs e)
@@ -65,11 +60,9 @@ namespace PresentationLayer.Users
         }
 
         private void SetComboBoxesToDefault()
-        {
-            _isLoading = true;
+        { 
             cbUserType.FillComboBox<enUserType>(Messages.AllUserTypes);
-            cbStatus.FillComboBox<enActivityStatus>(Messages.AllStatuses);
-            _isLoading = false;
+            cbStatus.FillComboBox<enActivityStatus>(Messages.AllStatuses); 
         }
 
         private void RefressCount()

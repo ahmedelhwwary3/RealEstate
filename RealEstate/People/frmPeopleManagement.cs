@@ -31,10 +31,8 @@ namespace RealEstate.People
         }
 
         private void frmPeopleManagement_Load(object sender, EventArgs e)
-        {
-            _isLoading = true;
-            SetComboBoxesToDefault();
-            _isLoading = false;
+        { 
+            SetComboBoxesToDefault(); 
             cbPersonType.SelectedIndex = _openingFilter.HasValue ? 
                 cbPersonType.FindString(_openingFilter.GetDisplayName()) :cbPersonType.FindString(Messages.AllPersonTypes);
             SearchPeople();
@@ -48,15 +46,10 @@ namespace RealEstate.People
         }
 
         private void SearchPeople()
-        {
-            if (_isLoading)
-                return;
-
-            _isLoading = true;
+        { 
             var response = _personService.SearchPeople(_searchRequest);
             dgvPeople.DataSource = response;
-            RefressCount();
-            _isLoading = false;
+            RefressCount(); 
         }
 
         private void RefressCount()

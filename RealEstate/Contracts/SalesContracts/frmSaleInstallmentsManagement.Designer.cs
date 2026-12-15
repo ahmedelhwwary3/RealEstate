@@ -32,6 +32,9 @@
             btnRefresh = new Button();
             label2 = new Label();
             dgvSaleInstallments = new DataGridView();
+            cmsSaleContracts = new ContextMenuStrip(components);
+            toolStripMenuItem2 = new ToolStripSeparator();
+            addReceiptToolStripMenuItem = new ToolStripMenuItem();
             btnClose = new Button();
             lblCount = new Label();
             label3 = new Label();
@@ -45,12 +48,9 @@
             dtpMin = new DateTimePicker();
             label5 = new Label();
             btnExportExcel = new Button();
-            cmsSaleContracts = new ContextMenuStrip(components);
-            toolStripMenuItem2 = new ToolStripSeparator();
-            addReceiptToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)dgvSaleInstallments).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             cmsSaleContracts.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // btnRefresh
@@ -82,6 +82,7 @@
             dgvSaleInstallments.AllowUserToAddRows = false;
             dgvSaleInstallments.AllowUserToDeleteRows = false;
             dgvSaleInstallments.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvSaleInstallments.ContextMenuStrip = cmsSaleContracts;
             dgvSaleInstallments.Location = new Point(13, 374);
             dgvSaleInstallments.Margin = new Padding(4, 3, 4, 3);
             dgvSaleInstallments.Name = "dgvSaleInstallments";
@@ -90,6 +91,27 @@
             dgvSaleInstallments.TabIndex = 33;
             dgvSaleInstallments.CellFormatting += dgvUsers_CellFormatting;
             dgvSaleInstallments.DataBindingComplete += dgvUsers_DataBindingComplete;
+            // 
+            // cmsSaleContracts
+            // 
+            cmsSaleContracts.Items.AddRange(new ToolStripItem[] { toolStripMenuItem2, addReceiptToolStripMenuItem });
+            cmsSaleContracts.Name = "cmsExpense";
+            cmsSaleContracts.Size = new Size(197, 70);
+            cmsSaleContracts.Opening += cmsSaleContracts_Opening;
+            // 
+            // toolStripMenuItem2
+            // 
+            toolStripMenuItem2.Name = "toolStripMenuItem2";
+            toolStripMenuItem2.Size = new Size(193, 6);
+            // 
+            // addReceiptToolStripMenuItem
+            // 
+            addReceiptToolStripMenuItem.Image = Properties.Resources.payment;
+            addReceiptToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            addReceiptToolStripMenuItem.Name = "addReceiptToolStripMenuItem";
+            addReceiptToolStripMenuItem.Size = new Size(196, 38);
+            addReceiptToolStripMenuItem.Text = "إضافة إيصال دفع";
+            addReceiptToolStripMenuItem.Click += addReceiptToolStripMenuItem_Click;
             // 
             // btnClose
             // 
@@ -236,26 +258,6 @@
             btnExportExcel.UseVisualStyleBackColor = true;
             btnExportExcel.Click += btnExportExcel_Click;
             // 
-            // cmsSaleContracts
-            // 
-            cmsSaleContracts.Items.AddRange(new ToolStripItem[] { toolStripMenuItem2, addReceiptToolStripMenuItem });
-            cmsSaleContracts.Name = "cmsExpense";
-            cmsSaleContracts.Size = new Size(197, 70);
-            // 
-            // toolStripMenuItem2
-            // 
-            toolStripMenuItem2.Name = "toolStripMenuItem2";
-            toolStripMenuItem2.Size = new Size(193, 6);
-            // 
-            // addReceiptToolStripMenuItem
-            // 
-            addReceiptToolStripMenuItem.Image = Properties.Resources.payment;
-            addReceiptToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            addReceiptToolStripMenuItem.Name = "addReceiptToolStripMenuItem";
-            addReceiptToolStripMenuItem.Size = new Size(196, 38);
-            addReceiptToolStripMenuItem.Text = "إضافة إيصال دفع";
-            addReceiptToolStripMenuItem.Click += addReceiptToolStripMenuItem_Click;
-            // 
             // frmSaleInstallmentsManagement
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -281,8 +283,8 @@
             Text = "frmInstallmentsContracts";
             Load += frmSaleInstallmentsManagement_Load;
             ((System.ComponentModel.ISupportInitialize)dgvSaleInstallments).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             cmsSaleContracts.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }

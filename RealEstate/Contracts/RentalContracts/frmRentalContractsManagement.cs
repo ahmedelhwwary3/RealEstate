@@ -52,42 +52,28 @@ namespace RealEstate.Contracts
         }
 
         private void txtFilterValue_TextChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             _searchRequest.SearchText = txtFilterValue.Text.Trim();
             SearchRentalContracts();
         }
 
         private void SearchRentalContracts()
-        {
-            if (_isLoading)
-                return;
-
-            _isLoading = true;
+        { 
             var contracts = _rentalContractService.SearchRentalContracts(_searchRequest);
             dgvContracts.DataSource = contracts;
-            RefreshCount();
-            _isLoading = false;
+            RefreshCount(); 
         }
 
         private void RefreshCount() => lblCount.Text = dgvContracts.Rows.Count.ToString("N0");
 
         private void cbContractStatus_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             _searchRequest.ContractStatus = cbContractStatus.MapEnumValue<enRentalContractStatus>();
             SearchRentalContracts();
         }
 
         private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             _searchRequest.BuildingId = cbBuildings.MapLookUpValue();
             SearchRentalContracts();
         }

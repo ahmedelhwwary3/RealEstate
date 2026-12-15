@@ -11,7 +11,7 @@ namespace DataAccessLayer.Repositories.SalesContracts.Enums
         [Display(Name ="كاش")]
         Cash = 1,
 
-        [Display(Name ="تقسيط")]
-        Installments = 2
+        [Display(Name ="تقسيط مع مقدم")]
+        InstallmentsWithDownpayment = 2
     }
 }

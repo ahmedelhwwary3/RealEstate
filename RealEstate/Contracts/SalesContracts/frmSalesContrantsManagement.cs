@@ -47,28 +47,21 @@ namespace RealEstate.Contracts
         }
 
         private void RefreshSaleContracts()
-        {
-            if (_isLoading)
-                return;
-
-            _isLoading = true;
+        { 
             var contracts = _saleContractService.SearchSalesContractsInPeriod(_searchRequest);
             dgvContracts.DataSource = contracts;
-            RefreshCount();
-            _isLoading = false;
+            RefreshCount(); 
         }
 
         private void RefreshCount() => lblCount.Text = dgvContracts.Rows.Count.ToString("N0");
 
         private GetPeriodResponse? GetPeriod()
-        {
-            _isLoading = true;
+        { 
             var period = _saleContractService.GetPeriod(new GetSaleContractsPeriondRequest
             {
                 BuildingId = cbBuildings.MapLookUpValue(),
                 SearchText = txtFilterValue.Text.Trim()
-            });
-            _isLoading = false;
+            }); 
             return period;
         }
 
@@ -243,7 +236,9 @@ namespace RealEstate.Contracts
                 return;
             }
 
-            e.Cancel = false;
+            e.Cancel = false; 
+            long remaingAmount = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.RemainingAmount)].Value);
+            addReceiptToolStripMenuItem.Enabled = remaingAmount > 0;
             editToolStripMenuItem.Enabled = Session.User.UserType == enUserType.Admin;
             deleteToolStripMenuItem.Enabled = Session.User.UserType == enUserType.Admin;
         }

@@ -75,8 +75,7 @@ namespace RealEstate.Expenses
         }
 
         private void SetDefaultValues()
-        {
-            _isLoading = true;
+        { 
             string? startDate = Program.Configuration.GetSection("Application").GetSection("StartDate").Value;
             if (string.IsNullOrEmpty(startDate))
                 throw new Exception("Application MinDate not found in appsettings.json");
@@ -91,8 +90,7 @@ namespace RealEstate.Expenses
             SetTitle();
             FillBuildingsInCombobox(cbBuildings, false);
             FillApartmentsInCombobox();
-            cbCategories.FillComboBox<enExpenseCategory>(Messages.AllCategories);
-            _isLoading = false;
+            cbCategories.FillComboBox<enExpenseCategory>(Messages.AllCategories); 
         }
 
         private void SetTitle()
@@ -182,10 +180,7 @@ namespace RealEstate.Expenses
          
 
         private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (_isLoading)
-                return;
-
+        { 
             FillApartmentsInCombobox();
         }
 

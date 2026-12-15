@@ -33,21 +33,14 @@ namespace RealEstate.Reciepts
         }
 
         private void frmRecieptsManagement_Load(object sender, EventArgs e)
-        {
-            _isLoading = true;
-            SetComboboxesAsDefault();
-            _isLoading = false;
+        { 
+            SetComboboxesAsDefault(); 
             SearchReciepts();
         }
 
         private void SearchReciepts()
-        {
-            if (_isLoading)
-                return;
-
-            _isLoading = true;
-            var reciepts = _receiptAllocationService.SearchReceipts(_search);
-            _isLoading = false;
+        { 
+            var reciepts = _receiptAllocationService.SearchReceipts(_search); 
             dgvReciepts.DataSource = reciepts;
             RefreshCount(); 
         }
