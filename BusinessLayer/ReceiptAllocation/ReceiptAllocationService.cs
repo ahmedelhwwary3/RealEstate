@@ -41,23 +41,24 @@ public class ReceiptAllocationService : IReceiptAllocationService
         {
             AllocationType = request.AllocationType,
             Amount = request.Amount,
-            ApartmentId = request.ApartmentId 
+            ApartmentId = request.ApartmentId
         };
+        string depositSuccessMsg = "تم تسوية مبلغ التأمين و إضافة إيصال التسوية بنجاح.";
 
         switch (allocation.AllocationType)
         {
             case enReceiptAllocationType.SaleCashPayment:
             default:
                 {
-                    var saleContractId= _salesContractRepo.GetUnpaidCashContractIdByApartmentId(request.ApartmentId);
+                    var saleContractId = _salesContractRepo.GetUnpaidCashContractIdByApartmentId(request.ApartmentId);
                     if (saleContractId == null)
                         return new AddReceiptAllocationResponse
                         {
-                            IsSuccess=false,
-                            Message="عقد البيع غير موجود."
+                            IsSuccess = false,
+                            Message = "عقد البيع غير موجود."
                         };
 
-                    allocation.SalesContractId = saleContractId; 
+                    allocation.SalesContractId = saleContractId;
                     break;
                 }
 
@@ -72,7 +73,7 @@ public class ReceiptAllocationService : IReceiptAllocationService
                         };
 
                     allocation.SalesContractId = saleContractId;
-                    break; 
+                    break;
                 }
             case enReceiptAllocationType.SaleInstallment:
                 {
@@ -105,12 +106,45 @@ public class ReceiptAllocationService : IReceiptAllocationService
                         return new AddReceiptAllocationResponse
                         {
                             IsSuccess = false,
-                            Message = "قسط البيع غير موجود."
+                            Message = "قسط الإيجار غير موجود."
                         };
                     allocation.RentalInstallmentId = rentalInstallmentId;
                     break;
                 }
-          }
+            case enReceiptAllocationType.RentalDepositSettlement:
+                {
+                    var rentalContractId = _rentalInstallmentRepo.GetUnsettledDepositContractIdByApartmentId(request.ApartmentId);
+                    if (rentalContractId == null)
+                        return new AddReceiptAllocationResponse
+                        {
+                            IsSuccess = false,
+                            Message = "قسط الإيجار غير موجود."
+                        };
+                    allocation.RentalContractId = rentalContractId;
+                    var contract = _rentalContractRepo.Find(rentalContractId.Value);
+                    if (contract == null)
+                    {
+                        return new AddReceiptAllocationResponse
+                        {
+                            IsSuccess = false,
+                            Message = "فشل  تسوية التأمين.العقد غير موجود."
+                        };
+                    }
+                    if (contract.DepositSettlementDate != null)
+                    {
+                        return new AddReceiptAllocationResponse
+                        {
+                            IsSuccess = false,
+                            Message = "فشل  تسوية التأمين.تم تسوية التأمين بالفعل."
+                        };
+                    }
+                    contract.DepositSettlementDate = request.ReceiptDate;
+                    contract.DepositRefundedAmount = request.Amount;
+                    contract.ModifiedBy = request.UserId;
+                    contract.ModifiedAt = DateTime.UtcNow;
+                    break;
+                } 
+        }
         var sequence = _repo.GetNextSequence();
         if (sequence == null)
             return new AddReceiptAllocationResponse
@@ -136,8 +170,9 @@ public class ReceiptAllocationService : IReceiptAllocationService
         {
             Id = allocation.ReceiptAllocationId,
             IsSuccess = true,
-            Message = "تم إضافة إيصال الدفع بنجاح.",
-            ReceiptNumber= receiptNumber
+            Message = request.AllocationType == enReceiptAllocationType.RentalDepositSettlement ?
+            depositSuccessMsg : "تم إضافة إيصال الدفع بنجاح.",
+            ReceiptNumber = receiptNumber
         };
     }
       

@@ -243,6 +243,8 @@ namespace RepositoryLayer.Repositories.Apartments
                             c.PersonId == personId
                             &&
                             (
+                                c.DepositSettlementDate==null
+                                ||
                                 // 4) مبلغ التأمين لم يُسدد بالكامل (الأولوية قبل الأقساط)
                                 c.SecurityDepositAgreed >
                                     (c.ReceiptAllocations
@@ -379,7 +381,18 @@ namespace RepositoryLayer.Repositories.Apartments
                         .OrderBy(i => i.DueDate)
                         .ThenBy(i => i.InstallmentNumber)
                         .Select(i => (decimal?)i.Remaining)
-                        .FirstOrDefault()
+                        .FirstOrDefault(),
+
+                        DepositSettlement = a.RentalContracts
+                        .Where(c => c.DepositSettlementDate==null)
+                        .Select(c => new
+                        {
+                            c.StartDate,
+                            Remaining = c.SecurityDepositAgreed 
+                        }) 
+                        .OrderBy(c => c.StartDate)
+                        .Select(c => (decimal?)c.Remaining)
+                        .FirstOrDefault(),
                 })
                 .FirstOrDefault();
 
@@ -411,7 +424,12 @@ namespace RepositoryLayer.Repositories.Apartments
                     AllocationType = enReceiptAllocationType.RentalInstallment,
                     RemainingAmount = x.RentalInstallment!.Value
                 }
-                : null;
+                : x.DepositSettlement > 0
+                ? new GetAllocationTypeResponse
+                {
+                    AllocationType = enReceiptAllocationType.RentalDepositSettlement,
+                    RemainingAmount = x.DepositSettlement!.Value
+                }:null;
         }
 
     }

@@ -17,6 +17,6 @@ namespace DataAccessLayer.Repositories.ReceiptAllocations.DTOs
         public decimal Amount { get; set; }
 
         public string Notes { get; set; }
-        public DateOnly ReceiptDate { get; set; }
+        public DateOnly ReceiptDate { get; set; }  
     }
 }

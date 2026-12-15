@@ -25,7 +25,13 @@ namespace RealEstate.Reciepts
         private enum enMode {Fast=1,Slow=2 }
         private enMode _mode;
         private long _buildingId;
-        private long _apartmentId; 
+        private long _apartmentId;
+
+        public class DepositSettlementEventArgs : EventArgs
+        {
+            public decimal Amount { get; set; }
+        }
+        public event EventHandler<DepositSettlementEventArgs> OnDepositSettled;
         private enum enTabIndex
         {
             Person = 0, Receipt = 1
@@ -67,15 +73,16 @@ namespace RealEstate.Reciepts
             if (!this.ValidateChildren())
                 return;
 
+            decimal amount = Convert.ToDecimal(txtReceiptAmount.Text.Trim());
             var addRequest = new AddReceiptAllocationRequest
             {
                 UserId = Session.User.UserId,
                 ApartmentId = cbApartments.MapLookUpValue().Value,
                 PersonId = _personId,
                 AllocationType = _allocation.AllocationType,
-                Amount = Convert.ToDecimal(txtReceiptAmount.Text.Trim()),
+                Amount = amount,
                 Notes = txtNotes.Text.Trim(),
-                ReceiptDate = DateOnly.FromDateTime(dtpReceiptDate.Value)
+                ReceiptDate = DateOnly.FromDateTime(dtpReceiptDate.Value) 
             };
             var addResponse = _receiptAllocationService.Add(addRequest);
             if (!addResponse.IsSuccess)
@@ -85,6 +92,11 @@ namespace RealEstate.Reciepts
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
                 return;
+            }
+
+            if (_allocation.AllocationType == enReceiptAllocationType.RentalDepositSettlement)
+            {
+                OnDepositSettled?.Invoke(this, new DepositSettlementEventArgs { Amount=amount});
             }
 
             MessageBox.Show(addResponse.Message,
@@ -151,7 +163,8 @@ namespace RealEstate.Reciepts
             }
 
             btnSave.Enabled = true;
-            _allocation = allocation;
+            _allocation = allocation; 
+            lblTitle.Text = _allocation.AllocationType == enReceiptAllocationType.RentalDepositSettlement ? "إيصال تسوية تأمين إيجار" : "إضافة إيصال تحصيل";
             lblReceiptAllocationType.Text = allocation.AllocationType.GetDisplayName();
             lblRemainingAmount.Text = allocation.RemainingAmount.ToString("N0"); 
         }

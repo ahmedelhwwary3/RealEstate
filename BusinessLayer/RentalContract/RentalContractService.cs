@@ -192,7 +192,23 @@ public class RentalContractService : IRentalContractService
       
     public IsSuccessResponse DeliverApartment(DeliverRentalContarctApartmentRequest request)
     {
-        var contract = _repo.Find(request.RentalContractId);
+        var contract = _repo.Find(request.RentalContractId); 
+        if (contract == null)
+        {
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "فشل  تسليم الشقة.العقد غير موجود."
+            };
+        }
+        if (contract.DeliveryDate != null)
+        {
+            return new IsSuccessResponse
+            {
+                IsSuccess=false,
+                Message= "فشل  تسليم الشقة للمؤجر. الشقة مسلمة بالفعل."
+            };
+        }
         contract.DeliveryDate = request.DeliveryDate;
         contract.ModifiedBy = request.UserId;
         contract.ModifiedAt = DateTime.UtcNow;
@@ -207,6 +223,22 @@ public class RentalContractService : IRentalContractService
     public IsSuccessResponse SettleDeposit(RentalContractDepositSettlementRequest request)
     {
         var contract = _repo.Find(request.RentalContractId);
+        if (contract== null)
+        {
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "فشل  تسوية التأمين.العقد غير موجود."
+            };
+        }
+        if (contract.DepositSettlementDate != null)
+        {
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "فشل  تسوية التأمين.تم تسوية التأمين بالفعل."
+            };
+        }
         contract.DepositSettlementDate = request.DepositSettlementDate;
         contract.DepositRefundedAmount = request.DepositRefundedAmount;
         contract.ModifiedBy = request.UserId;
@@ -222,6 +254,22 @@ public class RentalContractService : IRentalContractService
     public IsSuccessResponse ReturnApartment(ReturnRentalContractRequest request)
     {
         var contract = _repo.Find(request.RentalContractId);
+        if (contract == null)
+        {
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "فشل إرجاع الشقة.العقد غير موجود."
+            };
+        }
+        if (contract.ReturnDate != null)
+        {
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "فشل إرجاع الشقة.تم إرجاع الشقة بالفعل."
+            };
+        }
         contract.ReturnDate = request.ReturnDate;
         contract.ModifiedBy = request.UserId;
         contract.ModifiedAt = DateTime.UtcNow;
@@ -236,6 +284,22 @@ public class RentalContractService : IRentalContractService
     public IsSuccessResponse Terminate(TerminateRentalContarctRequest request)
     {
         var contract = _repo.Find(request.RentalContractId);
+        if (contract == null)
+        {
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "فشل إنهاء العقد.العقد غير موجود."
+            };
+        }
+        if (contract.ActualTerminationDate != null || contract.ReturnDate!=null)
+        {
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "فشل إنهاء العقد.الشقة تم إرجاعها أو العقد تم انهاؤه."
+            };
+        }
         contract.ActualTerminationDate = request.ActualTerminateDate;
         contract.ModifiedBy = request.UserId;
         contract.ModifiedAt = DateTime.UtcNow;

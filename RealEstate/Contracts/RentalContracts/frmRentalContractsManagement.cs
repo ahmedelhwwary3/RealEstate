@@ -1,6 +1,7 @@
 ﻿using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.RentalContracts.DTOs;
 using DataAccessLayer.Repositories.RentalContracts.Enums;
+using DataAccessLayer.Repositories.RentalInstallments.DTOs;
 using DataAccessLayer.Repositories.SaleInstallments.DTOs;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
 using DataAccessLayer.Repositories.Users.Enums;
@@ -8,6 +9,7 @@ using RealEstate.Contracts.RentalContracts;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
+using RealEstate.Reciepts;
 using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
@@ -38,7 +40,7 @@ namespace RealEstate.Contracts
         private void SetComboboxesToDefault()
         {
             FillBuildingsInCombobox(cbBuildings, true);
-            cbContractStatus.FillComboBox<enRentalContractStatus>(Messages.AllRentalContractStatuses); 
+            cbContractStatus.FillComboBox<enRentalContractStatus>(Messages.AllRentalContractStatuses);
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)
@@ -52,28 +54,28 @@ namespace RealEstate.Contracts
         }
 
         private void txtFilterValue_TextChanged(object sender, EventArgs e)
-        { 
+        {
             _searchRequest.SearchText = txtFilterValue.Text.Trim();
             SearchRentalContracts();
         }
 
         private void SearchRentalContracts()
-        { 
+        {
             var contracts = _rentalContractService.SearchRentalContracts(_searchRequest);
             dgvContracts.DataSource = contracts;
-            RefreshCount(); 
+            RefreshCount();
         }
 
         private void RefreshCount() => lblCount.Text = dgvContracts.Rows.Count.ToString("N0");
 
         private void cbContractStatus_SelectedIndexChanged(object sender, EventArgs e)
-        { 
+        {
             _searchRequest.ContractStatus = cbContractStatus.MapEnumValue<enRentalContractStatus>();
             SearchRentalContracts();
         }
 
         private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
-        { 
+        {
             _searchRequest.BuildingId = cbBuildings.MapLookUpValue();
             SearchRentalContracts();
         }
@@ -166,7 +168,7 @@ namespace RealEstate.Contracts
             long contractId = Convert.ToInt64(cells[nameof(RentalContractItemResponse.RentalContractId)].Value);
             long apartmentId = Convert.ToInt64(cells[nameof(RentalContractItemResponse.ApartmentId)].Value);
             long buildingId = Convert.ToInt64(cells[nameof(RentalContractItemResponse.BuildingId)].Value);
-            frmRentalContractDetails frm = new frmRentalContractDetails(contractId,apartmentId,buildingId);
+            frmRentalContractDetails frm = new frmRentalContractDetails(contractId, apartmentId, buildingId);
             frm.ShowDialog();
             frmRentalContractsManagement_Load(sender, e);
         }
@@ -217,22 +219,40 @@ namespace RealEstate.Contracts
                 return;
             }
             long contractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.RentalContractId)].Value);
+            decimal totalPaidAmount = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.TotalPaidAmount)].Value);
+            decimal monthlyInstallmentsCount = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.MonthlyInstallmentsCount)].Value);
+            decimal rentAmount = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.RentAmount)].Value);
+            decimal securityDepositAgreed = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.SecurityDepositAgreed)].Value);
+
             var status = _rentalContractService.GetContractStatus(contractId);
-            bool isAdmin = Session.User.UserType == enUserType.Admin;
+            bool isAdmin = Session.User.UserType == enUserType.Admin; 
+            bool fullyPaid = totalPaidAmount >= securityDepositAgreed + monthlyInstallmentsCount * rentAmount;
+            bool readyForDeliver = status == enRentalContractStatus.Upcoming &&
+                totalPaidAmount >= securityDepositAgreed;
+
             editToolStripMenuItem.Enabled = isAdmin;
             deleteToolStripMenuItem.Enabled = isAdmin;
-             
-            terminateToolStripMenuItem.Enabled = isAdmin && status == enRentalContractStatus.Active;
+            terminateToolStripMenuItem.Enabled = isAdmin && status == enRentalContractStatus.Active && !fullyPaid; 
+
             returnToolStripMenuItem.Enabled = status == enRentalContractStatus.Terminated ||
                 status == enRentalContractStatus.Active || status == enRentalContractStatus.Expired;
-            deliverToolStripMenuItem.Enabled =  status == enRentalContractStatus.Upcoming;
-            settleDepositToolStripMenuItem.Enabled =  status == enRentalContractStatus.Returned;
-            changeStatusToolStripMenuItem.Enabled= status != enRentalContractStatus.DepositSettled;
+
+            deliverToolStripMenuItem.Enabled = readyForDeliver;
+
+            settleDepositToolStripMenuItem.Enabled = status == enRentalContractStatus.Returned;
+
+            changeStatusToolStripMenuItem.Enabled = status != enRentalContractStatus.DepositSettled;
+
+            addReceiptToolStripMenuItem.Enabled = !(status == enRentalContractStatus.Upcoming && readyForDeliver) && 
+                !(status == enRentalContractStatus.DepositSettled) && !fullyPaid;
         }
 
         private void changeStatusToolStripMenuItem_Click(object sender, EventArgs e)
         {
             long contractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.RentalContractId)].Value);
+            long apartmentId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.ApartmentId)].Value);
+            long personId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.PersonId)].Value);
+            long buildingId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.BuildingId)].Value);
             var item = sender as ToolStripMenuItem;
             enAction action = item.Name switch
             {
@@ -241,9 +261,19 @@ namespace RealEstate.Contracts
                 nameof(returnToolStripMenuItem) => enAction.Return,
                 _ => enAction.DepositSettlement
             };
-            frmChangeRentalContractStatus frm = new frmChangeRentalContractStatus(action, contractId);
+            frmChangeRentalContractStatus frm = new frmChangeRentalContractStatus(action, contractId, apartmentId, buildingId, personId);
             frm.ShowDialog();
-            frmRentalContractsManagement_Load(sender,e);
+            frmRentalContractsManagement_Load(sender, e);
+        }
+
+        private void addReceiptToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            long personId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.PersonId)].Value);
+            long apartmentId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.ApartmentId)].Value);
+            long buildingId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.BuildingId)].Value);
+            frmAddReceipt frm = new frmAddReceipt(buildingId, apartmentId, personId);
+            frm.ShowDialog();
+            frmRentalContractsManagement_Load(sender, e);
         }
     }
 }

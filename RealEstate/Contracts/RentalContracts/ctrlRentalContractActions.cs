@@ -1,10 +1,13 @@
 ﻿using BusinessLayer.Helpers;
 using BusinessLayer.RentalContract;
 using DataAccessLayer.DTOs;
+using DataAccessLayer.Repositories.Apartments.Enum;
 using DataAccessLayer.Repositories.RentalContracts.DTOs;
+using DataAccessLayer.Repositories.RentalContracts.Enums;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Helpers;
 using RealEstate.Properties;
+using RealEstate.Reciepts;
 using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
@@ -36,6 +39,9 @@ namespace RealEstate.Contracts.RentalContracts
         }
 
         private enAction _action = enAction.Deliver;
+        private long? _apartmentId;
+        private long? _buildingId; 
+        private long? _personId;
 
         public enAction Action
         {
@@ -67,6 +73,9 @@ namespace RealEstate.Contracts.RentalContracts
                             lblAction.Text = "تاريخ التسوية";
                             lblDepositRefundedAmount.Visible = true;
                             txtDepositRefundedAmount.Visible = true;
+                            frmAddReceipt frm = new frmAddReceipt(_buildingId.Value,_apartmentId.Value,_personId.Value);
+                            frm.OnDepositSettled +=SetDepositAmount;
+                            frm.ShowDialog();
                             break;
                         }
                     case enAction.Return:
@@ -84,7 +93,16 @@ namespace RealEstate.Contracts.RentalContracts
                 }
             }
         }
-         
+
+        private void SetDepositAmount(object sender,frmAddReceipt.DepositSettlementEventArgs e)
+        { 
+            LoadActionData(_action, _rentalContractId, _apartmentId, _buildingId, _personId);
+            txtDepositRefundedAmount.Text = e.Amount.ToString("N0");
+            txtDepositRefundedAmount.Enabled = false;
+            btnSave.Enabled = false;
+        }
+
+
 
         public ctrlRentalContractActions()
         {
@@ -98,11 +116,15 @@ namespace RealEstate.Contracts.RentalContracts
 
         private long _rentalContractId;
 
-        public void LoadActionData(enAction action, long rentalContractId)
+        public void LoadActionData(enAction action, long rentalContractId,long? apartmentId,long? buildingId,long? personId)
         {
+            _personId = personId;
+            _buildingId = buildingId;
+            _apartmentId = apartmentId;
             _rentalContractId = rentalContractId;
-            Action = action;
             var actionData = _rentalContractService.GetContractActionDataById(rentalContractId);
+            btnSave.Enabled = IsModifyContractAllowed(actionData.Status);
+            Action = action;// must be here to perform settlementReceipt before enabling save
             if (actionData == null)
             {
                 MessageBox.Show(
@@ -122,6 +144,17 @@ namespace RealEstate.Contracts.RentalContracts
             lblEndDate.Text = actionData.EndDate.ToString();
         }
 
+        bool IsModifyContractAllowed(enRentalContractStatus status )
+        {
+            return status switch
+            {
+                enRentalContractStatus.Upcoming => _action == enAction.Deliver,
+                enRentalContractStatus.Active => _action == enAction.Terminate || _action == enAction.Return,
+                enRentalContractStatus.Terminated => _action == enAction.Return, 
+                enRentalContractStatus.Expired => _action == enAction.Return,
+                _ => false
+            };
+        }
          
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -169,14 +202,18 @@ namespace RealEstate.Contracts.RentalContracts
                     }
                 case enAction.DepositSettlement:
                     {
-                        var request = new RentalContractDepositSettlementRequest
-                        {
-                            DepositSettlementDate = date,
-                            UserId = Session.User.UserId,
-                            RentalContractId = _rentalContractId,
-                            DepositRefundedAmount = Convert.ToInt64(txtDepositRefundedAmount.Text.Trim())
-                        };
-                        response = _rentalContractService.SettleDeposit(request);
+                        //var request = new RentalContractDepositSettlementRequest
+                        //{
+                        //    DepositSettlementDate = date,
+                        //    UserId = Session.User.UserId,
+                        //    RentalContractId = _rentalContractId,
+                        //    DepositRefundedAmount = decimal.Parse(
+                        //    txtDepositRefundedAmount.Text.Trim(),
+                        //    System.Globalization.NumberStyles.Number,
+                        //    System.Globalization.CultureInfo.InvariantCulture
+                        //)
+                        //};
+                        //response = _rentalContractService.SettleDeposit(request);
                         break;
                     }
                 case enAction.Return:
@@ -216,7 +253,7 @@ namespace RealEstate.Contracts.RentalContracts
                     Messages.SuccessCaption,
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
-            LoadActionData(_action, _rentalContractId);
+            LoadActionData(_action, _rentalContractId,_apartmentId,_buildingId,_personId);
             btnSave.Enabled = false;
         }
     }

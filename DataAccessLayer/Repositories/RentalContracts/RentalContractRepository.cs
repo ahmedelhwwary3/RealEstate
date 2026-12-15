@@ -94,7 +94,7 @@ namespace RepositoryLayer.Repositories.RentalContracts
                 SecurityDepositAgreed = c.SecurityDepositAgreed,
                 RentAmount = c.RentAmount,
                 MonthlyInstallmentsCount = c.RentalInstallments.Count(),
-                TotalPaidAmount = c.ReceiptAllocations.Sum(r => r.Amount),
+                TotalPaidAmount = c.ReceiptAllocations.Sum(r => r.Amount) + c.RentalInstallments.SelectMany(i => i.ReceiptAllocations).Sum(a => a.Amount),
 
                 RentalContractStatus = c.DepositSettlementDate != null ? enRentalContractStatus.DepositSettled :
                 c.ReturnDate != null ? enRentalContractStatus.Returned :
@@ -122,14 +122,40 @@ namespace RepositoryLayer.Repositories.RentalContracts
         public enRentalContractStatus? GetContractStatus(long rentalContractId)
         {
             var today = DateOnly.FromDateTime(DateTime.UtcNow);
+
             return Context.RentalContracts
                 .Where(c => c.RentalContractId == rentalContractId)
-                .Select(c => c.DepositSettlementDate != null ? enRentalContractStatus.DepositSettled :
-                c.ReturnDate != null ? enRentalContractStatus.Returned :
-                c.EndDate <= today ? enRentalContractStatus.Expired :
-                c.ActualTerminationDate != null ? enRentalContractStatus.Terminated :
-                c.DeliveryDate != null ? enRentalContractStatus.Active :
-                enRentalContractStatus.Upcoming)
+                .Select(c => new
+                {
+                    Contract = c,
+
+                    TotalRentPaid = c.ReceiptAllocations
+                        .Where(a => a.AllocationType == enReceiptAllocationType.RentalInstallment)
+                        .Sum(a => a.Amount),
+
+                    TotalDepositPaid = c.ReceiptAllocations
+                        .Where(a => a.AllocationType == enReceiptAllocationType.RentalDeposit)
+                        .Sum(a => a.Amount)
+                })
+                .Select(x =>
+                    x.Contract.DepositSettlementDate != null ? enRentalContractStatus.DepositSettled
+
+                    : x.Contract.ReturnDate != null
+                        ? enRentalContractStatus.Returned
+
+                    : x.Contract.ActualTerminationDate != null
+                        ? enRentalContractStatus.Terminated
+
+                    : x.Contract.EndDate <= today &&
+                      x.TotalRentPaid < x.Contract.RentAmount * x.Contract.DurationMonths
+                        ? enRentalContractStatus.Expired
+
+                    : x.Contract.DeliveryDate != null &&
+                      x.TotalDepositPaid >= x.Contract.SecurityDepositAgreed
+                        ? enRentalContractStatus.Active
+
+                    : enRentalContractStatus.Upcoming
+                )
                 .SingleOrDefault();
         }
 

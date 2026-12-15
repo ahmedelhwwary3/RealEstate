@@ -58,6 +58,15 @@ namespace RepositoryLayer.Repositories.RentalInstallments
                 .FirstOrDefault();
         }
 
+        public long? GetUnsettledDepositContractIdByApartmentId(long apartmentId)
+        {
+            return Context.RentalContracts
+                .Where(i => i.ApartmentId == apartmentId && i.DepositSettlementDate == null)
+                .OrderBy(i=>i.DepositSettlementDate)
+                .Select(i => i.RentalContractId)
+                .FirstOrDefault();
+        }
+
         public List<RentalInstallmentInPeriodItemResponse> SearchInstallmentsInPeriod(SearchRentalInstallmentsInPeriodRequest request)
         {
             var today = DateOnly.FromDateTime(DateTime.UtcNow);

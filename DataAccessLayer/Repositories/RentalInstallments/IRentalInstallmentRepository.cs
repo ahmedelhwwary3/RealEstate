@@ -12,5 +12,6 @@ namespace RepositoryLayer.Repositories.RentalInstallments
         List<RentalInstallmentInPeriodItemResponse> SearchInstallmentsInPeriod(SearchRentalInstallmentsInPeriodRequest request);
         long? GetUnpaidInstallmentIdByApartmentId(long apartmentId);
         GetPeriodResponse? GetPeriod(GetRentalInstallmentPeriodRequest request);
+        long? GetUnsettledDepositContractIdByApartmentId(long apartmentId);
     }
 }
