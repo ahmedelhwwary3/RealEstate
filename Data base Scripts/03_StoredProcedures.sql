@@ -734,3 +734,134 @@ BEGIN
         InstallmentNumber;
 END;
 GO
+
+
+
+
+
+ALTER PROCEDURE dbo.sp_SearchPurchaseInvoices
+(
+    @MinDate DATE = NULL,
+    @MaxDate DATE = NULL,
+    @SearchText NVARCHAR(100) = NULL,
+    @PaymentStatus TINYINT = NULL
+)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SET @SearchText = NULLIF(LTRIM(RTRIM(@SearchText)), N'');
+
+    SELECT
+        PI.PurchaseInvoiceId,
+        PI.InvoiceDate,
+        PI.PersonId,
+        PI.SupplierInvoiceNumber,
+
+        ISNULL(Items.ItemsCount, 0) AS ItemsCount,
+
+        ISNULL(Items.TotalItemsQuantity, 0) AS TotalItemsQuantity,
+
+        ISNULL(Payments.TotalPaid, 0) AS TotalPaid,
+
+        Invoice.TotalAmount - ISNULL(Payments.TotalPaid, 0)
+            AS DueAmount,
+
+        CASE
+            WHEN ISNULL(Payments.TotalPaid, 0) = 0
+                THEN 2
+
+            WHEN ISNULL(Payments.TotalPaid, 0) >= Invoice.TotalAmount
+                THEN 0
+
+            ELSE 1
+        END AS PaymentStatus
+
+    FROM dbo.PurchaseInvoices PI
+
+    INNER JOIN dbo.People P
+        ON P.PersonId = PI.PersonId
+
+    OUTER APPLY
+    (
+        SELECT
+            COUNT(*) AS ItemsCount,
+            SUM(PPI.Quantity) AS TotalItemsQuantity,
+            SUM(PPI.LineTotal) AS ItemsTotal
+
+        FROM dbo.PurchaseInvoiceItems PPI
+        WHERE PPI.PurchaseInvoiceId = PI.PurchaseInvoiceId
+
+    ) Items
+
+    OUTER APPLY
+    (
+        SELECT
+            SUM(SPA.Amount) AS TotalPaid
+
+        FROM dbo.SupplierPaymentAllocations SPA
+        WHERE SPA.PurchaseInvoiceId = PI.PurchaseInvoiceId
+
+    ) Payments
+
+    CROSS APPLY
+    (
+        SELECT CAST(
+            ISNULL(Items.ItemsTotal, 0)
+            - PI.DiscountAmount
+            + PI.AdditionalCosts
+            AS DECIMAL(18,2)
+        ) AS TotalAmount
+
+    ) Invoice
+
+    WHERE
+        dbo.fn_IsDateInRange(
+            PI.InvoiceDate,
+            @MinDate,
+            @MaxDate
+        ) = 1
+
+        AND
+        (
+            @SearchText IS NULL
+
+            OR CONVERT(NVARCHAR(20), P.PersonId)
+                LIKE N'%' + @SearchText + N'%'
+
+            OR P.Phone LIKE N'%' + @SearchText + N'%'
+
+            OR P.FullName LIKE N'%' + @SearchText + N'%'
+
+            OR PI.SupplierInvoiceNumber
+                LIKE N'%' + @SearchText + N'%'
+        )
+
+        AND
+        (
+            @PaymentStatus IS NULL
+
+            OR
+            (
+                @PaymentStatus = 0
+                AND ISNULL(Payments.TotalPaid, 0) >= Invoice.TotalAmount
+            )
+
+            OR
+            (
+                @PaymentStatus = 1
+                AND ISNULL(Payments.TotalPaid, 0) > 0
+                AND ISNULL(Payments.TotalPaid, 0) < Invoice.TotalAmount
+            )
+
+            OR
+            (
+                @PaymentStatus = 2
+                AND ISNULL(Payments.TotalPaid, 0) = 0
+            )
+        )
+
+    ORDER BY PI.PurchaseInvoiceId DESC;
+
+END;
+GO

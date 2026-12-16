@@ -1,9 +1,12 @@
 ﻿using DataAccessLayer;
+using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
+using DataAccessLayer.Repositories.PurchaseInvoices.DTOs;
 
 namespace RepositoryLayer.Repositories.PurchaseInvoices
 {
     public interface IPurchaseInvoiceRepository : IRepository<PurchaseInvoice>
     {
+        GetPeriodResponse? GetPeriod(GetPurchaseInvoicesPeriodRequest request);
     }
 }

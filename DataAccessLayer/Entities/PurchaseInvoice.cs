@@ -11,7 +11,7 @@ public partial class PurchaseInvoice
 
     public long PersonId { get; set; }
 
-    public string? SupplierInvoiceNumber { get; set; }
+    public string  SupplierInvoiceNumber { get; set; }
 
     public decimal DiscountAmount { get; set; }
 

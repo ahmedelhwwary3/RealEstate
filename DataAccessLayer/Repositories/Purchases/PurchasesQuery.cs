@@ -1,4 +1,5 @@
 using Dapper;
+using DataAccessLayer.Repositories.PurchaseInvoices.DTOs;
 using DataAccessLayer.Repositories.Purchases;
 using DataAccessLayer.Repositories.Purchases.DTOs;
 using System.Data;
@@ -35,6 +36,21 @@ namespace DataAccessLayer.Repositories.Purchases
                 PurchasingOverview=purchasing,
                 SupplierPaymentsOverview=supplier
             };
+        }
+
+        public List<PurchaseInvoicesItemResponse> SearchPurchaseInvoices(SearchPurchaseInvoicesRequest request)
+        {
+            if (_cn.State == ConnectionState.Closed)
+            {
+                _cn.Open();
+            }
+
+            var result = _cn.Query<PurchaseInvoicesItemResponse>(
+                sql: "sp_SearchPurchaseInvoices",
+                commandType: CommandType.StoredProcedure,
+                param:request);
+
+            return result.ToList(); 
         }
     }
 }

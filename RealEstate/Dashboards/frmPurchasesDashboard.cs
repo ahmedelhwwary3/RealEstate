@@ -93,7 +93,7 @@ namespace RealEstate.Dashboards
 
         private void llfrmPurchaseInvoices_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmPurchaseInvoices frm = new frmPurchaseInvoices();
+            frmPurchaseInvoicesManagement frm = new frmPurchaseInvoicesManagement();
             frm.ShowDialog();
         }
 

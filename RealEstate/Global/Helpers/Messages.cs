@@ -7,7 +7,12 @@ using System.Text;
 namespace RealEstate.Global.Helpers
 {
     public class Messages
-    {
+    { 
+        public const string SupplierInvoiceNumber = "رقم فاتورة المورد";
+        public const string InvoiceDate = "تاريخ الفاتورة";
+        public const string ItemsCount = "عدد الأصناف";
+        public const string TotalItemsQuantity = "إجمالي الكميات";
+        public const string TotalPaid = "إجمالي المدفوع";  
         public const string ReceiptNotFoundText = "إيصال الدفع غير موجود.";
         public const string DownPayment = "المقدم";
         public const string AmountCanNotExceedRemaining = "المبلغ لا يمكن أن يكون أكبر من المتبقي.";

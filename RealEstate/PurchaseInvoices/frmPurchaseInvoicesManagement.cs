@@ -1,0 +1,173 @@
+﻿using DataAccessLayer.DTOs;
+using DataAccessLayer.Repositories.Expenses.DTOs;
+using DataAccessLayer.Repositories.Expenses.Enums;
+using DataAccessLayer.Repositories.PurchaseInvoices.DTOs;
+using DataAccessLayer.Repositories.SupplierPayments.Enums;
+using RealEstate.Expenses;
+using RealEstate.Global.Controls;
+using RealEstate.Global.Extensions;
+using RealEstate.Global.Helpers;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+
+namespace RealEstate.PurchaseInvoices
+{
+    public partial class frmPurchaseInvoicesManagement : frmBase
+    {
+        private SearchPurchaseInvoicesRequest _searchRequest = new SearchPurchaseInvoicesRequest();
+        public frmPurchaseInvoicesManagement()
+        {
+            InitializeComponent();
+        }
+
+        private void frmPurchaseInvoicesManagement_Load(object sender, EventArgs e)
+        {
+            cbPaymentStatus.FillComboBox<enSupplierPaymentStatus>(Messages.AllPaymentStatuses);
+            RefreshDateTimePickers(GetPeriod, dtpMin, dtpMax, btnRefresh, btnExportExcel);
+            SearchInvoices();
+        }
+
+        private GetPeriodResponse GetPeriod()
+        {
+            var period = _purchaseInvoiceService.GetPeriod(new GetPurchaseInvoicesPeriodRequest
+            {
+                PaymentStatus = cbPaymentStatus.MapEnumValue<enSupplierPaymentStatus>(),
+                SearchText = txtFilterValue.Text.Trim()
+            });
+            return period;
+        }
+
+        private void SearchInvoices()
+        {
+            var invoices = _purchaseService.SearchPurchaseInvoices(_searchRequest);
+            dgvPurchaseInvoices.DataSource = invoices;
+            lblCount.Text = dgvPurchaseInvoices.Rows.Count.ToString("N0");
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            SearchInvoices();
+        }
+
+        private void btnAddInvoice_Click(object sender, EventArgs e)
+        {
+            frmAddEditPurchaseInvoice frm = new frmAddEditPurchaseInvoice();
+            frm.ShowDialog();
+            frmPurchaseInvoicesManagement_Load(null, null);
+        }
+
+        private void btnExportExcel_Click(object sender, EventArgs e)
+        {
+            ExportHelper.ExportExcel(dgvPurchaseInvoices);
+        }
+
+        private void dgvExports_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+
+            if (dgvPurchaseInvoices.Columns.Count != 9)
+                throw new Exception();
+
+            // Hidden Columns
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.PurchaseInvoiceId)].Visible = false;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.PersonId)].Visible = false;
+
+            // Header Text
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.SupplierInvoiceNumber)].HeaderText = Messages.SupplierInvoiceNumber;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.InvoiceDate)].HeaderText = Messages.InvoiceDate;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.ItemsCount)].HeaderText = Messages.ItemsCount;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.TotalItemsQuantity)].HeaderText = Messages.TotalItemsQuantity;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.TotalPaid)].HeaderText = Messages.TotalPaid;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.DueAmount)].HeaderText = Messages.DueAmount;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.RemainingAmount)].HeaderText = Messages.RemainingAmount;
+
+            // Display Order
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.SupplierInvoiceNumber)].DisplayIndex = 0;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.InvoiceDate)].DisplayIndex = 1;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.ItemsCount)].DisplayIndex = 2;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.TotalItemsQuantity)].DisplayIndex = 3;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.TotalPaid)].DisplayIndex = 4;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.DueAmount)].DisplayIndex = 5;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.RemainingAmount)].DisplayIndex = 6;
+
+            // Column Widths
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.SupplierInvoiceNumber)].Width = 150;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.InvoiceDate)].Width = 110;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.ItemsCount)].Width = 90;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.TotalItemsQuantity)].Width = 120;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.TotalPaid)].Width = 120;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.DueAmount)].Width = 120;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.RemainingAmount)].Width = 130;
+
+            // Date Format
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.InvoiceDate)]
+                .DefaultCellStyle.Format = GlobalFormats.DataGridViewDate;
+
+            // Numeric Formats
+            dgvPurchaseInvoices.SetCountFormat(
+                nameof(PurchaseInvoicesItemResponse.ItemsCount),
+                nameof(PurchaseInvoicesItemResponse.TotalItemsQuantity)
+            );
+
+            // Currency Formats
+            dgvPurchaseInvoices.SetCountFormat(
+                nameof(PurchaseInvoicesItemResponse.TotalPaid),
+                nameof(PurchaseInvoicesItemResponse.DueAmount),
+                nameof(PurchaseInvoicesItemResponse.RemainingAmount)
+            );
+
+        }
+
+        private void dgvExports_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            dgvPurchaseInvoices.SetEnumFormatting(e);
+        }
+
+        private void txtFilterValue_TextChanged(object sender, EventArgs e)
+        {
+            _searchRequest.SearchText = txtFilterValue.Text.Trim();
+            RefreshDateTimePickers(GetPeriod, dtpMin, dtpMax, btnRefresh, btnExportExcel);
+            SearchInvoices();
+        }
+
+        private void dtpMin_ValueChanged(object sender, EventArgs e)
+        {
+            _searchRequest.MinDate = DateOnly.FromDateTime(dtpMin.Value);
+            SearchInvoices();
+        }
+
+        private void dtpMax_ValueChanged(object sender, EventArgs e)
+        {
+            _searchRequest.MaxDate = DateOnly.FromDateTime(dtpMax.Value);
+            SearchInvoices();
+        }
+
+        private void cbPaymentStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            _searchRequest.PaymentStatus = cbPaymentStatus.MapEnumValue<enSupplierPaymentStatus>();
+            RefreshDateTimePickers(GetPeriod, dtpMin, dtpMax, btnRefresh, btnExportExcel);
+            SearchInvoices();
+        }
+
+        private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
+        {
+            if (dgvPurchaseInvoices.CurrentRow == null || dgvPurchaseInvoices.Rows.Count == 0)
+            {
+                e.Cancel = true;
+                return;
+            }
+
+            e.Cancel = false;
+        }
+    }
+}

@@ -200,7 +200,7 @@
             dgvExports.Dock = DockStyle.Fill;
             dgvExports.Location = new Point(0, 0);
             dgvExports.Margin = new Padding(4, 3, 4, 3);
-            dgvExports.Name = "dgvExports";
+            dgvExports.Name = "dgvPurchaseInvoices";
             dgvExports.ReadOnly = true;
             dgvExports.Size = new Size(1109, 439);
             dgvExports.TabIndex = 138;

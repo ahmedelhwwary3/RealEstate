@@ -117,7 +117,7 @@ namespace RealEstate.Core
 
         private void purchaseInvoicesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmPurchaseInvoices frm = new frmPurchaseInvoices();
+            frmPurchaseInvoicesManagement frm = new frmPurchaseInvoicesManagement();
             frm.ShowDialog();
         }
 
