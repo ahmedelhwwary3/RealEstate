@@ -168,7 +168,7 @@ namespace RealEstate.Contracts
             long contractId = Convert.ToInt64(cells[nameof(RentalContractItemResponse.RentalContractId)].Value);
             long apartmentId = Convert.ToInt64(cells[nameof(RentalContractItemResponse.ApartmentId)].Value);
             long buildingId = Convert.ToInt64(cells[nameof(RentalContractItemResponse.BuildingId)].Value);
-            frmRentalContractDetails frm = new frmRentalContractDetails(contractId, apartmentId, buildingId);
+            frmRentalContractDetails frm = new frmRentalContractDetails(contractId);
             frm.ShowDialog();
             frmRentalContractsManagement_Load(sender, e);
         }

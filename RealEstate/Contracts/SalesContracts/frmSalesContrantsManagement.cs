@@ -248,7 +248,7 @@ namespace RealEstate.Contracts
             long saleContractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.SaleContractId)].Value);
             long apartmentId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.ApartmentId)].Value);
             long buildingId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.BuildingId)].Value);
-            frmSaleContractDetails frm = new frmSaleContractDetails(saleContractId, apartmentId, buildingId);
+            frmSaleContractDetails frm = new frmSaleContractDetails(saleContractId);
             frm.ShowDialog();
         }
 

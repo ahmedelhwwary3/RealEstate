@@ -22,12 +22,10 @@ namespace RealEstate.Contracts.RentalContracts
         private long _rentalContractId;
         private long _apartmentId;
         private long _buildingId;
-        public frmRentalContractDetails(long rentalContractId,long apartmentId,long buildingId)
+        public frmRentalContractDetails(long rentalContractId )
         {
             InitializeComponent();
-            _rentalContractId = rentalContractId;
-            _buildingId = buildingId;
-            _apartmentId = apartmentId;
+            _rentalContractId = rentalContractId; 
         }
 
         private void frmRentalContractDetails_Load(object sender, EventArgs e)
@@ -66,8 +64,12 @@ namespace RealEstate.Contracts.RentalContracts
                     Messages.RentalContractNotFoundText,
                     Messages.NotFoundCaption,
                     MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                    MessageBoxIcon.Error); 
                 llReciepts.Enabled = false;
+                llApartmentDetails.Enabled = false;
+                llBuildingDetails.Enabled = false;
+                btnRefresh.Enabled = false;
+                btnExportExcel.Enabled = false;
                 return;
             }
 
@@ -79,6 +81,9 @@ namespace RealEstate.Contracts.RentalContracts
                 btnRefresh.Enabled = false;
                 lblInstallments.Enabled = false;
             }
+            _apartmentId = contract.ApartmentId;
+            _buildingId = contract.BuildingId;
+
             lblApartmentInBuilding.Text = contract.ApartmentNumber + contract.BuildingName;
             lblCustomerName.Text = contract.CustomerName;
             lblNotes.Text = contract.Notes;

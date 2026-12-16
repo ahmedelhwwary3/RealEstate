@@ -23,12 +23,10 @@ namespace RealEstate.Contracts
         private long _saleContractId;
         private long _apartmentId;
         private long _buildingId;
-        public frmSaleContractDetails(long saleContractId, long apartmentId, long buildingId)
+        public frmSaleContractDetails(long saleContractId )
         {
             InitializeComponent();
-            _saleContractId = saleContractId;
-            _apartmentId = apartmentId;
-            _buildingId = buildingId;
+            _saleContractId = saleContractId; 
         }
 
         private void llReciepts_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
@@ -54,6 +52,10 @@ namespace RealEstate.Contracts
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 llReciepts.Enabled = false;
+                llApartmentDetails.Enabled = false;
+                llBuildingDetails.Enabled = false;
+                btnRefresh.Enabled = false;
+                btnExportExcel.Enabled = false;
                 return;
             }
 
@@ -65,6 +67,9 @@ namespace RealEstate.Contracts
                 btnRefresh.Enabled = false;
                 lblInstallments.Enabled = false;
             }
+            _apartmentId = contract.ApartmentId;
+            _buildingId = contract.BuildingId;
+
             lblApartmentInBuilding.Text = contract.ApartmentNumber + "\n" + contract.BuildingName;
             lblContractAmount.Text = contract.DueAmount.ToString("N0");
             lblContractDate.Text = contract.ContractDate.ToString();

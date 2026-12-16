@@ -8,6 +8,7 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string ReceiptNotFoundText = "إيصال الدفع غير موجود.";
         public const string DownPayment = "المقدم";
         public const string AmountCanNotExceedRemaining = "المبلغ لا يمكن أن يكون أكبر من المتبقي.";
         public const string ReceiptAllocationId = "الإيصال Id";

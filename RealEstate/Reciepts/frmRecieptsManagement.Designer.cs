@@ -124,6 +124,7 @@
             detailsToolStripMenuItem.Name = "detailsToolStripMenuItem";
             detailsToolStripMenuItem.Size = new Size(196, 38);
             detailsToolStripMenuItem.Text = "تفاصيل الإيصال";
+            detailsToolStripMenuItem.Click += detailsToolStripMenuItem_Click;
             // 
             // toolStripMenuItem1
             // 
@@ -132,7 +133,7 @@
             // 
             // apartmentDetailsToolStripMenuItem
             // 
-            apartmentDetailsToolStripMenuItem.Image = Properties.Resources.delete;
+            apartmentDetailsToolStripMenuItem.Image = Properties.Resources.apartment;
             apartmentDetailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             apartmentDetailsToolStripMenuItem.Name = "apartmentDetailsToolStripMenuItem";
             apartmentDetailsToolStripMenuItem.Size = new Size(196, 38);

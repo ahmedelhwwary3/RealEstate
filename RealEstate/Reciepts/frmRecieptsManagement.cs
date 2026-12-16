@@ -33,16 +33,16 @@ namespace RealEstate.Reciepts
         }
 
         private void frmRecieptsManagement_Load(object sender, EventArgs e)
-        { 
-            SetComboboxesAsDefault(); 
+        {
+            SetComboboxesAsDefault();
             SearchReciepts();
         }
 
         private void SearchReciepts()
-        { 
-            var reciepts = _receiptAllocationService.SearchReceipts(_search); 
+        {
+            var reciepts = _receiptAllocationService.SearchReceipts(_search);
             dgvReciepts.DataSource = reciepts;
-            RefreshCount(); 
+            RefreshCount();
         }
 
         private void RefreshCount()
@@ -158,13 +158,21 @@ namespace RealEstate.Reciepts
 
         private void cmsSaleContracts_Opening(object sender, CancelEventArgs e)
         {
-            if(dgvReciepts.Rows.Count==0 || dgvReciepts.CurrentRow == null)
+            if (dgvReciepts.Rows.Count == 0 || dgvReciepts.CurrentRow == null)
             {
                 e.Cancel = true;
                 return;
             }
 
-            e.Cancel = false; 
+            e.Cancel = false;
+        }
+
+        private void detailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var cells = dgvReciepts.CurrentRow.Cells;
+            long receiptAllocationId = Convert.ToInt64(cells[nameof(RecieptItemResponse.ReceiptAllocationId)].Value);
+            frmReceiptDetails frm = new frmReceiptDetails(receiptAllocationId);
+            frm.ShowDialog();
         }
     }
 }
