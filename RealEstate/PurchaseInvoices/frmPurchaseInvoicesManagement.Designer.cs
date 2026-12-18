@@ -48,9 +48,12 @@
             btnRefresh = new Button();
             label2 = new Label();
             contextMenuStrip1 = new ContextMenuStrip(components);
+            addToolStripMenuItem = new ToolStripMenuItem();
+            detailsToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel41.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvPurchaseInvoices).BeginInit();
+            contextMenuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // label3
@@ -70,7 +73,7 @@
             cbPaymentStatus.AllowDrop = true;
             cbPaymentStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cbPaymentStatus.FormattingEnabled = true;
-            cbPaymentStatus.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
+            cbPaymentStatus.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User ItemName", "Is Active", "Full ItemName", "Permissions" });
             cbPaymentStatus.Location = new Point(32, 298);
             cbPaymentStatus.Margin = new Padding(4, 3, 4, 3);
             cbPaymentStatus.Name = "cbPaymentStatus";
@@ -147,11 +150,12 @@
             panel41.Size = new Size(1111, 441);
             panel41.TabIndex = 192;
             // 
-            // dgvExports
+            // dgvPurchaseInvoices
             // 
             dgvPurchaseInvoices.AllowUserToAddRows = false;
             dgvPurchaseInvoices.AllowUserToDeleteRows = false;
             dgvPurchaseInvoices.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvPurchaseInvoices.ContextMenuStrip = contextMenuStrip1;
             dgvPurchaseInvoices.Dock = DockStyle.Fill;
             dgvPurchaseInvoices.Location = new Point(0, 0);
             dgvPurchaseInvoices.Margin = new Padding(4, 3, 4, 3);
@@ -262,9 +266,26 @@
             // 
             // contextMenuStrip1
             // 
+            contextMenuStrip1.Items.AddRange(new ToolStripItem[] { addToolStripMenuItem, detailsToolStripMenuItem });
             contextMenuStrip1.Name = "contextMenuStrip1";
-            contextMenuStrip1.Size = new Size(181, 26);
+            contextMenuStrip1.Size = new Size(160, 80);
             contextMenuStrip1.Opening += contextMenuStrip1_Opening;
+            // 
+            // addToolStripMenuItem
+            // 
+            addToolStripMenuItem.Image = Properties.Resources.add32_;
+            addToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            addToolStripMenuItem.Name = "addToolStripMenuItem";
+            addToolStripMenuItem.Size = new Size(159, 38);
+            addToolStripMenuItem.Text = "إضافة فاتورة";
+            // 
+            // detailsToolStripMenuItem
+            // 
+            detailsToolStripMenuItem.Image = Properties.Resources.details32;
+            detailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            detailsToolStripMenuItem.Name = "detailsToolStripMenuItem";
+            detailsToolStripMenuItem.Size = new Size(159, 38);
+            detailsToolStripMenuItem.Text = "تفاصيل فاتورة";
             // 
             // frmPurchaseInvoicesManagement
             // 
@@ -294,6 +315,7 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panel41.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvPurchaseInvoices).EndInit();
+            contextMenuStrip1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -319,5 +341,7 @@
         private Button btnRefresh;
         private Label label2;
         private ContextMenuStrip contextMenuStrip1;
+        private ToolStripMenuItem addToolStripMenuItem;
+        private ToolStripMenuItem detailsToolStripMenuItem;
     }
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DataAccessLayer.Repositories.Items.Enums;
+using System;
 using System.Collections.Generic;
 
 namespace DataAccessLayer.Entities;
@@ -9,9 +10,9 @@ public partial class Item
 
     public string ItemName { get; set; } = null!;
 
-    public byte Category { get; set; }
+    public enItemCategory Category { get; set; }
 
-    public byte Unit { get; set; }
+    public enItemUnit Unit { get; set; }
 
     public decimal MinimumStock { get; set; }
 

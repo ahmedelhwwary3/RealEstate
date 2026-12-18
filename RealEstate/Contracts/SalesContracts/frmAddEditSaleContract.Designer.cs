@@ -390,7 +390,7 @@
             cbBuildings.AllowDrop = true;
             cbBuildings.DropDownStyle = ComboBoxStyle.DropDownList;
             cbBuildings.FormattingEnabled = true;
-            cbBuildings.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
+            cbBuildings.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User ItemName", "Is Active", "Full ItemName", "Permissions" });
             cbBuildings.Location = new Point(61, 63);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
             cbBuildings.Name = "cbBuildings";
@@ -469,7 +469,7 @@
             txtContractAmount.Size = new Size(183, 23);
             txtContractAmount.TabIndex = 206;
             txtContractAmount.Text = " ";
-            txtContractAmount.TextAlign = HorizontalAlignment.Right; 
+            txtContractAmount.TextAlign = HorizontalAlignment.Right;
             txtContractAmount.KeyPress += NumericValue_KeyPress;
             txtContractAmount.Validating += txtContractAmount_Validating;
             // 

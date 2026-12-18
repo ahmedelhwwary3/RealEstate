@@ -62,7 +62,7 @@ namespace RealEstate.PurchaseInvoices
 
         private void btnAddInvoice_Click(object sender, EventArgs e)
         {
-            frmAddEditPurchaseInvoice frm = new frmAddEditPurchaseInvoice();
+            frmAddPurchaseInvoice frm = new frmAddPurchaseInvoice();
             frm.ShowDialog();
             frmPurchaseInvoicesManagement_Load(null, null);
         }

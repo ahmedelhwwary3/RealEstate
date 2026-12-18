@@ -6,7 +6,7 @@ using System.Text;
 
 namespace DataAccessLayer.Repositories.Items.Enums
 {
-    public enum enItemUnit
+    public enum enItemUnit :byte
     {
         [Display(Name = "قطعة")] Piece = 1,
         [Display(Name = "كيس")] Bag = 2,

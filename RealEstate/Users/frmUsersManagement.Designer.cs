@@ -218,7 +218,7 @@
             // cbUserType
             // 
             cbUserType.FormattingEnabled = true;
-            cbUserType.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
+            cbUserType.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User ItemName", "Is Active", "Full ItemName", "Permissions" });
             cbUserType.Location = new Point(111, 313);
             cbUserType.Margin = new Padding(4, 3, 4, 3);
             cbUserType.Name = "cbUserType";

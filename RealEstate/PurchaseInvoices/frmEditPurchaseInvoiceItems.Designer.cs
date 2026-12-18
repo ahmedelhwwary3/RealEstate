@@ -1,0 +1,209 @@
+﻿namespace RealEstate.PurchaseInvoices
+{
+    partial class frmEditPurchaseInvoiceItems
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            dgvSelectedItems = new DataGridView();
+            dgvAvailableItems = new DataGridView();
+            lblTitle = new Label();
+            label1 = new Label();
+            label2 = new Label();
+            btnSave = new Button();
+            lblAvailableItemsCount = new Label();
+            label3 = new Label();
+            lblSelectedItemsCount = new Label();
+            label5 = new Label();
+            ((System.ComponentModel.ISupportInitialize)dgvSelectedItems).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvAvailableItems).BeginInit();
+            SuspendLayout();
+            // 
+            // dgvSelectedItems
+            // 
+            dgvSelectedItems.AllowUserToAddRows = false;
+            dgvSelectedItems.AllowUserToDeleteRows = false;
+            dgvSelectedItems.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvSelectedItems.Location = new Point(12, 122);
+            dgvSelectedItems.Margin = new Padding(4, 3, 4, 3);
+            dgvSelectedItems.Name = "dgvSelectedItems";
+            dgvSelectedItems.ReadOnly = true;
+            dgvSelectedItems.Size = new Size(418, 569);
+            dgvSelectedItems.TabIndex = 23;
+            dgvSelectedItems.CellValidating += dgvSelectedItems_CellValidating;
+            dgvSelectedItems.DataBindingComplete += dgvSelectedItems_DataBindingComplete;
+            // 
+            // dgvAvailableItems
+            // 
+            dgvAvailableItems.AllowUserToAddRows = false;
+            dgvAvailableItems.AllowUserToDeleteRows = false;
+            dgvAvailableItems.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvAvailableItems.Location = new Point(453, 121);
+            dgvAvailableItems.Margin = new Padding(4, 3, 4, 3);
+            dgvAvailableItems.Name = "dgvAvailableItems";
+            dgvAvailableItems.ReadOnly = true;
+            dgvAvailableItems.Size = new Size(418, 570);
+            dgvAvailableItems.TabIndex = 24;
+            dgvAvailableItems.CellValueChanged += dgvAvailableItems_CellValueChanged;
+            dgvAvailableItems.CurrentCellDirtyStateChanged += dgvAvailableItems_CurrentCellDirtyStateChanged;
+            dgvAvailableItems.DataBindingComplete += dgvAvailableItems_DataBindingComplete;
+            // 
+            // lblTitle
+            // 
+            lblTitle.AutoSize = true;
+            lblTitle.BackColor = Color.White;
+            lblTitle.Font = new Font("Microsoft Sans Serif", 26.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitle.ForeColor = Color.FromArgb(192, 0, 0);
+            lblTitle.Location = new Point(314, 9);
+            lblTitle.Margin = new Padding(4, 0, 4, 0);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(286, 39);
+            lblTitle.TabIndex = 166;
+            lblTitle.Tag = "MainTitle";
+            lblTitle.Text = "تعديل عناصر الفاتورة";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.BackColor = Color.White;
+            label1.Font = new Font("Microsoft Sans Serif", 26.25F);
+            label1.ForeColor = Color.FromArgb(192, 0, 0);
+            label1.Location = new Point(672, 78);
+            label1.Margin = new Padding(4, 0, 4, 0);
+            label1.Name = "label1";
+            label1.Size = new Size(199, 39);
+            label1.TabIndex = 167;
+            label1.Tag = " ";
+            label1.Text = "العناصر المتاحة";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.BackColor = Color.White;
+            label2.Font = new Font("Microsoft Sans Serif", 26.25F);
+            label2.ForeColor = Color.FromArgb(192, 0, 0);
+            label2.Location = new Point(235, 78);
+            label2.Margin = new Padding(4, 0, 4, 0);
+            label2.Name = "label2";
+            label2.Size = new Size(195, 39);
+            label2.TabIndex = 168;
+            label2.Tag = " ";
+            label2.Text = "عناصر الفاتورة";
+            // 
+            // btnSave
+            // 
+            btnSave.Location = new Point(657, 697);
+            btnSave.Margin = new Padding(4, 3, 4, 3);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(161, 48);
+            btnSave.TabIndex = 169;
+            btnSave.Text = "حفظ";
+            btnSave.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click;
+            // 
+            // lblAvailableItemsCount
+            // 
+            lblAvailableItemsCount.AutoSize = true;
+            lblAvailableItemsCount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblAvailableItemsCount.Location = new Point(585, 94);
+            lblAvailableItemsCount.Margin = new Padding(4, 0, 4, 0);
+            lblAvailableItemsCount.Name = "lblAvailableItemsCount";
+            lblAvailableItemsCount.Size = new Size(36, 20);
+            lblAvailableItemsCount.TabIndex = 171;
+            lblAvailableItemsCount.Text = "???";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label3.Location = new Point(493, 94);
+            label3.Margin = new Padding(4, 0, 4, 0);
+            label3.Name = "label3";
+            label3.Size = new Size(58, 20);
+            label3.TabIndex = 170;
+            label3.Text = "الإجمالي";
+            // 
+            // lblSelectedItemsCount
+            // 
+            lblSelectedItemsCount.AutoSize = true;
+            lblSelectedItemsCount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblSelectedItemsCount.Location = new Point(138, 97);
+            lblSelectedItemsCount.Margin = new Padding(4, 0, 4, 0);
+            lblSelectedItemsCount.Name = "lblSelectedItemsCount";
+            lblSelectedItemsCount.Size = new Size(36, 20);
+            lblSelectedItemsCount.TabIndex = 173;
+            lblSelectedItemsCount.Text = "???";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label5.Location = new Point(46, 97);
+            label5.Margin = new Padding(4, 0, 4, 0);
+            label5.Name = "label5";
+            label5.Size = new Size(58, 20);
+            label5.TabIndex = 172;
+            label5.Text = "الإجمالي";
+            // 
+            // frmEditPurchaseInvoiceItems
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(884, 751);
+            Controls.Add(lblSelectedItemsCount);
+            Controls.Add(label5);
+            Controls.Add(lblAvailableItemsCount);
+            Controls.Add(label3);
+            Controls.Add(btnSave);
+            Controls.Add(label2);
+            Controls.Add(label1);
+            Controls.Add(lblTitle);
+            Controls.Add(dgvAvailableItems);
+            Controls.Add(dgvSelectedItems);
+            Name = "frmEditPurchaseInvoiceItems";
+            Text = "frmEditPurchaseInvoiceItems";
+            Load += frmEditPurchaseInvoiceItems_Load;
+            ((System.ComponentModel.ISupportInitialize)dgvSelectedItems).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvAvailableItems).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+
+        private DataGridView dgvSelectedItems;
+        private DataGridView dgvAvailableItems;
+        private Label lblTitle;
+        private Label label1;
+        private Label label2;
+        private Button btnSave;
+        private Label lblAvailableItemsCount;
+        private Label label3;
+        private Label lblSelectedItemsCount;
+        private Label label5;
+    }
+}

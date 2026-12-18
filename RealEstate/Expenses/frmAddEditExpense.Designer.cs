@@ -79,7 +79,7 @@
             cbBuildings.AllowDrop = true;
             cbBuildings.DropDownStyle = ComboBoxStyle.DropDownList;
             cbBuildings.FormattingEnabled = true;
-            cbBuildings.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
+            cbBuildings.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User ItemName", "Is Active", "Full ItemName", "Permissions" });
             cbBuildings.Location = new Point(67, 97);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
             cbBuildings.Name = "cbBuildings";
@@ -117,7 +117,7 @@
             cbCategories.AllowDrop = true;
             cbCategories.DropDownStyle = ComboBoxStyle.DropDownList;
             cbCategories.FormattingEnabled = true;
-            cbCategories.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
+            cbCategories.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User ItemName", "Is Active", "Full ItemName", "Permissions" });
             cbCategories.Location = new Point(67, 207);
             cbCategories.Margin = new Padding(4, 3, 4, 3);
             cbCategories.Name = "cbCategories";
@@ -208,7 +208,7 @@
             cbApartments.AllowDrop = true;
             cbApartments.DropDownStyle = ComboBoxStyle.DropDownList;
             cbApartments.FormattingEnabled = true;
-            cbApartments.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
+            cbApartments.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User ItemName", "Is Active", "Full ItemName", "Permissions" });
             cbApartments.Location = new Point(67, 152);
             cbApartments.Margin = new Padding(4, 3, 4, 3);
             cbApartments.Name = "cbApartments";

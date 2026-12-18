@@ -126,7 +126,7 @@
             // 
             cbReportType.AllowDrop = true;
             cbReportType.FormattingEnabled = true;
-            cbReportType.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
+            cbReportType.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User ItemName", "Is Active", "Full ItemName", "Permissions" });
             cbReportType.Location = new Point(575, 294);
             cbReportType.Margin = new Padding(4, 3, 4, 3);
             cbReportType.Name = "cbReportType";
@@ -188,7 +188,7 @@
             // 
             cbBuildings.AllowDrop = true;
             cbBuildings.FormattingEnabled = true;
-            cbBuildings.Items.AddRange(new object[] { "None", "User ID", "Person ID", "User Name", "Is Active", "Full Name", "Permissions" });
+            cbBuildings.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User ItemName", "Is Active", "Full ItemName", "Permissions" });
             cbBuildings.Location = new Point(167, 295);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
             cbBuildings.Name = "cbBuildings";

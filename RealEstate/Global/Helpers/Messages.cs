@@ -7,7 +7,16 @@ using System.Text;
 namespace RealEstate.Global.Helpers
 {
     public class Messages
-    { 
+    {
+        public const string UnitCost = "تكلفة الوحدة";
+        public const string Quantity = "الكمية";
+        public const string InvalidUnitCost = "وحدة غير صحيحة";
+        public const string InvalidQuantity = "كمية غير صحيحة";
+        public const string Warning = "تحذير";
+        public const string InvalidNumber = "رقم غير صحيح";
+        public const string Category = "التصنيف";
+        public const string Unit = "الوحدة";
+        public const string ItemName = "اسم العنصر";
         public const string SupplierInvoiceNumber = "رقم فاتورة المورد";
         public const string InvoiceDate = "تاريخ الفاتورة";
         public const string ItemsCount = "عدد الأصناف";

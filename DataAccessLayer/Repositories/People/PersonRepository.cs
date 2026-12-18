@@ -40,7 +40,10 @@ namespace DataAccessLayer.Repositories.People
                    Address = p.Address,
                    IsActive = p.IsActive,
                    NationalId = p.NationalId,
-                   Notes = p.Notes
+                   Notes = p.Notes,
+                   PersonType=p.PurchaseInvoices.Any() &&( p.SalesContracts.Any() ||p.RentalContracts.Any())?enPersonType.CustomerAndSupplier:
+                   p.PurchaseInvoices.Any()?enPersonType.Supplier : (p.SalesContracts.Any() || p.RentalContracts.Any())?enPersonType.Customer:
+                   enPersonType.NotDefined
                })
                .SingleOrDefault();
         } 

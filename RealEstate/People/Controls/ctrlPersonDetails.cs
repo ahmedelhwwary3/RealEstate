@@ -1,4 +1,5 @@
-﻿using BusinessLayer.Person;
+﻿using BusinessLayer.Helpers;
+using BusinessLayer.Person;
 using DataAccessLayer.Repositories.People.DTOs;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Helpers;
@@ -59,6 +60,7 @@ namespace RealEstate.People.Controls
             lblNationalId.Text = person.NationalId;
             lblAddress.Text = person.Address;
             lblNotes.Text = person.Notes;
+            lblType.Text = person.PersonType.GetDisplayName();
             lblIsActive.Text = person.IsActive ? Messages.Active : Messages.Inactive;
             _person = person;
             llEditPerson.Enabled = true;
@@ -78,6 +80,7 @@ namespace RealEstate.People.Controls
             }
 
             this.Enabled = true;
+            lblType.Text = person.PersonType.GetDisplayName();
             lblPersonId.Text = person.PersonId.ToString("N0");
             lblFullName.Text = person.FullName;
             lblPhone.Text = person.Phone;
