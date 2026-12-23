@@ -174,7 +174,12 @@ public class ReceiptAllocationService : IReceiptAllocationService
             ReceiptNumber = receiptNumber
         };
     }
-      
+
+    public GetPeriodResponse? GetPeriod(GetReceiptAllocationPeriodRequest request)
+    {
+        return _repo.GetPeriod(request);
+    }
+
     public List<RecieptItemResponse> SearchReceipts(SearchRecieptRequest request)
     {
         return _repo.SearchReceipts(request);

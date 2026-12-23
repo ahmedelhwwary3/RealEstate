@@ -1,5 +1,6 @@
 ﻿using Azure.Core;
 using DataAccessLayer;
+using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Repositories.ReceiptAllocations.DTOs;
 using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
@@ -86,6 +87,30 @@ namespace RepositoryLayer.Repositories.ReceiptAllocations
                 .ThenBy(a => a.BuildingName)
                 .ThenBy(a => a.FullName)
                 .ToList();
+        }
+
+        public GetPeriodResponse? GetPeriod(GetReceiptAllocationPeriodRequest request)
+        {
+            var query = Context.ReceiptAllocations.Where(a =>
+                    (request.BuildingId == null ||
+                     a.Apartment.BuildingId == request.BuildingId)
+                    &&
+                    (request.RecieptAllocationType == null ||
+                     a.AllocationType == request.RecieptAllocationType)
+                    &&
+                    (
+                        string.IsNullOrEmpty(request.SearchText) ||
+                        a.Receipt.ReceiptNumber.Contains(request.SearchText) ||
+                        a.Receipt.PersonId.ToString().Contains(request.SearchText) ||
+                        a.Receipt.Person.Phone.Contains(request.SearchText) ||
+                        a.Receipt.Person.FullName.Contains(request.SearchText)
+                    ));
+
+            return query.Select(a => new GetPeriodResponse
+            {
+                MinDate = query.Min(a => a.Receipt.ReceiptDate),
+                MaxDate = query.Max(a => a.Receipt.ReceiptDate)
+            }).FirstOrDefault();
         }
     }
 }

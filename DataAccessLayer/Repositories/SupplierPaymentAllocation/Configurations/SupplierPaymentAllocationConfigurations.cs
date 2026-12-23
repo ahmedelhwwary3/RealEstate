@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace DataAccessLayer.Repositories.SupplierPaymentAllocations.Configurations
 {
-    internal class SupplierPaymentAllocationConfigurations : IEntityTypeConfiguration<SupplierPaymentAllocation>
+    internal class SupplierPaymentAllocationConfigurations : IEntityTypeConfiguration<Entities.SupplierPaymentAllocation>
     {
-        public void Configure(EntityTypeBuilder<SupplierPaymentAllocation> builder )
+        public void Configure(EntityTypeBuilder<Entities.SupplierPaymentAllocation> builder)
         {
             builder.HasIndex(e => e.PurchaseInvoiceId, "IX_SupplierPaymentAllocations_Invoice");
 

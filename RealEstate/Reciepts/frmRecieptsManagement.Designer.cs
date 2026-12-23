@@ -47,6 +47,10 @@
             txtFilterValue = new TextBox();
             pictureBox1 = new PictureBox();
             btnExportExcel = new Button();
+            dtpMax = new DateTimePicker();
+            label5 = new Label();
+            dtpMin = new DateTimePicker();
+            label6 = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvReciepts).BeginInit();
             cmsSaleContracts.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -55,7 +59,7 @@
             // btnRefresh
             // 
             btnRefresh.Image = Properties.Resources.refresh;
-            btnRefresh.Location = new Point(1030, 272);
+            btnRefresh.Location = new Point(1030, 276);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(71, 64);
             btnRefresh.TabIndex = 36;
@@ -65,7 +69,7 @@
             // btnAddNewReciept
             // 
             btnAddNewReciept.Image = Properties.Resources.add_new;
-            btnAddNewReciept.Location = new Point(1119, 272);
+            btnAddNewReciept.Location = new Point(1119, 276);
             btnAddNewReciept.Name = "btnAddNewReciept";
             btnAddNewReciept.Size = new Size(71, 64);
             btnAddNewReciept.TabIndex = 35;
@@ -78,7 +82,7 @@
             label2.BackColor = Color.White;
             label2.Font = new Font("Microsoft Sans Serif", 26.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.FromArgb(192, 0, 0);
-            label2.Location = new Point(442, 241);
+            label2.Location = new Point(442, 232);
             label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
             label2.Size = new Size(311, 39);
@@ -92,7 +96,7 @@
             dgvReciepts.AllowUserToDeleteRows = false;
             dgvReciepts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvReciepts.ContextMenuStrip = cmsSaleContracts;
-            dgvReciepts.Location = new Point(12, 342);
+            dgvReciepts.Location = new Point(12, 346);
             dgvReciepts.Margin = new Padding(4, 3, 4, 3);
             dgvReciepts.Name = "dgvReciepts";
             dgvReciepts.ReadOnly = true;
@@ -105,7 +109,7 @@
             // 
             cmsSaleContracts.Items.AddRange(new ToolStripItem[] { addToolStripMenuItem, detailsToolStripMenuItem, toolStripMenuItem1, apartmentDetailsToolStripMenuItem });
             cmsSaleContracts.Name = "cmsExpense";
-            cmsSaleContracts.Size = new Size(197, 146);
+            cmsSaleContracts.Size = new Size(168, 124);
             cmsSaleContracts.Opening += cmsSaleContracts_Opening;
             // 
             // addToolStripMenuItem
@@ -113,7 +117,7 @@
             addToolStripMenuItem.Image = Properties.Resources.add32_;
             addToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             addToolStripMenuItem.Name = "addToolStripMenuItem";
-            addToolStripMenuItem.Size = new Size(196, 38);
+            addToolStripMenuItem.Size = new Size(167, 38);
             addToolStripMenuItem.Text = "إضافة الإيصال";
             addToolStripMenuItem.Click += addToolStripMenuItem_Click;
             // 
@@ -122,28 +126,28 @@
             detailsToolStripMenuItem.Image = Properties.Resources.details32;
             detailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             detailsToolStripMenuItem.Name = "detailsToolStripMenuItem";
-            detailsToolStripMenuItem.Size = new Size(196, 38);
+            detailsToolStripMenuItem.Size = new Size(167, 38);
             detailsToolStripMenuItem.Text = "تفاصيل الإيصال";
             detailsToolStripMenuItem.Click += detailsToolStripMenuItem_Click;
             // 
             // toolStripMenuItem1
             // 
             toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(193, 6);
+            toolStripMenuItem1.Size = new Size(164, 6);
             // 
             // apartmentDetailsToolStripMenuItem
             // 
             apartmentDetailsToolStripMenuItem.Image = Properties.Resources.apartment;
             apartmentDetailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             apartmentDetailsToolStripMenuItem.Name = "apartmentDetailsToolStripMenuItem";
-            apartmentDetailsToolStripMenuItem.Size = new Size(196, 38);
+            apartmentDetailsToolStripMenuItem.Size = new Size(167, 38);
             apartmentDetailsToolStripMenuItem.Text = "تفاصيل الشقة";
             apartmentDetailsToolStripMenuItem.Click += apartmentDetailsToolStripMenuItem_Click;
             // 
             // btnClose
             // 
             btnClose.DialogResult = DialogResult.Cancel;
-            btnClose.Location = new Point(1002, 793);
+            btnClose.Location = new Point(1002, 797);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(138, 47);
@@ -157,7 +161,7 @@
             // 
             lblCount.AutoSize = true;
             lblCount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblCount.Location = new Point(150, 807);
+            lblCount.Location = new Point(150, 811);
             lblCount.Margin = new Padding(4, 0, 4, 0);
             lblCount.Name = "lblCount";
             lblCount.Size = new Size(36, 20);
@@ -168,7 +172,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(58, 807);
+            label3.Location = new Point(58, 811);
             label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
             label3.Size = new Size(58, 20);
@@ -179,7 +183,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(572, 313);
+            label1.Location = new Point(577, 287);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new Size(35, 20);
@@ -191,7 +195,7 @@
             cbBuildings.DropDownStyle = ComboBoxStyle.DropDownList;
             cbBuildings.FormattingEnabled = true;
             cbBuildings.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User ItemName", "Is Active", "Full ItemName", "Permissions" });
-            cbBuildings.Location = new Point(72, 313);
+            cbBuildings.Location = new Point(77, 287);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
             cbBuildings.Name = "cbBuildings";
             cbBuildings.Size = new Size(195, 23);
@@ -203,7 +207,7 @@
             cbRecieptType.DropDownStyle = ComboBoxStyle.DropDownList;
             cbRecieptType.FormattingEnabled = true;
             cbRecieptType.Items.AddRange(new object[] { "All", "Yes", "No" });
-            cbRecieptType.Location = new Point(326, 313);
+            cbRecieptType.Location = new Point(331, 287);
             cbRecieptType.Margin = new Padding(4, 3, 4, 3);
             cbRecieptType.Name = "cbRecieptType";
             cbRecieptType.Size = new Size(195, 23);
@@ -212,7 +216,7 @@
             // 
             // txtFilterValue
             // 
-            txtFilterValue.Location = new Point(617, 313);
+            txtFilterValue.Location = new Point(622, 287);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
             txtFilterValue.PlaceholderText = "العميل أو اسمه أو الهاتف أو رقم الإيصال أو الرقم القومي Id";
@@ -223,7 +227,7 @@
             // pictureBox1
             // 
             pictureBox1.Image = Properties.Resources.reciept256;
-            pictureBox1.Location = new Point(468, 12);
+            pictureBox1.Location = new Point(468, 3);
             pictureBox1.Margin = new Padding(4, 3, 4, 3);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(265, 226);
@@ -236,7 +240,7 @@
             btnExportExcel.BackgroundImage = Properties.Resources.excel64;
             btnExportExcel.BackgroundImageLayout = ImageLayout.Center;
             btnExportExcel.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnExportExcel.Location = new Point(941, 272);
+            btnExportExcel.Location = new Point(941, 276);
             btnExportExcel.Margin = new Padding(4, 3, 4, 3);
             btnExportExcel.Name = "btnExportExcel";
             btnExportExcel.Size = new Size(71, 64);
@@ -245,11 +249,55 @@
             btnExportExcel.UseVisualStyleBackColor = true;
             btnExportExcel.Click += btnExportExcel_Click;
             // 
+            // dtpMax
+            // 
+            dtpMax.Location = new Point(117, 317);
+            dtpMax.Name = "dtpMax";
+            dtpMax.Size = new Size(319, 23);
+            dtpMax.TabIndex = 209;
+            dtpMax.ValueChanged += dtpMax_ValueChanged;
+            // 
+            // label5
+            // 
+            label5.AllowDrop = true;
+            label5.AutoSize = true;
+            label5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label5.Location = new Point(444, 317);
+            label5.Margin = new Padding(4, 0, 4, 0);
+            label5.Name = "label5";
+            label5.Size = new Size(67, 20);
+            label5.TabIndex = 208;
+            label5.Text = "إلى تاريخ";
+            // 
+            // dtpMin
+            // 
+            dtpMin.Location = new Point(531, 317);
+            dtpMin.Name = "dtpMin";
+            dtpMin.Size = new Size(319, 23);
+            dtpMin.TabIndex = 207;
+            dtpMin.ValueChanged += dtpMin_ValueChanged;
+            // 
+            // label6
+            // 
+            label6.AllowDrop = true;
+            label6.AutoSize = true;
+            label6.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label6.Location = new Point(858, 317);
+            label6.Margin = new Padding(4, 0, 4, 0);
+            label6.Name = "label6";
+            label6.Size = new Size(63, 20);
+            label6.TabIndex = 206;
+            label6.Text = "من تاريخ";
+            // 
             // frmRecieptsManagement
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1204, 852);
+            Controls.Add(dtpMax);
+            Controls.Add(label5);
+            Controls.Add(dtpMin);
+            Controls.Add(label6);
             Controls.Add(btnExportExcel);
             Controls.Add(btnRefresh);
             Controls.Add(btnAddNewReciept);
@@ -294,5 +342,9 @@
         private ToolStripSeparator toolStripMenuItem1;
         private ToolStripMenuItem apartmentDetailsToolStripMenuItem;
         private Button btnExportExcel;
+        private DateTimePicker dtpMax;
+        private Label label5;
+        private DateTimePicker dtpMin;
+        private Label label6;
     }
 }

@@ -149,7 +149,7 @@
             label5.Name = "label5";
             label5.Size = new Size(67, 20);
             label5.TabIndex = 163;
-            label5.Text = "إلى تاريخ";
+            label5.Text = "إلى تاريخ"; 
             // 
             // dtpMin
             // 
@@ -170,6 +170,7 @@
             label6.Size = new Size(63, 20);
             label6.TabIndex = 161;
             label6.Text = "من تاريخ";
+            label6.Click += label6_Click;
             // 
             // btnAddExpense
             // 
@@ -200,7 +201,7 @@
             dgvExports.Dock = DockStyle.Fill;
             dgvExports.Location = new Point(0, 0);
             dgvExports.Margin = new Padding(4, 3, 4, 3);
-            dgvExports.Name = "dgvPurchaseInvoices";
+            dgvExports.Name = "dgvExports";
             dgvExports.ReadOnly = true;
             dgvExports.Size = new Size(1109, 439);
             dgvExports.TabIndex = 138;
@@ -300,7 +301,7 @@
             pictureBox1.Image = Properties.Resources.expense256_2;
             pictureBox1.Location = new Point(451, 5);
             pictureBox1.Margin = new Padding(4, 3, 4, 3);
-            pictureBox1.Name = "pbAction";
+            pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(265, 226);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 171;

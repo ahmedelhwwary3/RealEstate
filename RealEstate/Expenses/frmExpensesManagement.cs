@@ -23,44 +23,44 @@ using System.Windows.Forms;
 namespace RealEstate.Expenses
 {
     public partial class frmExpensesManagement : frmBase
-    { 
+    {
         private SearchExpensesInPeriodRequest _searchRequest = new SearchExpensesInPeriodRequest();
         public frmExpensesManagement()
         {
-            InitializeComponent(); 
+            InitializeComponent();
         }
 
         private void frmExpensesManagement_Load(object sender, EventArgs e)
         {
             SetComboboxesToDefault();
-            RefreshDateTimePickers(GetPeriod, dtpMin,dtpMax, btnRefresh, btnExportExcel);
+            RefreshDateTimePickers(GetPeriod, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             SearchExpesnes();
         }
 
         private void SetComboboxesToDefault()
-        { 
+        {
             FillBuildingsInCombobox(cbBuildings);
-            cbCategory.FillComboBox<enExpenseCategory>(Messages.AllCategories); 
+            cbCategory.FillComboBox<enExpenseCategory>(Messages.AllCategories);
         }
 
         private void SearchExpesnes()
-        {  
+        {
             var expenses = _expenseService.SearchExpensesInPeriod(_searchRequest);
             dgvExports.DataSource = expenses;
-            RefreshCount(); 
+            RefreshCount();
         }
 
         private void RefreshCount() => lblCount.Text = dgvExports.Rows.Count.ToString("N0");
-          
+
         private GetPeriodResponse GetPeriod()
-        {  
+        {
             var period = _expenseService.GetPeriod(new GetExpensePeriodRequest
             {
                 BuildingId = cbBuildings.MapLookUpValue(),
                 SearchText = txtFilterValue.Text.Trim()
-            }); 
+            });
             return period;
-        } 
+        }
 
         private void btnAddExpense_Click(object sender, EventArgs e)
         {
@@ -125,7 +125,7 @@ namespace RealEstate.Expenses
 
             // Date Format
             dgvExports.Columns[nameof(ExpensesItemResponse.ExpenseDate)]
-                .DefaultCellStyle.Format = RealEstate.Global.Helpers.GlobalFormats.DataGridViewDate;  
+                .DefaultCellStyle.Format = RealEstate.Global.Helpers.GlobalFormats.DataGridViewDate;
 
             // Numeric Format
             dgvExports.SetCountFormat(
@@ -208,7 +208,7 @@ namespace RealEstate.Expenses
             _searchRequest.MaxDate = DateOnly.FromDateTime(dtpMax.Value);
             SearchExpesnes();
         }
-         
+
 
         private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -221,6 +221,11 @@ namespace RealEstate.Expenses
         {
             _searchRequest.Category = cbCategory.MapEnumValue<enExpenseCategory>();
             SearchExpesnes();
+        }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

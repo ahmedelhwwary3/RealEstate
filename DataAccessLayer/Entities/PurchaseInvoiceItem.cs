@@ -17,7 +17,7 @@ public partial class PurchaseInvoiceItem
 
     public decimal DiscountAmount { get; set; }
 
-    public decimal? LineTotal { get; set; }
+    public decimal LineTotal { get; set; }
 
     public virtual Item Item { get; set; } = null!;
 

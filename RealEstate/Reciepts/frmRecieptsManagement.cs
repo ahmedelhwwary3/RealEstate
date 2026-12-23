@@ -1,4 +1,5 @@
-﻿using DataAccessLayer.Repositories.ReceiptAllocations.DTOs;
+﻿using DataAccessLayer.DTOs;
+using DataAccessLayer.Repositories.ReceiptAllocations.DTOs;
 using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
 using DataAccessLayer.Repositories.SalesContracts.DTOs;
 using DataAccessLayer.Repositories.User.DTOs;
@@ -52,8 +53,20 @@ namespace RealEstate.Reciepts
 
         private void SetComboboxesAsDefault()
         {
+            RefreshDateTimePickers(GetPeriod, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             FillBuildingsInCombobox(cbBuildings);
             cbRecieptType.FillComboBox<enReceiptAllocationType>(Messages.AllRecieptTypes);
+        }
+
+        private GetPeriodResponse GetPeriod()
+        {
+            var period = _receiptAllocationService.GetPeriod(new GetReceiptAllocationPeriodRequest
+            {
+               SearchText= txtFilterValue.Text.Trim(),
+               RecieptAllocationType=cbRecieptType.MapEnumValue<enReceiptAllocationType>(),
+               BuildingId=cbBuildings.MapLookUpValue()
+            });
+            return period;
         }
 
         private void btnAddNewReciept_Click(object sender, EventArgs e)
@@ -76,18 +89,21 @@ namespace RealEstate.Reciepts
         private void txtFilterValue_TextChanged(object sender, EventArgs e)
         {
             _search.SearchText = txtFilterValue.Text.Trim();
+            RefreshDateTimePickers(GetPeriod, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             SearchReciepts();
         }
 
         private void cbRecieptType_SelectedIndexChanged(object sender, EventArgs e)
         {
             _search.RecieptAllocationType = cbRecieptType.MapEnumValue<enReceiptAllocationType>();
+            RefreshDateTimePickers(GetPeriod, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             SearchReciepts();
         }
 
         private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
             _search.BuildingId = cbBuildings.MapLookUpValue();
+            RefreshDateTimePickers(GetPeriod, dtpMin, dtpMax, btnRefresh, btnExportExcel);
             SearchReciepts();
         }
 
@@ -173,6 +189,18 @@ namespace RealEstate.Reciepts
             long receiptAllocationId = Convert.ToInt64(cells[nameof(RecieptItemResponse.ReceiptAllocationId)].Value);
             frmReceiptDetails frm = new frmReceiptDetails(receiptAllocationId);
             frm.ShowDialog();
+        }
+
+        private void dtpMin_ValueChanged(object sender, EventArgs e)
+        {
+            _search.MinDate = DateOnly.FromDateTime(dtpMin.Value);
+            SearchReciepts();
+        }
+
+        private void dtpMax_ValueChanged(object sender, EventArgs e)
+        {
+            _search.MaxDate = DateOnly.FromDateTime(dtpMax.Value);
+            SearchReciepts();
         }
     }
 }

@@ -123,7 +123,7 @@ namespace RealEstate.Core
 
         private void supplierPaymentsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmSupplierPayments frm = new frmSupplierPayments();
+            frmSupplierPaymentManagement frm = new frmSupplierPaymentManagement();
             frm.ShowDialog();
         }
 

@@ -1,5 +1,6 @@
 ﻿
 
+using DataAccessLayer.Repositories.SupplierPaymentAllocation.DTOs;
 using RepositoryLayer.Repositories.SupplierPayments;
 
 namespace BusinessLayer.SupplierPayment;
@@ -12,4 +13,5 @@ public class SupplierPaymentService : ISupplierPaymentService
     {
         _repo = repo;
     }
+
 }

@@ -8,6 +8,8 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string PaymentDate = "تاريخ الدفع";
+        public const string TotalInvoiceDueAmount = "إجمالي مبلغ الفاتورة";
         public const string DiscountAmount = "مبلغ الخصم";
         public const string AdditionalCosts = "تكاليف إضافية";
         public const string EmptyInvoiceText = "الفاتورة فارغة.";

@@ -16,6 +16,7 @@ using BusinessLayer.Sales;
 using BusinessLayer.SalesContract;
 using BusinessLayer.Settings;
 using BusinessLayer.SupplierPayment;
+using BusinessLayer.SupplierPaymentAllocation;
 using BusinessLayer.Users;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Repositories.SaleInstallments.DTOs;
@@ -38,7 +39,7 @@ namespace RealEstate.Global.Controls
     public partial class frmBase : Form
     { 
         protected bool _isReportAvailable = false;
-
+        protected readonly ISupplierPaymentAllocationService _supplierPaymentAllocationService;
         protected readonly ISalesContractService _saleContractService;
         protected readonly ISettingService _settingsService;
         protected readonly IPurchaseService _purchaseService;
@@ -83,6 +84,7 @@ namespace RealEstate.Global.Controls
             _rentalInstallmentService = Program.ServiceProvider.GetRequiredService<IRentalInstallmentService>();
             _rentalContractService = Program.ServiceProvider.GetRequiredService<IRentalContractService>();
             _saleInstallmentService = Program.ServiceProvider.GetRequiredService<ISaleInstallmentService>();
+            _supplierPaymentAllocationService = Program.ServiceProvider.GetRequiredService<ISupplierPaymentAllocationService>();
 
         }
 

@@ -99,7 +99,7 @@ namespace RealEstate.Dashboards
 
         private void llSuppliersPaymentsManagement_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmSupplierPayments frm = new frmSupplierPayments();
+            frmSupplierPaymentManagement frm = new frmSupplierPaymentManagement();
             frm.ShowDialog();
         }
 
