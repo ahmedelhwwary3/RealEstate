@@ -8,5 +8,6 @@ namespace RepositoryLayer.Repositories.PurchaseInvoices
     public interface IPurchaseInvoiceRepository : IRepository<PurchaseInvoice>
     {
         GetPeriodResponse? GetPeriod(GetPurchaseInvoicesPeriodRequest request);
+        long? GetNextSequence();
     }
 }

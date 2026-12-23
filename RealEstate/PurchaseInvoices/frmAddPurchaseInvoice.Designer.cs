@@ -28,6 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             tcContract = new TabControl();
             tpPerson = new TabPage();
             btnNext = new Button();
@@ -39,6 +41,8 @@
             label3 = new Label();
             dgvInvoiceItems = new DataGridView();
             gbInvoiceDetails = new GroupBox();
+            label1 = new Label();
+            txtNotes = new TextBox();
             txtAdditionalCosts = new TextBox();
             txtDiscountAmount = new TextBox();
             lblFinalTotalAmount = new Label();
@@ -131,7 +135,7 @@
             grbItems.Size = new Size(639, 458);
             grbItems.TabIndex = 192;
             grbItems.TabStop = false;
-            grbItems.Text = "بيانات الإصناف";
+            grbItems.Text = "بيانات الأصناف";
             // 
             // btnAddItem
             // 
@@ -171,7 +175,23 @@
             // 
             dgvInvoiceItems.AllowUserToAddRows = false;
             dgvInvoiceItems.AllowUserToDeleteRows = false;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = SystemColors.Control;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvInvoiceItems.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvInvoiceItems.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = SystemColors.Window;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dgvInvoiceItems.DefaultCellStyle = dataGridViewCellStyle2;
             dgvInvoiceItems.Dock = DockStyle.Bottom;
             dgvInvoiceItems.Location = new Point(3, 104);
             dgvInvoiceItems.Margin = new Padding(4, 3, 4, 3);
@@ -183,6 +203,8 @@
             // gbInvoiceDetails
             // 
             gbInvoiceDetails.BackColor = Color.AntiqueWhite;
+            gbInvoiceDetails.Controls.Add(label1);
+            gbInvoiceDetails.Controls.Add(txtNotes);
             gbInvoiceDetails.Controls.Add(txtAdditionalCosts);
             gbInvoiceDetails.Controls.Add(txtDiscountAmount);
             gbInvoiceDetails.Controls.Add(lblFinalTotalAmount);
@@ -201,21 +223,47 @@
             gbInvoiceDetails.TabStop = false;
             gbInvoiceDetails.Text = "بيانات الفاتورة";
             // 
+            // label1
+            // 
+            label1.AllowDrop = true;
+            label1.AutoSize = true;
+            label1.BackColor = Color.AntiqueWhite;
+            label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.Location = new Point(302, 345);
+            label1.Margin = new Padding(4, 0, 4, 0);
+            label1.Name = "label1";
+            label1.Size = new Size(62, 20);
+            label1.TabIndex = 223;
+            label1.Text = "ملاحظات";
+            // 
+            // txtNotes
+            // 
+            txtNotes.Location = new Point(26, 368);
+            txtNotes.Multiline = true;
+            txtNotes.Name = "txtNotes";
+            txtNotes.Size = new Size(338, 81);
+            txtNotes.TabIndex = 222;
+            txtNotes.TextAlign = HorizontalAlignment.Right;
+            // 
             // txtAdditionalCosts
             // 
-            txtAdditionalCosts.Location = new Point(61, 283);
+            txtAdditionalCosts.Location = new Point(100, 236);
             txtAdditionalCosts.Name = "txtAdditionalCosts";
             txtAdditionalCosts.Size = new Size(161, 23);
             txtAdditionalCosts.TabIndex = 221;
+            txtAdditionalCosts.Text = "0";
+            txtAdditionalCosts.TextAlign = HorizontalAlignment.Right;
             txtAdditionalCosts.TextChanged += txtDiscountAmount_TextChanged;
             txtAdditionalCosts.KeyPress += txtAmount_KeyPress;
             // 
             // txtDiscountAmount
             // 
-            txtDiscountAmount.Location = new Point(61, 206);
+            txtDiscountAmount.Location = new Point(100, 175);
             txtDiscountAmount.Name = "txtDiscountAmount";
             txtDiscountAmount.Size = new Size(161, 23);
             txtDiscountAmount.TabIndex = 220;
+            txtDiscountAmount.Text = "0";
+            txtDiscountAmount.TextAlign = HorizontalAlignment.Right;
             txtDiscountAmount.TextChanged += txtDiscountAmount_TextChanged;
             txtDiscountAmount.KeyPress += txtAmount_KeyPress;
             // 
@@ -226,7 +274,7 @@
             lblFinalTotalAmount.BackColor = Color.AntiqueWhite;
             lblFinalTotalAmount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblFinalTotalAmount.ForeColor = Color.Red;
-            lblFinalTotalAmount.Location = new Point(105, 361);
+            lblFinalTotalAmount.Location = new Point(144, 298);
             lblFinalTotalAmount.Margin = new Padding(4, 0, 4, 0);
             lblFinalTotalAmount.Name = "lblFinalTotalAmount";
             lblFinalTotalAmount.Size = new Size(19, 20);
@@ -239,7 +287,7 @@
             label14.AutoSize = true;
             label14.BackColor = Color.AntiqueWhite;
             label14.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label14.Location = new Point(281, 361);
+            label14.Location = new Point(281, 297);
             label14.Margin = new Padding(4, 0, 4, 0);
             label14.Name = "label14";
             label14.Size = new Size(104, 20);
@@ -252,7 +300,7 @@
             label12.AutoSize = true;
             label12.BackColor = Color.AntiqueWhite;
             label12.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label12.Location = new Point(281, 284);
+            label12.Location = new Point(281, 236);
             label12.Margin = new Padding(4, 0, 4, 0);
             label12.Name = "label12";
             label12.Size = new Size(111, 20);
@@ -265,7 +313,7 @@
             label9.AutoSize = true;
             label9.BackColor = Color.AntiqueWhite;
             label9.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label9.Location = new Point(281, 207);
+            label9.Location = new Point(281, 175);
             label9.Margin = new Padding(4, 0, 4, 0);
             label9.Name = "label9";
             label9.Size = new Size(48, 20);
@@ -278,7 +326,7 @@
             lblTotalAmount.AutoSize = true;
             lblTotalAmount.BackColor = Color.AntiqueWhite;
             lblTotalAmount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTotalAmount.Location = new Point(105, 130);
+            lblTotalAmount.Location = new Point(144, 115);
             lblTotalAmount.Margin = new Padding(4, 0, 4, 0);
             lblTotalAmount.Name = "lblTotalAmount";
             lblTotalAmount.Size = new Size(19, 20);
@@ -291,7 +339,7 @@
             label4.AutoSize = true;
             label4.BackColor = Color.AntiqueWhite;
             label4.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(281, 130);
+            label4.Location = new Point(281, 114);
             label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
             label4.Size = new Size(101, 20);
@@ -300,9 +348,9 @@
             // 
             // dtpInvoiceDate
             // 
-            dtpInvoiceDate.Location = new Point(25, 52);
+            dtpInvoiceDate.Location = new Point(23, 52);
             dtpInvoiceDate.Name = "dtpInvoiceDate";
-            dtpInvoiceDate.Size = new Size(219, 23);
+            dtpInvoiceDate.Size = new Size(238, 23);
             dtpInvoiceDate.TabIndex = 210;
             // 
             // label7
@@ -406,5 +454,7 @@
         private Label label3;
         private TextBox txtAdditionalCosts;
         private TextBox txtDiscountAmount;
+        private Label label1;
+        private TextBox txtNotes;
     }
 }

@@ -1,8 +1,9 @@
 ﻿using DataAccessLayer;
 using DataAccessLayer.DTOs;
-using DataAccessLayer.Repositories.SupplierPayments.Enums;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Repositories.PurchaseInvoices.DTOs;
+using DataAccessLayer.Repositories.SupplierPayments.Enums;
+using Microsoft.EntityFrameworkCore;
 
 namespace RepositoryLayer.Repositories.PurchaseInvoices
 {
@@ -33,6 +34,24 @@ namespace RepositoryLayer.Repositories.PurchaseInvoices
                 MaxDate = query.Max(i => i.InvoiceDate),
                 MinDate = query.Min(i => i.InvoiceDate)
             }).FirstOrDefault();
+        }
+
+        public long? GetNextSequence()
+        {
+            var connection = Context.Database.GetDbConnection();
+
+            using var command = connection.CreateCommand();
+
+            command.CommandText = "SELECT NEXT VALUE FOR dbo.PurchaseInvoiceNumberSequence";
+
+            if (connection.State != System.Data.ConnectionState.Open)
+                connection.Open();
+
+            var result = command.ExecuteScalar();
+
+            return result == null || result == DBNull.Value
+                ? null
+                : Convert.ToInt64(result);
         }
     }
 }

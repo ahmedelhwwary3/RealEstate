@@ -11,7 +11,7 @@ public partial class PurchaseInvoice
 
     public long PersonId { get; set; }
 
-    public string  SupplierInvoiceNumber { get; set; }
+    public string SupplierInvoiceNumber { get; set; } = null!;
 
     public decimal DiscountAmount { get; set; }
 
@@ -23,15 +23,9 @@ public partial class PurchaseInvoice
 
     public long CreatedBy { get; set; }
 
-    public DateTime? ModifiedAt { get; set; }
-
-    public long? ModifiedBy { get; set; }
-
     public byte[] RowVersion { get; set; } = null!;
 
-    public virtual User CreatedByNavigation { get; set; } = null!;
-
-    public virtual User? ModifiedByNavigation { get; set; }
+    public virtual User CreatedByNavigation { get; set; } = null!; 
 
     public virtual Person Person { get; set; } = null!;
 

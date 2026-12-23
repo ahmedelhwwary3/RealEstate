@@ -3,6 +3,7 @@ using DataAccessLayer.Repositories.Items.DTOs;
 using DataAccessLayer.Repositories.PurchaseInvoices.DTOs;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Helpers;
+using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -29,7 +30,6 @@ namespace RealEstate.PurchaseInvoices
         {
             InitializeComponent();
         }
-
         private void ctrlSearchPerson1_OnPersonFound(object sender, RealEstate.People.Controls.ctrlSearchPerson.PersonFoundEventArgs e)
         {
             btnNext.Enabled = true;
@@ -42,7 +42,7 @@ namespace RealEstate.PurchaseInvoices
         private void btnNext_Click(object sender, EventArgs e)
         {
             tcContract.SelectedIndex = (int)enTabIndex.Invoice;
-            this.AcceptButton = btnSave;
+            this.AcceptButton = btnAddItem;
         }
 
         private void frmAddPurchaseInvoice_Load(object sender, EventArgs e)
@@ -85,8 +85,11 @@ namespace RealEstate.PurchaseInvoices
             {
                 AddtionalCosts=Convert.ToDecimal(txtAdditionalCosts.Text.Trim()),
                 DiscountAmount= Convert.ToDecimal(txtDiscountAmount.Text.Trim()),
-                InvoiceDate=dtpInvoiceDate.Value,
-                Items=itemsRequest
+                InvoiceDate=DateOnly.FromDateTime(dtpInvoiceDate.Value),
+                UserId=Session.User.UserId,
+                PersonId= _personId,
+                Notes =txtNotes.Text.Trim(),
+                InvoiceItems =itemsRequest
             };
 
             var addResponse = _purchaseInvoiceService.Add(request);
@@ -102,8 +105,9 @@ namespace RealEstate.PurchaseInvoices
             MessageBox.Show(addResponse.Message,
             Messages.SuccessCaption,
             MessageBoxButtons.OK,
-            MessageBoxIcon.Information);  
-            return;
+            MessageBoxIcon.Information);
+            btnSave.Enabled = false;
+            tcContract.Enabled = false;
 
         }
 
@@ -117,6 +121,7 @@ namespace RealEstate.PurchaseInvoices
                 return;
             }
 
+            this.AcceptButton = btnSave;
             _frmEditItems.Show();
         }
 
@@ -155,6 +160,15 @@ namespace RealEstate.PurchaseInvoices
 
         private void txtDiscountAmount_TextChanged(object sender, EventArgs e)
         {
+            if (string.IsNullOrEmpty(txtAdditionalCosts.Text.Trim()))
+            {
+                txtAdditionalCosts.Text = 0.ToString();
+            }
+
+            if (string.IsNullOrEmpty(txtDiscountAmount.Text.Trim()))
+            {
+                txtDiscountAmount.Text = 0.ToString();
+            }
             RefreshFinalTotalAmount();
         }
     }

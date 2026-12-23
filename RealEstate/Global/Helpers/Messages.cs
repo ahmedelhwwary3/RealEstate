@@ -8,6 +8,8 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string DiscountAmount = "مبلغ الخصم";
+        public const string AdditionalCosts = "تكاليف إضافية";
         public const string EmptyInvoiceText = "الفاتورة فارغة.";
         public const string EmptyInvoiceCaption = "فاتورة فارغة";
         public const string Select="اختيار";
@@ -69,7 +71,7 @@ namespace RealEstate.Global.Helpers
             "هل أنت متأكد من حذف عقد الإيجار؟ سيتم حذف جميع الأقساط ووصولات الدفع المرتبطة بهذا العقد، ولا يمكن التراجع عن هذا الإجراء.";
         public const string ConfirmDeleteSaleContractText =
       "هل أنت متأكد من حذف عقد البيع؟ سيتم حذف جميع الأقساط ووصولات الدفع المرتبطة بهذا العقد، ولا يمكن التراجع عن هذا الإجراء.";
-        public const string RemainingAmount = "المبلغ المتبقي";
+        public const string RemainingAmount = "المبلغ المتبقي للدفع";
         public const string PaidAmount = "المبلغ المدفوع";
         public const string SalePaymentType = "نوع السداد";
         public const string CustomerName = "اسم العميل";

@@ -75,6 +75,8 @@ public partial class RealEstateDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+        modelBuilder.HasSequence("PurchaseInvoiceNumberSequence");
+        modelBuilder.HasSequence("ReceiptNumberSequence");
 
         modelBuilder.ApplyConfigurationsFromAssembly(
             typeof(RealEstateDbContext).Assembly);

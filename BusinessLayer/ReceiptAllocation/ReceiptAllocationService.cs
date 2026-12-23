@@ -148,9 +148,8 @@ public class ReceiptAllocationService : IReceiptAllocationService
         var sequence = _repo.GetNextSequence();
         if (sequence == null)
             return new AddReceiptAllocationResponse
-            {
-                Id = allocation.ReceiptAllocationId,
-                IsSuccess = true,
+            { 
+                IsSuccess = false,
                 Message = "فشل إنشاء رقم الإيصال."
             };  
 

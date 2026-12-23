@@ -8,9 +8,13 @@ namespace DataAccessLayer.Repositories.PurchaseInvoices.DTOs
 {
     public class AddPurchaseInvoiceRequest
     {
-        public List<AddPurchaseInvoiceItemRequest> Items { get; set; }
+        public List<AddPurchaseInvoiceItemRequest> InvoiceItems { get; set; }
+
+        public long UserId { get; set; }
+        public long PersonId { get; set; }
+        public string? Notes { get; set; }
         public decimal AddtionalCosts { get; set; }
         public decimal DiscountAmount { get; set; }
-        public DateTime InvoiceDate { get; set; }
+        public DateOnly InvoiceDate { get; set; }
     }
 }

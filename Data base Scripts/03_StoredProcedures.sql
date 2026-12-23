@@ -737,9 +737,7 @@ GO
 
 
 
-
-
-ALTER PROCEDURE dbo.sp_SearchPurchaseInvoices
+CREATE OR ALTER    PROCEDURE [dbo].[sp_SearchPurchaseInvoices]
 (
     @MinDate DATE = NULL,
     @MaxDate DATE = NULL,
@@ -758,9 +756,10 @@ BEGIN
         PI.PersonId,
         PI.SupplierInvoiceNumber,
 
-        ISNULL(Items.ItemsCount, 0) AS ItemsCount,
+        PI.DiscountAmount,
+        PI.AdditionalCosts,
 
-        ISNULL(Items.TotalItemsQuantity, 0) AS TotalItemsQuantity,
+        ISNULL(Items.ItemsCount, 0) AS ItemsCount,
 
         ISNULL(Payments.TotalPaid, 0) AS TotalPaid,
 
@@ -786,22 +785,17 @@ BEGIN
     (
         SELECT
             COUNT(*) AS ItemsCount,
-            SUM(PPI.Quantity) AS TotalItemsQuantity,
             SUM(PPI.LineTotal) AS ItemsTotal
-
         FROM dbo.PurchaseInvoiceItems PPI
         WHERE PPI.PurchaseInvoiceId = PI.PurchaseInvoiceId
-
     ) Items
 
     OUTER APPLY
     (
         SELECT
             SUM(SPA.Amount) AS TotalPaid
-
         FROM dbo.SupplierPaymentAllocations SPA
         WHERE SPA.PurchaseInvoiceId = PI.PurchaseInvoiceId
-
     ) Payments
 
     CROSS APPLY
@@ -812,7 +806,6 @@ BEGIN
             + PI.AdditionalCosts
             AS DECIMAL(18,2)
         ) AS TotalAmount
-
     ) Invoice
 
     WHERE
@@ -825,14 +818,10 @@ BEGIN
         AND
         (
             @SearchText IS NULL
-
             OR CONVERT(NVARCHAR(20), P.PersonId)
                 LIKE N'%' + @SearchText + N'%'
-
             OR P.Phone LIKE N'%' + @SearchText + N'%'
-
             OR P.FullName LIKE N'%' + @SearchText + N'%'
-
             OR PI.SupplierInvoiceNumber
                 LIKE N'%' + @SearchText + N'%'
         )

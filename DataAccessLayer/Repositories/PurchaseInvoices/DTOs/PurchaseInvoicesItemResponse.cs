@@ -16,9 +16,9 @@ namespace DataAccessLayer.Repositories.PurchaseInvoices.DTOs
 
         public string  SupplierInvoiceNumber { get; set; }
 
-        public int ItemsCount { get; set; }
-        public int TotalItemsQuantity { get; set; }
-
+        public decimal DiscountAmount { get; set; }
+        public decimal AdditionalCosts { get; set; }
+        public int ItemsCount { get; set; }  
         public decimal TotalPaid { get; set; }
         public decimal DueAmount { get; set; }
         public decimal RemainingAmount => DueAmount - TotalPaid;

@@ -75,7 +75,7 @@ namespace RealEstate.PurchaseInvoices
         private void dgvExports_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
 
-            if (dgvPurchaseInvoices.Columns.Count != 9)
+            if (dgvPurchaseInvoices.Columns.Count != 10)
                 throw new Exception();
 
             // Hidden Columns
@@ -86,7 +86,8 @@ namespace RealEstate.PurchaseInvoices
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.SupplierInvoiceNumber)].HeaderText = Messages.SupplierInvoiceNumber;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.InvoiceDate)].HeaderText = Messages.InvoiceDate;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.ItemsCount)].HeaderText = Messages.ItemsCount;
-            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.TotalItemsQuantity)].HeaderText = Messages.TotalItemsQuantity;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.DiscountAmount)].HeaderText = Messages.DiscountAmount; 
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.AdditionalCosts)].HeaderText = Messages.AdditionalCosts;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.TotalPaid)].HeaderText = Messages.TotalPaid;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.DueAmount)].HeaderText = Messages.DueAmount;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.RemainingAmount)].HeaderText = Messages.RemainingAmount;
@@ -95,16 +96,18 @@ namespace RealEstate.PurchaseInvoices
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.SupplierInvoiceNumber)].DisplayIndex = 0;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.InvoiceDate)].DisplayIndex = 1;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.ItemsCount)].DisplayIndex = 2;
-            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.TotalItemsQuantity)].DisplayIndex = 3;
-            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.TotalPaid)].DisplayIndex = 4;
-            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.DueAmount)].DisplayIndex = 5;
-            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.RemainingAmount)].DisplayIndex = 6;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.DiscountAmount)].DisplayIndex = 3;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.AdditionalCosts)].DisplayIndex = 4;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.TotalPaid)].DisplayIndex = 5;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.DueAmount)].DisplayIndex = 6;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.RemainingAmount)].DisplayIndex = 7;
 
             // Column Widths
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.SupplierInvoiceNumber)].Width = 150;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.InvoiceDate)].Width = 110;
-            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.ItemsCount)].Width = 90;
-            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.TotalItemsQuantity)].Width = 120;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.ItemsCount)].Width = 90; 
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.DiscountAmount)].Width = 120;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.AdditionalCosts)].Width = 120;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.TotalPaid)].Width = 120;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.DueAmount)].Width = 120;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.RemainingAmount)].Width = 130;
@@ -116,15 +119,12 @@ namespace RealEstate.PurchaseInvoices
             // Numeric Formats
             dgvPurchaseInvoices.SetCountFormat(
                 nameof(PurchaseInvoicesItemResponse.ItemsCount),
-                nameof(PurchaseInvoicesItemResponse.TotalItemsQuantity)
-            );
-
-            // Currency Formats
-            dgvPurchaseInvoices.SetCountFormat(
+                nameof(PurchaseInvoicesItemResponse.AdditionalCosts),
+                nameof(PurchaseInvoicesItemResponse.DiscountAmount),
                 nameof(PurchaseInvoicesItemResponse.TotalPaid),
                 nameof(PurchaseInvoicesItemResponse.DueAmount),
                 nameof(PurchaseInvoicesItemResponse.RemainingAmount)
-            );
+            ); 
 
         }
 

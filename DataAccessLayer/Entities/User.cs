@@ -48,9 +48,7 @@ public partial class User
 
     public virtual ICollection<Person> PersonModifiedByNavigations { get; set; } = new List<Person>();
 
-    public virtual ICollection<PurchaseInvoice> PurchaseInvoiceCreatedByNavigations { get; set; } = new List<PurchaseInvoice>();
-
-    public virtual ICollection<PurchaseInvoice> PurchaseInvoiceModifiedByNavigations { get; set; } = new List<PurchaseInvoice>();
+    public virtual ICollection<PurchaseInvoice> PurchaseInvoiceCreatedByNavigations { get; set; } = new List<PurchaseInvoice>(); 
 
     public virtual ICollection<Receipt> ReceiptCreatedByNavigations { get; set; } = new List<Receipt>();
 

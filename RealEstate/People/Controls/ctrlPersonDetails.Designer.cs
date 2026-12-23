@@ -29,6 +29,9 @@
         private void InitializeComponent()
         {
             gbDetails = new GroupBox();
+            pictureBox8 = new PictureBox();
+            lblType = new Label();
+            label8 = new Label();
             pictureBox7 = new PictureBox();
             label5 = new Label();
             lblPersonId = new Label();
@@ -52,10 +55,8 @@
             label1 = new Label();
             label4 = new Label();
             label3 = new Label();
-            pictureBox8 = new PictureBox();
-            lblType = new Label();
-            label8 = new Label();
             gbDetails.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox5).BeginInit();
@@ -63,7 +64,6 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
             SuspendLayout();
             // 
             // gbDetails
@@ -103,6 +103,38 @@
             gbDetails.TabStop = false;
             gbDetails.Text = "بيانات الشخص";
             // 
+            // pictureBox8
+            // 
+            pictureBox8.Image = Properties.Resources.User_32__2;
+            pictureBox8.Location = new Point(655, 263);
+            pictureBox8.Margin = new Padding(4, 3, 4, 3);
+            pictureBox8.Name = "pictureBox8";
+            pictureBox8.Size = new Size(32, 32);
+            pictureBox8.SizeMode = PictureBoxSizeMode.AutoSize;
+            pictureBox8.TabIndex = 171;
+            pictureBox8.TabStop = false;
+            // 
+            // lblType
+            // 
+            lblType.AutoSize = true;
+            lblType.ForeColor = Color.Green;
+            lblType.Location = new Point(526, 272);
+            lblType.Name = "lblType";
+            lblType.Size = new Size(62, 15);
+            lblType.TabIndex = 170;
+            lblType.Text = "NationalId";
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label8.Location = new Point(721, 269);
+            label8.Margin = new Padding(4, 0, 4, 0);
+            label8.Name = "label8";
+            label8.Size = new Size(41, 20);
+            label8.TabIndex = 169;
+            label8.Text = "النوع";
+            // 
             // pictureBox7
             // 
             pictureBox7.Image = Properties.Resources.active;
@@ -128,7 +160,7 @@
             // 
             lblPersonId.AutoSize = true;
             lblPersonId.ForeColor = Color.Green;
-            lblPersonId.Location = new Point(483, 67);
+            lblPersonId.Location = new Point(526, 67);
             lblPersonId.Name = "lblPersonId";
             lblPersonId.Size = new Size(62, 15);
             lblPersonId.TabIndex = 166;
@@ -238,7 +270,7 @@
             // 
             lblIsActive.AutoSize = true;
             lblIsActive.ForeColor = Color.Green;
-            lblIsActive.Location = new Point(483, 126);
+            lblIsActive.Location = new Point(526, 126);
             lblIsActive.Name = "lblIsActive";
             lblIsActive.Size = new Size(62, 15);
             lblIsActive.TabIndex = 128;
@@ -248,7 +280,7 @@
             // 
             lblAddress.AutoSize = true;
             lblAddress.ForeColor = Color.Green;
-            lblAddress.Location = new Point(483, 200);
+            lblAddress.Location = new Point(526, 200);
             lblAddress.Name = "lblAddress";
             lblAddress.Size = new Size(62, 15);
             lblAddress.TabIndex = 127;
@@ -258,7 +290,7 @@
             // 
             lblAlternatePhone.AutoSize = true;
             lblAlternatePhone.ForeColor = Color.Green;
-            lblAlternatePhone.Location = new Point(46, 274);
+            lblAlternatePhone.Location = new Point(70, 274);
             lblAlternatePhone.Name = "lblAlternatePhone";
             lblAlternatePhone.Size = new Size(62, 15);
             lblAlternatePhone.TabIndex = 126;
@@ -268,7 +300,7 @@
             // 
             lblPhone.AutoSize = true;
             lblPhone.ForeColor = Color.Green;
-            lblPhone.Location = new Point(46, 200);
+            lblPhone.Location = new Point(70, 200);
             lblPhone.Name = "lblPhone";
             lblPhone.Size = new Size(62, 15);
             lblPhone.TabIndex = 125;
@@ -278,7 +310,7 @@
             // 
             lblFullName.AutoSize = true;
             lblFullName.ForeColor = Color.Green;
-            lblFullName.Location = new Point(46, 126);
+            lblFullName.Location = new Point(70, 126);
             lblFullName.Name = "lblFullName";
             lblFullName.Size = new Size(62, 15);
             lblFullName.TabIndex = 124;
@@ -288,7 +320,7 @@
             // 
             lblNationalId.AutoSize = true;
             lblNationalId.ForeColor = Color.Green;
-            lblNationalId.Location = new Point(46, 67);
+            lblNationalId.Location = new Point(70, 67);
             lblNationalId.Name = "lblNationalId";
             lblNationalId.Size = new Size(62, 15);
             lblNationalId.TabIndex = 123;
@@ -349,38 +381,6 @@
             label3.TabIndex = 117;
             label3.Text = "الاسم بالكامل";
             // 
-            // pictureBox8
-            // 
-            pictureBox8.Image = Properties.Resources.User_32__2;
-            pictureBox8.Location = new Point(655, 263);
-            pictureBox8.Margin = new Padding(4, 3, 4, 3);
-            pictureBox8.Name = "pictureBox8";
-            pictureBox8.Size = new Size(32, 32);
-            pictureBox8.SizeMode = PictureBoxSizeMode.AutoSize;
-            pictureBox8.TabIndex = 171;
-            pictureBox8.TabStop = false;
-            // 
-            // lblType
-            // 
-            lblType.AutoSize = true;
-            lblType.ForeColor = Color.Green;
-            lblType.Location = new Point(483, 272);
-            lblType.Name = "lblType";
-            lblType.Size = new Size(62, 15);
-            lblType.TabIndex = 170;
-            lblType.Text = "NationalId";
-            // 
-            // label8
-            // 
-            label8.AutoSize = true;
-            label8.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label8.Location = new Point(721, 269);
-            label8.Margin = new Padding(4, 0, 4, 0);
-            label8.Name = "label8";
-            label8.Size = new Size(41, 20);
-            label8.TabIndex = 169;
-            label8.Text = "النوع";
-            // 
             // ctrlPersonDetails
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -391,6 +391,7 @@
             Load += ctrlPersonDetails_Load;
             gbDetails.ResumeLayout(false);
             gbDetails.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox8).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox7).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox5).EndInit();
@@ -398,7 +399,6 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox8).EndInit();
             ResumeLayout(false);
         }
 
