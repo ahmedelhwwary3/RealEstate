@@ -11,8 +11,7 @@ namespace DataAccessLayer.Repositories.PurchaseInvoiceItems.Configurations
             builder.HasIndex(e => e.PurchaseInvoiceId, "IX_PurchaseInvoiceItems_Invoice");
 
             builder.HasIndex(e => e.ItemId, "IX_PurchaseInvoiceItems_Item");
-
-            builder.Property(e => e.DiscountAmount).HasColumnType("decimal(18, 2)");
+             
             builder.Property(e => e.LineTotal)
                 .HasComputedColumnSql("(CONVERT([decimal](18,2),[Quantity]*[UnitCost]-[DiscountAmount]))", true)
                 .HasColumnType("decimal(18, 2)");

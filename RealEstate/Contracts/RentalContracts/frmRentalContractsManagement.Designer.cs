@@ -257,7 +257,7 @@
             cbBuildings.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User ItemName", "Is Active", "Full ItemName", "Permissions" });
             cbBuildings.Location = new Point(16, 337);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
-            cbBuildings.Name = "cbBuildings";
+            cbBuildings.Name = "cbInvoices";
             cbBuildings.Size = new Size(240, 23);
             cbBuildings.TabIndex = 173;
             cbBuildings.SelectedIndexChanged += cbBuildings_SelectedIndexChanged;

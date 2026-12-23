@@ -153,7 +153,7 @@
             cbBuildings.Items.AddRange(new object[] { "All", "Yes", "No" });
             cbBuildings.Location = new Point(132, 152);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
-            cbBuildings.Name = "cbBuildings";
+            cbBuildings.Name = "cbInvoices";
             cbBuildings.Size = new Size(262, 23);
             cbBuildings.TabIndex = 205;
             // 

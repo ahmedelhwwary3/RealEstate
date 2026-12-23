@@ -6,5 +6,5 @@ namespace BusinessLayer.SupplierPaymentAllocation;
 public interface ISupplierPaymentAllocationService
 {
     List<SupplierPaymentAllocationItemResponse> SearchPayments(SearchSupplierInvoiceRequest request);
-    GetPeriodResponse? GetPeriod(string searchText);
+    GetPeriodResponse? GetPeriod(string searchText); 
 }

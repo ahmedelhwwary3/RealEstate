@@ -2,11 +2,15 @@
 using DataAccessLayer.Repositories.Expenses.DTOs;
 using DataAccessLayer.Repositories.Expenses.Enums;
 using DataAccessLayer.Repositories.PurchaseInvoices.DTOs;
+using DataAccessLayer.Repositories.SupplierPaymentAllocation.DTOs;
+using DataAccessLayer.Repositories.Users.Enums;
 using DataAccessLayer.Repositories.SupplierPayments.Enums;
 using RealEstate.Expenses;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
+using RealEstate.SupplierPayments;
+using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -86,7 +90,7 @@ namespace RealEstate.PurchaseInvoices
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.SupplierInvoiceNumber)].HeaderText = Messages.SupplierInvoiceNumber;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.InvoiceDate)].HeaderText = Messages.InvoiceDate;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.ItemsCount)].HeaderText = Messages.ItemsCount;
-            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.DiscountAmount)].HeaderText = Messages.DiscountAmount; 
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.DiscountAmount)].HeaderText = Messages.DiscountAmount;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.AdditionalCosts)].HeaderText = Messages.AdditionalCosts;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.TotalPaid)].HeaderText = Messages.TotalPaid;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.DueAmount)].HeaderText = Messages.DueAmount;
@@ -105,7 +109,7 @@ namespace RealEstate.PurchaseInvoices
             // Column Widths
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.SupplierInvoiceNumber)].Width = 150;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.InvoiceDate)].Width = 110;
-            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.ItemsCount)].Width = 90; 
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.ItemsCount)].Width = 90;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.DiscountAmount)].Width = 120;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.AdditionalCosts)].Width = 120;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.TotalPaid)].Width = 120;
@@ -124,7 +128,7 @@ namespace RealEstate.PurchaseInvoices
                 nameof(PurchaseInvoicesItemResponse.TotalPaid),
                 nameof(PurchaseInvoicesItemResponse.DueAmount),
                 nameof(PurchaseInvoicesItemResponse.RemainingAmount)
-            ); 
+            );
 
         }
 
@@ -168,6 +172,61 @@ namespace RealEstate.PurchaseInvoices
             }
 
             e.Cancel = false;
+            decimal remainingAmount = (decimal)dgvPurchaseInvoices.CurrentRow.Cells[nameof(PurchaseInvoicesItemResponse.RemainingAmount)].Value;
+            deleteToolStripMenuItem.Enabled = Session.User.UserType == enUserType.Admin;
+            addPaymentToolStripMenuItem.Enabled = remainingAmount > 0;
+        }
+
+        private void addPaymentToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            long invoiceId = (long)dgvPurchaseInvoices.CurrentRow.Cells[nameof(PurchaseInvoicesItemResponse.PurchaseInvoiceId)].Value;
+            long personId = (long)dgvPurchaseInvoices.CurrentRow.Cells[nameof(PurchaseInvoicesItemResponse.PersonId)].Value;
+            frmAddSupplierPayment frm = new frmAddSupplierPayment(personId, invoiceId);
+            frm.ShowDialog();
+            frmPurchaseInvoicesManagement_Load(sender, e);
+        }
+
+        private void addToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            btnAddInvoice.PerformClick();
+        }
+
+        private void detailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            long invoiceId = (long)dgvPurchaseInvoices.CurrentRow.Cells[nameof(PurchaseInvoicesItemResponse.PurchaseInvoiceId)].Value;
+            frmPurchaseInvoiceDetails frm = new frmPurchaseInvoiceDetails(invoiceId);
+            frm.ShowDialog();
+            frmPurchaseInvoicesManagement_Load(sender, e);
+        }
+
+        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var cells = dgvPurchaseInvoices.CurrentRow.Cells;
+            long purchaseInvoiceId = (long)cells[nameof(SupplierPaymentAllocationItemResponse.PurchaseInvoiceId)].Value;
+
+            if (MessageBox.Show(
+                 Messages.ConfirmDeletePaymentText,
+                 Messages.ConfirmDeleteCaption,
+                 MessageBoxButtons.YesNo,
+                 MessageBoxIcon.Warning) == DialogResult.No)
+                return;
+
+            var response = _purchaseInvoiceService.DeleteWithPaymentsAndItems(purchaseInvoiceId,Session.User.UserId);
+
+            if (!response.IsSuccess)
+            {
+                MessageBox.Show(response.Message,
+                Messages.FailCaption,
+              MessageBoxButtons.OK,
+              MessageBoxIcon.Error);
+                return;
+            }
+
+            MessageBox.Show(response.Message,
+                    Messages.SuccessCaption,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            SearchInvoices();
         }
     }
 }

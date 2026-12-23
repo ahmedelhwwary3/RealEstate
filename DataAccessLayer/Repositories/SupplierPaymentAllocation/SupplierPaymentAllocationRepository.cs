@@ -1,6 +1,7 @@
 ﻿using Azure.Core;
 using DataAccessLayer;
 using DataAccessLayer.DTOs;
+using DataAccessLayer.Repositories.SupplierPayments.Enums;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Repositories.SupplierPaymentAllocation.DTOs;
 
@@ -29,30 +30,45 @@ namespace RepositoryLayer.Repositories.SupplierPaymentAllocations
 
         public List<SupplierPaymentAllocationItemResponse> SearchPayments(SearchSupplierInvoiceRequest request)
         {
-            return Context.SupplierPaymentAllocations
+            var query = Context.SupplierPaymentAllocations
                 .Where(a => (string.IsNullOrEmpty(request.SearchText) ||
                        a.SupplierPayment.Person.FullName.Contains(request.SearchText) ||
                        a.SupplierPayment.Person.Phone.Contains(request.SearchText) ||
                        a.SupplierPayment.Person.NationalId.Contains(request.SearchText) ||
                        a.SupplierPayment.PersonId.ToString().Contains(request.SearchText))
                        &&
-                       (request.MinDate==null||a.SupplierPayment.PaymentDate>=request.MinDate)
+                       (request.MinDate == null || a.SupplierPayment.PaymentDate >= request.MinDate)
                        &&
-                       (request.MaxDate == null || a.SupplierPayment.PaymentDate <= request.MaxDate))
+                       (request.MaxDate == null || a.SupplierPayment.PaymentDate <= request.MaxDate));
 
-                .Select(a => new SupplierPaymentAllocationItemResponse
-                {
-                    SupplierPaymentAllocationId = a.SupplierPaymentAllocationId,
-                    PurchaseInvoiceId = a.PurchaseInvoiceId,
-                    Amount = a.Amount,
+            query = request.PaymentStatus switch
+            {
+                enSupplierPaymentStatus.Unpaid => query.Where(a => a.PurchaseInvoice.SupplierPaymentAllocations.Sum(i => i.Amount) == 0),
 
-                    PaymentDate = a.SupplierPayment.PaymentDate,
-                    PersonId = a.SupplierPayment.PersonId,
-                    FullName=a.SupplierPayment.Person.FullName,
-                    SupplierInvoiceNumber= a.PurchaseInvoice.SupplierInvoiceNumber,
+                enSupplierPaymentStatus.ParitalPaid => query.Where(a => a.PurchaseInvoice.SupplierPaymentAllocations.Sum(i => i.Amount) > 0 &&
+                a.PurchaseInvoice.SupplierPaymentAllocations.Sum(i => i.Amount) < a.PurchaseInvoice.PurchaseInvoiceItems.Sum(i => i.LineTotal)),
 
-                    TotalDueAmount = a.PurchaseInvoice.PurchaseInvoiceItems.Sum(i => i.LineTotal)
-                }).ToList();
+                enSupplierPaymentStatus.FullPaid => query.Where(a => a.PurchaseInvoice.SupplierPaymentAllocations.Sum(i => i.Amount) ==
+                a.PurchaseInvoice.PurchaseInvoiceItems.Sum(i => i.LineTotal)),
+
+                _ => query
+            };
+
+            return query.Select(a => new SupplierPaymentAllocationItemResponse
+            {
+                SupplierPaymentAllocationId = a.SupplierPaymentAllocationId,
+                PurchaseInvoiceId = a.PurchaseInvoiceId,
+                Amount = a.Amount,
+
+                PaymentDate = a.SupplierPayment.PaymentDate,
+                PersonId = a.SupplierPayment.PersonId,
+                FullName = a.SupplierPayment.Person.FullName,
+                SupplierInvoiceNumber = a.PurchaseInvoice.SupplierInvoiceNumber,
+                SupplierPaymentId = a.SupplierPaymentId,
+                RemainingAmount = a.PurchaseInvoice.PurchaseInvoiceItems.Sum(i => i.LineTotal) - a.PurchaseInvoice.SupplierPaymentAllocations.Sum(i => i.Amount),
+
+                TotalDueAmount = a.PurchaseInvoice.PurchaseInvoiceItems.Sum(i => i.LineTotal)
+            }).ToList();
         }
     }
 }

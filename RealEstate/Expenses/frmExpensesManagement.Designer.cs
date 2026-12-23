@@ -104,7 +104,7 @@
             cbBuildings.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User ItemName", "Is Active", "Full ItemName", "Permissions" });
             cbBuildings.Location = new Point(403, 298);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
-            cbBuildings.Name = "cbBuildings";
+            cbBuildings.Name = "cbInvoices";
             cbBuildings.Size = new Size(288, 23);
             cbBuildings.TabIndex = 33;
             cbBuildings.SelectedIndexChanged += cbBuildings_SelectedIndexChanged;
@@ -177,7 +177,7 @@
             btnAddExpense.AllowDrop = true;
             btnAddExpense.Image = Properties.Resources.add_new;
             btnAddExpense.Location = new Point(957, 333);
-            btnAddExpense.Name = "btnAddExpense";
+            btnAddExpense.Name = "btnAddInvoice";
             btnAddExpense.Size = new Size(71, 64);
             btnAddExpense.TabIndex = 165;
             btnAddExpense.UseVisualStyleBackColor = true;

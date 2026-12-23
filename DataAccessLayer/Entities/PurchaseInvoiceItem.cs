@@ -13,9 +13,7 @@ public partial class PurchaseInvoiceItem
 
     public decimal Quantity { get; set; }
 
-    public decimal UnitCost { get; set; }
-
-    public decimal DiscountAmount { get; set; }
+    public decimal UnitCost { get; set; } 
 
     public decimal LineTotal { get; set; }
 

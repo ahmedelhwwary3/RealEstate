@@ -8,12 +8,13 @@ namespace DataAccessLayer.Repositories.SupplierPaymentAllocation.DTOs
 {
     public class SupplierPaymentAllocationItemResponse
     {
+        public long SupplierPaymentId { get; set; }
         public long SupplierPaymentAllocationId { get; set; }
         public long PurchaseInvoiceId { get; set; }
 
         public decimal Amount { get; set; }
         public decimal TotalDueAmount { get; set; }
-        public decimal RemainingAmount => TotalDueAmount - Amount;
+        public decimal RemainingAmount { get; set; }
 
         public DateOnly PaymentDate { get; set; }
 

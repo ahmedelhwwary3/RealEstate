@@ -8,5 +8,7 @@ namespace RepositoryLayer.Repositories.SupplierPayments
         public SupplierPaymentRepository(RealEstateDbContext context) : base(context)
         {
         }
+
+
     }
 }

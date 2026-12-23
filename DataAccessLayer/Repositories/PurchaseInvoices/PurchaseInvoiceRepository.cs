@@ -53,5 +53,35 @@ namespace RepositoryLayer.Repositories.PurchaseInvoices
                 ? null
                 : Convert.ToInt64(result);
         }
+
+        public List<LookupDTO> GetUnpaidCompletedInvoicesLookUp(long personId)
+        {
+            return Context.PurchaseInvoices
+                .Where(p => p.PersonId == personId &&
+                p.PurchaseInvoiceItems.Sum(i => i.LineTotal) > p.SupplierPaymentAllocations.Sum(a => a.Amount))
+                .Select(p => new LookupDTO
+                {
+                    Id = p.PurchaseInvoiceId,
+                    Name = p.SupplierInvoiceNumber
+                }).ToList();
+        }
+
+        public decimal? GetRemainingAmount(long purchaseInvoiceId)
+        {
+            return Context.PurchaseInvoices
+               .Where(p => p.PurchaseInvoiceId == purchaseInvoiceId && p.PurchaseInvoiceItems.Sum(i => i.LineTotal) > p.SupplierPaymentAllocations.Sum(a => a.Amount))
+               .Select(p => p.PurchaseInvoiceItems.Sum(i => i.LineTotal) - p.SupplierPaymentAllocations.Sum(a => a.Amount))
+               .SingleOrDefault();
+        }
+
+        public PurchaseInvoice? GetWithPaymentsAndItems(long purchaseInvoiceId)
+        {
+            return Context.PurchaseInvoices
+                .Where(p => p.PurchaseInvoiceId == purchaseInvoiceId)
+                .Include(p => p.PurchaseInvoiceItems)
+                .Include(p => p.SupplierPaymentAllocations)
+                .ThenInclude(a=>a.SupplierPayment)
+                .SingleOrDefault();
+        }
     }
 }

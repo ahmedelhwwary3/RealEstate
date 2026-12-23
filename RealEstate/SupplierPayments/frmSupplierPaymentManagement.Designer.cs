@@ -28,11 +28,15 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             btnExportExcel = new Button();
             btnRefresh = new Button();
             btnAddNewReciept = new Button();
             label2 = new Label();
-            dgvPayments = new DataGridView();
+            dgvPaymentAllocations = new DataGridView();
+            contextMenuStrip1 = new ContextMenuStrip(components);
+            addPaymentToolStripMenuItem = new ToolStripMenuItem();
+            deletePaymentToolStripMenuItem = new ToolStripMenuItem();
             btnClose = new Button();
             lblCount = new Label();
             label3 = new Label();
@@ -43,7 +47,9 @@
             label5 = new Label();
             dtpMin = new DateTimePicker();
             label6 = new Label();
-            ((System.ComponentModel.ISupportInitialize)dgvPayments).BeginInit();
+            cbPaymentStatus = new ComboBox();
+            ((System.ComponentModel.ISupportInitialize)dgvPaymentAllocations).BeginInit();
+            contextMenuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -97,17 +103,43 @@
             // 
             // dgvPayments
             // 
-            dgvPayments.AllowUserToAddRows = false;
-            dgvPayments.AllowUserToDeleteRows = false;
-            dgvPayments.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvPayments.Location = new Point(13, 346);
-            dgvPayments.Margin = new Padding(4, 3, 4, 3);
-            dgvPayments.Name = "dgvPayments";
-            dgvPayments.ReadOnly = true;
-            dgvPayments.Size = new Size(1178, 439);
-            dgvPayments.TabIndex = 197;
-            dgvPayments.CellFormatting += dgvPayments_CellFormatting;
-            dgvPayments.DataBindingComplete += dgvPayments_DataBindingComplete;
+            dgvPaymentAllocations.AllowUserToAddRows = false;
+            dgvPaymentAllocations.AllowUserToDeleteRows = false;
+            dgvPaymentAllocations.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvPaymentAllocations.ContextMenuStrip = contextMenuStrip1;
+            dgvPaymentAllocations.Location = new Point(13, 346);
+            dgvPaymentAllocations.Margin = new Padding(4, 3, 4, 3);
+            dgvPaymentAllocations.Name = "dgvPaymentAllocations";
+            dgvPaymentAllocations.ReadOnly = true;
+            dgvPaymentAllocations.Size = new Size(1178, 439);
+            dgvPaymentAllocations.TabIndex = 197;
+            dgvPaymentAllocations.CellFormatting += dgvPayments_CellFormatting;
+            dgvPaymentAllocations.DataBindingComplete += dgvPayments_DataBindingComplete;
+            // 
+            // contextMenuStrip1
+            // 
+            contextMenuStrip1.Items.AddRange(new ToolStripItem[] { addPaymentToolStripMenuItem, deletePaymentToolStripMenuItem });
+            contextMenuStrip1.Name = "contextMenuStrip1";
+            contextMenuStrip1.Size = new Size(197, 102);
+            contextMenuStrip1.Opening += contextMenuStrip1_Opening;
+            // 
+            // addPaymentToolStripMenuItem
+            // 
+            addPaymentToolStripMenuItem.Image = Properties.Resources.add32_;
+            addPaymentToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            addPaymentToolStripMenuItem.Name = "addPaymentToolStripMenuItem";
+            addPaymentToolStripMenuItem.Size = new Size(196, 38);
+            addPaymentToolStripMenuItem.Text = "إضافة دفعة للفاتورة";
+            addPaymentToolStripMenuItem.Click += addPaymentToolStripMenuItem_Click;
+            // 
+            // deletePaymentToolStripMenuItem
+            // 
+            deletePaymentToolStripMenuItem.Image = Properties.Resources.delete;
+            deletePaymentToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            deletePaymentToolStripMenuItem.Name = "deletePaymentToolStripMenuItem";
+            deletePaymentToolStripMenuItem.Size = new Size(196, 38);
+            deletePaymentToolStripMenuItem.Text = "حذف الدفعة";
+            deletePaymentToolStripMenuItem.Click += deletePaymentToolStripMenuItem_Click;
             // 
             // btnClose
             // 
@@ -148,7 +180,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(573, 317);
+            label1.Location = new Point(573, 319);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new Size(35, 20);
@@ -157,7 +189,7 @@
             // 
             // txtFilterValue
             // 
-            txtFilterValue.Location = new Point(618, 317);
+            txtFilterValue.Location = new Point(618, 319);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
             txtFilterValue.PlaceholderText = "المورد أو اسمه أو الهاتف أو رقم الإيصال أو الرقم القومي Id";
@@ -216,11 +248,24 @@
             label6.TabIndex = 202;
             label6.Text = "من تاريخ";
             // 
+            // cbPaymentStatus
+            // 
+            cbPaymentStatus.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbPaymentStatus.FormattingEnabled = true;
+            cbPaymentStatus.Items.AddRange(new object[] { "All", "Yes", "No" });
+            cbPaymentStatus.Location = new Point(237, 318);
+            cbPaymentStatus.Margin = new Padding(4, 3, 4, 3);
+            cbPaymentStatus.Name = "cbPaymentStatus";
+            cbPaymentStatus.Size = new Size(195, 23);
+            cbPaymentStatus.TabIndex = 206;
+            cbPaymentStatus.SelectedIndexChanged += cbPaymentStatus_SelectedIndexChanged;
+            // 
             // frmSupplierPaymentManagement
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1204, 852);
+            Controls.Add(cbPaymentStatus);
             Controls.Add(dtpMax);
             Controls.Add(label5);
             Controls.Add(dtpMin);
@@ -229,7 +274,7 @@
             Controls.Add(btnRefresh);
             Controls.Add(btnAddNewReciept);
             Controls.Add(label2);
-            Controls.Add(dgvPayments);
+            Controls.Add(dgvPaymentAllocations);
             Controls.Add(btnClose);
             Controls.Add(lblCount);
             Controls.Add(label3);
@@ -239,7 +284,8 @@
             Name = "frmSupplierPaymentManagement";
             Text = "frmSupplierPayments";
             Load += frmSupplierPaymentManagement_Load;
-            ((System.ComponentModel.ISupportInitialize)dgvPayments).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvPaymentAllocations).EndInit();
+            contextMenuStrip1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -251,7 +297,7 @@
         private Button btnRefresh;
         private Button btnAddNewReciept;
         private Label label2;
-        private DataGridView dgvPayments;
+        private DataGridView dgvPaymentAllocations;
         private Button btnClose;
         private Label lblCount;
         private Label label3;
@@ -262,5 +308,9 @@
         private Label label5;
         private DateTimePicker dtpMin;
         private Label label6;
+        private ComboBox cbPaymentStatus;
+        private ContextMenuStrip contextMenuStrip1;
+        private ToolStripMenuItem addPaymentToolStripMenuItem;
+        private ToolStripMenuItem deletePaymentToolStripMenuItem;
     }
 }
