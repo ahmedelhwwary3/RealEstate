@@ -6,4 +6,5 @@ namespace BusinessLayer.PurchaseInvoice;
 public interface IPurchaseInvoiceService
 {
     GetPeriodResponse? GetPeriod(GetPurchaseInvoicesPeriodRequest request);
+    IsSuccessAddResponse Add(AddPurchaseInvoiceRequest request);
 }

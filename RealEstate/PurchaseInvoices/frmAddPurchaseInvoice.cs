@@ -1,5 +1,8 @@
 ﻿using DataAccessLayer.Enums;
+using DataAccessLayer.Repositories.Items.DTOs;
+using DataAccessLayer.Repositories.PurchaseInvoices.DTOs;
 using RealEstate.Global.Controls;
+using RealEstate.Global.Helpers;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -16,11 +19,12 @@ namespace RealEstate.PurchaseInvoices
     {
         private long _personId;
         private frmEditPurchaseInvoiceItems _frmEditItems;
+        private List<SelectedItemRequest> _selectedItems;
         private enum enTabIndex
         {
             Person = 0, Invoice = 1
-        }
-        private enFormMode _mode;
+        } 
+        private decimal _totalAmount = 0;
         public frmAddPurchaseInvoice()
         {
             InitializeComponent();
@@ -41,32 +45,65 @@ namespace RealEstate.PurchaseInvoices
             this.AcceptButton = btnSave;
         }
 
-        private void frmAddEditPurchaseInvoice_Load(object sender, EventArgs e)
+        private void frmAddPurchaseInvoice_Load(object sender, EventArgs e)
         {
             btnNext.Enabled = false;
             btnSave.Enabled = false;
             tpInvoice.Enabled = false;
             this.AcceptButton = ctrlSearchPerson1.SearchButton;
-            SetDefaultContractValues();
-            if (_mode == enFormMode.Edit)
-            {
-                ctrlSearchPerson1.LoadData(_personId);
-                LoadContractData();
-            }
+            SetDefaultValues(); 
         }
 
-        private void SetDefaultContractValues()
+        private void SetDefaultValues()
         {
-         
-        }
-
-        private void LoadContractData()
-        {
-
-        }
+            dtpInvoiceDate.Value = DateTime.UtcNow;
+            lblFinalTotalAmount.Text = 0.ToString();
+            lblTotalAmount.Text = 0.ToString();
+            txtAdditionalCosts.Clear();
+            txtDiscountAmount.Clear();
+        } 
 
         private void btnSave_Click(object sender, EventArgs e)
         {
+            if (dgvInvoiceItems.Rows.Count == 0)
+            {
+                MessageBox.Show(Messages.EmptyInvoiceText,
+                    Messages.EmptyInvoiceCaption,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);  
+                return;
+            }
+
+            var itemsRequest = _selectedItems.Select(i => new AddPurchaseInvoiceItemRequest
+            {
+                ItemId = i.ItemId,
+                Quantity = i.Quantity,
+                UnitCost = i.UnitCost
+            }).ToList();
+
+            var request = new AddPurchaseInvoiceRequest
+            {
+                AddtionalCosts=Convert.ToDecimal(txtAdditionalCosts.Text.Trim()),
+                DiscountAmount= Convert.ToDecimal(txtDiscountAmount.Text.Trim()),
+                InvoiceDate=dtpInvoiceDate.Value,
+                Items=itemsRequest
+            };
+
+            var addResponse = _purchaseInvoiceService.Add(request);
+            if (!addResponse.IsSuccess)
+            {
+                MessageBox.Show(addResponse.Message,
+                Messages.FailCaption,
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
+                return;
+            }
+
+            MessageBox.Show(addResponse.Message,
+            Messages.SuccessCaption,
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Information);  
+            return;
 
         }
 
@@ -76,18 +113,49 @@ namespace RealEstate.PurchaseInvoices
             {
                 _frmEditItems = new frmEditPurchaseInvoiceItems();
                 _frmEditItems.OnItemsSelected += RefreshInvoiceItems;
+                _frmEditItems.ShowDialog();
+                return;
             }
 
-            if (!_frmEditItems.Visible)
-            {
-                _frmEditItems.ShowDialog(this);
-            }
+            _frmEditItems.Show();
         }
 
-        private void RefreshInvoiceItems(object sender,frmEditPurchaseInvoiceItems.ItemSelectedEventArgs e)
+        private void RefreshInvoiceItems(object sender, frmEditPurchaseInvoiceItems.ItemSelectedEventArgs e)
         {
             dgvInvoiceItems.DataSource = e.SelectedItems;
-            lblCount.Text= dgvInvoiceItems.Rows.Count.ToString("N0");
+            _selectedItems = e.SelectedItems.ToList();
+            RefreshInvoiceDetails( );
+            lblCount.Text = dgvInvoiceItems.Rows.Count.ToString("N0");
+        }
+
+        private void RefreshInvoiceDetails()
+        {
+            decimal totalAmount = _selectedItems.Select(i => i.Quantity * i.UnitCost).Sum();
+            _totalAmount = totalAmount;
+            lblTotalAmount.Text = _totalAmount.ToString("N0");
+
+            RefreshFinalTotalAmount();
+        }
+
+        private void RefreshFinalTotalAmount()
+        {
+            decimal additionalCosts = string.IsNullOrEmpty(txtAdditionalCosts.Text.Trim()) ? 0 :
+                Convert.ToDecimal(txtAdditionalCosts.Text.Trim());
+            decimal discountAmount = string.IsNullOrEmpty(txtDiscountAmount.Text.Trim()) ? 0 :
+               Convert.ToDecimal(txtDiscountAmount.Text.Trim());
+            decimal finalTotalAmount = _totalAmount + additionalCosts - discountAmount;
+            lblFinalTotalAmount.Text = finalTotalAmount.ToString("N0");
+        }
+
+
+        private void txtAmount_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            e.Handled = !char.IsDigit(e.KeyChar);
+        }
+
+        private void txtDiscountAmount_TextChanged(object sender, EventArgs e)
+        {
+            RefreshFinalTotalAmount();
         }
     }
 }

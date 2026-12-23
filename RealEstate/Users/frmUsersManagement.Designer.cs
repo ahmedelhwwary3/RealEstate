@@ -80,7 +80,7 @@
             dgvUsers.ContextMenuStrip = cmsModifyUser;
             dgvUsers.Location = new Point(12, 342);
             dgvUsers.Margin = new Padding(4, 3, 4, 3);
-            dgvUsers.Name = "dgvReciepts";
+            dgvUsers.Name = "dgvUsers";
             dgvUsers.ReadOnly = true;
             dgvUsers.Size = new Size(1178, 439);
             dgvUsers.TabIndex = 21;
@@ -217,6 +217,7 @@
             // 
             // cbUserType
             // 
+            cbUserType.DropDownStyle = ComboBoxStyle.DropDownList;
             cbUserType.FormattingEnabled = true;
             cbUserType.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User ItemName", "Is Active", "Full ItemName", "Permissions" });
             cbUserType.Location = new Point(111, 313);
@@ -228,6 +229,7 @@
             // 
             // cbStatus
             // 
+            cbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cbStatus.FormattingEnabled = true;
             cbStatus.Items.AddRange(new object[] { "All", "Yes", "No" });
             cbStatus.Location = new Point(365, 313);
@@ -252,7 +254,7 @@
             pictureBox1.Image = RealEstate.Properties.Resources.Users_2_400;
             pictureBox1.Location = new Point(468, 12);
             pictureBox1.Margin = new Padding(4, 3, 4, 3);
-            pictureBox1.Name = "pbAction";
+            pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(265, 226);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 12;

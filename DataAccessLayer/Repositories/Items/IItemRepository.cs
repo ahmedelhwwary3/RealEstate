@@ -1,11 +1,12 @@
-﻿using DataAccessLayer;
+﻿using Azure.Core;
+using DataAccessLayer;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Repositories.Items.DTOs;
 
 namespace RepositoryLayer.Repositories.Items
 {
-    public interface IItemRepository : IRepository<DataAccessLayer.Entities.Item>
+    public interface IItemRepository : IRepository< Item>
     {
-        List<AvailableItemResponse> GetAvailableItems();
+        List<AvailableItemResponse> GetAvailableItems(SearchAvailableItemsRequest request);
     }
 }

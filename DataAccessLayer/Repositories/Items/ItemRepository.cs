@@ -10,10 +10,12 @@ namespace RepositoryLayer.Repositories.Items
         {
         }
 
-        public List<AvailableItemResponse> GetAvailableItems()
+        public List<AvailableItemResponse> GetAvailableItems(SearchAvailableItemsRequest request)
         {
             return Context.Items
-                .Where(i => i.IsActive)
+                .Where(i => i.IsActive &&
+                (request.Category==null||i.Category==request.Category)&&
+                (string.IsNullOrEmpty(request.ItemName)||i.ItemName.Contains(request.ItemName)))
                 .Select(i => new AvailableItemResponse
                 {
                     Category = i.Category,

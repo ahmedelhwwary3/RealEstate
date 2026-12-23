@@ -8,6 +8,9 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string EmptyInvoiceText = "الفاتورة فارغة.";
+        public const string EmptyInvoiceCaption = "فاتورة فارغة";
+        public const string Select="اختيار";
         public const string UnitCost = "تكلفة الوحدة";
         public const string Quantity = "الكمية";
         public const string InvalidUnitCost = "وحدة غير صحيحة";

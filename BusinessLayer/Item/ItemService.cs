@@ -13,8 +13,8 @@ public class ItemService : IItemService
         _repo = repo;
     }
 
-    public List<AvailableItemResponse> GetAvailableItems()
+    public List<AvailableItemResponse> SearchAvailableItems(SearchAvailableItemsRequest request)
     {
-        return _repo.GetAvailableItems();
+        return _repo.GetAvailableItems(request);
     }
 }

@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             dgvSelectedItems = new DataGridView();
             dgvAvailableItems = new DataGridView();
             lblTitle = new Label();
@@ -38,8 +39,12 @@
             label3 = new Label();
             lblSelectedItemsCount = new Label();
             label5 = new Label();
+            cbCategory = new ComboBox();
+            txtFilterValue = new TextBox();
+            errorProvider1 = new ErrorProvider(components);
             ((System.ComponentModel.ISupportInitialize)dgvSelectedItems).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvAvailableItems).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             SuspendLayout();
             // 
             // dgvSelectedItems
@@ -47,11 +52,11 @@
             dgvSelectedItems.AllowUserToAddRows = false;
             dgvSelectedItems.AllowUserToDeleteRows = false;
             dgvSelectedItems.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvSelectedItems.Location = new Point(12, 122);
+            dgvSelectedItems.Location = new Point(12, 162);
             dgvSelectedItems.Margin = new Padding(4, 3, 4, 3);
             dgvSelectedItems.Name = "dgvSelectedItems";
             dgvSelectedItems.ReadOnly = true;
-            dgvSelectedItems.Size = new Size(418, 569);
+            dgvSelectedItems.Size = new Size(367, 569);
             dgvSelectedItems.TabIndex = 23;
             dgvSelectedItems.CellValidating += dgvSelectedItems_CellValidating;
             dgvSelectedItems.DataBindingComplete += dgvSelectedItems_DataBindingComplete;
@@ -61,11 +66,11 @@
             dgvAvailableItems.AllowUserToAddRows = false;
             dgvAvailableItems.AllowUserToDeleteRows = false;
             dgvAvailableItems.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvAvailableItems.Location = new Point(453, 121);
+            dgvAvailableItems.Location = new Point(411, 161);
             dgvAvailableItems.Margin = new Padding(4, 3, 4, 3);
             dgvAvailableItems.Name = "dgvAvailableItems";
             dgvAvailableItems.ReadOnly = true;
-            dgvAvailableItems.Size = new Size(418, 570);
+            dgvAvailableItems.Size = new Size(460, 570);
             dgvAvailableItems.TabIndex = 24;
             dgvAvailableItems.CellValueChanged += dgvAvailableItems_CellValueChanged;
             dgvAvailableItems.CurrentCellDirtyStateChanged += dgvAvailableItems_CurrentCellDirtyStateChanged;
@@ -91,7 +96,7 @@
             label1.BackColor = Color.White;
             label1.Font = new Font("Microsoft Sans Serif", 26.25F);
             label1.ForeColor = Color.FromArgb(192, 0, 0);
-            label1.Location = new Point(672, 78);
+            label1.Location = new Point(672, 85);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new Size(199, 39);
@@ -105,7 +110,7 @@
             label2.BackColor = Color.White;
             label2.Font = new Font("Microsoft Sans Serif", 26.25F);
             label2.ForeColor = Color.FromArgb(192, 0, 0);
-            label2.Location = new Point(235, 78);
+            label2.Location = new Point(184, 85);
             label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
             label2.Size = new Size(195, 39);
@@ -115,7 +120,7 @@
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(657, 697);
+            btnSave.Location = new Point(657, 736);
             btnSave.Margin = new Padding(4, 3, 4, 3);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(161, 48);
@@ -129,7 +134,7 @@
             // 
             lblAvailableItemsCount.AutoSize = true;
             lblAvailableItemsCount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblAvailableItemsCount.Location = new Point(585, 94);
+            lblAvailableItemsCount.Location = new Point(585, 101);
             lblAvailableItemsCount.Margin = new Padding(4, 0, 4, 0);
             lblAvailableItemsCount.Name = "lblAvailableItemsCount";
             lblAvailableItemsCount.Size = new Size(36, 20);
@@ -140,7 +145,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(493, 94);
+            label3.Location = new Point(493, 101);
             label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
             label3.Size = new Size(58, 20);
@@ -151,7 +156,7 @@
             // 
             lblSelectedItemsCount.AutoSize = true;
             lblSelectedItemsCount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSelectedItemsCount.Location = new Point(138, 97);
+            lblSelectedItemsCount.Location = new Point(118, 104);
             lblSelectedItemsCount.Margin = new Padding(4, 0, 4, 0);
             lblSelectedItemsCount.Name = "lblSelectedItemsCount";
             lblSelectedItemsCount.Size = new Size(36, 20);
@@ -162,18 +167,46 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(46, 97);
+            label5.Location = new Point(26, 104);
             label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
             label5.Size = new Size(58, 20);
             label5.TabIndex = 172;
             label5.Text = "الإجمالي";
             // 
+            // cbCategory
+            // 
+            cbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbCategory.FormattingEnabled = true;
+            cbCategory.Items.AddRange(new object[] { "All", "Yes", "No" });
+            cbCategory.Location = new Point(453, 134);
+            cbCategory.Margin = new Padding(4, 3, 4, 3);
+            cbCategory.Name = "cbCategory";
+            cbCategory.Size = new Size(199, 23);
+            cbCategory.TabIndex = 175;
+            cbCategory.SelectedIndexChanged += cbCategory_SelectedIndexChanged;
+            // 
+            // txtFilterValue
+            // 
+            txtFilterValue.Location = new Point(672, 134);
+            txtFilterValue.Margin = new Padding(4, 3, 4, 3);
+            txtFilterValue.Name = "txtFilterValue";
+            txtFilterValue.PlaceholderText = "بحث باسم العنصر";
+            txtFilterValue.Size = new Size(199, 23);
+            txtFilterValue.TabIndex = 174;
+            txtFilterValue.TextChanged += txtFilterValue_TextChanged;
+            // 
+            // errorProvider1
+            // 
+            errorProvider1.ContainerControl = this;
+            // 
             // frmEditPurchaseInvoiceItems
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(884, 751);
+            ClientSize = new Size(884, 789);
+            Controls.Add(cbCategory);
+            Controls.Add(txtFilterValue);
             Controls.Add(lblSelectedItemsCount);
             Controls.Add(label5);
             Controls.Add(lblAvailableItemsCount);
@@ -184,11 +217,13 @@
             Controls.Add(lblTitle);
             Controls.Add(dgvAvailableItems);
             Controls.Add(dgvSelectedItems);
+            FormBorderStyle = FormBorderStyle.None;
             Name = "frmEditPurchaseInvoiceItems";
             Text = "frmEditPurchaseInvoiceItems";
             Load += frmEditPurchaseInvoiceItems_Load;
             ((System.ComponentModel.ISupportInitialize)dgvSelectedItems).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvAvailableItems).EndInit();
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -205,5 +240,8 @@
         private Label label3;
         private Label lblSelectedItemsCount;
         private Label label5;
+        private ComboBox cbCategory;
+        private TextBox txtFilterValue;
+        private ErrorProvider errorProvider1;
     }
 }

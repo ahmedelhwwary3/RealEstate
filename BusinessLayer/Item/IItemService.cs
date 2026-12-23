@@ -4,5 +4,5 @@ namespace BusinessLayer.Item;
 
 public interface IItemService
 {
-    List<AvailableItemResponse> GetAvailableItems();
+    List<AvailableItemResponse> SearchAvailableItems(SearchAvailableItemsRequest request);
 }

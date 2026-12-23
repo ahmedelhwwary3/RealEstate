@@ -1,5 +1,7 @@
 ﻿using DataAccessLayer.Repositories.Items.DTOs;
+using DataAccessLayer.Repositories.Items.Enums;
 using RealEstate.Global.Controls;
+using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
 using System;
 using System.Collections.Generic;
@@ -20,43 +22,91 @@ namespace RealEstate.PurchaseInvoices
             public BindingList<SelectedItemRequest> SelectedItems { get; set; }
         }
         public event EventHandler<ItemSelectedEventArgs> OnItemsSelected;
-        private BindingList<SelectedItemRequest> _selectedItems;
+        private BindingList<SelectedItemRequest> _selectedItems= new BindingList<SelectedItemRequest>();
+        private string _colSelect = "colSelect";
+        private SearchAvailableItemsRequest _search=new SearchAvailableItemsRequest();
         public frmEditPurchaseInvoiceItems()
         {
             InitializeComponent();
         }
+        private bool ValidateSelectedItems()
+        {
+            foreach (var item in _selectedItems)
+            {
+                if (item.Quantity <= 0)
+                {
+                    MessageBox.Show(Messages.InvalidQuantity);
+                    return false;
+                }
+
+                if (item.UnitCost <= 0)
+                {
+                    MessageBox.Show(Messages.InvalidUnitCost);
+                    return false;
+                }
+            }
+
+            return true;
+        }
 
         private void btnSave_Click(object sender, EventArgs e)
-        {
+        { 
+            if (!this.ValidateChildren()|| !ValidateSelectedItems())
+                return;
+
             OnItemsSelected?.Invoke(this, new ItemSelectedEventArgs { SelectedItems = _selectedItems });
             this.Hide();
         }
 
         private void frmEditPurchaseInvoiceItems_Load(object sender, EventArgs e)
-        {
-            var availableItems = _itemService.GetAvailableItems();
-            dgvAvailableItems.DataSource = availableItems;
-            SetupAvailabelItemsGrid(); 
-            _selectedItems = new BindingList<SelectedItemRequest>();
-            RefreshAvailableItemsCount();
-            RefreshSelectedItemsCount();
+        { 
+            SetupAvailabelItemsGrid();  
+            SearchAvailableItems();
+            cbCategory.FillComboBox<enItemCategory>(Messages.AllCategories);
             SetupSelectedItemsGrid();
+        }
+
+        private void SearchAvailableItems()
+        {
+            var availableItems = _itemService.SearchAvailableItems(_search); 
+            dgvAvailableItems.DataSource = availableItems;
+
+            foreach (DataGridViewRow availableRow in dgvAvailableItems.Rows)
+            {
+                if (availableRow.IsNewRow)
+                    continue;
+
+                long availableItemId = Convert.ToInt64(
+                    availableRow.Cells[nameof(AvailableItemResponse.ItemId)].Value); 
+                var chk = availableRow.Cells[_colSelect]; 
+                chk.Value = _selectedItems.Any(i => i.ItemId == availableItemId);
+            }
+            RefreshAvailableItemsCount(); 
         }
 
         private void SetupAvailabelItemsGrid()
         {
-            DataGridViewCheckBoxColumn chk = new DataGridViewCheckBoxColumn
+            if (dgvAvailableItems.Columns.Contains(_colSelect))
+                return;
+
+            var chk = new DataGridViewCheckBoxColumn
             {
-                Name = "colSelect",
-                HeaderText = "اختيار",
-                Width = 60
+                Name = _colSelect,
+                HeaderText = Messages.Select,
+                Width = 60,
+                ReadOnly = false
             };
+
             dgvAvailableItems.Columns.Insert(0, chk);
+
             dgvAvailableItems.ReadOnly = false;
             dgvAvailableItems.AllowUserToAddRows = false;
             dgvAvailableItems.AllowUserToDeleteRows = false;
 
-            chk.ReadOnly = false;
+            foreach (DataGridViewColumn column in dgvAvailableItems.Columns)
+            {
+                column.ReadOnly = column.Name != _colSelect;
+            }
         }
 
         private void RefreshAvailableItemsCount()
@@ -64,14 +114,14 @@ namespace RealEstate.PurchaseInvoices
             lblAvailableItemsCount.Text = dgvAvailableItems.Rows.Count.ToString("N0");
         }
 
-        private void RefreshSelectedItemsCount()
+        private void RefreshSelectedItemsCount(object sender,EventArgs e)
         {
             lblSelectedItemsCount.Text = dgvSelectedItems.Rows.Count.ToString("N0");
         }
 
         private void dgvAvailableItems_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
-            if (dgvAvailableItems.Columns.Count != 4)
+            if (dgvAvailableItems.Columns.Count != 5 && dgvAvailableItems.Columns.Count != 4)
                 throw new Exception();
 
             dgvAvailableItems.Columns[nameof(AvailableItemResponse.ItemId)].Visible = false;
@@ -81,8 +131,8 @@ namespace RealEstate.PurchaseInvoices
             dgvAvailableItems.Columns[nameof(AvailableItemResponse.Unit)].HeaderText = Messages.Unit;
 
             dgvAvailableItems.Columns[nameof(AvailableItemResponse.ItemName)].Width = 120;
-            dgvAvailableItems.Columns[nameof(AvailableItemResponse.Category)].Width = 125;
-            dgvAvailableItems.Columns[nameof(AvailableItemResponse.Unit)].Width = 125;
+            dgvAvailableItems.Columns[nameof(AvailableItemResponse.Category)].Width = 120;
+            dgvAvailableItems.Columns[nameof(AvailableItemResponse.Unit)].Width = 120;
 
             dgvAvailableItems.Columns[nameof(AvailableItemResponse.ItemName)].DisplayIndex = 0;
             dgvAvailableItems.Columns[nameof(AvailableItemResponse.Category)].DisplayIndex = 1;
@@ -96,13 +146,13 @@ namespace RealEstate.PurchaseInvoices
 
             dgvSelectedItems.Columns[nameof(SelectedItemRequest.ItemId)].Visible = false;
 
-            dgvSelectedItems.Columns[nameof(SelectedItemRequest.Quantity)].HeaderText = Messages. Quantity;
+            dgvSelectedItems.Columns[nameof(SelectedItemRequest.Quantity)].HeaderText = Messages.Quantity;
             dgvSelectedItems.Columns[nameof(SelectedItemRequest.ItemName)].HeaderText = Messages.ItemName;
             dgvSelectedItems.Columns[nameof(SelectedItemRequest.UnitCost)].HeaderText = Messages.UnitCost;
 
-            dgvSelectedItems.Columns[nameof(SelectedItemRequest.Quantity)].Width = 120;
-            dgvSelectedItems.Columns[nameof(SelectedItemRequest.ItemName)].Width = 125;
-            dgvSelectedItems.Columns[nameof(SelectedItemRequest.UnitCost)].Width = 125;
+            dgvSelectedItems.Columns[nameof(SelectedItemRequest.Quantity)].Width = 100;
+            dgvSelectedItems.Columns[nameof(SelectedItemRequest.ItemName)].Width = 110;
+            dgvSelectedItems.Columns[nameof(SelectedItemRequest.UnitCost)].Width = 100;
 
             dgvSelectedItems.Columns[nameof(SelectedItemRequest.ItemName)].DisplayIndex = 0;
             dgvSelectedItems.Columns[nameof(SelectedItemRequest.UnitCost)].DisplayIndex = 1;
@@ -141,6 +191,8 @@ namespace RealEstate.PurchaseInvoices
 
             dgvSelectedItems.Columns[nameof(SelectedItemRequest.UnitCost)]
                 .ReadOnly = false;
+
+            dgvSelectedItems.RowStateChanged += RefreshSelectedItemsCount;
         }
 
         private void dgvAvailableItems_CellValueChanged(object sender, DataGridViewCellEventArgs e)
@@ -148,15 +200,15 @@ namespace RealEstate.PurchaseInvoices
             if (e.RowIndex < 0 || e.ColumnIndex < 0)
                 return;
 
-            if (dgvAvailableItems.Columns[e.ColumnIndex].Name != "colSelect")
+            if (dgvAvailableItems.Columns[e.ColumnIndex].Name != _colSelect)
                 return;
 
-            DataGridViewRow row = dgvAvailableItems.Rows[e.RowIndex];
+            var row = dgvAvailableItems.Rows[e.RowIndex];
 
-            long itemId = Convert.ToInt64(row.Cells["ItemId"].Value);
+            long itemId = Convert.ToInt64(row.Cells[nameof(SelectedItemRequest.ItemId)].Value);
 
             bool isSelected = Convert.ToBoolean(
-                row.Cells["colSelect"].Value);
+                row.Cells[_colSelect].Value);
 
             if (isSelected)
             {
@@ -181,7 +233,7 @@ namespace RealEstate.PurchaseInvoices
                     .FirstOrDefault(x => x.ItemId == itemId);
 
                 if (selectedItem != null)
-                    _selectedItems.Remove(selectedItem);
+                    _selectedItems.Remove(selectedItem); 
             }
         }
 
@@ -195,30 +247,38 @@ namespace RealEstate.PurchaseInvoices
                 if (!decimal.TryParse(e.FormattedValue?.ToString(), out decimal value))
                 {
                     e.Cancel = true;
-
-                    MessageBox.Show(
-                        Messages.InvalidNumber,
-                        Messages.Warning,
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-
+                    errorProvider1.SetError(dgvSelectedItems, Messages.InvalidNumber);  
                     return;
                 }
 
                 if (columnName == nameof(SelectedItemRequest.Quantity) && value <= 0)
                 {
                     e.Cancel = true;
-                    MessageBox.Show(Messages.InvalidQuantity);
+                    errorProvider1.SetError(dgvSelectedItems, Messages.InvalidQuantity);
                     return;
                 }
 
-                if (columnName == nameof(SelectedItemRequest.UnitCost) && value < 0)
+                if (columnName == nameof(SelectedItemRequest.UnitCost) && value <= 0)
                 {
                     e.Cancel = true;
-                    MessageBox.Show(Messages.InvalidUnitCost);
+                    errorProvider1.SetError(dgvSelectedItems, Messages.InvalidUnitCost); 
+                    return;
                 }
             }
+            e.Cancel = false;
         }
 
+        private void txtFilterValue_TextChanged(object sender, EventArgs e)
+        {
+            _search.ItemName = txtFilterValue.Text.Trim();
+            SearchAvailableItems();
+
+        }
+
+        private void cbCategory_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            _search.Category = cbCategory.MapEnumValue<enItemCategory>();
+            SearchAvailableItems();
+        }
     }
 }
