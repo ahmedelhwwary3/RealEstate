@@ -9,6 +9,7 @@ using DataAccessLayer.Repositories.Expenses.Enums;
 using DataAccessLayer.Repositories.Items.Enums;
 using DataAccessLayer.Repositories.People.DTOs;
 using DataAccessLayer.Repositories.People.Enums;
+using DataAccessLayer.Repositories.PurchaseInvoiceItems.DTOs;
 using DataAccessLayer.Repositories.ReceiptAllocations.DTOs;
 using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
 using DataAccessLayer.Repositories.RentalContracts.DTOs;
@@ -150,6 +151,14 @@ namespace RealEstate.Global.Extensions
                 case nameof(RecieptItemResponse.AllocationType):
                     SetEnumText(e, typeof(enReceiptAllocationType));
                     break;
+
+                case nameof(InvoiceItemResponse.ItemCategory):
+                    SetEnumText(e, typeof(enItemCategory));
+                    break;
+
+                case nameof(InvoiceItemResponse.ItemUnit):
+                    SetEnumText(e, typeof(enItemUnit));
+                    break; 
             }
 
         }

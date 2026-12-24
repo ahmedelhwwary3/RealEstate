@@ -48,6 +48,8 @@
             dtpMin = new DateTimePicker();
             label6 = new Label();
             cbPaymentStatus = new ComboBox();
+            addInvoiceToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuItem1 = new ToolStripSeparator();
             ((System.ComponentModel.ISupportInitialize)dgvPaymentAllocations).BeginInit();
             contextMenuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -101,7 +103,7 @@
             label2.Tag = "MainTitle";
             label2.Text = "إدارة مدفوعات الموردين";
             // 
-            // dgvPayments
+            // dgvPaymentAllocations
             // 
             dgvPaymentAllocations.AllowUserToAddRows = false;
             dgvPaymentAllocations.AllowUserToDeleteRows = false;
@@ -118,9 +120,9 @@
             // 
             // contextMenuStrip1
             // 
-            contextMenuStrip1.Items.AddRange(new ToolStripItem[] { addPaymentToolStripMenuItem, deletePaymentToolStripMenuItem });
+            contextMenuStrip1.Items.AddRange(new ToolStripItem[] { addPaymentToolStripMenuItem, addInvoiceToolStripMenuItem, toolStripMenuItem1, deletePaymentToolStripMenuItem });
             contextMenuStrip1.Name = "contextMenuStrip1";
-            contextMenuStrip1.Size = new Size(197, 102);
+            contextMenuStrip1.Size = new Size(197, 146);
             contextMenuStrip1.Opening += contextMenuStrip1_Opening;
             // 
             // addPaymentToolStripMenuItem
@@ -260,6 +262,20 @@
             cbPaymentStatus.TabIndex = 206;
             cbPaymentStatus.SelectedIndexChanged += cbPaymentStatus_SelectedIndexChanged;
             // 
+            // addInvoiceToolStripMenuItem
+            // 
+            addInvoiceToolStripMenuItem.Image = Properties.Resources.invoice;
+            addInvoiceToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            addInvoiceToolStripMenuItem.Name = "addInvoiceToolStripMenuItem";
+            addInvoiceToolStripMenuItem.Size = new Size(196, 38);
+            addInvoiceToolStripMenuItem.Text = "إضافة فاتورة جديدة";
+            addInvoiceToolStripMenuItem.Click += addInvoiceToolStripMenuItem_Click;
+            // 
+            // toolStripMenuItem1
+            // 
+            toolStripMenuItem1.Name = "toolStripMenuItem1";
+            toolStripMenuItem1.Size = new Size(193, 6);
+            // 
             // frmSupplierPaymentManagement
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -312,5 +328,7 @@
         private ContextMenuStrip contextMenuStrip1;
         private ToolStripMenuItem addPaymentToolStripMenuItem;
         private ToolStripMenuItem deletePaymentToolStripMenuItem;
+        private ToolStripMenuItem addInvoiceToolStripMenuItem;
+        private ToolStripSeparator toolStripMenuItem1;
     }
 }

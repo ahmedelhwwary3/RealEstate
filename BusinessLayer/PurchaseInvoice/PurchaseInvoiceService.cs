@@ -125,9 +125,19 @@ public class PurchaseInvoiceService : IPurchaseInvoiceService
         }
     }
 
+    public GetInvoiceDetailsResponse? GetInvoiceDetails(long invoiceId)
+    {
+        return _repo.GetInvoiceDetails(invoiceId); 
+    }
+
     public GetPeriodResponse? GetPeriod(GetPurchaseInvoicesPeriodRequest request)
     {
         return _repo.GetPeriod(request);
+    }
+
+    public long? GetPersonId(long invoiceId)
+    {
+        return _repo.GetPersonId(invoiceId);
     }
 
     public decimal? GetRemainingAmount(long purchaseInvoiceId)

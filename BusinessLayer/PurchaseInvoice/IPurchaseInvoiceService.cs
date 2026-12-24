@@ -10,4 +10,6 @@ public interface IPurchaseInvoiceService
     List<LookupDTO> GetUnpaidCompletedInvoicesLookUp(long personId);
     decimal? GetRemainingAmount(long purchaseInvoiceId);
     IsSuccessResponse DeleteWithPaymentsAndItems(long purchaseInvoiceId ,long userId);
+    long? GetPersonId(long invoiceId);
+    GetInvoiceDetailsResponse? GetInvoiceDetails(long invoiceId);
 }

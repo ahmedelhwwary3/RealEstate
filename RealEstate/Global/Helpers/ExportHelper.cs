@@ -10,6 +10,7 @@ using DataAccessLayer.Repositories.Expenses.Enums;
 using DataAccessLayer.Repositories.Items.Enums;
 using DataAccessLayer.Repositories.People.DTOs;
 using DataAccessLayer.Repositories.People.Enums;
+using DataAccessLayer.Repositories.PurchaseInvoiceItems.DTOs;
 using DataAccessLayer.Repositories.ReceiptAllocations.DTOs;
 using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
 using DataAccessLayer.Repositories.RentalContracts.DTOs;
@@ -286,6 +287,12 @@ namespace RealEstate.Global.Helpers
 
                  nameof(RecieptItemResponse.AllocationType)
                  =>typeof(enReceiptAllocationType),
+
+                nameof(InvoiceItemResponse.UnitCost)
+             => typeof(enItemUnit),
+
+                nameof(InvoiceItemResponse.ItemCategory)
+                 => typeof(enItemCategory),
 
                 _ => null
             };

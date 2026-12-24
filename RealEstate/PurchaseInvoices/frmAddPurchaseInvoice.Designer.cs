@@ -199,6 +199,8 @@
             dgvInvoiceItems.ReadOnly = true;
             dgvInvoiceItems.Size = new Size(633, 351);
             dgvInvoiceItems.TabIndex = 22;
+            dgvInvoiceItems.CellFormatting += dgvInvoiceItems_CellFormatting;
+            dgvInvoiceItems.DataBindingComplete += dgvInvoiceItems_DataBindingComplete;
             // 
             // gbInvoiceDetails
             // 

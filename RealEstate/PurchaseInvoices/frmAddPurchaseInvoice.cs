@@ -1,7 +1,9 @@
 ﻿using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Items.DTOs;
+using DataAccessLayer.Repositories.PurchaseInvoiceItems.DTOs;
 using DataAccessLayer.Repositories.PurchaseInvoices.DTOs;
 using RealEstate.Global.Controls;
+using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
 using SmartPOS_UILayer.Global;
 using System;
@@ -24,7 +26,7 @@ namespace RealEstate.PurchaseInvoices
         private enum enTabIndex
         {
             Person = 0, Invoice = 1
-        } 
+        }
         private decimal _totalAmount = 0;
         public frmAddPurchaseInvoice()
         {
@@ -51,7 +53,7 @@ namespace RealEstate.PurchaseInvoices
             btnSave.Enabled = false;
             tpInvoice.Enabled = false;
             this.AcceptButton = ctrlSearchPerson1.SearchButton;
-            SetDefaultValues(); 
+            SetDefaultValues();
         }
 
         private void SetDefaultValues()
@@ -61,7 +63,7 @@ namespace RealEstate.PurchaseInvoices
             lblTotalAmount.Text = 0.ToString();
             txtAdditionalCosts.Clear();
             txtDiscountAmount.Clear();
-        } 
+        }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
@@ -70,7 +72,7 @@ namespace RealEstate.PurchaseInvoices
                 MessageBox.Show(Messages.EmptyInvoiceText,
                     Messages.EmptyInvoiceCaption,
                     MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);  
+                    MessageBoxIcon.Warning);
                 return;
             }
 
@@ -83,13 +85,13 @@ namespace RealEstate.PurchaseInvoices
 
             var request = new AddPurchaseInvoiceRequest
             {
-                AddtionalCosts=Convert.ToDecimal(txtAdditionalCosts.Text.Trim()),
-                DiscountAmount= Convert.ToDecimal(txtDiscountAmount.Text.Trim()),
-                InvoiceDate=DateOnly.FromDateTime(dtpInvoiceDate.Value),
-                UserId=Session.User.UserId,
-                PersonId= _personId,
-                Notes =txtNotes.Text.Trim(),
-                InvoiceItems =itemsRequest
+                AddtionalCosts = Convert.ToDecimal(txtAdditionalCosts.Text.Trim()),
+                DiscountAmount = Convert.ToDecimal(txtDiscountAmount.Text.Trim()),
+                InvoiceDate = DateOnly.FromDateTime(dtpInvoiceDate.Value),
+                UserId = Session.User.UserId,
+                PersonId = _personId,
+                Notes = txtNotes.Text.Trim(),
+                InvoiceItems = itemsRequest
             };
 
             var addResponse = _purchaseInvoiceService.Add(request);
@@ -129,7 +131,7 @@ namespace RealEstate.PurchaseInvoices
         {
             dgvInvoiceItems.DataSource = e.SelectedItems;
             _selectedItems = e.SelectedItems.ToList();
-            RefreshInvoiceDetails( );
+            RefreshInvoiceDetails();
             lblCount.Text = dgvInvoiceItems.Rows.Count.ToString("N0");
         }
 
@@ -170,6 +172,35 @@ namespace RealEstate.PurchaseInvoices
                 txtDiscountAmount.Text = 0.ToString();
             }
             RefreshFinalTotalAmount();
+        }
+
+        private void dgvInvoiceItems_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            dgvInvoiceItems.SetEnumFormatting(e);
+        }
+
+        private void dgvInvoiceItems_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            if (dgvInvoiceItems.Columns.Count != 4)
+                throw new Exception();
+
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.ItemId)].Visible = false;
+
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.ItemName)].HeaderText = Messages.ItemName;
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.Quantity)].HeaderText = Messages.Quantity;
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.UnitCost)].HeaderText = Messages.UnitCost;
+
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.UnitCost)].Width = 110;
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.ItemName)].Width = 130;
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.Quantity)].Width = 110;
+
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.ItemName)].DisplayIndex = 0;  
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.UnitCost)].DisplayIndex = 1;
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.Quantity)].DisplayIndex = 2;
+
+            dgvInvoiceItems.SetCountFormat(
+                nameof(SelectedItemRequest.UnitCost),
+                nameof(SelectedItemRequest.Quantity));
         }
     }
 }

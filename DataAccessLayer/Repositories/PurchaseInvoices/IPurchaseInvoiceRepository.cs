@@ -12,6 +12,8 @@ namespace RepositoryLayer.Repositories.PurchaseInvoices
         decimal? GetRemainingAmount(long purchaseInvoiceId);
         List<LookupDTO> GetUnpaidCompletedInvoicesLookUp(long personId);
         PurchaseInvoice? GetWithPaymentsAndItems(long purchaseInvoiceId);
+        long? GetPersonId(long invoiceId); 
+        GetInvoiceDetailsResponse? GetInvoiceDetails(long invoiceId);
     }
 
 }

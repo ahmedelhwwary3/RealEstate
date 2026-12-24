@@ -9,6 +9,7 @@ using DataAccessLayer.Repositories.Users.Enums;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
+using RealEstate.PurchaseInvoices;
 using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
@@ -154,7 +155,7 @@ namespace RealEstate.SupplierPayments
         {
             long purchaseInvoiceId = (long)dgvPaymentAllocations.CurrentRow.Cells[nameof(SupplierPaymentAllocationItemResponse.PurchaseInvoiceId)].Value;
             long personId = (long)dgvPaymentAllocations.CurrentRow.Cells[nameof(SupplierPaymentAllocationItemResponse.PersonId)].Value;
-            frmAddSupplierPayment frm = new frmAddSupplierPayment(personId, purchaseInvoiceId);
+            frmAddSupplierPayment frm = new frmAddSupplierPayment(purchaseInvoiceId,frmAddSupplierPayment.enMode.Invoice);
             frm.ShowDialog();
             frmSupplierPaymentManagement_Load(sender, e);
         }
@@ -162,7 +163,7 @@ namespace RealEstate.SupplierPayments
         private void deletePaymentToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var cells = dgvPaymentAllocations.CurrentRow.Cells;
-            long purchaseInvoiceId = (long)cells[nameof(SupplierPaymentAllocationItemResponse.PurchaseInvoiceId)].Value;
+            long purchaseInvoiceId = (long)cells[nameof(SupplierPaymentAllocationItemResponse.SupplierPaymentId)].Value;
 
             if (MessageBox.Show(
                  Messages.ConfirmDeletePaymentText,
@@ -202,6 +203,13 @@ namespace RealEstate.SupplierPayments
             deletePaymentToolStripMenuItem.Enabled = Session.User.UserType == enUserType.Admin;
             addPaymentToolStripMenuItem.Enabled = remainingAmount > 0;
 
+        }
+
+        private void addInvoiceToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddPurchaseInvoice frm = new frmAddPurchaseInvoice();
+            frm.ShowDialog();
+            frmSupplierPaymentManagement_Load(sender, e);
         }
     }
 }

@@ -42,6 +42,7 @@
             addToolStripMenuItem = new ToolStripMenuItem();
             detailsToolStripMenuItem = new ToolStripMenuItem();
             addPaymentToolStripMenuItem = new ToolStripMenuItem();
+            deleteToolStripMenuItem = new ToolStripMenuItem();
             btnAddInvoice = new Button();
             dtpMax = new DateTimePicker();
             label5 = new Label();
@@ -51,7 +52,7 @@
             txtFilterValue = new TextBox();
             btnRefresh = new Button();
             label2 = new Label();
-            deleteToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuItem1 = new ToolStripSeparator();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel41.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvPurchaseInvoices).BeginInit();
@@ -170,9 +171,9 @@
             // 
             // contextMenuStrip1
             // 
-            contextMenuStrip1.Items.AddRange(new ToolStripItem[] { addToolStripMenuItem, detailsToolStripMenuItem, addPaymentToolStripMenuItem, deleteToolStripMenuItem });
+            contextMenuStrip1.Items.AddRange(new ToolStripItem[] { addToolStripMenuItem, detailsToolStripMenuItem, addPaymentToolStripMenuItem, toolStripMenuItem1, deleteToolStripMenuItem });
             contextMenuStrip1.Name = "contextMenuStrip1";
-            contextMenuStrip1.Size = new Size(197, 178);
+            contextMenuStrip1.Size = new Size(197, 184);
             contextMenuStrip1.Opening += contextMenuStrip1_Opening;
             // 
             // addToolStripMenuItem
@@ -201,6 +202,15 @@
             addPaymentToolStripMenuItem.Size = new Size(196, 38);
             addPaymentToolStripMenuItem.Text = "إضافة دفعة للفاتورة";
             addPaymentToolStripMenuItem.Click += addPaymentToolStripMenuItem_Click;
+            // 
+            // deleteToolStripMenuItem
+            // 
+            deleteToolStripMenuItem.Image = Properties.Resources.delete;
+            deleteToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
+            deleteToolStripMenuItem.Size = new Size(196, 38);
+            deleteToolStripMenuItem.Text = "حذف الفاتورة";
+            deleteToolStripMenuItem.Click += deleteToolStripMenuItem_Click;
             // 
             // btnAddInvoice
             // 
@@ -300,14 +310,10 @@
             label2.Tag = "";
             label2.Text = "إدارة فواتير الشراء";
             // 
-            // deleteToolStripMenuItem
+            // toolStripMenuItem1
             // 
-            deleteToolStripMenuItem.Image = Properties.Resources.delete;
-            deleteToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
-            deleteToolStripMenuItem.Size = new Size(196, 38);
-            deleteToolStripMenuItem.Text = "حذف الفاتورة";
-            deleteToolStripMenuItem.Click += deleteToolStripMenuItem_Click;
+            toolStripMenuItem1.Name = "toolStripMenuItem1";
+            toolStripMenuItem1.Size = new Size(193, 6);
             // 
             // frmPurchaseInvoicesManagement
             // 
@@ -367,5 +373,6 @@
         private ToolStripMenuItem detailsToolStripMenuItem;
         private ToolStripMenuItem addPaymentToolStripMenuItem;
         private ToolStripMenuItem deleteToolStripMenuItem;
+        private ToolStripSeparator toolStripMenuItem1;
     }
 }

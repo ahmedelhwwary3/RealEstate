@@ -181,7 +181,7 @@ namespace RealEstate.PurchaseInvoices
         {
             long invoiceId = (long)dgvPurchaseInvoices.CurrentRow.Cells[nameof(PurchaseInvoicesItemResponse.PurchaseInvoiceId)].Value;
             long personId = (long)dgvPurchaseInvoices.CurrentRow.Cells[nameof(PurchaseInvoicesItemResponse.PersonId)].Value;
-            frmAddSupplierPayment frm = new frmAddSupplierPayment(personId, invoiceId);
+            frmAddSupplierPayment frm = new frmAddSupplierPayment(invoiceId,frmAddSupplierPayment.enMode.Invoice);
             frm.ShowDialog();
             frmPurchaseInvoicesManagement_Load(sender, e);
         }

@@ -737,7 +737,7 @@ GO
 
 
 
-CREATE OR ALTER    PROCEDURE [dbo].[sp_SearchPurchaseInvoices]
+CREATE OR ALTER PROCEDURE [dbo].[sp_SearchPurchaseInvoices]
 (
     @MinDate DATE = NULL,
     @MaxDate DATE = NULL,
@@ -755,24 +755,22 @@ BEGIN
         PI.InvoiceDate,
         PI.PersonId,
         PI.SupplierInvoiceNumber,
-
         PI.DiscountAmount,
         PI.AdditionalCosts,
 
-        ISNULL(Items.ItemsCount, 0) AS ItemsCount,
+        COUNT(II.PurchaseInvoiceId) AS ItemsCount,
+        ISNULL(SUM(II.LineTotal), 0) AS ItemsTotal,
+        ISNULL(Pay.TotalPaid, 0) AS TotalPaid,
 
-        ISNULL(Payments.TotalPaid, 0) AS TotalPaid,
-
-        Invoice.TotalAmount - ISNULL(Payments.TotalPaid, 0)
-            AS DueAmount,
+        ISNULL(SUM(II.LineTotal), 0)
+            - ISNULL(PI.DiscountAmount, 0)
+            + ISNULL(PI.AdditionalCosts, 0) AS DueAmount,
 
         CASE
-            WHEN ISNULL(Payments.TotalPaid, 0) = 0
-                THEN 2
-
-            WHEN ISNULL(Payments.TotalPaid, 0) >= Invoice.TotalAmount
-                THEN 0
-
+            WHEN ISNULL(Pay.TotalPaid, 0) = 0 THEN 2
+            WHEN ISNULL(Pay.TotalPaid, 0) >= ISNULL(SUM(II.LineTotal), 0)
+                 - ISNULL(PI.DiscountAmount, 0)
+                 + ISNULL(PI.AdditionalCosts, 0) THEN 0
             ELSE 1
         END AS PaymentStatus
 
@@ -781,76 +779,49 @@ BEGIN
     INNER JOIN dbo.People P
         ON P.PersonId = PI.PersonId
 
-    OUTER APPLY
-    (
-        SELECT
-            COUNT(*) AS ItemsCount,
-            SUM(PPI.LineTotal) AS ItemsTotal
-        FROM dbo.PurchaseInvoiceItems PPI
-        WHERE PPI.PurchaseInvoiceId = PI.PurchaseInvoiceId
-    ) Items
+    LEFT JOIN dbo.PurchaseInvoiceItems II
+        ON II.PurchaseInvoiceId = PI.PurchaseInvoiceId
 
-    OUTER APPLY
+    LEFT JOIN
     (
-        SELECT
-            SUM(SPA.Amount) AS TotalPaid
-        FROM dbo.SupplierPaymentAllocations SPA
-        WHERE SPA.PurchaseInvoiceId = PI.PurchaseInvoiceId
-    ) Payments
-
-    CROSS APPLY
-    (
-        SELECT CAST(
-            ISNULL(Items.ItemsTotal, 0)
-            - PI.DiscountAmount
-            + PI.AdditionalCosts
-            AS DECIMAL(18,2)
-        ) AS TotalAmount
-    ) Invoice
+        SELECT PurchaseInvoiceId, SUM(Amount) AS TotalPaid
+        FROM dbo.SupplierPaymentAllocations
+        GROUP BY PurchaseInvoiceId
+    ) Pay
+        ON Pay.PurchaseInvoiceId = PI.PurchaseInvoiceId
 
     WHERE
-        dbo.fn_IsDateInRange(
-            PI.InvoiceDate,
-            @MinDate,
-            @MaxDate
-        ) = 1
-
+        (@MinDate IS NULL OR PI.InvoiceDate >= @MinDate)
+        AND (@MaxDate IS NULL OR PI.InvoiceDate < DATEADD(DAY, 1, @MaxDate))
         AND
         (
             @SearchText IS NULL
-            OR CONVERT(NVARCHAR(20), P.PersonId)
-                LIKE N'%' + @SearchText + N'%'
+            OR CONVERT(NVARCHAR(20), P.PersonId) LIKE N'%' + @SearchText + N'%'
             OR P.Phone LIKE N'%' + @SearchText + N'%'
             OR P.FullName LIKE N'%' + @SearchText + N'%'
-            OR PI.SupplierInvoiceNumber
-                LIKE N'%' + @SearchText + N'%'
+            OR PI.SupplierInvoiceNumber LIKE N'%' + @SearchText + N'%'
         )
 
-        AND
-        (
-            @PaymentStatus IS NULL
+    GROUP BY
+        PI.PurchaseInvoiceId,
+        PI.InvoiceDate,
+        PI.PersonId,
+        PI.SupplierInvoiceNumber,
+        PI.DiscountAmount,
+        PI.AdditionalCosts,
+        Pay.TotalPaid
 
-            OR
-            (
-                @PaymentStatus = 0
-                AND ISNULL(Payments.TotalPaid, 0) >= Invoice.TotalAmount
-            )
-
-            OR
-            (
-                @PaymentStatus = 1
-                AND ISNULL(Payments.TotalPaid, 0) > 0
-                AND ISNULL(Payments.TotalPaid, 0) < Invoice.TotalAmount
-            )
-
-            OR
-            (
-                @PaymentStatus = 2
-                AND ISNULL(Payments.TotalPaid, 0) = 0
-            )
-        )
+    HAVING
+        @PaymentStatus IS NULL
+        OR @PaymentStatus =
+            CASE
+                WHEN ISNULL(Pay.TotalPaid, 0) = 0 THEN 2
+                WHEN ISNULL(Pay.TotalPaid, 0) >= ISNULL(SUM(II.LineTotal), 0)
+                     - ISNULL(PI.DiscountAmount, 0)
+                     + ISNULL(PI.AdditionalCosts, 0) THEN 0
+                ELSE 1
+            END
 
     ORDER BY PI.PurchaseInvoiceId DESC;
-
 END;
 GO

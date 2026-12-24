@@ -25,31 +25,39 @@ namespace RealEstate.SupplierPayments
         {
             Person = 0, Payment = 1
         }
-        private enum enMode { Person = 1, None = 2, Invoice = 3 }
-        private enMode _mode;
+        public enum enMode { Person = 1,  Invoice = 2 }
+        public enMode? _mode;
         private long _personId;
         private (long purchaseInvoiceId, decimal? remainingAmount) _invoiceDetails;
         public frmAddSupplierPayment()
         {
             InitializeComponent();
-            _mode = enMode.None;
+            _mode = null;
         }
 
-        public frmAddSupplierPayment(long personId)
+        public frmAddSupplierPayment(long personOrInvoiceId, enMode mode)
         {
             InitializeComponent();
-            _personId = personId;
-            _mode = enMode.Person;
+            if (mode == enMode.Person)
+            { 
+                _personId = personOrInvoiceId;
+                _mode = enMode.Person;
+            }
+            else
+            {
+                var personId = _purchaseInvoiceService.GetPersonId(personOrInvoiceId);
+                if (personId == null)
+                {
+                    _mode = null;
+                    return;
+                }
+                _personId = personId.Value;
+                _invoiceDetails.purchaseInvoiceId = personOrInvoiceId;
+                _invoiceDetails.remainingAmount = _purchaseInvoiceService.GetRemainingAmount(personOrInvoiceId);
+                _mode = enMode.Invoice;
+            }
         }
-
-        public frmAddSupplierPayment(long personId, long purchaseInvoiceId)
-        {
-            InitializeComponent();
-            _personId = personId;
-            _invoiceDetails.purchaseInvoiceId = purchaseInvoiceId;
-            _invoiceDetails.remainingAmount = _purchaseInvoiceService.GetRemainingAmount(purchaseInvoiceId);
-            _mode = enMode.Invoice;
-        }
+         
 
         private void ctrlSearchPerson1_OnPersonFound(object sender, RealEstate.People.Controls.ctrlSearchPerson.PersonFoundEventArgs e)
         {
@@ -66,7 +74,7 @@ namespace RealEstate.SupplierPayments
             btnSave.Enabled = false;
             tpPayment.Enabled = false;
             SetDefaultContractValues();
-            if (_mode == enMode.Person)
+            if (_mode == enMode.Person || _mode == enMode.Invoice)
             {
                 ctrlSearchPerson1.SearchText = _personId.ToString();
                 ctrlSearchPerson1.SearchButton.PerformClick();
