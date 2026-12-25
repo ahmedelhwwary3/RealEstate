@@ -1,6 +1,7 @@
 ﻿using DataAccessLayer;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Repositories.Items.DTOs;
+using Microsoft.EntityFrameworkCore;
 
 namespace RepositoryLayer.Repositories.Items
 {
@@ -23,6 +24,50 @@ namespace RepositoryLayer.Repositories.Items
                     ItemId = i.ItemId,
                     ItemName = i.ItemName
                 }).ToList();
+        }
+
+        public List<ItemResponse> SearchItems(SearchItemsRequest request)
+        {
+            var query = Context.Items
+                .AsNoTracking()
+                .Where(i =>
+                    (string.IsNullOrEmpty(request.SearchText) ||
+                     i.ItemName.Contains(request.SearchText))
+                    &&
+                    (request.Category == null || i.Category == request.Category)
+                    &&
+                    (request.IsActive == null || request.IsActive == i.IsActive));
+
+            return query.Select(i => new ItemResponse
+            {
+                Item_Category = i.Category,
+                IsActive = i.IsActive,
+                ItemName = i.ItemName,
+                Item_Unit = i.Unit,
+                MinimumStock = i.MinimumStock,
+                ItemId = i.ItemId,
+
+                MaterialIssuedItemsQuantity = i.MaterialIssueItems
+                    .Sum(m => (decimal?)m.Quantity) ?? 0,
+
+                InventoryStockQuantity =
+                    (i.PurchaseInvoiceItems.Sum(m => (decimal?)m.Quantity) ?? 0)
+                    -
+                    (i.MaterialIssueItems.Sum(m => (decimal?)m.Quantity) ?? 0),
+
+                PurchaseUnitCostAvg = i.PurchaseInvoiceItems
+                    .Average(m => (decimal?)m.UnitCost) ?? 0,
+
+                PurchaseUnitCostMax = i.PurchaseInvoiceItems
+                    .Max(m => (decimal?)m.UnitCost) ?? 0,
+
+                PurchaseUnitCostMin = i.PurchaseInvoiceItems
+                    .Min(m => (decimal?)m.UnitCost) ?? 0
+
+            })
+            .OrderBy(i => i.ItemName)
+            .ThenBy(i => i.Item_Category)
+            .ToList();
         }
     }
 }

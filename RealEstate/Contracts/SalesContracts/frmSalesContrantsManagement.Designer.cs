@@ -325,7 +325,7 @@
             cbBuildings.AllowDrop = true;
             cbBuildings.DropDownStyle = ComboBoxStyle.DropDownList;
             cbBuildings.FormattingEnabled = true;
-            cbBuildings.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User ItemName", "Is Active", "Full ItemName", "Permissions" });
+            cbBuildings.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User SearchText", "Is IsActive", "Full SearchText", "Permissions" });
             cbBuildings.Location = new Point(400, 296);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
             cbBuildings.Name = "cbInvoices";
@@ -350,7 +350,7 @@
             cbPayementType.AllowDrop = true;
             cbPayementType.DropDownStyle = ComboBoxStyle.DropDownList;
             cbPayementType.FormattingEnabled = true;
-            cbPayementType.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User ItemName", "Is Active", "Full ItemName", "Permissions" });
+            cbPayementType.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User SearchText", "Is IsActive", "Full SearchText", "Permissions" });
             cbPayementType.Location = new Point(30, 296);
             cbPayementType.Margin = new Padding(4, 3, 4, 3);
             cbPayementType.Name = "cbPayementType";

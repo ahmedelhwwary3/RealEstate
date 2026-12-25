@@ -70,7 +70,7 @@
             // 
             btnAddNewReciept.Image = Properties.Resources.add_new;
             btnAddNewReciept.Location = new Point(1119, 276);
-            btnAddNewReciept.Name = "btnAddNewReciept";
+            btnAddNewReciept.Name = "btnAddInvoice";
             btnAddNewReciept.Size = new Size(71, 64);
             btnAddNewReciept.TabIndex = 35;
             btnAddNewReciept.UseVisualStyleBackColor = true;
@@ -194,7 +194,7 @@
             // 
             cbBuildings.DropDownStyle = ComboBoxStyle.DropDownList;
             cbBuildings.FormattingEnabled = true;
-            cbBuildings.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User ItemName", "Is Active", "Full ItemName", "Permissions" });
+            cbBuildings.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User SearchText", "Is IsActive", "Full SearchText", "Permissions" });
             cbBuildings.Location = new Point(77, 287);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
             cbBuildings.Name = "cbInvoices";

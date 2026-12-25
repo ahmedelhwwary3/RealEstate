@@ -1,6 +1,6 @@
 ﻿using DataAccessLayer.Repositories.Items.DTOs;
-using DataAccessLayer.Repositories.PurchaseInvoiceItems.DTOs;
 using DataAccessLayer.Repositories.PurchaseInvoices.DTOs;
+using DataAccessLayer.Repositories.Purchases.DTOs;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;

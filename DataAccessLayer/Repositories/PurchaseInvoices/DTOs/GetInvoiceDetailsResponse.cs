@@ -1,4 +1,4 @@
-﻿using DataAccessLayer.Repositories.PurchaseInvoiceItems.DTOs;
+﻿using DataAccessLayer.Repositories.Purchases.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;

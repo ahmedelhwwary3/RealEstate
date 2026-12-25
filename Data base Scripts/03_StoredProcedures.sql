@@ -825,3 +825,81 @@ BEGIN
     ORDER BY PI.PurchaseInvoiceId DESC;
 END;
 GO
+
+
+
+
+
+
+
+
+CREATE OR ALTER PROCEDURE dbo.SP_GetPurchasedItems
+(
+    @SearchText NVARCHAR(200) = NULL,
+    @Category INT = NULL,
+    @IsActive BIT = NULL,
+    @MinDate DATE = NULL,
+    @MaxDate DATE = NULL
+)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SET @SearchText = NULLIF(LTRIM(RTRIM(@SearchText)), '');
+
+    SELECT
+        PII.PurchaseInvoiceItemId,
+        I.ItemName,
+        I.Category,
+        I.Unit,
+        PII.Quantity,
+        PII.UnitCost,
+        PII.LineTotal,
+        PI.InvoiceDate AS PurchaseDate,
+        PI.SupplierInvoiceNumber AS InvoiceNumber,
+        I.IsActive,
+        PI.PurchaseInvoiceId,
+        I.ItemId,
+        P.FullName AS SupplierName,
+        P.PersonId AS SupplierId
+
+    FROM dbo.PurchaseInvoiceItems PII
+
+    INNER JOIN dbo.Items I
+        ON I.ItemId = PII.ItemId
+
+    INNER JOIN dbo.PurchaseInvoices PI
+        ON PI.PurchaseInvoiceId = PII.PurchaseInvoiceId
+
+    INNER JOIN dbo.People P
+        ON P.PersonId = PI.PersonId
+
+    WHERE
+        (
+            @SearchText IS NULL
+            OR I.ItemName LIKE N'%' + @SearchText + N'%'
+            OR P.FullName LIKE N'%' + @SearchText + N'%'
+            OR P.Phone LIKE N'%' + @SearchText + N'%' 
+            OR P.NationalId LIKE N'%' + @SearchText + N'%'
+            OR PI.SupplierInvoiceNumber LIKE N'%' + @SearchText + N'%'
+            OR CONVERT(NVARCHAR(30), P.PersonId) = @SearchText
+        )
+
+        AND
+        (
+            @Category IS NULL
+            OR I.Category = @Category
+        )
+
+        AND
+        (
+            @IsActive IS NULL
+            OR I.IsActive = @IsActive
+        ) 
+         AND dbo.fn_IsDateInRange(PI.InvoiceDate, @MinDate, @MaxDate) = 1 
+
+    ORDER BY
+        PI.InvoiceDate DESC,
+        PII.PurchaseInvoiceItemId DESC;
+
+END

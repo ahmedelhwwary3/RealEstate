@@ -141,7 +141,7 @@
             // 
             btnAddItem.Location = new Point(458, 50);
             btnAddItem.Margin = new Padding(4, 3, 4, 3);
-            btnAddItem.Name = "btnAddItem";
+            btnAddItem.Name = "btnAddInvoice";
             btnAddItem.Size = new Size(161, 48);
             btnAddItem.TabIndex = 164;
             btnAddItem.Text = "إضافة صنف";

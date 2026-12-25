@@ -3,6 +3,7 @@ using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Repositories.PurchaseInvoiceItems.DTOs;
 using DataAccessLayer.Repositories.PurchaseInvoices.DTOs;
+using DataAccessLayer.Repositories.Purchases.DTOs;
 using DataAccessLayer.Repositories.SupplierPayments.Enums;
 using Microsoft.EntityFrameworkCore;
 

@@ -205,7 +205,7 @@ namespace RealEstate.PurchaseInvoices
             long purchaseInvoiceId = (long)cells[nameof(SupplierPaymentAllocationItemResponse.PurchaseInvoiceId)].Value;
 
             if (MessageBox.Show(
-                 Messages.ConfirmDeletePaymentText,
+                 Messages.ConfirmDeleteInvoiceWithPaymentsText,
                  Messages.ConfirmDeleteCaption,
                  MessageBoxButtons.YesNo,
                  MessageBoxIcon.Warning) == DialogResult.No)

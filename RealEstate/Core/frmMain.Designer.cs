@@ -57,10 +57,16 @@
             toolStripMenuItem5 = new ToolStripSeparator();
             receiptsToolStripMenuItem = new ToolStripMenuItem();
             materialIssuesToolStripMenuItem = new ToolStripMenuItem();
+            purchaseInvoicesAndItemsToolStripMenuItem = new ToolStripMenuItem();
             purchaseInvoicesToolStripMenuItem = new ToolStripMenuItem();
+            purchaseItemsToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuItem8 = new ToolStripSeparator();
+            addInvoiceToolStripMenuItem1 = new ToolStripMenuItem();
             supplierPaymentsToolStripMenuItem = new ToolStripMenuItem();
+            addPaymentToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem4 = new ToolStripSeparator();
             itemsToolStripMenuItem = new ToolStripMenuItem();
+            addItemToolStripMenuItem = new ToolStripMenuItem();
             inventoryStockToolStripMenuItem = new ToolStripMenuItem();
             materialIssueToolStripMenuItem = new ToolStripMenuItem();
             peopleManagementToolStripMenuItem = new ToolStripMenuItem();
@@ -305,30 +311,69 @@
             // 
             // materialIssuesToolStripMenuItem
             // 
-            materialIssuesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { purchaseInvoicesToolStripMenuItem, supplierPaymentsToolStripMenuItem, toolStripMenuItem4, itemsToolStripMenuItem, inventoryStockToolStripMenuItem, materialIssueToolStripMenuItem });
+            materialIssuesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { purchaseInvoicesAndItemsToolStripMenuItem, supplierPaymentsToolStripMenuItem, toolStripMenuItem4, itemsToolStripMenuItem, inventoryStockToolStripMenuItem, materialIssueToolStripMenuItem });
             materialIssuesToolStripMenuItem.Image = Properties.Resources.inventory;
             materialIssuesToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             materialIssuesToolStripMenuItem.Name = "materialIssuesToolStripMenuItem";
             materialIssuesToolStripMenuItem.Size = new Size(247, 68);
             materialIssuesToolStripMenuItem.Text = "المشتريات والمخزون";
             // 
+            // purchaseInvoicesAndItemsToolStripMenuItem
+            // 
+            purchaseInvoicesAndItemsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { purchaseInvoicesToolStripMenuItem, purchaseItemsToolStripMenuItem, toolStripMenuItem8, addInvoiceToolStripMenuItem1 });
+            purchaseInvoicesAndItemsToolStripMenuItem.Image = Properties.Resources.purchase32;
+            purchaseInvoicesAndItemsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            purchaseInvoicesAndItemsToolStripMenuItem.Name = "purchaseInvoicesAndItemsToolStripMenuItem";
+            purchaseInvoicesAndItemsToolStripMenuItem.Size = new Size(253, 38);
+            purchaseInvoicesAndItemsToolStripMenuItem.Text = "المشتريات";
+            // 
             // purchaseInvoicesToolStripMenuItem
             // 
             purchaseInvoicesToolStripMenuItem.Image = Properties.Resources.invoice;
             purchaseInvoicesToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             purchaseInvoicesToolStripMenuItem.Name = "purchaseInvoicesToolStripMenuItem";
-            purchaseInvoicesToolStripMenuItem.Size = new Size(253, 38);
-            purchaseInvoicesToolStripMenuItem.Text = "فواتير المشتريات";
-            purchaseInvoicesToolStripMenuItem.Click += purchaseInvoicesToolStripMenuItem_Click;
+            purchaseInvoicesToolStripMenuItem.Size = new Size(201, 38);
+            purchaseInvoicesToolStripMenuItem.Text = "الفواتير";
+            purchaseInvoicesToolStripMenuItem.Click += purchaseInvoicesToolStripMenuItem_Click_1;
+            // 
+            // purchaseItemsToolStripMenuItem
+            // 
+            purchaseItemsToolStripMenuItem.Image = Properties.Resources.items;
+            purchaseItemsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            purchaseItemsToolStripMenuItem.Name = "purchaseItemsToolStripMenuItem";
+            purchaseItemsToolStripMenuItem.Size = new Size(201, 38);
+            purchaseItemsToolStripMenuItem.Text = "الأصناف";
+            purchaseItemsToolStripMenuItem.Click += purchaseItemsToolStripMenuItem_Click;
+            // 
+            // toolStripMenuItem8
+            // 
+            toolStripMenuItem8.Name = "toolStripMenuItem8";
+            toolStripMenuItem8.Size = new Size(198, 6);
+            // 
+            // addInvoiceToolStripMenuItem1
+            // 
+            addInvoiceToolStripMenuItem1.ImageScaling = ToolStripItemImageScaling.None;
+            addInvoiceToolStripMenuItem1.Name = "addInvoiceToolStripMenuItem1";
+            addInvoiceToolStripMenuItem1.Size = new Size(201, 38);
+            addInvoiceToolStripMenuItem1.Text = "إضافة فاتورة";
+            addInvoiceToolStripMenuItem1.Click += addInvoiceToolStripMenuItem1_Click;
             // 
             // supplierPaymentsToolStripMenuItem
             // 
+            supplierPaymentsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { addPaymentToolStripMenuItem });
             supplierPaymentsToolStripMenuItem.Image = Properties.Resources.payment;
             supplierPaymentsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             supplierPaymentsToolStripMenuItem.Name = "supplierPaymentsToolStripMenuItem";
             supplierPaymentsToolStripMenuItem.Size = new Size(253, 38);
-            supplierPaymentsToolStripMenuItem.Text = "مدفوعات الموردين";
+            supplierPaymentsToolStripMenuItem.Text = "المدفوعات";
             supplierPaymentsToolStripMenuItem.Click += supplierPaymentsToolStripMenuItem_Click;
+            // 
+            // addPaymentToolStripMenuItem
+            // 
+            addPaymentToolStripMenuItem.Name = "addPaymentToolStripMenuItem";
+            addPaymentToolStripMenuItem.Size = new Size(180, 30);
+            addPaymentToolStripMenuItem.Text = "إضافة دفعة";
+            addPaymentToolStripMenuItem.Click += addPaymentToolStripMenuItem_Click;
             // 
             // toolStripMenuItem4
             // 
@@ -337,12 +382,21 @@
             // 
             // itemsToolStripMenuItem
             // 
+            itemsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { addItemToolStripMenuItem });
             itemsToolStripMenuItem.Image = Properties.Resources.items;
             itemsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             itemsToolStripMenuItem.Name = "itemsToolStripMenuItem";
             itemsToolStripMenuItem.Size = new Size(253, 38);
             itemsToolStripMenuItem.Text = "الأصناف";
             itemsToolStripMenuItem.Click += itemsToolStripMenuItem_Click;
+            // 
+            // addItemToolStripMenuItem
+            // 
+            addItemToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            addItemToolStripMenuItem.Name = "addItemToolStripMenuItem";
+            addItemToolStripMenuItem.Size = new Size(182, 30);
+            addItemToolStripMenuItem.Text = "إضافة صنف";
+            addItemToolStripMenuItem.Click += addItemToolStripMenuItem_Click;
             // 
             // inventoryStockToolStripMenuItem
             // 
@@ -500,7 +554,7 @@
         private ToolStripMenuItem الوحداتToolStripMenuItem;
         private ToolStripMenuItem الأرصدةToolStripMenuItem;
         private ToolStripMenuItem الصرفوالحركاتToolStripMenuItem;
-        private ToolStripMenuItem purchaseInvoicesToolStripMenuItem;
+        private ToolStripMenuItem purchaseInvoicesAndItemsToolStripMenuItem;
         private ToolStripSeparator toolStripMenuItem1;
         private ToolStripMenuItem usersToolStripMenuItem1;
         private ToolStripMenuItem companyInformationToolStripMenuItem2;
@@ -534,5 +588,12 @@
         private ToolStripSeparator toolStripMenuItem3;
         private ToolStripMenuItem addRentalContractToolStripMenuItem;
         private ToolStripMenuItem rentalDepositsToolStripMenuItem;
+        private ToolStripMenuItem purchaseInvoicesToolStripMenuItem;
+        private ToolStripMenuItem purchaseItemsToolStripMenuItem;
+        private ToolStripSeparator toolStripMenuItem8;
+        private ToolStripMenuItem addInvoiceToolStripMenuItem1;
+        private ToolStripMenuItem إدارةالمدفوعاتToolStripMenuItem;
+        private ToolStripMenuItem addPaymentToolStripMenuItem;
+        private ToolStripMenuItem addItemToolStripMenuItem;
     }
 }

@@ -1,4 +1,6 @@
-﻿using DataAccessLayer.Repositories.PurchaseInvoices.DTOs;
+﻿using DataAccessLayer.DTOs;
+using DataAccessLayer.Repositories.PurchaseInvoiceItems.DTOs;
+using DataAccessLayer.Repositories.PurchaseInvoices.DTOs;
 using DataAccessLayer.Repositories.Purchases.DTOs;
 using DataAccessLayer.Repositories.Sales.DTOs;
 using System;
@@ -12,5 +14,7 @@ namespace BusinessLayer.Purchase
     {
         GetPurchasesOverviewResponse GetPurchaseOverview();
         List<PurchaseInvoicesItemResponse> SearchPurchaseInvoices(SearchPurchaseInvoicesRequest request);
+        List<PurchasedItemResponse> SearchItems(SearchPurchasedItemsRequest request);
+
     }
 }

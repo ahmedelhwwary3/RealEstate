@@ -115,12 +115,6 @@ namespace RealEstate.Core
             frm.ShowDialog();
         }
 
-        private void purchaseInvoicesToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            frmPurchaseInvoicesManagement frm = new frmPurchaseInvoicesManagement();
-            frm.ShowDialog();
-        }
-
         private void supplierPaymentsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmSupplierPaymentManagement frm = new frmSupplierPaymentManagement();
@@ -244,6 +238,36 @@ namespace RealEstate.Core
         private void rentalDepositsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmRentalDepositsDashboard frm = new frmRentalDepositsDashboard();
+            frm.ShowDialog();
+        }
+
+        private void purchaseInvoicesToolStripMenuItem_Click_1(object sender, EventArgs e)
+        {
+            frmPurchaseInvoicesManagement frm = new frmPurchaseInvoicesManagement();
+            frm.ShowDialog();
+        }
+
+        private void purchaseItemsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmPurchasedItemsManagement frm = new frmPurchasedItemsManagement();
+            frm.ShowDialog();
+        }
+
+        private void addInvoiceToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            frmAddPurchaseInvoice frm = new frmAddPurchaseInvoice();
+            frm.ShowDialog();
+        }
+
+        private void addPaymentToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddSupplierPayment frm = new frmAddSupplierPayment();
+            frm.ShowDialog();
+        }
+
+        private void addItemToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddEditItem frm = new frmAddEditItem();
             frm.ShowDialog();
         }
     }

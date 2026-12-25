@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DataAccessLayer.Repositories.PurchaseInvoiceItems.DTOs
+namespace DataAccessLayer.Repositories.Purchases.DTOs
 {
     public class InvoiceItemResponse
     {

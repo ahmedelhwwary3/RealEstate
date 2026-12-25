@@ -76,7 +76,7 @@
             cbPaymentStatus.AllowDrop = true;
             cbPaymentStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cbPaymentStatus.FormattingEnabled = true;
-            cbPaymentStatus.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User ItemName", "Is Active", "Full ItemName", "Permissions" });
+            cbPaymentStatus.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User SearchText", "Is IsActive", "Full SearchText", "Permissions" });
             cbPaymentStatus.Location = new Point(32, 298);
             cbPaymentStatus.Margin = new Padding(4, 3, 4, 3);
             cbPaymentStatus.Name = "cbPaymentStatus";

@@ -83,7 +83,7 @@
             // 
             btnAddNewReciept.Image = Properties.Resources.add_new;
             btnAddNewReciept.Location = new Point(1120, 276);
-            btnAddNewReciept.Name = "btnAddNewReciept";
+            btnAddNewReciept.Name = "btnAddInvoice";
             btnAddNewReciept.Size = new Size(71, 64);
             btnAddNewReciept.TabIndex = 199;
             btnAddNewReciept.UseVisualStyleBackColor = true;

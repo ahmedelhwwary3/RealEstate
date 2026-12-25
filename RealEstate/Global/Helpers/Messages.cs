@@ -8,6 +8,21 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string SupplierName = "اسم المورد";
+        public const string SupplierId = "المورد Id";
+        public const string LineTotal = "الإجمالي";
+        public const string PurchaseDate = "تاريخ الشراء";
+        public const string InvoiceNumber = "رقم الفاتورة";
+        public const string ConfirmDeleteInvoiceWithPaymentsText = "هل أنت متأكد من حذف هذه الفاتورة بمدفوعاتها من النظام؟";
+        public const string ConfirmDeactivateItemText = "هل أنت متأكد من تعطيل هذا الصنف؟";
+        public const string ConfirmActivateItemText = "هل أنت متأكد من تنشيط هذا الصنف؟";
+        public const string PurchaseUnitCostMin = "أقل  سعر للوحدة";
+        public const string PurchaseUnitCostMax = "أعلى  سعر للوحدة";
+        public const string PurchaseUnitCostAvg = "متوسط سعر الوحدة"; 
+        public const string MaterialIssuedItemsQuantity = "كمية الأصناف المصروفة";
+        public const string InventoryStockQuantity = "كمية المخزون الحالي";
+        public const string ConfirmDeleteItemText = "هل أنت متأكد من حذف هذا الصنف من النظام؟";
+        public const string MinimumStock = "الحد الإدني للمخزون";
         public const string ConfirmDeletePaymentText = "هل أنت متأكد من تعطيل هذه الدفعة؟";
         public const string SupplierPaymentId = "الدفعة Id";
         public const string PurchaseInvoicesNotFoundText = "فواتير الدفع غير موجودة.";
