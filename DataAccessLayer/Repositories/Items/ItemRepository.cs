@@ -11,9 +11,17 @@ namespace RepositoryLayer.Repositories.Items
         {
         }
 
+        public bool ExistsByName(string name)
+        {
+            return Context.Items
+                .Where(i => i.ItemName == name)
+                .Any();
+        }
+
         public List<AvailableItemResponse> GetAvailableItems(SearchAvailableItemsRequest request)
         {
             return Context.Items
+                .AsNoTracking()
                 .Where(i => i.IsActive &&
                 (request.Category==null||i.Category==request.Category)&&
                 (string.IsNullOrEmpty(request.ItemName)||i.ItemName.Contains(request.ItemName)))
@@ -24,6 +32,21 @@ namespace RepositoryLayer.Repositories.Items
                     ItemId = i.ItemId,
                     ItemName = i.ItemName
                 }).ToList();
+        }
+
+        public GetItemResonse? GetItemById(long itemId)
+        {
+            return Context.Items
+                .AsNoTracking()
+                .Where(i => i.ItemId == itemId)
+                .Select(i => new GetItemResonse
+                {
+                    Category = i.Category,
+                    IsActive = i.IsActive,
+                    ItemName = i.ItemName, 
+                    Unit = i.Unit,
+                    Notes = i.Notes
+                }).SingleOrDefault();
         }
 
         public List<ItemResponse> SearchItems(SearchItemsRequest request)
@@ -43,8 +66,7 @@ namespace RepositoryLayer.Repositories.Items
                 Item_Category = i.Category,
                 IsActive = i.IsActive,
                 ItemName = i.ItemName,
-                Item_Unit = i.Unit,
-                MinimumStock = i.MinimumStock,
+                Item_Unit = i.Unit, 
                 ItemId = i.ItemId,
 
                 MaterialIssuedItemsQuantity = i.MaterialIssueItems

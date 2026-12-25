@@ -123,7 +123,7 @@ namespace RealEstate.Expenses
                     Amount = Convert.ToInt64(txtAmount.Text),
                     ApartmentId = cbApartments.MapLookUpValue().Value,
                     BuidlingId =cbBuildings.MapLookUpValue().Value,
-                    Category = (enExpenseCategory)(long)cbCategories.SelectedValue,
+                    Category = cbCategories.MapEnumValue<enExpenseCategory>().Value,
                     Description = txtDescription.Text.Trim(),
                     ExpenseDate = DateOnly.FromDateTime(dtpExpenseDate.Value),
                     UserId = Session.User.UserId
@@ -154,7 +154,7 @@ namespace RealEstate.Expenses
                 Amount = Convert.ToInt64(txtAmount.Text),
                 ApartmentId = cbApartments.MapLookUpValue().Value,
                 BuidlingId = cbBuildings.MapLookUpValue() .Value,
-                Category = (enExpenseCategory)(long)cbCategories.SelectedValue,
+                Category = cbCategories.MapEnumValue<enExpenseCategory>().Value,
                 Description = txtDescription.Text.Trim(),
                 ExpenseDate = DateOnly.FromDateTime(dtpExpenseDate.Value),
                 UserId = Session.User.UserId

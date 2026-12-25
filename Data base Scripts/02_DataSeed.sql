@@ -439,54 +439,53 @@ BEGIN TRY
     ---------------------------------------------------------
     -- 3. ITEMS
     ---------------------------------------------------------
+---------------------------------------------------------
+-- 3. ITEMS
+---------------------------------------------------------
 
-    DECLARE @Items TABLE
-    (
-        ItemName NVARCHAR(200),
-        Category TINYINT,
-        Unit TINYINT,
-        MinimumStock DECIMAL(18,3)
-    );
+DECLARE @Items TABLE
+(
+    ItemName NVARCHAR(200),
+    Category TINYINT,
+    Unit TINYINT
+);
 
-    INSERT INTO @Items VALUES
-    (N'أسمنت السويس', 1, 2, 50),
-    (N'حديد عز 12 مم', 2, 3, 2),
-    (N'طوب أحمر', 3, 1, 1000),
-    (N'رمل ناعم', 3, 7, 10),
-    (N'مواسير PVC 4 بوصة', 4, 5, 20),
-    (N'وصلات سباكة', 4, 1, 50),
-    (N'كابل كهرباء 4 مم', 5, 9, 5),
-    (N'قاطع كهرباء 32 أمبير', 5, 1, 10),
-    (N'سيراميك أرضيات', 6, 6, 20),
-    (N'لاصق سيراميك', 6, 2, 20),
-    (N'دهان بلاستيك أبيض', 7, 9, 10),
-    (N'فرشاة دهان', 7, 1, 10),
-    (N'باب خشب', 8, 1, 2),
-    (N'مسامير', 8, 4, 5),
-    (N'عازل مائي', 9, 9, 5);
+INSERT INTO @Items VALUES
+(N'أسمنت السويس', 1, 2),
+(N'حديد عز 12 مم', 2, 3),
+(N'طوب أحمر', 3, 1),
+(N'رمل ناعم', 3, 7),
+(N'مواسير PVC 4 بوصة', 4, 5),
+(N'وصلات سباكة', 4, 1),
+(N'كابل كهرباء 4 مم', 5, 9),
+(N'قاطع كهرباء 32 أمبير', 5, 1),
+(N'سيراميك أرضيات', 6, 6),
+(N'لاصق سيراميك', 6, 2),
+(N'دهان بلاستيك أبيض', 7, 9),
+(N'فرشاة دهان', 7, 1),
+(N'باب خشب', 8, 1),
+(N'مسامير', 8, 4),
+(N'عازل مائي', 9, 9);
 
-    INSERT INTO dbo.Items
-    (
-        ItemName,
-        Category,
-        Unit,
-        MinimumStock,
-        CreatedBy
-    )
-    SELECT
-        I.ItemName,
-        I.Category,
-        I.Unit,
-        I.MinimumStock,
-        @CreatedBy
-    FROM @Items I
-    WHERE NOT EXISTS
-    (
-        SELECT 1
-        FROM dbo.Items Existing
-        WHERE Existing.ItemName = I.ItemName
-    );
-
+INSERT INTO dbo.Items
+(
+    ItemName,
+    Category,
+    Unit,
+    CreatedBy
+)
+SELECT
+    I.ItemName,
+    I.Category,
+    I.Unit,
+    @CreatedBy
+FROM @Items I
+WHERE NOT EXISTS
+(
+    SELECT 1
+    FROM dbo.Items Existing
+    WHERE Existing.ItemName = I.ItemName
+);
 
     ---------------------------------------------------------
     -- 4. PURCHASE INVOICES

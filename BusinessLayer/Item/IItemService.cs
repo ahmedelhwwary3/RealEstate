@@ -9,4 +9,8 @@ public interface IItemService
     List<ItemResponse> SearchItems(SearchItemsRequest request);
     IsSuccessResponse Delete(long itemId,long userId);
     IsSuccessResponse ChangeActivityStatus(long itemId);
+    GetItemResonse? GetItemById(long itemId);
+    IsSuccessResponse IsUniqueName(string name,long? itemId=null);
+    IsSuccessAddResponse Add(AddItemRequest request);
+    IsSuccessResponse Update(UpdateItemRequest request);
 }

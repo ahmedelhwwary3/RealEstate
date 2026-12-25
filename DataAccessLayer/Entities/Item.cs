@@ -13,8 +13,7 @@ public partial class Item
     public enItemCategory Category { get; set; }
 
     public enItemUnit Unit { get; set; }
-
-    public decimal MinimumStock { get; set; }
+     
 
     public string? Notes { get; set; }
 

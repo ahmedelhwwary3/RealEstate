@@ -141,15 +141,14 @@ namespace RealEstate.Inventory
 
         private void dgvItems_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
-            if (dgvItems.Columns.Count != 11)
+            if (dgvItems.Columns.Count != 10)
                 throw new Exception();
 
             dgvItems.Columns[nameof(ItemResponse.ItemId)].Visible = false;
 
             dgvItems.Columns[nameof(ItemResponse.Item_Category)].HeaderText = Messages.Category;
             dgvItems.Columns[nameof(ItemResponse.IsActive)].HeaderText = Messages.IsActive;
-            dgvItems.Columns[nameof(ItemResponse.ItemName)].HeaderText = Messages.ItemName;
-            dgvItems.Columns[nameof(ItemResponse.MinimumStock)].HeaderText = Messages.MinimumStock;
+            dgvItems.Columns[nameof(ItemResponse.ItemName)].HeaderText = Messages.ItemName; 
             dgvItems.Columns[nameof(ItemResponse.Item_Unit)].HeaderText = Messages.Unit;
             dgvItems.Columns[nameof(ItemResponse.MaterialIssuedItemsQuantity)].HeaderText = Messages.MaterialIssuedItemsQuantity;
             dgvItems.Columns[nameof(ItemResponse.InventoryStockQuantity)].HeaderText = Messages.InventoryStockQuantity;
@@ -159,8 +158,7 @@ namespace RealEstate.Inventory
 
             dgvItems.Columns[nameof(ItemResponse.Item_Category)].Width = 110;
             dgvItems.Columns[nameof(ItemResponse.IsActive)].Width = 80;
-            dgvItems.Columns[nameof(ItemResponse.ItemName)].Width = 120;
-            dgvItems.Columns[nameof(ItemResponse.MinimumStock)].Width = 90;
+            dgvItems.Columns[nameof(ItemResponse.ItemName)].Width = 120; 
             dgvItems.Columns[nameof(ItemResponse.Item_Unit)].Width = 110;
             dgvItems.Columns[nameof(ItemResponse.MaterialIssuedItemsQuantity)].Width = 120;
             dgvItems.Columns[nameof(ItemResponse.InventoryStockQuantity)].Width = 120;
@@ -169,17 +167,15 @@ namespace RealEstate.Inventory
 
             dgvItems.Columns[nameof(ItemResponse.ItemName)].DisplayIndex = 0;
             dgvItems.Columns[nameof(ItemResponse.Item_Unit)].DisplayIndex = 1;
-            dgvItems.Columns[nameof(ItemResponse.Item_Category)].DisplayIndex = 2;
-            dgvItems.Columns[nameof(ItemResponse.MinimumStock)].DisplayIndex = 3;
-            dgvItems.Columns[nameof(ItemResponse.IsActive)].DisplayIndex = 4;
-            dgvItems.Columns[nameof(ItemResponse.PurchaseUnitCostAvg)].DisplayIndex = 5;
-            dgvItems.Columns[nameof(ItemResponse.PurchaseUnitCostMin)].DisplayIndex = 6;
-            dgvItems.Columns[nameof(ItemResponse.PurchaseUnitCostMax)].DisplayIndex = 7;
-            dgvItems.Columns[nameof(ItemResponse.MaterialIssuedItemsQuantity)].DisplayIndex = 8;
-            dgvItems.Columns[nameof(ItemResponse.InventoryStockQuantity)].DisplayIndex = 9;
+            dgvItems.Columns[nameof(ItemResponse.Item_Category)].DisplayIndex = 2; 
+            dgvItems.Columns[nameof(ItemResponse.IsActive)].DisplayIndex = 3;
+            dgvItems.Columns[nameof(ItemResponse.PurchaseUnitCostAvg)].DisplayIndex = 4;
+            dgvItems.Columns[nameof(ItemResponse.PurchaseUnitCostMin)].DisplayIndex = 5;
+            dgvItems.Columns[nameof(ItemResponse.PurchaseUnitCostMax)].DisplayIndex = 6;
+            dgvItems.Columns[nameof(ItemResponse.MaterialIssuedItemsQuantity)].DisplayIndex = 7;
+            dgvItems.Columns[nameof(ItemResponse.InventoryStockQuantity)].DisplayIndex = 8;
 
-            dgvItems.SetCountFormat(
-                nameof(ItemResponse.MinimumStock),
+            dgvItems.SetCountFormat( 
                 nameof(ItemResponse.InventoryStockQuantity),
                 nameof(ItemResponse.MaterialIssuedItemsQuantity),
                 nameof(ItemResponse.PurchaseUnitCostAvg),

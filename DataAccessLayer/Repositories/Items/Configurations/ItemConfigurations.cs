@@ -14,8 +14,7 @@ namespace DataAccessLayer.Repositories.Item.Configurations
                 .HasPrecision(0)
                 .HasDefaultValueSql("(sysdatetime())");
             builder.Property(e => e.IsActive).HasDefaultValue(true);
-            builder.Property(e => e.ItemName).HasMaxLength(200);
-            builder.Property(e => e.MinimumStock).HasColumnType("decimal(18, 3)");
+            builder.Property(e => e.ItemName).HasMaxLength(200); 
             builder.Property(e => e.ModifiedAt).HasPrecision(0);
             builder.Property(e => e.Notes).HasMaxLength(500);
             builder.Property(e => e.RowVersion)

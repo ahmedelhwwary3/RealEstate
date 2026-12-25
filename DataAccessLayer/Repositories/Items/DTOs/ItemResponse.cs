@@ -12,8 +12,7 @@ namespace DataAccessLayer.Repositories.Items.DTOs
         public enItemCategory Item_Category { get; set; }
         public bool IsActive { get; set; }
         public string ItemName { get; set; }
-        public enItemUnit Item_Unit { get; set; }
-        public decimal MinimumStock { get; set; }
+        public enItemUnit Item_Unit { get; set; } 
         public long ItemId { get; set; }
 
         public decimal MaterialIssuedItemsQuantity{ get; set; } 

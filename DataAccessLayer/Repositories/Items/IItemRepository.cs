@@ -9,5 +9,7 @@ namespace RepositoryLayer.Repositories.Items
     {
         List<AvailableItemResponse> GetAvailableItems(SearchAvailableItemsRequest request); 
         List<ItemResponse> SearchItems(SearchItemsRequest request);
+        GetItemResonse? GetItemById(long itemId);
+        bool ExistsByName(string name);
     }
 }

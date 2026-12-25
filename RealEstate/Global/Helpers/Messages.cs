@@ -8,6 +8,8 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string AddItem = "إضافة صنف";
+        public const string EditItem = "تعديل صنف";
         public const string SupplierName = "اسم المورد";
         public const string SupplierId = "المورد Id";
         public const string LineTotal = "الإجمالي";
@@ -21,8 +23,7 @@ namespace RealEstate.Global.Helpers
         public const string PurchaseUnitCostAvg = "متوسط سعر الوحدة"; 
         public const string MaterialIssuedItemsQuantity = "كمية الأصناف المصروفة";
         public const string InventoryStockQuantity = "كمية المخزون الحالي";
-        public const string ConfirmDeleteItemText = "هل أنت متأكد من حذف هذا الصنف من النظام؟";
-        public const string MinimumStock = "الحد الإدني للمخزون";
+        public const string ConfirmDeleteItemText = "هل أنت متأكد من حذف هذا الصنف من النظام؟"; 
         public const string ConfirmDeletePaymentText = "هل أنت متأكد من تعطيل هذه الدفعة؟";
         public const string SupplierPaymentId = "الدفعة Id";
         public const string PurchaseInvoicesNotFoundText = "فواتير الدفع غير موجودة.";
