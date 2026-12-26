@@ -19,10 +19,10 @@ using System.Windows.Forms;
 
 namespace RealEstate.Inventory
 {
-    public partial class frmItemsManagement : frmBase
+    public partial class frmInventoryItemsManagement : frmBase
     {
         private SearchItemsRequest _search = new SearchItemsRequest();
-        public frmItemsManagement()
+        public frmInventoryItemsManagement()
         {
             InitializeComponent();
         }

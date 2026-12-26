@@ -13,9 +13,7 @@ public partial class MaterialIssueItem
 
     public decimal Quantity { get; set; }
 
-    public decimal UnitCost { get; set; }
-
-    public decimal? TotalCost { get; set; }
+    public decimal UnitCost { get; set; } 
 
     public virtual Item Item { get; set; } = null!;
 

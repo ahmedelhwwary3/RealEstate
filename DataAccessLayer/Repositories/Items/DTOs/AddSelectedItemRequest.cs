@@ -4,12 +4,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DataAccessLayer.Repositories.PurchaseInvoices.DTOs
+namespace DataAccessLayer.Repositories.Items.DTOs
 {
-    public class AddPurchaseInvoiceItemRequest
+    public class AddSelectedItemRequest
     {
         public long ItemId { get; set; }
-        public decimal UnitCost { get; set; }
+        public decimal? UnitCost { get; set; }
+        public decimal? UnitCostAverage { get; set; }
         public decimal Quantity { get; set; }
     }
 }

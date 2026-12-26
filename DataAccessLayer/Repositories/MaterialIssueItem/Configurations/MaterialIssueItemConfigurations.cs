@@ -11,11 +11,7 @@ namespace DataAccessLayer.Repositories.MaterialIssueItem.Configurations
             builder.HasIndex(e => e.ItemId, "IX_MaterialIssueItems_Item");
 
             builder.HasIndex(e => new { e.MaterialIssueId, e.ItemId }, "UQ_MaterialIssueItems_Issue_Item").IsUnique();
-
-            builder.Property(e => e.Quantity).HasColumnType("decimal(18, 3)");
-            builder.Property(e => e.TotalCost)
-                .HasComputedColumnSql("(CONVERT([decimal](18,2),[Quantity]*[UnitCost]))", true)
-                .HasColumnType("decimal(18, 2)");
+             
             builder.Property(e => e.UnitCost).HasColumnType("decimal(18, 4)");
 
             builder.HasOne(d => d.Item).WithMany(p => p.MaterialIssueItems)

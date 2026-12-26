@@ -112,9 +112,9 @@ public class ItemService : IItemService
         return _repo.GetItemById(itemId); 
     }
 
-    public List<AvailableItemResponse> SearchAvailableItems(SearchAvailableItemsRequest request)
+    public List<AvailableForPurchaseItemResponse> SearchAvailableForPurchaseItems(SearchAvailableItemsRequest request)
     {
-        return _repo.GetAvailableItems(request);
+        return _repo.SearchAvailableForPurchaseItems(request);
     }
 
     public List<ItemResponse> SearchItems(SearchItemsRequest request)
@@ -178,5 +178,10 @@ public class ItemService : IItemService
             IsSuccess = true,
             Message = "تم تعديل الصنف بنجاح."
         };
+    }
+
+    public List<AvailableForIssueItemResponse> SearchAvailableForIssueItems(SearchAvailableItemsRequest request)
+    {
+        return _repo.SearchAvailableForIssueItems(request); 
     }
 }

@@ -10,6 +10,6 @@ namespace DataAccessLayer.Repositories.Items.DTOs
     public class SearchAvailableItemsRequest
     {
         public enItemCategory? Category { get; set; }
-        public string? ItemName { get; set; }
+        public string? ItemName { get; set; } 
     }
 }

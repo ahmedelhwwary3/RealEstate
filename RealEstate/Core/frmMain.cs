@@ -123,19 +123,13 @@ namespace RealEstate.Core
 
         private void itemsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmItemsManagement frm = new frmItemsManagement();
-            frm.ShowDialog();
-        }
-
-        private void inventoryStockToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            frmInventoryStock frm = new frmInventoryStock();
+            frmInventoryItemsManagement frm = new frmInventoryItemsManagement();
             frm.ShowDialog();
         }
 
         private void materialIssueToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmMaterialIssue frm = new frmMaterialIssue();
+            frmMaterialIssuesManagement frm = new frmMaterialIssuesManagement();
             frm.ShowDialog();
         }
 
@@ -268,6 +262,12 @@ namespace RealEstate.Core
         private void addItemToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmAddEditItem frm = new frmAddEditItem();
+            frm.ShowDialog();
+        }
+
+        private void addMaterialIssueToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddMaterialIssue frm = new frmAddMaterialIssue();
             frm.ShowDialog();
         }
     }

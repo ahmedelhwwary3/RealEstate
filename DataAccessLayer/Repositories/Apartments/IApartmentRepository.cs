@@ -10,7 +10,7 @@ namespace RepositoryLayer.Repositories.Apartments
 {
     public interface IApartmentRepository : IRepository< Apartment>
     {
-        List<LookupDTO>  GetBuildingApartmentsLookUpItems(long buildingId);
+        List<LookupDTO>  GetBuildingApartmentsLookUpItems(long? buildingId=null);
         List<ApartmentItemResponse> SearchApartments(SearchApartmentsRequest request);
         bool ExistsByApartmentNumber(string ApartmentNumber,long buildingId );
         GetApartmentByIdResponse? GetApartmentById(long Id);

@@ -10,7 +10,7 @@ public interface IApartmentService
 {
     List<LookupDTO> GetAvailableApartmentsLookUpItems(long buildingId);
     List<LookupDTO> GetBlockedApartmentsLookUpItems(long buildingId,long personId);
-    List<LookupDTO> GetBuildingApartmentsLookUpItems(long buildingId);
+    List<LookupDTO> GetBuildingApartmentsLookUpItems(long? buildingId=null);
     List<ApartmentItemResponse> SearchApartments(SearchApartmentsRequest request);
     IsSuccessResponse ChangeActivityStatusById(long Id);
     IsSuccessResponse DeleteById(long Id);

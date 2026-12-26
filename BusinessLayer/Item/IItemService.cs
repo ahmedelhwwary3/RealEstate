@@ -5,7 +5,8 @@ namespace BusinessLayer.Item;
 
 public interface IItemService
 {
-    List<AvailableItemResponse> SearchAvailableItems(SearchAvailableItemsRequest request);
+    List<AvailableForPurchaseItemResponse> SearchAvailableForPurchaseItems(SearchAvailableItemsRequest request);
+    List<AvailableForIssueItemResponse> SearchAvailableForIssueItems(SearchAvailableItemsRequest request);
     List<ItemResponse> SearchItems(SearchItemsRequest request);
     IsSuccessResponse Delete(long itemId,long userId);
     IsSuccessResponse ChangeActivityStatus(long itemId);

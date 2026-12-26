@@ -8,11 +8,15 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string UnitCostAverage = "متوسط تكلفة الوحدة";
+        public const string MaterialsMustBeSelected = "يجب اختيار مواد للصرف";
+        public const string SelectApartment_Optional = "اختر الشقة (اختياري)";
+        public const string IssueDate = "تاريخ الصرف";
         public const string AddItem = "إضافة صنف";
         public const string EditItem = "تعديل صنف";
         public const string SupplierName = "اسم المورد";
         public const string SupplierId = "المورد Id";
-        public const string LineTotal = "الإجمالي";
+        public const string Total = "الإجمالي";
         public const string PurchaseDate = "تاريخ الشراء";
         public const string InvoiceNumber = "رقم الفاتورة";
         public const string ConfirmDeleteInvoiceWithPaymentsText = "هل أنت متأكد من حذف هذه الفاتورة بمدفوعاتها من النظام؟";

@@ -9,7 +9,7 @@ public partial class MaterialIssue
 
     public DateOnly IssueDate { get; set; }
 
-    public long BuildingId { get; set; }
+    public long  BuildingId { get; set; }
 
     public long? ApartmentId { get; set; }
 
@@ -27,7 +27,7 @@ public partial class MaterialIssue
 
     public virtual Apartment? Apartment { get; set; }
 
-    public virtual Building Building { get; set; } = null!;
+    public virtual Building  Building { get; set; } = null!;
 
     public virtual User CreatedByNavigation { get; set; } = null!;
 

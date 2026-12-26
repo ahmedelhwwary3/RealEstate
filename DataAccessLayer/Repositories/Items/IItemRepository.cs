@@ -7,7 +7,8 @@ namespace RepositoryLayer.Repositories.Items
 {
     public interface IItemRepository : IRepository< Item>
     {
-        List<AvailableItemResponse> GetAvailableItems(SearchAvailableItemsRequest request); 
+        List<AvailableForPurchaseItemResponse> SearchAvailableForPurchaseItems(SearchAvailableItemsRequest request);
+        List<AvailableForIssueItemResponse> SearchAvailableForIssueItems(SearchAvailableItemsRequest request);
         List<ItemResponse> SearchItems(SearchItemsRequest request);
         GetItemResonse? GetItemById(long itemId);
         bool ExistsByName(string name);

@@ -1,6 +1,6 @@
 ﻿namespace RealEstate.Inventory
 {
-    partial class frmItemsManagement
+    partial class frmInventoryItemsManagement
     {
         /// <summary>
         /// Required designer variable.
@@ -58,7 +58,7 @@
             // 
             cmsItems.Items.AddRange(new ToolStripItem[] { addToolStripMenuItem, detailsToolStripMenuItem, apartmentDetailsToolStripMenuItem, toolStripMenuItem1, deleteToolStripMenuItem, activationToolStripMenuItem });
             cmsItems.Name = "cmsExpense";
-            cmsItems.Size = new Size(197, 222);
+            cmsItems.Size = new Size(166, 200);
             cmsItems.Opening += cmsItems_Opening;
             // 
             // addToolStripMenuItem
@@ -66,7 +66,7 @@
             addToolStripMenuItem.Image = Properties.Resources.add32_;
             addToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             addToolStripMenuItem.Name = "addToolStripMenuItem";
-            addToolStripMenuItem.Size = new Size(196, 38);
+            addToolStripMenuItem.Size = new Size(165, 38);
             addToolStripMenuItem.Text = "إضافة صنف";
             addToolStripMenuItem.Click += addToolStripMenuItem_Click;
             // 
@@ -75,7 +75,7 @@
             detailsToolStripMenuItem.Image = Properties.Resources.details32;
             detailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             detailsToolStripMenuItem.Name = "detailsToolStripMenuItem";
-            detailsToolStripMenuItem.Size = new Size(196, 38);
+            detailsToolStripMenuItem.Size = new Size(165, 38);
             detailsToolStripMenuItem.Text = "تفاصيل الصنف";
             detailsToolStripMenuItem.Click += detailsToolStripMenuItem_Click;
             // 
@@ -84,21 +84,21 @@
             apartmentDetailsToolStripMenuItem.Image = Properties.Resources.edit_32;
             apartmentDetailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             apartmentDetailsToolStripMenuItem.Name = "apartmentDetailsToolStripMenuItem";
-            apartmentDetailsToolStripMenuItem.Size = new Size(196, 38);
+            apartmentDetailsToolStripMenuItem.Size = new Size(165, 38);
             apartmentDetailsToolStripMenuItem.Text = "تعديل الصنف";
             apartmentDetailsToolStripMenuItem.Click += editToolStripMenuItem_Click;
             // 
             // toolStripMenuItem1
             // 
             toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(193, 6);
+            toolStripMenuItem1.Size = new Size(162, 6);
             // 
             // deleteToolStripMenuItem
             // 
             deleteToolStripMenuItem.Image = Properties.Resources.delete;
             deleteToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
-            deleteToolStripMenuItem.Size = new Size(196, 38);
+            deleteToolStripMenuItem.Size = new Size(165, 38);
             deleteToolStripMenuItem.Text = "حذف الصنف";
             deleteToolStripMenuItem.Click += deleteToolStripMenuItem_Click;
             // 
@@ -107,7 +107,7 @@
             activationToolStripMenuItem.Image = Properties.Resources.deactivate;
             activationToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             activationToolStripMenuItem.Name = "activationToolStripMenuItem";
-            activationToolStripMenuItem.Size = new Size(196, 38);
+            activationToolStripMenuItem.Size = new Size(165, 38);
             activationToolStripMenuItem.Text = "تعطيل الصنف";
             activationToolStripMenuItem.Click += activationToolStripMenuItem_Click;
             // 
@@ -151,13 +151,13 @@
             label2.BackColor = Color.White;
             label2.Font = new Font("Microsoft Sans Serif", 26.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.FromArgb(192, 0, 0);
-            label2.Location = new Point(494, 235);
+            label2.Location = new Point(454, 235);
             label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
-            label2.Size = new Size(196, 39);
+            label2.Size = new Size(293, 39);
             label2.TabIndex = 219;
             label2.Tag = "MainTitle";
-            label2.Text = "إدارة الأصناف";
+            label2.Text = "إدارة أصناف المخزون";
             // 
             // dgvItems
             // 
@@ -167,7 +167,7 @@
             dgvItems.ContextMenuStrip = cmsItems;
             dgvItems.Location = new Point(13, 349);
             dgvItems.Margin = new Padding(4, 3, 4, 3);
-            dgvItems.Name = "dgvItems";
+            dgvItems.Name = "dgvIssuedtems";
             dgvItems.ReadOnly = true;
             dgvItems.Size = new Size(1178, 439);
             dgvItems.TabIndex = 218;

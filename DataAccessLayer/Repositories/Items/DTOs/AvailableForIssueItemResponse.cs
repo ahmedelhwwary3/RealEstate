@@ -7,11 +7,9 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer.Repositories.Items.DTOs
 {
-    public class AvailableItemResponse
+    public class AvailableForIssueItemResponse:AvailableForPurchaseItemResponse
     { 
-        public enItemCategory Category { get; set; }
-        public enItemUnit Unit { get; set; }
-        public long ItemId { get; set; }
-        public string ItemName { get; set; }
+        public decimal UnitCostAverage { get; set; }
+        public decimal Quantity { get; set; }
     }
 }

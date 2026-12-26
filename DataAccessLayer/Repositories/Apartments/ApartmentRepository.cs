@@ -45,11 +45,11 @@ namespace RepositoryLayer.Repositories.Apartments
                 }).SingleOrDefault();
         }
 
-        public List<LookupDTO> GetBuildingApartmentsLookUpItems(long buildingId)
+        public List<LookupDTO> GetBuildingApartmentsLookUpItems(long? buildingId=null)
         {
             return Context.Apartments
                 .AsNoTracking()
-                .Where(a => a.BuildingId == buildingId) 
+                .Where(a =>buildingId==null || a.BuildingId == buildingId) 
                 .OrderBy(a => a.Building.BuildingName)
                 .Select(a => new LookupDTO
                 {

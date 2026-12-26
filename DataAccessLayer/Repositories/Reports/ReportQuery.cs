@@ -18,11 +18,11 @@ namespace DataAccessLayer.Repositories.Reports
             var parameters = new HashSet<SqlParameter>();
             if (request.BuildingId.HasValue)
             {
-                parameters.AddSQLParameter("@BuildingId", request.BuildingId);
+                parameters.AddSQLParameter("@BuildingOrApartmentId", request.BuildingId);
             }
             else
             {
-                parameters.AddSQLParameter("@BuildingId",DBNull.Value);
+                parameters.AddSQLParameter("@BuildingOrApartmentId",DBNull.Value);
             }
             parameters.AddSQLParameter("@StartDate", request.StartDate);
             parameters.AddSQLParameter("@EndDate", request.EndDate);
@@ -35,11 +35,11 @@ namespace DataAccessLayer.Repositories.Reports
             var parameters = new HashSet<SqlParameter>();
             if (request.BuildingId.HasValue)
             {
-                parameters.AddSQLParameter("@BuildingId", request.BuildingId);
+                parameters.AddSQLParameter("@BuildingOrApartmentId", request.BuildingId);
             }
             else
             {
-                parameters.AddSQLParameter("@BuildingId", DBNull.Value);
+                parameters.AddSQLParameter("@BuildingOrApartmentId", DBNull.Value);
             }
             parameters.AddSQLParameter("@StartDate", request.StartDate);
             parameters.AddSQLParameter("@EndDate", request.EndDate);
@@ -52,11 +52,11 @@ namespace DataAccessLayer.Repositories.Reports
             var parameters = new HashSet<SqlParameter>();
             if (request.BuildingId.HasValue)
             {
-                parameters.AddSQLParameter("@BuildingId", request.BuildingId);
+                parameters.AddSQLParameter("@BuildingOrApartmentId", request.BuildingId);
             }
             else
             {
-                parameters.AddSQLParameter("@BuildingId", DBNull.Value);
+                parameters.AddSQLParameter("@BuildingOrApartmentId", DBNull.Value);
             }
             parameters.AddSQLParameter("@StartDate", request.StartDate);
             parameters.AddSQLParameter("@EndDate", request.EndDate);
@@ -69,11 +69,11 @@ namespace DataAccessLayer.Repositories.Reports
             var parameters = new HashSet<SqlParameter>();
             if (request.BuildingId.HasValue)
             {
-                parameters.AddSQLParameter("@BuildingId", request.BuildingId);
+                parameters.AddSQLParameter("@BuildingOrApartmentId", request.BuildingId);
             }
             else
             {
-                parameters.AddSQLParameter("@BuildingId", DBNull.Value);
+                parameters.AddSQLParameter("@BuildingOrApartmentId", DBNull.Value);
             }
             parameters.AddSQLParameter("@StartDate", request.StartDate);
             parameters.AddSQLParameter("@EndDate", request.EndDate);
@@ -86,11 +86,11 @@ namespace DataAccessLayer.Repositories.Reports
             var parameters = new HashSet<SqlParameter>();
             if (request.BuildingId.HasValue)
             {
-                parameters.AddSQLParameter("@BuildingId", request.BuildingId);
+                parameters.AddSQLParameter("@BuildingOrApartmentId", request.BuildingId);
             }
             else
             {
-                parameters.AddSQLParameter("@BuildingId", DBNull.Value);
+                parameters.AddSQLParameter("@BuildingOrApartmentId", DBNull.Value);
             }
             parameters.AddSQLParameter("@StartDate", request.StartDate);
             parameters.AddSQLParameter("@EndDate", request.EndDate);
@@ -104,11 +104,11 @@ namespace DataAccessLayer.Repositories.Reports
             var parameters = new HashSet<SqlParameter>();
             if (request.BuildingId.HasValue)
             {
-                parameters.AddSQLParameter("@BuildingId", request.BuildingId);
+                parameters.AddSQLParameter("@BuildingOrApartmentId", request.BuildingId);
             }
             else
             {
-                parameters.AddSQLParameter("@BuildingId", DBNull.Value);
+                parameters.AddSQLParameter("@BuildingOrApartmentId", DBNull.Value);
             }
             parameters.AddSQLParameter("@StartDate", request.StartDate);
             parameters.AddSQLParameter("@EndDate", request.EndDate);
@@ -122,11 +122,11 @@ namespace DataAccessLayer.Repositories.Reports
             var parameters = new HashSet<SqlParameter>();
             if (request.BuildingId.HasValue)
             {
-                parameters.AddSQLParameter("@BuildingId", request.BuildingId);
+                parameters.AddSQLParameter("@BuildingOrApartmentId", request.BuildingId);
             }
             else
             {
-                parameters.AddSQLParameter("@BuildingId", DBNull.Value);
+                parameters.AddSQLParameter("@BuildingOrApartmentId", DBNull.Value);
             }
             parameters.AddSQLParameter("@ReportType", request.ReportType);
             var period = _dbManager.ExecuteObject<DataAccessLayer.DTOs.GetPeriodResponse>("sp_GetReportDateRange", parameters);

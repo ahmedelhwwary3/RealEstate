@@ -21,7 +21,7 @@ namespace RealEstate.PurchaseInvoices
     public partial class frmAddPurchaseInvoice : frmBase
     {
         private long _personId;
-        private frmEditPurchaseInvoiceItems _frmEditItems;
+        private frmSelectItems _frmEditItems;
         private List<SelectedItemRequest> _selectedItems;
         private enum enTabIndex
         {
@@ -38,7 +38,6 @@ namespace RealEstate.PurchaseInvoices
             tpInvoice.Enabled = true;
             this.AcceptButton = btnNext;
             _personId = e.PersonId;
-            btnSave.Enabled = true;
         }
 
         private void btnNext_Click(object sender, EventArgs e)
@@ -76,7 +75,7 @@ namespace RealEstate.PurchaseInvoices
                 return;
             }
 
-            var itemsRequest = _selectedItems.Select(i => new AddPurchaseInvoiceItemRequest
+            var itemsRequest = _selectedItems.Select(i => new AddSelectedItemRequest
             {
                 ItemId = i.ItemId,
                 Quantity = i.Quantity,
@@ -117,7 +116,7 @@ namespace RealEstate.PurchaseInvoices
         {
             if (_frmEditItems == null || _frmEditItems.IsDisposed)
             {
-                _frmEditItems = new frmEditPurchaseInvoiceItems();
+                _frmEditItems = new frmSelectItems(enAvailableItemsType.ForPurchase);
                 _frmEditItems.OnItemsSelected += RefreshInvoiceItems;
                 _frmEditItems.ShowDialog();
                 return;
@@ -127,9 +126,10 @@ namespace RealEstate.PurchaseInvoices
             _frmEditItems.Show();
         }
 
-        private void RefreshInvoiceItems(object sender, frmEditPurchaseInvoiceItems.ItemSelectedEventArgs e)
+        private void RefreshInvoiceItems(object sender, frmSelectItems.ItemSelectedEventArgs e)
         {
-            dgvInvoiceItems.DataSource = e.SelectedItems;
+            dgvInvoiceItems.DataSource = e.SelectedItems; 
+            btnSave.Enabled = e.SelectedItems.Count>0;
             _selectedItems = e.SelectedItems.ToList();
             RefreshInvoiceDetails();
             lblCount.Text = dgvInvoiceItems.Rows.Count.ToString("N0");
@@ -137,7 +137,7 @@ namespace RealEstate.PurchaseInvoices
 
         private void RefreshInvoiceDetails()
         {
-            decimal totalAmount = _selectedItems.Select(i => i.Quantity * i.UnitCost).Sum();
+            decimal totalAmount = (decimal?)_selectedItems.Select(i => i.Quantity * i.UnitCost).Sum()??0;
             _totalAmount = totalAmount;
             lblTotalAmount.Text = _totalAmount.ToString("N0");
 
@@ -181,26 +181,30 @@ namespace RealEstate.PurchaseInvoices
 
         private void dgvInvoiceItems_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
-            if (dgvInvoiceItems.Columns.Count != 4)
+            if (dgvInvoiceItems.Columns.Count != 5)
                 throw new Exception();
 
             dgvInvoiceItems.Columns[nameof(SelectedItemRequest.ItemId)].Visible = false;
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.UnitCostAverage)].Visible = false;
 
             dgvInvoiceItems.Columns[nameof(SelectedItemRequest.ItemName)].HeaderText = Messages.ItemName;
             dgvInvoiceItems.Columns[nameof(SelectedItemRequest.Quantity)].HeaderText = Messages.Quantity;
             dgvInvoiceItems.Columns[nameof(SelectedItemRequest.UnitCost)].HeaderText = Messages.UnitCost;
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.UnitCostAverage)].HeaderText = Messages.UnitCostAverage;
 
             dgvInvoiceItems.Columns[nameof(SelectedItemRequest.UnitCost)].Width = 110;
             dgvInvoiceItems.Columns[nameof(SelectedItemRequest.ItemName)].Width = 130;
             dgvInvoiceItems.Columns[nameof(SelectedItemRequest.Quantity)].Width = 110;
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.UnitCostAverage)].Width = 110;
 
             dgvInvoiceItems.Columns[nameof(SelectedItemRequest.ItemName)].DisplayIndex = 0;  
             dgvInvoiceItems.Columns[nameof(SelectedItemRequest.UnitCost)].DisplayIndex = 1;
             dgvInvoiceItems.Columns[nameof(SelectedItemRequest.Quantity)].DisplayIndex = 2;
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.UnitCostAverage)].DisplayIndex = 3;
 
-            dgvInvoiceItems.SetCountFormat(
+            dgvInvoiceItems.SetDecimalFormat(
                 nameof(SelectedItemRequest.UnitCost),
-                nameof(SelectedItemRequest.Quantity));
+                nameof(SelectedItemRequest.Quantity)); 
         }
     }
 }

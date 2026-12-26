@@ -47,7 +47,7 @@ namespace DataAccessLayer.Repositories.Sales
         public GetSalesOverviewResponse GetSalesOverview(GetSalesOverviewRequest request)
         {
             var parameters = new HashSet<SqlParameter>();
-            parameters.AddSQLParameter("@BuildingId", request.BuildingId.HasValue?request.BuildingId: DBNull.Value);
+            parameters.AddSQLParameter("@BuildingOrApartmentId", request.BuildingId.HasValue?request.BuildingId: DBNull.Value);
             var report = _dbManager.ExecuteMultipleObject<GetSalesOverviewResponse>("sp_GetSalesOverview", parameters);
             return report;
         }

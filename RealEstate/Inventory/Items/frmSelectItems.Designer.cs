@@ -1,6 +1,6 @@
 ﻿namespace RealEstate.PurchaseInvoices
 {
-    partial class frmEditPurchaseInvoiceItems
+    partial class frmSelectItems
     {
         /// <summary>
         /// Required designer variable.
@@ -56,7 +56,7 @@
             dgvSelectedItems.Margin = new Padding(4, 3, 4, 3);
             dgvSelectedItems.Name = "dgvSelectedItems";
             dgvSelectedItems.ReadOnly = true;
-            dgvSelectedItems.Size = new Size(367, 569);
+            dgvSelectedItems.Size = new Size(459, 570);
             dgvSelectedItems.TabIndex = 23;
             dgvSelectedItems.CellValidating += dgvSelectedItems_CellValidating;
             dgvSelectedItems.DataBindingComplete += dgvSelectedItems_DataBindingComplete;
@@ -66,11 +66,11 @@
             dgvAvailableItems.AllowUserToAddRows = false;
             dgvAvailableItems.AllowUserToDeleteRows = false;
             dgvAvailableItems.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvAvailableItems.Location = new Point(411, 161);
+            dgvAvailableItems.Location = new Point(501, 162);
             dgvAvailableItems.Margin = new Padding(4, 3, 4, 3);
             dgvAvailableItems.Name = "dgvAvailableItems";
             dgvAvailableItems.ReadOnly = true;
-            dgvAvailableItems.Size = new Size(460, 570);
+            dgvAvailableItems.Size = new Size(723, 570);
             dgvAvailableItems.TabIndex = 24;
             dgvAvailableItems.CellValueChanged += dgvAvailableItems_CellValueChanged;
             dgvAvailableItems.CurrentCellDirtyStateChanged += dgvAvailableItems_CurrentCellDirtyStateChanged;
@@ -82,13 +82,13 @@
             lblTitle.BackColor = Color.White;
             lblTitle.Font = new Font("Microsoft Sans Serif", 26.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitle.ForeColor = Color.FromArgb(192, 0, 0);
-            lblTitle.Location = new Point(314, 9);
+            lblTitle.Location = new Point(501, 9);
             lblTitle.Margin = new Padding(4, 0, 4, 0);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(286, 39);
+            lblTitle.Size = new Size(211, 39);
             lblTitle.TabIndex = 166;
             lblTitle.Tag = "MainTitle";
-            lblTitle.Text = "تعديل عناصر الفاتورة";
+            lblTitle.Text = "اختيار الأصناف";
             // 
             // label1
             // 
@@ -96,13 +96,13 @@
             label1.BackColor = Color.White;
             label1.Font = new Font("Microsoft Sans Serif", 26.25F);
             label1.ForeColor = Color.FromArgb(192, 0, 0);
-            label1.Location = new Point(672, 85);
+            label1.Location = new Point(1017, 81);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
-            label1.Size = new Size(199, 39);
+            label1.Size = new Size(207, 39);
             label1.TabIndex = 167;
             label1.Tag = " ";
-            label1.Text = "العناصر المتاحة";
+            label1.Text = "الأصناف المتاحة";
             // 
             // label2
             // 
@@ -110,17 +110,17 @@
             label2.BackColor = Color.White;
             label2.Font = new Font("Microsoft Sans Serif", 26.25F);
             label2.ForeColor = Color.FromArgb(192, 0, 0);
-            label2.Location = new Point(184, 85);
+            label2.Location = new Point(249, 81);
             label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
-            label2.Size = new Size(195, 39);
+            label2.Size = new Size(222, 39);
             label2.TabIndex = 168;
             label2.Tag = " ";
-            label2.Text = "عناصر الفاتورة";
+            label2.Text = "الأصناف المختارة";
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(657, 736);
+            btnSave.Location = new Point(952, 738);
             btnSave.Margin = new Padding(4, 3, 4, 3);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(161, 48);
@@ -134,7 +134,7 @@
             // 
             lblAvailableItemsCount.AutoSize = true;
             lblAvailableItemsCount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblAvailableItemsCount.Location = new Point(585, 101);
+            lblAvailableItemsCount.Location = new Point(933, 100);
             lblAvailableItemsCount.Margin = new Padding(4, 0, 4, 0);
             lblAvailableItemsCount.Name = "lblAvailableItemsCount";
             lblAvailableItemsCount.Size = new Size(36, 20);
@@ -145,7 +145,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(493, 101);
+            label3.Location = new Point(846, 100);
             label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
             label3.Size = new Size(58, 20);
@@ -156,7 +156,7 @@
             // 
             lblSelectedItemsCount.AutoSize = true;
             lblSelectedItemsCount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSelectedItemsCount.Location = new Point(118, 104);
+            lblSelectedItemsCount.Location = new Point(192, 100);
             lblSelectedItemsCount.Margin = new Padding(4, 0, 4, 0);
             lblSelectedItemsCount.Name = "lblSelectedItemsCount";
             lblSelectedItemsCount.Size = new Size(36, 20);
@@ -167,7 +167,7 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(26, 104);
+            label5.Location = new Point(110, 100);
             label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
             label5.Size = new Size(58, 20);
@@ -179,7 +179,7 @@
             cbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
             cbCategory.FormattingEnabled = true;
             cbCategory.Items.AddRange(new object[] { "All", "Yes", "No" });
-            cbCategory.Location = new Point(453, 134);
+            cbCategory.Location = new Point(806, 133);
             cbCategory.Margin = new Padding(4, 3, 4, 3);
             cbCategory.Name = "cbCategory";
             cbCategory.Size = new Size(199, 23);
@@ -188,10 +188,10 @@
             // 
             // txtFilterValue
             // 
-            txtFilterValue.Location = new Point(672, 134);
+            txtFilterValue.Location = new Point(1025, 133);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
-            txtFilterValue.PlaceholderText = "بحث باسم العنصر";
+            txtFilterValue.PlaceholderText = "بحث باسم الصنف";
             txtFilterValue.Size = new Size(199, 23);
             txtFilterValue.TabIndex = 174;
             txtFilterValue.TextChanged += txtFilterValue_TextChanged;
@@ -200,11 +200,11 @@
             // 
             errorProvider1.ContainerControl = this;
             // 
-            // frmEditPurchaseInvoiceItems
+            // frmSelectItems
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(884, 789);
+            ClientSize = new Size(1237, 789);
             Controls.Add(cbCategory);
             Controls.Add(txtFilterValue);
             Controls.Add(lblSelectedItemsCount);
@@ -218,7 +218,7 @@
             Controls.Add(dgvAvailableItems);
             Controls.Add(dgvSelectedItems);
             FormBorderStyle = FormBorderStyle.None;
-            Name = "frmEditPurchaseInvoiceItems";
+            Name = "frmSelectItems";
             Text = "frmEditPurchaseInvoiceItems";
             Load += frmEditPurchaseInvoiceItems_Load;
             ((System.ComponentModel.ISupportInitialize)dgvSelectedItems).EndInit();

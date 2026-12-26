@@ -134,7 +134,7 @@ public class ApartmentService : IApartmentService
         return _repo.GetApartmentById(Id);
     }
 
-    public List<LookupDTO> GetBuildingApartmentsLookUpItems(long buildingId)
+    public List<LookupDTO> GetBuildingApartmentsLookUpItems(long? buildingId=null)
     {
         return _repo.GetBuildingApartmentsLookUpItems(buildingId);
     }

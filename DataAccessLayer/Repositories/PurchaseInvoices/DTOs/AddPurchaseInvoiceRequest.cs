@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DataAccessLayer.Repositories.Items.DTOs;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +9,7 @@ namespace DataAccessLayer.Repositories.PurchaseInvoices.DTOs
 {
     public class AddPurchaseInvoiceRequest
     {
-        public List<AddPurchaseInvoiceItemRequest> InvoiceItems { get; set; }
+        public List<AddSelectedItemRequest> InvoiceItems { get; set; }
 
         public long UserId { get; set; }
         public long PersonId { get; set; }

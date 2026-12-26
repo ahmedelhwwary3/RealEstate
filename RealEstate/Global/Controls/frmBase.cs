@@ -2,6 +2,8 @@
 using BusinessLayer.Building;
 using BusinessLayer.Expense;
 using BusinessLayer.Item;
+using BusinessLayer.MaterialIssue;
+using BusinessLayer.MaterialIssueItem;
 using BusinessLayer.Person;
 using BusinessLayer.Purchase;
 using BusinessLayer.PurchaseInvoice;
@@ -40,6 +42,8 @@ namespace RealEstate.Global.Controls
     { 
         protected bool _isReportAvailable = false;
         protected readonly ISupplierPaymentAllocationService _supplierPaymentAllocationService;
+        protected readonly IMaterialIssueItemService _materialIssueItemService;
+        protected readonly IMaterialIssueService _materialIssueService;
         protected readonly ISalesContractService _saleContractService;
         protected readonly ISettingService _settingsService;
         protected readonly IPurchaseService _purchaseService;
@@ -85,7 +89,8 @@ namespace RealEstate.Global.Controls
             _rentalContractService = Program.ServiceProvider.GetRequiredService<IRentalContractService>();
             _saleInstallmentService = Program.ServiceProvider.GetRequiredService<ISaleInstallmentService>();
             _supplierPaymentAllocationService = Program.ServiceProvider.GetRequiredService<ISupplierPaymentAllocationService>();
-
+            _materialIssueItemService = Program.ServiceProvider.GetRequiredService<IMaterialIssueItemService>();
+            _materialIssueService = Program.ServiceProvider.GetRequiredService<IMaterialIssueService>();
         }
 
         protected void RefreshDateTimePickers(

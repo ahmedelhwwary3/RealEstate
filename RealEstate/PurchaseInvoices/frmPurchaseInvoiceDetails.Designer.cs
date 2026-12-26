@@ -324,7 +324,7 @@
             dgvInvoiceItems.DefaultCellStyle = dataGridViewCellStyle2;
             dgvInvoiceItems.Location = new Point(23, 258);
             dgvInvoiceItems.Margin = new Padding(4, 3, 4, 3);
-            dgvInvoiceItems.Name = "dgvInvoiceItems";
+            dgvInvoiceItems.Name = "dgvMaterials";
             dgvInvoiceItems.ReadOnly = true;
             dgvInvoiceItems.Size = new Size(749, 332);
             dgvInvoiceItems.TabIndex = 266;

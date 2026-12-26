@@ -108,22 +108,16 @@ namespace RealEstate.Dashboards
             frmPeopleManagement frm = new frmPeopleManagement(enPersonType.Supplier);
             frm.ShowDialog();
         }
-
-        private void llInventoryStockManagement_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            frmInventoryStock frm = new frmInventoryStock();
-            frm.ShowDialog();
-        }
-
+          
         private void llItemsManagement_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmItemsManagement frm = new frmItemsManagement();
+            frmInventoryItemsManagement frm = new frmInventoryItemsManagement();
             frm.ShowDialog();
         }
 
         private void llMaterialIssueManagement_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmMaterialIssue frm = new frmMaterialIssue();
+            frmMaterialIssuesManagement frm = new frmMaterialIssuesManagement();
             frm.ShowDialog();
         }
 

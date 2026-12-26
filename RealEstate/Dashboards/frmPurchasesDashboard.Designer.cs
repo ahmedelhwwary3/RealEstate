@@ -384,8 +384,7 @@
             llInventoryStockManagement.Size = new Size(82, 20);
             llInventoryStockManagement.TabIndex = 147;
             llInventoryStockManagement.TabStop = true;
-            llInventoryStockManagement.Text = "إدارة المخزون";
-            llInventoryStockManagement.LinkClicked += llInventoryStockManagement_LinkClicked;
+            llInventoryStockManagement.Text = "إدارة المخزون"; 
             // 
             // llMaterialIssueManagement
             // 
