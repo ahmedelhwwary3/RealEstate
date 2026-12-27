@@ -47,7 +47,7 @@ namespace RepositoryLayer.Repositories.MaterialIssueItems
                     BuildingId = i.MaterialIssue.BuildingId,
                     ApartmentId = i.MaterialIssue.ApartmentId,
                     IssueDate = i.MaterialIssue.IssueDate,
-                    Notes = i.MaterialIssue.Notes
+                    Notes = i.MaterialIssue.Notes 
                 }).ToList();
         }
     }

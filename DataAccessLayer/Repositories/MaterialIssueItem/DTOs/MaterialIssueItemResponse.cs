@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace DataAccessLayer.Repositories.MaterialIssueItem.DTOs
 {
     public class MaterialIssueItemResponse
-    {
+    { 
         public long ItemId { get; set; }
         public decimal UnitCost { get; set; }
         public decimal TotalCost { get; set; }

@@ -33,12 +33,8 @@
             addInvoiceToolStripMenuItem = new ToolStripMenuItem();
             addItemToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem2 = new ToolStripSeparator();
-            invoiceDetailsToolStripMenuItem = new ToolStripMenuItem();
-            apartmentDetailsToolStripMenuItem = new ToolStripMenuItem();
+            itemDetailsToolStripMenuItem = new ToolStripMenuItem();
             editItemToolStripMenuItem = new ToolStripMenuItem();
-            toolStripMenuItem1 = new ToolStripSeparator();
-            deleteItemToolStripMenuItem = new ToolStripMenuItem();
-            deleteInvoiceToolStripMenuItem = new ToolStripMenuItem();
             dtpMax = new DateTimePicker();
             label5 = new Label();
             dtpMin = new DateTimePicker();
@@ -64,9 +60,9 @@
             // 
             // cmsItems
             // 
-            cmsItems.Items.AddRange(new ToolStripItem[] { addInvoiceToolStripMenuItem, addItemToolStripMenuItem, toolStripMenuItem2, invoiceDetailsToolStripMenuItem, apartmentDetailsToolStripMenuItem, editItemToolStripMenuItem, toolStripMenuItem1, deleteItemToolStripMenuItem, deleteInvoiceToolStripMenuItem });
+            cmsItems.Items.AddRange(new ToolStripItem[] { addInvoiceToolStripMenuItem, addItemToolStripMenuItem, toolStripMenuItem2, itemDetailsToolStripMenuItem, editItemToolStripMenuItem });
             cmsItems.Name = "cmsExpense";
-            cmsItems.Size = new Size(167, 282);
+            cmsItems.Size = new Size(197, 184);
             cmsItems.Opening += cmsItems_Opening;
             // 
             // addInvoiceToolStripMenuItem
@@ -74,66 +70,41 @@
             addInvoiceToolStripMenuItem.Image = Properties.Resources.add32_;
             addInvoiceToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             addInvoiceToolStripMenuItem.Name = "addInvoiceToolStripMenuItem";
-            addInvoiceToolStripMenuItem.Size = new Size(166, 38);
+            addInvoiceToolStripMenuItem.Size = new Size(165, 38);
             addInvoiceToolStripMenuItem.Text = "إضافة فاتورة";
+            addInvoiceToolStripMenuItem.Click += addInvoiceToolStripMenuItem_Click;
             // 
             // addItemToolStripMenuItem
             // 
             addItemToolStripMenuItem.Image = Properties.Resources.add32_;
             addItemToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             addItemToolStripMenuItem.Name = "addItemToolStripMenuItem";
-            addItemToolStripMenuItem.Size = new Size(166, 38);
+            addItemToolStripMenuItem.Size = new Size(165, 38);
             addItemToolStripMenuItem.Text = "إضافة صنف";
+            addItemToolStripMenuItem.Click += addItemToolStripMenuItem_Click;
             // 
             // toolStripMenuItem2
             // 
             toolStripMenuItem2.Name = "toolStripMenuItem2";
-            toolStripMenuItem2.Size = new Size(163, 6);
+            toolStripMenuItem2.Size = new Size(162, 6);
             // 
-            // invoiceDetailsToolStripMenuItem
+            // itemDetailsToolStripMenuItem
             // 
-            invoiceDetailsToolStripMenuItem.Image = Properties.Resources.details32;
-            invoiceDetailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            invoiceDetailsToolStripMenuItem.Name = "invoiceDetailsToolStripMenuItem";
-            invoiceDetailsToolStripMenuItem.Size = new Size(166, 38);
-            invoiceDetailsToolStripMenuItem.Text = "تفاصيل الفاتورة";
-            // 
-            // apartmentDetailsToolStripMenuItem
-            // 
-            apartmentDetailsToolStripMenuItem.Image = Properties.Resources.details32;
-            apartmentDetailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            apartmentDetailsToolStripMenuItem.Name = "apartmentDetailsToolStripMenuItem";
-            apartmentDetailsToolStripMenuItem.Size = new Size(166, 38);
-            apartmentDetailsToolStripMenuItem.Text = "تفاصيل الصنف";
+            itemDetailsToolStripMenuItem.Image = Properties.Resources.details32;
+            itemDetailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            itemDetailsToolStripMenuItem.Name = "itemDetailsToolStripMenuItem";
+            itemDetailsToolStripMenuItem.Size = new Size(165, 38);
+            itemDetailsToolStripMenuItem.Text = "تفاصيل الصنف";
+            itemDetailsToolStripMenuItem.Click += itemDetailsToolStripMenuItem_Click;
             // 
             // editItemToolStripMenuItem
             // 
             editItemToolStripMenuItem.Image = Properties.Resources.edit_32;
             editItemToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             editItemToolStripMenuItem.Name = "editItemToolStripMenuItem";
-            editItemToolStripMenuItem.Size = new Size(166, 38);
+            editItemToolStripMenuItem.Size = new Size(165, 38);
             editItemToolStripMenuItem.Text = "تعديل الصنف";
-            // 
-            // toolStripMenuItem1
-            // 
-            toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(163, 6);
-            // 
-            // deleteItemToolStripMenuItem
-            // 
-            deleteItemToolStripMenuItem.Image = Properties.Resources.delete;
-            deleteItemToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            deleteItemToolStripMenuItem.Name = "deleteItemToolStripMenuItem";
-            deleteItemToolStripMenuItem.Size = new Size(166, 38);
-            deleteItemToolStripMenuItem.Text = "حذف الصنف";
-            // 
-            // deleteInvoiceToolStripMenuItem
-            // 
-            deleteInvoiceToolStripMenuItem.Image = Properties.Resources.delete;
-            deleteInvoiceToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            deleteInvoiceToolStripMenuItem.Name = "deleteInvoiceToolStripMenuItem";
-            deleteInvoiceToolStripMenuItem.Size = new Size(166, 38);
-            deleteInvoiceToolStripMenuItem.Text = "حذف الفاتورة";
+            editItemToolStripMenuItem.Click += editItemToolStripMenuItem_Click;
             // 
             // dtpMax
             // 
@@ -382,12 +353,8 @@
         private ToolStripMenuItem addInvoiceToolStripMenuItem;
         private ToolStripMenuItem addItemToolStripMenuItem;
         private ToolStripSeparator toolStripMenuItem2;
-        private ToolStripMenuItem invoiceDetailsToolStripMenuItem;
-        private ToolStripMenuItem apartmentDetailsToolStripMenuItem;
+        private ToolStripMenuItem itemDetailsToolStripMenuItem;
         private ToolStripMenuItem editItemToolStripMenuItem;
-        private ToolStripSeparator toolStripMenuItem1;
-        private ToolStripMenuItem deleteItemToolStripMenuItem;
-        private ToolStripMenuItem deleteInvoiceToolStripMenuItem;
         private DateTimePicker dtpMax;
         private Label label5;
         private DateTimePicker dtpMin;

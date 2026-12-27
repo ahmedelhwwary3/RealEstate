@@ -28,10 +28,20 @@ namespace RepositoryLayer.Repositories.PurchaseInvoiceItems
                 }).ToList();
         }
 
+        public long? GetItemId(long purchaseItemId)
+        {
+            return Context.PurchaseInvoiceItems
+                .AsNoTracking()
+                .Where(i => i.PurchaseInvoiceItemId == purchaseItemId)
+                .Select(i => i.ItemId)
+                .SingleOrDefault();
+        }
+
         public GetPeriodResponse? GetPeriod(GetPurchasedItemsPeriodRequest request)
         {
             return Context.PurchaseInvoiceItems
-        .Where(i =>
+                 .AsNoTracking()
+                 .Where(i =>
             (request.Category == null ||
              i.Item.Category == request.Category) &&
 

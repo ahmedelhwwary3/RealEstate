@@ -23,16 +23,16 @@ namespace RealEstate.PurchaseInvoices
             public BindingList<SelectedItemRequest> SelectedItems { get; set; }
         }
         public event EventHandler<ItemSelectedEventArgs> OnItemsSelected;
-        private BindingList<SelectedItemRequest> _selectedItems= new BindingList<SelectedItemRequest>();
+        private BindingList<SelectedItemRequest> _selectedItems = new BindingList<SelectedItemRequest>();
         private string _colSelect = "colSelect";
-        private SearchAvailableItemsRequest _search=new SearchAvailableItemsRequest();
+        private SearchAvailableItemsRequest _search = new SearchAvailableItemsRequest();
         private enAvailableItemsType _itemMode;
         public frmSelectItems(enAvailableItemsType itemsType)
         {
             InitializeComponent();
-            _itemMode = itemsType; 
+            _itemMode = itemsType;
         }
-        private bool ValidateSelectedItems()
+        private bool ValidateSelectedQuantities()
         {
             foreach (var item in _selectedItems)
             {
@@ -49,18 +49,21 @@ namespace RealEstate.PurchaseInvoices
                 }
             }
 
-            if (_itemMode == enAvailableItemsType.ForMaterialIssue)
+            foreach (DataGridViewRow selectedRow in dgvSelectedItems.Rows)
             {
-                long itemId = Convert.ToInt64(
-                    dgvSelectedItems.CurrentRow.Cells[nameof(SelectedItemRequest.ItemId)].Value);
+                long selectedItemId = Convert.ToInt64(selectedRow.Cells[nameof(SelectedItemRequest.ItemId)].Value);
+                long? selectedPurchaseItemId =_itemMode==enAvailableItemsType.ForMaterialIssue? 
+                    Convert.ToInt64(selectedRow.Cells[nameof(SelectedItemRequest.PurchaseItemId)].Value):null;
+                decimal selectedQuantity = Convert.ToDecimal(selectedRow.Cells[nameof(SelectedItemRequest.Quantity)].Value);
 
-                decimal selectedQuantity = Convert.ToDecimal(
-                    dgvSelectedItems.CurrentRow.Cells[nameof(SelectedItemRequest.Quantity)].Value);
-
-                var availableRow = dgvAvailableItems.Rows
+                var availableRow = _itemMode == enAvailableItemsType.ForPurchase ? dgvAvailableItems.Rows
                     .Cast<DataGridViewRow>()
                     .FirstOrDefault(r =>
-                        Convert.ToInt64(r.Cells[nameof(AvailableForIssueItemResponse.ItemId)].Value) == itemId);
+                        Convert.ToInt64(r.Cells[nameof(AvailableForIssueItemResponse.ItemId)].Value) == selectedItemId) :
+                       dgvAvailableItems.Rows
+                    .Cast<DataGridViewRow>()
+                    .FirstOrDefault(r =>
+                        Convert.ToInt64(r.Cells[nameof(AvailableForIssueItemResponse.PurchaseItemId)].Value) == selectedPurchaseItemId);
 
                 if (availableRow == null)
                     return false;
@@ -72,14 +75,13 @@ namespace RealEstate.PurchaseInvoices
                 {
                     return false;
                 }
-
             }
             return true;
         }
 
         private void btnSave_Click(object sender, EventArgs e)
-        { 
-            if (!this.ValidateChildren()|| !ValidateSelectedItems())
+        {
+            if (!this.ValidateChildren() || !ValidateSelectedQuantities())
                 return;
 
             OnItemsSelected?.Invoke(this, new ItemSelectedEventArgs { SelectedItems = _selectedItems });
@@ -87,15 +89,15 @@ namespace RealEstate.PurchaseInvoices
         }
 
         private void frmEditPurchaseInvoiceItems_Load(object sender, EventArgs e)
-        { 
-            SetupAvailabelItemsDGV();  
+        {
+            SetupAvailabelItemsDGV();
             SearchAvailableItems();
             cbCategory.FillComboBox<enItemCategory>(Messages.AllCategories);
             SetupSelectedItemsGrid();
         }
 
         private void SearchAvailableItems()
-        { 
+        {
             if (_itemMode == enAvailableItemsType.ForPurchase)
             {
                 var availableItems = _itemService.SearchAvailableForPurchaseItems(_search);
@@ -105,19 +107,24 @@ namespace RealEstate.PurchaseInvoices
             {
                 var availableItems = _itemService.SearchAvailableForIssueItems(_search);
                 dgvAvailableItems.DataSource = availableItems;
-            }  
+            }
 
             foreach (DataGridViewRow availableRow in dgvAvailableItems.Rows)
             {
                 if (availableRow.IsNewRow)
                     continue;
 
-                long availableItemId = Convert.ToInt64(
-                    availableRow.Cells[nameof(AvailableForPurchaseItemResponse.ItemId)].Value); 
-                var chk = availableRow.Cells[_colSelect]; 
-                chk.Value = _selectedItems.Any(i => i.ItemId == availableItemId);
+                long availableItemId = Convert.ToInt64(availableRow.Cells
+                    [nameof(AvailableForPurchaseItemResponse.ItemId)].Value);
+                long availablePurchaseItemId = Convert.ToInt64(availableRow.Cells
+                    [nameof(AvailableForIssueItemResponse.PurchaseItemId)].Value);
+
+                var chk = availableRow.Cells[_colSelect];
+                chk.Value = _itemMode == enAvailableItemsType.ForPurchase ?
+                    _selectedItems.Any(i => i.ItemId == availableItemId) :
+                    _selectedItems.Any(i => i.PurchaseItemId == availablePurchaseItemId);
             }
-            RefreshAvailableItemsCount(); 
+            RefreshAvailableItemsCount();
         }
 
         private void SetupAvailabelItemsDGV()
@@ -141,8 +148,7 @@ namespace RealEstate.PurchaseInvoices
 
             foreach (DataGridViewColumn column in dgvAvailableItems.Columns)
             {
-                column.ReadOnly = column.Name != _colSelect && 
-                    column.Name != nameof(SelectedItemRequest.UnitCostAverage);
+                column.ReadOnly = column.Name != _colSelect;
             }
         }
 
@@ -151,14 +157,14 @@ namespace RealEstate.PurchaseInvoices
             lblAvailableItemsCount.Text = dgvAvailableItems.Rows.Count.ToString("N0");
         }
 
-        private void RefreshSelectedItemsCount(object sender,EventArgs e)
+        private void RefreshSelectedItemsCount(object sender, EventArgs e)
         {
             lblSelectedItemsCount.Text = dgvSelectedItems.Rows.Count.ToString("N0");
         }
 
         private void dgvAvailableItems_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
-            if (  dgvAvailableItems.Columns.Count !=4 && dgvAvailableItems.Columns.Count != 5 &&
+            if (dgvAvailableItems.Columns.Count != 8 &&  
                 dgvAvailableItems.Columns.Count != 6 && dgvAvailableItems.Columns.Count != 7)
                 throw new Exception();
 
@@ -166,25 +172,26 @@ namespace RealEstate.PurchaseInvoices
 
             dgvAvailableItems.Columns[nameof(AvailableForPurchaseItemResponse.Category)].HeaderText = Messages.Category;
             dgvAvailableItems.Columns[nameof(AvailableForPurchaseItemResponse.ItemName)].HeaderText = Messages.ItemName;
-            dgvAvailableItems.Columns[nameof(AvailableForPurchaseItemResponse.Unit)].HeaderText = Messages.Unit; 
+            dgvAvailableItems.Columns[nameof(AvailableForPurchaseItemResponse.Unit)].HeaderText = Messages.Unit;
 
             dgvAvailableItems.Columns[nameof(AvailableForPurchaseItemResponse.ItemName)].Width = 120;
             dgvAvailableItems.Columns[nameof(AvailableForPurchaseItemResponse.Category)].Width = 120;
-            dgvAvailableItems.Columns[nameof(AvailableForPurchaseItemResponse.Unit)].Width = 120; 
+            dgvAvailableItems.Columns[nameof(AvailableForPurchaseItemResponse.Unit)].Width = 120;
 
             dgvAvailableItems.Columns[nameof(AvailableForPurchaseItemResponse.ItemName)].DisplayIndex = 0;
             dgvAvailableItems.Columns[nameof(AvailableForPurchaseItemResponse.Category)].DisplayIndex = 1;
             dgvAvailableItems.Columns[nameof(AvailableForPurchaseItemResponse.Unit)].DisplayIndex = 2;
             if (_itemMode == enAvailableItemsType.ForMaterialIssue)
             {
-                dgvAvailableItems.Columns[nameof(AvailableForIssueItemResponse.UnitCostAverage)].HeaderText = Messages.UnitCostAverage;
-                dgvAvailableItems.Columns[nameof(AvailableForIssueItemResponse.Quantity)].HeaderText = Messages.Quantity; 
+                dgvAvailableItems.Columns[nameof(AvailableForIssueItemResponse.PurchaseItemId)].Visible = false;
+                dgvAvailableItems.Columns[nameof(AvailableForIssueItemResponse.UnitCost)].HeaderText = Messages.UnitCostAverage;
+                dgvAvailableItems.Columns[nameof(AvailableForIssueItemResponse.Quantity)].HeaderText = Messages.Quantity;
 
-                dgvAvailableItems.Columns[nameof(AvailableForIssueItemResponse.UnitCostAverage)].Width = 100;
-                dgvAvailableItems.Columns[nameof(AvailableForIssueItemResponse.Quantity)].Width = 100; 
+                dgvAvailableItems.Columns[nameof(AvailableForIssueItemResponse.UnitCost)].Width = 100;
+                dgvAvailableItems.Columns[nameof(AvailableForIssueItemResponse.Quantity)].Width = 100;
 
-                dgvAvailableItems.Columns[nameof(AvailableForIssueItemResponse.UnitCostAverage)].DisplayIndex = 3;
-                dgvAvailableItems.Columns[nameof(AvailableForIssueItemResponse.Quantity)].DisplayIndex = 4; 
+                dgvAvailableItems.Columns[nameof(AvailableForIssueItemResponse.UnitCost)].DisplayIndex = 3;
+                dgvAvailableItems.Columns[nameof(AvailableForIssueItemResponse.Quantity)].DisplayIndex = 4;
             }
         }
 
@@ -194,8 +201,7 @@ namespace RealEstate.PurchaseInvoices
                 throw new Exception();
 
             dgvSelectedItems.Columns[nameof(SelectedItemRequest.ItemId)].Visible = false;
-            dgvSelectedItems.Columns[nameof(SelectedItemRequest.UnitCostAverage)].Visible = _itemMode==enAvailableItemsType.ForMaterialIssue;
-            dgvSelectedItems.Columns[nameof(SelectedItemRequest.UnitCost)].Visible = _itemMode == enAvailableItemsType.ForPurchase;
+            dgvSelectedItems.Columns[nameof(SelectedItemRequest.PurchaseItemId)].Visible = false;
 
             dgvSelectedItems.Columns[nameof(SelectedItemRequest.Quantity)].HeaderText = Messages.Quantity;
             dgvSelectedItems.Columns[nameof(SelectedItemRequest.ItemName)].HeaderText = Messages.ItemName;
@@ -212,15 +218,6 @@ namespace RealEstate.PurchaseInvoices
             dgvSelectedItems.SetCountFormat(nameof(SelectedItemRequest.Quantity));
             dgvSelectedItems.SetDecimalFormat(
                 nameof(SelectedItemRequest.UnitCost));
-
-            if (_itemMode == enAvailableItemsType.ForMaterialIssue)
-            { 
-                dgvSelectedItems.Columns[nameof(SelectedItemRequest.UnitCostAverage)].HeaderText = Messages.UnitCostAverage;
-                dgvSelectedItems.Columns[nameof(SelectedItemRequest.UnitCostAverage)].Width = 100;
-                dgvSelectedItems.Columns[nameof(SelectedItemRequest.UnitCostAverage)].DisplayIndex = 3;
-                dgvSelectedItems.SetDecimalFormat(  
-                nameof(SelectedItemRequest.UnitCostAverage));
-            }
         }
 
         private void dgvAvailableItems_CurrentCellDirtyStateChanged(object sender, EventArgs e)
@@ -246,9 +243,6 @@ namespace RealEstate.PurchaseInvoices
             dgvSelectedItems.Columns[nameof(SelectedItemRequest.ItemId)]
                 .ReadOnly = true;
 
-            dgvSelectedItems.Columns[nameof(SelectedItemRequest.UnitCostAverage)]
-               .ReadOnly = true;
-
             dgvSelectedItems.Columns[nameof(SelectedItemRequest.ItemName)]
                 .ReadOnly = true;
 
@@ -257,7 +251,7 @@ namespace RealEstate.PurchaseInvoices
                 .ReadOnly = false;
 
             dgvSelectedItems.Columns[nameof(SelectedItemRequest.UnitCost)]
-                .ReadOnly = false; 
+                .ReadOnly = _itemMode == enAvailableItemsType.ForMaterialIssue;
 
             dgvSelectedItems.RowStateChanged += RefreshSelectedItemsCount;
         }
@@ -273,6 +267,8 @@ namespace RealEstate.PurchaseInvoices
             var row = dgvAvailableItems.Rows[e.RowIndex];
 
             long itemId = Convert.ToInt64(row.Cells[nameof(SelectedItemRequest.ItemId)].Value);
+            long? purchaseItemId =_itemMode==enAvailableItemsType.ForMaterialIssue?
+                Convert.ToInt64(row.Cells[nameof(SelectedItemRequest.PurchaseItemId)].Value):null;
 
             bool isSelected = Convert.ToBoolean(
                 row.Cells[_colSelect].Value);
@@ -280,7 +276,9 @@ namespace RealEstate.PurchaseInvoices
             if (isSelected)
             {
                 // منع إضافة نفس الصنف مرتين
-                bool exists = _selectedItems.Any(x => x.ItemId == itemId);
+                bool exists = _selectedItems
+                    .Any(x => _itemMode==enAvailableItemsType.ForPurchase?
+                         x.ItemId == itemId:x.PurchaseItemId== purchaseItemId);
 
                 if (!exists)
                 {
@@ -288,18 +286,14 @@ namespace RealEstate.PurchaseInvoices
                     {
                         ItemId = itemId,
                         ItemName = row.Cells[nameof(AvailableForPurchaseItemResponse.ItemName)].Value?.ToString(),
-                        Quantity = 1
+                        UnitCost = (decimal)row.Cells[nameof(SelectedItemRequest.UnitCost)].Value,
+                        Quantity = (decimal)row.Cells[nameof(SelectedItemRequest.Quantity)].Value,
+                        PurchaseItemId=_itemMode==enAvailableItemsType.ForMaterialIssue?
+                        (long?)row.Cells[nameof(SelectedItemRequest.PurchaseItemId)].Value:null
                     };
-                    if (_itemMode == enAvailableItemsType.ForMaterialIssue)
-                    {
-                        item.UnitCostAverage = (decimal)row.Cells[nameof(SelectedItemRequest.UnitCostAverage)].Value ;
-                    }
-                    else
-                    {
-                        item.UnitCost = (decimal)row.Cells[nameof(SelectedItemRequest.UnitCost)].Value;
-                    }
                     _selectedItems.Add(item);
                 }
+
             }
             else
             {
@@ -308,8 +302,31 @@ namespace RealEstate.PurchaseInvoices
                     .FirstOrDefault(x => x.ItemId == itemId);
 
                 if (selectedItem != null)
-                    _selectedItems.Remove(selectedItem); 
+                    _selectedItems.Remove(selectedItem);
             }
+        }
+
+        private void dgvSelectedItems_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+                return;
+
+            if (dgvSelectedItems.Columns[e.ColumnIndex].Name != _colSelect)
+                return;
+
+            var row = dgvSelectedItems.Rows[e.RowIndex];
+
+            long itemId = Convert.ToInt64(row.Cells[nameof(SelectedItemRequest.ItemId)].Value);
+            long? purchaseItemId =_itemMode==enAvailableItemsType.ForMaterialIssue?
+                Convert.ToInt64(row.Cells[nameof(SelectedItemRequest.PurchaseItemId)].Value):null;
+            bool exists = _selectedItems
+                .Any(x => _itemMode == enAvailableItemsType.ForPurchase ?
+                     x.ItemId == itemId : x.PurchaseItemId == purchaseItemId);
+            if (!exists)
+                return;
+
+            var item = _selectedItems.FirstOrDefault(i => i.ItemId == itemId);
+            item.Quantity = (decimal)row.Cells[nameof(SelectedItemRequest.Quantity)].Value;
         }
 
         private void dgvSelectedItems_CellValidating(object sender, DataGridViewCellValidatingEventArgs e)
@@ -348,7 +365,7 @@ namespace RealEstate.PurchaseInvoices
                 if (!decimal.TryParse(e.FormattedValue?.ToString(), out decimal value))
                 {
                     e.Cancel = true;
-                    errorProvider1.SetError(dgvSelectedItems, Messages.InvalidNumber);  
+                    errorProvider1.SetError(dgvSelectedItems, Messages.InvalidNumber);
                     return;
                 }
 
@@ -362,7 +379,7 @@ namespace RealEstate.PurchaseInvoices
                 if (columnName == nameof(SelectedItemRequest.UnitCost) && value <= 0)
                 {
                     e.Cancel = true;
-                    errorProvider1.SetError(dgvSelectedItems, Messages.InvalidUnitCost); 
+                    errorProvider1.SetError(dgvSelectedItems, Messages.InvalidUnitCost);
                     return;
                 }
             }
@@ -381,5 +398,6 @@ namespace RealEstate.PurchaseInvoices
             _search.Category = cbCategory.MapEnumValue<enItemCategory>();
             SearchAvailableItems();
         }
+
     }
 }

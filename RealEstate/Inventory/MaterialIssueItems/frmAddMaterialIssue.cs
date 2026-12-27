@@ -78,6 +78,7 @@ namespace RealEstate.Inventory
         private void RefreshMaterialsIssue(object sender, frmSelectItems.ItemSelectedEventArgs e)
         {
             dgvMaterials.DataSource = e.SelectedItems;
+            dgvMaterials.Refresh();
             btnSave.Enabled = e.SelectedItems.Count > 0;
             _selectedItems = e.SelectedItems.ToList();
             RefreshMaterialsIssueDetails();
@@ -101,11 +102,13 @@ namespace RealEstate.Inventory
                 return;
             }
 
-            var itemsRequest = _selectedItems.Select(i => new AddSelectedItemRequest
+            var itemsRequest = _selectedItems
+                .Select(i => new AddSelectedItemRequest
             {
                 ItemId = i.ItemId,
                 Quantity = i.Quantity,
-                UnitCost = i.UnitCost 
+                UnitCost = i.UnitCost ,
+                PurchaseItemId=i.PurchaseItemId
             }).ToList();
 
             var request = new AddMaterialsIssueRequest
@@ -148,28 +151,23 @@ namespace RealEstate.Inventory
                 throw new Exception();
 
             dgvMaterials.Columns[nameof(SelectedItemRequest.ItemId)].Visible = false;
+            dgvMaterials.Columns[nameof(SelectedItemRequest.PurchaseItemId)].Visible = false;
 
             dgvMaterials.Columns[nameof(SelectedItemRequest.ItemName)].HeaderText = Messages.ItemName;
             dgvMaterials.Columns[nameof(SelectedItemRequest.Quantity)].HeaderText = Messages.Quantity;
-            dgvMaterials.Columns[nameof(SelectedItemRequest.UnitCost)].HeaderText = Messages.UnitCost;
-            dgvMaterials.Columns[nameof(SelectedItemRequest.UnitCostAverage)].HeaderText = Messages.UnitCostAverage;
+            dgvMaterials.Columns[nameof(SelectedItemRequest.UnitCost)].HeaderText = Messages.UnitCost; 
 
             dgvMaterials.Columns[nameof(SelectedItemRequest.UnitCost)].Width = 110;
             dgvMaterials.Columns[nameof(SelectedItemRequest.ItemName)].Width = 130;
-            dgvMaterials.Columns[nameof(SelectedItemRequest.Quantity)].Width = 110;
-            dgvMaterials.Columns[nameof(SelectedItemRequest.UnitCostAverage)].Width = 110;
+            dgvMaterials.Columns[nameof(SelectedItemRequest.Quantity)].Width = 110; 
 
             dgvMaterials.Columns[nameof(SelectedItemRequest.ItemName)].DisplayIndex = 0;
             dgvMaterials.Columns[nameof(SelectedItemRequest.UnitCost)].DisplayIndex = 1;
-            dgvMaterials.Columns[nameof(SelectedItemRequest.Quantity)].DisplayIndex = 2;
-            dgvMaterials.Columns[nameof(SelectedItemRequest.UnitCostAverage)].DisplayIndex = 3;
+            dgvMaterials.Columns[nameof(SelectedItemRequest.Quantity)].DisplayIndex = 2; 
 
             dgvMaterials.SetDecimalFormat(
                 nameof(SelectedItemRequest.UnitCost),
-                nameof(SelectedItemRequest.Quantity));
-
-            dgvMaterials.SetDecimalFormat(
-                nameof(SelectedItemRequest.UnitCostAverage));
+                nameof(SelectedItemRequest.Quantity)); 
         }
     }
 }

@@ -8,9 +8,7 @@ namespace DataAccessLayer.Repositories.MaterialIssueItem.Configurations
     {
         public void Configure(EntityTypeBuilder<DataAccessLayer.Entities.MaterialIssueItem> builder )
         {
-            builder.HasIndex(e => e.ItemId, "IX_MaterialIssueItems_Item");
-
-            builder.HasIndex(e => new { e.MaterialIssueId, e.ItemId }, "UQ_MaterialIssueItems_Issue_Item").IsUnique();
+            builder.HasIndex(e => e.ItemId, "IX_MaterialIssueItems_Item"); 
              
             builder.Property(e => e.UnitCost).HasColumnType("decimal(18, 4)");
 

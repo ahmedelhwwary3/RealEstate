@@ -60,8 +60,8 @@ public class PurchaseInvoiceService : IPurchaseInvoiceService
             {
                 ItemId=i.ItemId,
                 Quantity = i.Quantity,
-                UnitCost = i.UnitCost??0,
-                LineTotal = i.Quantity * i.UnitCost??0
+                UnitCost = i.UnitCost ,
+                LineTotal = i.Quantity * i.UnitCost 
             }).ToList()
         };
 

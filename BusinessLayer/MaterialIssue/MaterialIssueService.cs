@@ -4,16 +4,21 @@ using DataAccessLayer.DTOs;
 using DataAccessLayer.Repositories.MaterialIssueItem.DTOs;
 using DataAccessLayer.Repositories.MaterialIssues;
 using DataAccessLayer.Repositories.ReceiptAllocations.DTOs;
+using RepositoryLayer.Repositories.PurchaseInvoiceItems;
 
 namespace BusinessLayer.MaterialIssue;
 
 public class MaterialIssueService : IMaterialIssueService
 {
     private readonly IMaterialIssueRepository _repo;
+    private IPurchaseInvoiceItemRepository _purchaseItemRepo;
 
-    public MaterialIssueService(IMaterialIssueRepository repo)
+    public MaterialIssueService(
+        IMaterialIssueRepository repo,
+        IPurchaseInvoiceItemRepository purchaseItemRepo)
     {
         _repo = repo;
+        _purchaseItemRepo = purchaseItemRepo;
     }
 
     public IsSuccessAddResponse Add(AddMaterialsIssueRequest request)
@@ -29,9 +34,10 @@ public class MaterialIssueService : IMaterialIssueService
             Notes = request.Notes, 
             MaterialIssueItems = request.Materials.Select(i => new DataAccessLayer.Entities.MaterialIssueItem
             {
-                ItemId = i.ItemId,
+                ItemId = i.PurchaseItemId.HasValue ? 
+                _purchaseItemRepo.GetItemId(i.PurchaseItemId.Value).Value : i.ItemId,
                 Quantity = i.Quantity,
-                UnitCost = i.UnitCost ??0
+                UnitCost = i.UnitCost 
             }).ToList()
         };
 

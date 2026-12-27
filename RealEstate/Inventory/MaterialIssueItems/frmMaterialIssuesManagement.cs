@@ -9,6 +9,7 @@ using DataAccessLayer.Repositories.Users.Enums;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
+using RealEstate.PurchaseInvoices;
 using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
@@ -39,7 +40,7 @@ namespace RealEstate.Inventory
 
         private void SetComboboxedToDefault()
         {
-            FillBuildingsInCombobox(cbBuildings,true);
+            FillBuildingsInCombobox(cbBuildings, true);
             cbApartments.DataSource = null;
         }
 
@@ -73,6 +74,7 @@ namespace RealEstate.Inventory
         {
             frmAddMaterialIssue frm = new frmAddMaterialIssue();
             frm.ShowDialog();
+            frmMaterialIssuesManagement_Load(sender, e);
         }
 
         private void dtpMin_ValueChanged(object sender, EventArgs e)
@@ -147,10 +149,7 @@ namespace RealEstate.Inventory
                 return;
             }
 
-            e.Cancel = false;
-            var cells = dgvIssuedtems.CurrentRow.Cells;
-            bool isActive = (bool)cells[nameof(ItemResponse.IsActive)].Value;
-            deleteItemToolStripMenuItem.Enabled = Session.User.UserType == enUserType.Admin;
+            e.Cancel = false; 
         }
 
         private void cbApartments_SelectedIndexChanged(object sender, EventArgs e)
@@ -161,9 +160,9 @@ namespace RealEstate.Inventory
 
         private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
         {
-            long? buildingId= cbBuildings.MapLookUpValue();
+            long? buildingId = cbBuildings.MapLookUpValue();
             if (buildingId != null)
-            { 
+            {
                 var apatments = _apartmentService.GetBuildingApartmentsLookUpItems(buildingId);
                 cbApartments.FillLookUpItems(apatments, Messages.AllApartments);
             }
@@ -175,5 +174,38 @@ namespace RealEstate.Inventory
             _search.ApartmentId = cbApartments.MapLookUpValue();
             SearchMaterialIssues();
         }
+
+        private void addInvoiceToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddPurchaseInvoice frm = new frmAddPurchaseInvoice();
+            frm.ShowDialog();
+            frmMaterialIssuesManagement_Load(sender, e);
+        }
+
+        private void addItemToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddEditItem frm = new frmAddEditItem();
+            frm.ShowDialog();
+            frmMaterialIssuesManagement_Load(sender, e);
+        }
+
+
+        private void itemDetailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var cells = dgvIssuedtems.CurrentRow.Cells;
+            long itemId = (long)cells[nameof(MaterialIssueItemResponse.ItemId)].Value;
+            frmItemDetails frm = new frmItemDetails(itemId);
+            frm.ShowDialog();
+            frmMaterialIssuesManagement_Load(sender, e);
+        }
+
+        private void editItemToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var cells = dgvIssuedtems.CurrentRow.Cells;
+            long itemId = (long)cells[nameof(MaterialIssueItemResponse.ItemId)].Value;
+            frmAddEditItem frm = new frmAddEditItem(itemId);
+            frm.ShowDialog();
+            frmMaterialIssuesManagement_Load(sender, e);
+        } 
     }
 }

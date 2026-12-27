@@ -184,23 +184,19 @@ namespace RealEstate.PurchaseInvoices
             if (dgvInvoiceItems.Columns.Count != 5)
                 throw new Exception();
 
-            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.ItemId)].Visible = false;
-            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.UnitCostAverage)].Visible = false;
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.ItemId)].Visible = false; 
 
             dgvInvoiceItems.Columns[nameof(SelectedItemRequest.ItemName)].HeaderText = Messages.ItemName;
             dgvInvoiceItems.Columns[nameof(SelectedItemRequest.Quantity)].HeaderText = Messages.Quantity;
-            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.UnitCost)].HeaderText = Messages.UnitCost;
-            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.UnitCostAverage)].HeaderText = Messages.UnitCostAverage;
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.UnitCost)].HeaderText = Messages.UnitCost; 
 
             dgvInvoiceItems.Columns[nameof(SelectedItemRequest.UnitCost)].Width = 110;
             dgvInvoiceItems.Columns[nameof(SelectedItemRequest.ItemName)].Width = 130;
-            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.Quantity)].Width = 110;
-            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.UnitCostAverage)].Width = 110;
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.Quantity)].Width = 110; 
 
             dgvInvoiceItems.Columns[nameof(SelectedItemRequest.ItemName)].DisplayIndex = 0;  
             dgvInvoiceItems.Columns[nameof(SelectedItemRequest.UnitCost)].DisplayIndex = 1;
-            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.Quantity)].DisplayIndex = 2;
-            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.UnitCostAverage)].DisplayIndex = 3;
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.Quantity)].DisplayIndex = 2; 
 
             dgvInvoiceItems.SetDecimalFormat(
                 nameof(SelectedItemRequest.UnitCost),

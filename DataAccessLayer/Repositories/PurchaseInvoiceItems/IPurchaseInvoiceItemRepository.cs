@@ -10,5 +10,6 @@ namespace RepositoryLayer.Repositories.PurchaseInvoiceItems
     {
         List<InvoiceItemResponse> GetInvoiceItemsByInvoiceId(long invoiceId);
         GetPeriodResponse? GetPeriod(GetPurchasedItemsPeriodRequest request);
+        long? GetItemId(long purchaseItemId);
     }
 }

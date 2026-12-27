@@ -24,15 +24,18 @@ namespace RepositoryLayer.Repositories.Items
             return Context.Items
                 .AsNoTracking()
                 .Where(i => i.IsActive &&
-                (request.Category==null||i.Category==request.Category)&&
-                (string.IsNullOrEmpty(request.ItemName)||i.ItemName.Contains(request.ItemName)))
+                (request.Category == null || i.Category == request.Category) &&
+                (string.IsNullOrEmpty(request.ItemName) || i.ItemName.Contains(request.ItemName)))
                 .Select(i => new AvailableForPurchaseItemResponse
                 {
                     Category = i.Category,
                     Unit = i.Unit,
                     ItemId = i.ItemId,
-                    ItemName = i.ItemName 
-                }).ToList();
+                    ItemName = i.ItemName
+                })
+                .OrderBy(i=>i.Category)
+                .ThenBy(i=>i.ItemName)
+                .ToList();
         }
 
         public GetItemResonse? GetItemById(long itemId)
@@ -44,7 +47,7 @@ namespace RepositoryLayer.Repositories.Items
                 {
                     Category = i.Category,
                     IsActive = i.IsActive,
-                    ItemName = i.ItemName, 
+                    ItemName = i.ItemName,
                     Unit = i.Unit,
                     Notes = i.Notes
                 }).SingleOrDefault();
@@ -67,7 +70,7 @@ namespace RepositoryLayer.Repositories.Items
                 Item_Category = i.Category,
                 IsActive = i.IsActive,
                 ItemName = i.ItemName,
-                Item_Unit = i.Unit, 
+                Item_Unit = i.Unit,
                 ItemId = i.ItemId,
 
                 MaterialIssuedItemsQuantity = i.MaterialIssueItems
@@ -95,28 +98,27 @@ namespace RepositoryLayer.Repositories.Items
 
         public List<AvailableForIssueItemResponse> SearchAvailableForIssueItems(SearchAvailableItemsRequest request)
         {
-            var query = Context.Items
+            var query = Context.PurchaseInvoiceItems
               .AsNoTracking()
               .Where(i =>
-                    i.IsActive &&
-                    (i.PurchaseInvoiceItems.Sum(p => (decimal?)p.Quantity) ?? 0) >
-                    (i.MaterialIssueItems.Sum(m => (decimal?)m.Quantity) ?? 0) &&
-                    (request.Category == null || i.Category == request.Category) &&
-                    (string.IsNullOrEmpty(request.ItemName) || i.ItemName.Contains(request.ItemName)))
+                    i.Item.IsActive && i.Quantity > (i.Item.MaterialIssueItems.Sum(m => (decimal?)m.Quantity) ?? 0) &&
+                    (request.Category == null || i.Item.Category == request.Category) &&
+                    (string.IsNullOrEmpty(request.ItemName) || i.Item.ItemName.Contains(request.ItemName)))
               .Select(i => new AvailableForIssueItemResponse
               {
-                  Category = i.Category,
-                  Unit = i.Unit,
+                  Category = i.Item.Category,
+                  Unit = i.Item.Unit,
                   ItemId = i.ItemId,
-                  ItemName = i.ItemName,
-                  UnitCostAverage = (decimal?)i.PurchaseInvoiceItems.Average(i => i.UnitCost)??0,
-                  Quantity = (decimal?)i.PurchaseInvoiceItems.Sum(p => p.Quantity) ?? 0 - (decimal?)i.MaterialIssueItems.Sum(p => p.Quantity) ?? 0
-              });
+                  ItemName = i.Item.ItemName,
+                  UnitCost = i.UnitCost,
+                  Quantity = i.Quantity,
+                  PurchaseItemId=i.PurchaseInvoiceItemId
+              }); 
 
-            var sql = query.ToQueryString();
-            Console.WriteLine(sql);
-
-            var result = query.ToList();
+            var result = query
+                .OrderBy(i => i.Category)
+                .ThenBy(i => i.ItemName)
+                .ToList(); ;
             return result;
         }
     }
