@@ -6,6 +6,7 @@ namespace DataAccessLayer.Entities;
 
 public partial class Building
 {
+    public byte FloorsCount { get; set; }
     public long BuildingId { get; set; }
 
     public string BuildingName { get; set; } = null!;

@@ -90,9 +90,11 @@ namespace DataAccessLayer.Repositories.User
             return result;
         }
 
-        public bool IsUniqueUserName(string userName)
+        public bool ExistsByUserName(string userName)
         {
-            return Context.Users.AsNoTracking().All(u => u.Username != userName);
+            return Context.Users
+                .AsNoTracking()
+                .Any(u => u.Username == userName);
         }
 
         public string? GetUserNameById(long userId)

@@ -74,6 +74,7 @@ namespace RealEstate.People
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnClose;
             ClientSize = new Size(906, 464);
             Controls.Add(btnClose);
             Controls.Add(lblTitle);

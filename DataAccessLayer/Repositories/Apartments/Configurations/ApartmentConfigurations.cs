@@ -1,19 +1,22 @@
 ﻿ 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using static Dapper.SqlMapper;
 
 namespace DataAccessLayer.Repositories.Apartment.Configurations
 {
     internal class ApartmentConfigurations : IEntityTypeConfiguration< Entities.Apartment>
     {
-        public void Configure(EntityTypeBuilder< Entities.Apartment> builder)
+        public void Configure(EntityTypeBuilder< Entities.Apartment> builder )
         {
+            builder.ToTable(tb => tb.HasTrigger("TR_Apartments_ValidateFloorNumber"));
+
             builder.HasIndex(e => new { e.BuildingId, e.ApartmentNumber }, "UQ_Apartments_Building_Number").IsUnique();
 
             builder.HasIndex(e => new { e.ApartmentId, e.BuildingId }, "UQ_Apartments_Id_Building").IsUnique();
 
             builder.Property(e => e.ApartmentNumber).HasMaxLength(30);
-            builder.Property(e => e.Area).HasColumnType("decimal(10, 2)"); 
+            builder.Property(e => e.Area).HasColumnType("decimal(10, 2)");
             builder.Property(e => e.CreatedAt)
                 .HasPrecision(0)
                 .HasDefaultValueSql("(sysdatetime())");
@@ -30,15 +33,6 @@ namespace DataAccessLayer.Repositories.Apartment.Configurations
                 .HasForeignKey(d => d.BuildingId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Apartments_Buildings");
-
-            builder.HasOne(d => d.CreatedByNavigation).WithMany(p => p.ApartmentCreatedByNavigations)
-                .HasForeignKey(d => d.CreatedBy)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Apartments_CreatedBy");
-
-            builder.HasOne(d => d.ModifiedByNavigation).WithMany(p => p.ApartmentModifiedByNavigations)
-                .HasForeignKey(d => d.ModifiedBy)
-                .HasConstraintName("FK_Apartments_ModifiedBy");
         }
     }
 }

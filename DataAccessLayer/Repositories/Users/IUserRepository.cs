@@ -11,7 +11,7 @@ namespace DataAccessLayer.Repositories.Users
         LoginSessionResponse? GetLoginSession(long userId);
         List<SearchUsersItemResponse> SearchUsers(SearchUsersRequest request);
         GetUserById? GetById(long userId);
-        bool IsUniqueUserName(string userName);
+        bool ExistsByUserName(string userName);
         string? GetUserNameById(long userId);
         enUserType GetUserType(long Id);
     }

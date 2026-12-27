@@ -44,7 +44,6 @@
             btnClose = new Button();
             lblCount = new Label();
             label3 = new Label();
-            label1 = new Label();
             cbPersonType = new ComboBox();
             cbStatus = new ComboBox();
             txtFilterValue = new TextBox();
@@ -61,7 +60,7 @@
             btnRefresh.Location = new Point(1018, 261);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(78, 74);
-            btnRefresh.TabIndex = 36;
+            btnRefresh.TabIndex = 1;
             btnRefresh.UseVisualStyleBackColor = true;
             btnRefresh.Click += btnRefresh_Click;
             // 
@@ -71,7 +70,7 @@
             btnAddNewPerson.Location = new Point(1112, 260);
             btnAddNewPerson.Name = "btnAddNewPerson";
             btnAddNewPerson.Size = new Size(78, 75);
-            btnAddNewPerson.TabIndex = 35;
+            btnAddNewPerson.TabIndex = 0;
             btnAddNewPerson.UseVisualStyleBackColor = true;
             btnAddNewPerson.Click += btnAddNewCustomer_Click;
             // 
@@ -173,7 +172,7 @@
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(138, 47);
-            btnClose.TabIndex = 32;
+            btnClose.TabIndex = 6;
             btnClose.Text = "إغلاق";
             btnClose.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnClose.UseVisualStyleBackColor = true;
@@ -201,47 +200,36 @@
             label3.TabIndex = 30;
             label3.Text = "الإجمالي";
             // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(587, 313);
-            label1.Margin = new Padding(4, 0, 4, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(35, 20);
-            label1.TabIndex = 29;
-            label1.Text = "بحث";
-            // 
             // cbPersonType
             // 
             cbPersonType.FormattingEnabled = true;
             cbPersonType.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User SearchText", "Is IsActive", "Full SearchText", "Permissions" });
-            cbPersonType.Location = new Point(85, 312);
+            cbPersonType.Location = new Point(139, 312);
             cbPersonType.Margin = new Padding(4, 3, 4, 3);
             cbPersonType.Name = "cbPersonType";
             cbPersonType.Size = new Size(195, 23);
-            cbPersonType.TabIndex = 28;
+            cbPersonType.TabIndex = 5;
             cbPersonType.SelectedIndexChanged += cbPersonType_SelectedIndexChanged;
             // 
             // cbStatus
             // 
             cbStatus.FormattingEnabled = true;
             cbStatus.Items.AddRange(new object[] { "All", "Yes", "No" });
-            cbStatus.Location = new Point(339, 312);
+            cbStatus.Location = new Point(393, 312);
             cbStatus.Margin = new Padding(4, 3, 4, 3);
             cbStatus.Name = "cbStatus";
             cbStatus.Size = new Size(195, 23);
-            cbStatus.TabIndex = 27;
+            cbStatus.TabIndex = 4;
             cbStatus.SelectedIndexChanged += cbStatus_SelectedIndexChanged;
             // 
             // txtFilterValue
             // 
-            txtFilterValue.Location = new Point(630, 312);
+            txtFilterValue.Location = new Point(637, 312);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
-            txtFilterValue.PlaceholderText = "الاسم أو رقم الهاتف أو الرقم القومي";
+            txtFilterValue.PlaceholderText = "بحث بالاسم أو رقم الهاتف أو الرقم القومي";
             txtFilterValue.Size = new Size(262, 23);
-            txtFilterValue.TabIndex = 26;
+            txtFilterValue.TabIndex = 3;
             txtFilterValue.TextChanged += txtFilterValue_TextChanged;
             // 
             // pictureBox1
@@ -249,7 +237,7 @@
             pictureBox1.Image = Properties.Resources.people;
             pictureBox1.Location = new Point(468, 11);
             pictureBox1.Margin = new Padding(4, 3, 4, 3);
-            pictureBox1.Name = "pbAction";
+            pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(265, 226);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 25;
@@ -264,15 +252,17 @@
             btnExportExcel.Margin = new Padding(4, 3, 4, 3);
             btnExportExcel.Name = "btnExportExcel";
             btnExportExcel.Size = new Size(78, 74);
-            btnExportExcel.TabIndex = 169;
+            btnExportExcel.TabIndex = 2;
             btnExportExcel.TextAlign = ContentAlignment.MiddleRight;
             btnExportExcel.UseVisualStyleBackColor = true;
             btnExportExcel.Click += btnExportExcel_Click;
             // 
             // frmPeopleManagement
             // 
+            AcceptButton = btnAddNewPerson;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnClose;
             ClientSize = new Size(1204, 852);
             Controls.Add(btnExportExcel);
             Controls.Add(btnRefresh);
@@ -282,7 +272,6 @@
             Controls.Add(btnClose);
             Controls.Add(lblCount);
             Controls.Add(label3);
-            Controls.Add(label1);
             Controls.Add(cbPersonType);
             Controls.Add(cbStatus);
             Controls.Add(txtFilterValue);
@@ -306,7 +295,6 @@
         private Button btnClose;
         private Label lblCount;
         private Label label3;
-        private Label label1;
         private ComboBox cbPersonType;
         private ComboBox cbStatus;
         private TextBox txtFilterValue;

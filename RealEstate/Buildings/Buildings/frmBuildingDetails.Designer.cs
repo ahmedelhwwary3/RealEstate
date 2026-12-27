@@ -140,7 +140,7 @@
             btnExportExcel.Margin = new Padding(4, 3, 4, 3);
             btnExportExcel.Name = "btnExportExcel";
             btnExportExcel.Size = new Size(71, 64);
-            btnExportExcel.TabIndex = 229;
+            btnExportExcel.TabIndex = 1;
             btnExportExcel.TextAlign = ContentAlignment.MiddleRight;
             btnExportExcel.UseVisualStyleBackColor = true;
             btnExportExcel.Click += btnExportExcel_Click;
@@ -152,7 +152,7 @@
             btnRefresh.Location = new Point(832, 285);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(71, 64);
-            btnRefresh.TabIndex = 228;
+            btnRefresh.TabIndex = 0;
             btnRefresh.UseVisualStyleBackColor = true;
             btnRefresh.Click += btnRefresh_Click;
             // 
@@ -320,7 +320,7 @@
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(161, 48);
-            btnClose.TabIndex = 215;
+            btnClose.TabIndex = 2;
             btnClose.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnClose.UseVisualStyleBackColor = true;
             btnClose.Click += btnClose_Click;
@@ -401,8 +401,10 @@
             // 
             // frmBuildingDetails
             // 
+            AcceptButton = btnRefresh;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnClose;
             ClientSize = new Size(915, 764);
             Controls.Add(panel1);
             Controls.Add(lblCount);

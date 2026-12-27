@@ -59,7 +59,7 @@
             chkRemember.Margin = new Padding(4, 3, 4, 3);
             chkRemember.Name = "chkRemember";
             chkRemember.Size = new Size(60, 19);
-            chkRemember.TabIndex = 16;
+            chkRemember.TabIndex = 2;
             chkRemember.Text = "تذكرني";
             chkRemember.UseVisualStyleBackColor = true;
             // 
@@ -110,7 +110,7 @@
             btnAddLogin.Margin = new Padding(4, 3, 4, 3);
             btnAddLogin.Name = "btnAddLogin";
             btnAddLogin.Size = new Size(133, 54);
-            btnAddLogin.TabIndex = 2;
+            btnAddLogin.TabIndex = 4;
             btnAddLogin.Text = "تسجيل دخول";
             btnAddLogin.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnAddLogin.UseVisualStyleBackColor = true;
@@ -125,7 +125,7 @@
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(66, 59);
-            btnClose.TabIndex = 22;
+            btnClose.TabIndex = 5;
             btnClose.UseVisualStyleBackColor = true;
             btnClose.Click += btnClose_Click;
             // 
@@ -179,7 +179,7 @@
             chkShowPassword.Margin = new Padding(4, 3, 4, 3);
             chkShowPassword.Name = "chkShowPassword";
             chkShowPassword.Size = new Size(100, 19);
-            chkShowPassword.TabIndex = 25;
+            chkShowPassword.TabIndex = 3;
             chkShowPassword.Text = "اظهر كلمة السر";
             chkShowPassword.UseVisualStyleBackColor = true;
             chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;

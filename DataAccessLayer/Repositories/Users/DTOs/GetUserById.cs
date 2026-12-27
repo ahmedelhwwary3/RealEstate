@@ -6,7 +6,8 @@ using System.Text;
 
 namespace DataAccessLayer.Repositories.User.DTOs
 {
-    public sealed class GetUserById
+    public sealed class 
+        GetUserById
     {
         public bool IsActive { get; set; }
         public enUserType UserType { get; set; }

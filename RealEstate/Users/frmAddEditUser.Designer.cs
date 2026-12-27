@@ -164,6 +164,7 @@
             txtUserName.Name = "txtUserName";
             txtUserName.Size = new Size(301, 23);
             txtUserName.TabIndex = 0;
+            txtUserName.Validating += txtUserName_Validating;
             // 
             // label3
             // 
@@ -272,7 +273,7 @@
             pictureBox1.Image = Properties.Resources.Id;
             pictureBox1.Location = new Point(366, 193);
             pictureBox1.Margin = new Padding(4, 3, 4, 3);
-            pictureBox1.Name = "pbAction";
+            pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(32, 32);
             pictureBox1.SizeMode = PictureBoxSizeMode.AutoSize;
             pictureBox1.TabIndex = 62;

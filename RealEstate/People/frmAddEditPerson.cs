@@ -176,7 +176,7 @@ namespace RealEstate.People
 
         private void txtPhone_Validating(object sender, CancelEventArgs e)
         {
-            if (!string.Equals(txtPhone.Text, txtPhone.Text))
+            if (string.IsNullOrEmpty(txtPhone.Text))
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtPhone, Messages.RequiredField);
@@ -215,16 +215,16 @@ namespace RealEstate.People
 
         private void txtNationalId_Validating(object sender, CancelEventArgs e)
         {
-            if (!string.IsNullOrEmpty(txtNationalId.Text.Trim()))
-            {
-                e.Cancel = false;
-                errorProvider1.SetError(txtNationalId, string.Empty); 
-            }
-            else
+            if (string.IsNullOrEmpty(txtNationalId.Text.Trim()))
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtNationalId, Messages.RequiredField);
                 return;
+            }
+            else
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(txtNationalId, string.Empty);
             }
 
             var response = _personService.IsNationalIdUnique(txtNationalId.Text.Trim(), _personId);

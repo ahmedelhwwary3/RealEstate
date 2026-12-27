@@ -4,6 +4,7 @@ using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.People.DTOs;
 using DataAccessLayer.Repositories.People.Enums;
 using DataAccessLayer.Repositories.User.DTOs;
+using DataAccessLayer.Repositories.Users.Enums;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Extensions;
@@ -132,6 +133,7 @@ namespace RealEstate.People
             long personId = (long)cells[nameof(SearchPeopleItemResponse.PersonId)].Value;
             bool isActive = (bool)cells[nameof(SearchPeopleItemResponse.IsActive)].Value;
             changeStatusToolStripMenuItem.Text = isActive ? Messages.Deactivate : Messages.Activate;
+            deleteToolStripMenuItem.Enabled = Session.User.UserType == enUserType.Admin;
         }
 
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)

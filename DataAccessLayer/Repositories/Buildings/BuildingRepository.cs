@@ -81,10 +81,7 @@ namespace RepositoryLayer.Repositories.Buildings
                 IsActive = b.IsActive,
                 MaterialIssuesCount = b.MaterialIssues.Count(),
 
-                FloorsCount = (byte)b.Apartments
-                    .Select(a => a.FloorNumber)
-                    .Distinct()
-                    .Count(),
+                FloorsCount = b.FloorsCount,
 
                 Apartments=b.Apartments.Select(a=>new BuildingApartementItemResponse
                 {

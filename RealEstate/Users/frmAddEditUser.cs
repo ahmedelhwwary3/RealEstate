@@ -22,17 +22,17 @@ namespace RealEstate.Users
     public partial class frmAddEditUser : frmBase
     {
         private bool _isLoggedUser;
-        private long _userId;
-        private enFormMode _mode; 
+        private long? _userId=null;
+        private enFormMode _mode;
         public frmAddEditUser()
         {
-            InitializeComponent();  
-            _mode = enFormMode.Add; 
+            InitializeComponent();
+            _mode = enFormMode.Add;
         }
 
         public frmAddEditUser(long userId)
         {
-            InitializeComponent(); 
+            InitializeComponent();
             _userId = userId;
             _mode = enFormMode.Edit;
         }
@@ -43,10 +43,11 @@ namespace RealEstate.Users
             {
                 var editRequest = new UpdateUserRequest
                 {
-                    UserId=_userId,
-                    IsActive = chkIsActive.Checked, 
+                    UserId = _userId.Value,
+                    IsActive = chkIsActive.Checked,
                     FullName = txtFullName.Text.Trim(),
-                    UserType = rbEmployee.Checked ? enUserType.Employee : enUserType.Admin
+                    UserType = rbEmployee.Checked ? enUserType.Employee : enUserType.Admin,
+                    UserName=txtUserName.Text.Trim()
                 };
                 var editResponse = _userService.Update(editRequest);
                 if (!editResponse.IsSuccess)
@@ -61,7 +62,7 @@ namespace RealEstate.Users
                 MessageBox.Show(editResponse.Message,
                   Messages.SuccessCaption,
                         MessageBoxButtons.OK,
-                        MessageBoxIcon.Information); 
+                        MessageBoxIcon.Information);
                 frmAddEditUser_Load(null, null);
                 return;
             }
@@ -112,10 +113,9 @@ namespace RealEstate.Users
 
         private void SetDefaultData()
         {
-            _isLoggedUser = Session.User.UserId == _userId;
-            txtUserName.Enabled = _mode == enFormMode.Add;// For history
-            txtPassword.Enabled= _mode == enFormMode.Add;
-            txtConfirmPassword.Enabled = _mode == enFormMode.Add;
+            _isLoggedUser = Session.User.UserId == _userId; 
+            txtPassword.Visible = _mode == enFormMode.Add;
+            txtConfirmPassword.Visible = _mode == enFormMode.Add;
             SetTitle();
             txtPassword.Clear();
             txtFullName.Clear();
@@ -134,11 +134,11 @@ namespace RealEstate.Users
         private void SetTitle()
         {
             lblTitle.Text = _mode == enFormMode.Add ?
-                Messages.AddUser: Messages.UpdateUser; 
+                Messages.AddUser : Messages.UpdateUser;
         }
         private void LoadData()
         {
-            var user = _userService.GetById(_userId);
+            var user = _userService.GetById(_userId.Value);
             if (user == null)
             {
                 MessageBox.Show(Messages.UserNotFoundText,
@@ -157,35 +157,57 @@ namespace RealEstate.Users
 
         private void txtPassword_Validating(object sender, CancelEventArgs e)
         {
-            if(Regex.IsMatch(txtPassword.Text,RealEstate.Global.Helpers.GlobalFormats.Password))
+            if (!Regex.IsMatch(txtPassword.Text, Global.Helpers.GlobalFormats.Password))
             {
-                e.Cancel = false;
-                errorProvider1.SetError(txtPassword,string.Empty);
+                e.Cancel = true;
+                errorProvider1.SetError(txtPassword, Messages.PasswordPattern);
+                return;
             }
             else
             {
-                e.Cancel = true;
-                errorProvider1.SetError(txtPassword,  Messages.PasswordPattern);
+                e.Cancel = false;
+                errorProvider1.SetError(txtPassword, string.Empty);
             }
         }
 
         private void txtConfirmPassword_Validating(object sender, CancelEventArgs e)
-        {
-            if(string.IsNullOrEmpty(txtPassword.Text.Trim()))
-            {
-                e.Cancel = false;
-                return;
-            }
-
+        { 
             if (!string.Equals(txtPassword.Text, txtConfirmPassword.Text))
             {
                 e.Cancel = true;
-                errorProvider1.SetError(txtConfirmPassword,Messages.PasswordsNotMatching);
+                errorProvider1.SetError(txtConfirmPassword, Messages.PasswordsNotMatching);
             }
             else
             {
                 e.Cancel = false;
                 errorProvider1.SetError(txtConfirmPassword, string.Empty);
+            }
+        }
+
+        private void txtUserName_Validating(object sender, CancelEventArgs e)
+        {
+            if ( string.IsNullOrEmpty(txtUserName.Text.Trim()))
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(txtUserName, Messages.RequiredField);
+                return;
+            }
+            else
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(txtUserName, string.Empty);
+            }
+
+            var uniqueResult = _userService.IsUserNameUnique(txtUserName.Text.Trim(), _userId);
+            if (!uniqueResult.IsSuccess)
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(txtUserName, uniqueResult.Message);
+            }
+            else
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(txtUserName, string.Empty);
             }
         }
     }

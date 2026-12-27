@@ -28,13 +28,13 @@ public class UserService : IUserService
                 Message = "كلمتا السر غير متطابقتان."
             };
 
-        bool isUniqueUserName = _repo.IsUniqueUserName(request.UserName);
-        if (!isUniqueUserName)
+        var uniqueResult = IsUserNameUnique(request.UserName);
+        if (!uniqueResult.IsSuccess)
             return new IsSuccessAddResponse
             {
                 IsSuccess = false,
-                Message = "اسم المستخدم موجود بالفعل."
-            };
+                Message = "اسم المستخدم موجود بالفعل"
+            }; 
 
         if (string.IsNullOrEmpty(request.Password) || string.IsNullOrEmpty(request.ConfirmPassword))
         {
@@ -215,7 +215,36 @@ public class UserService : IUserService
     {
         return _repo.GetUserNameById(userId);
     }
-     
+
+    public IsSuccessResponse IsUserNameUnique(string userName, long? userId=null)
+    {
+        if (userId.HasValue)
+        {
+            var user = _repo.Find(userId.Value);
+            if (user == null)
+                return new IsSuccessResponse
+                {
+                    IsSuccess=false,
+                    Message="المستخدم غير موجود."
+                };
+            if (user.Username == userName)
+                return new IsSuccessResponse
+                {
+                    IsSuccess = true
+                };
+        }
+
+        bool exists = _repo.ExistsByUserName(userName);
+        return exists ?
+            new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "اسم المستخدم موجود بالفعل."
+            } : new IsSuccessResponse
+            {
+                IsSuccess = true
+            };
+    }
 
     public List<SearchUsersItemResponse> SearchUsers(SearchUsersRequest request)
     {
@@ -234,7 +263,16 @@ public class UserService : IUserService
           
         user.IsActive = request.IsActive;
         user.FullName = request.FullName;
-        user.UserType = request.UserType; 
+        user.UserType = request.UserType;
+        var uniqueResult = IsUserNameUnique(request.UserName,request.UserId);
+        if (!uniqueResult.IsSuccess)
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "اسم المستخدم موجود بالفعل"
+            };
+
+        user.Username = request.UserName;
         int rowsAffected = _repo.SaveChanges();
         return new IsSuccessResponse
         {

@@ -13,4 +13,5 @@ public interface IUserService
     IsSuccessAddResponse Add(AddUserRequest request);
     string? GetUserNameById(long userId);
     IsSuccessResponse ChangePassword(ChangeUserPasswordRequest request);
+    IsSuccessResponse IsUserNameUnique(string userName,long? userId=null);
 }

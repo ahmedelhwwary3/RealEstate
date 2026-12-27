@@ -20,11 +20,11 @@ namespace RealEstate.Core
 {
     public partial class frmAddEditSettings : frmBase
     {
-        private string _logoPath;
-        
+        private string _logoPath; 
+
         public frmAddEditSettings()
         {
-            InitializeComponent(); 
+            InitializeComponent();
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -40,9 +40,9 @@ namespace RealEstate.Core
                 CompanyName = txtCompanyName.Text.Trim(),
                 LogoPath = _logoPath,
                 BackupTime = backupTime,
-                MainPhone=txtMainPhone.Text.Trim(),
-                ModifiedBy=Session.User.UserId,
-                SecondaryPhone=txtSecondaryPhone.Text.Trim()
+                MainPhone = txtMainPhone.Text.Trim(),
+                ModifiedBy = Session.User.UserId,
+                SecondaryPhone = txtSecondaryPhone.Text.Trim()
             };
             if (chkAdminAutoLock.Checked)
             {
@@ -52,7 +52,7 @@ namespace RealEstate.Core
             {
                 request.EmployeeAutoLockMinutes = (short)nudEmployeeAutoLock.Value;
             }
-           
+
             var response = _settingsService.Save(request);
             if (!response.IsSuccess)
             {
@@ -68,6 +68,16 @@ namespace RealEstate.Core
                        Messages.SuccessCaption,
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
+
+            if (MessageBox.Show(
+                Messages.RestartRequired,
+                Messages.RestartRequiredCaption,
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question)
+                == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
             frmSettings_Load(null, null);
         }
 
@@ -240,6 +250,6 @@ namespace RealEstate.Core
         private void chkEmployeeAutoLock_CheckedChanged(object sender, EventArgs e)
         {
             nudEmployeeAutoLock.Enabled = !nudEmployeeAutoLock.Enabled;
-        }
+        } 
     }
 }

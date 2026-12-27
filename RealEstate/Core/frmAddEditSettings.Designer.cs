@@ -356,7 +356,7 @@
             pictureBox1.Image = Properties.Resources.phone;
             pictureBox1.Location = new Point(178, 117);
             pictureBox1.Margin = new Padding(4, 3, 4, 3);
-            pictureBox1.Name = "pbAction";
+            pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(32, 32);
             pictureBox1.SizeMode = PictureBoxSizeMode.AutoSize;
             pictureBox1.TabIndex = 115;
@@ -489,8 +489,10 @@
             // 
             // frmAddEditSettings
             // 
+            AcceptButton = btnSave;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnClose;
             ClientSize = new Size(832, 1004);
             Controls.Add(groupBox5);
             Controls.Add(btnSave);

@@ -46,7 +46,6 @@
             btnClose = new Button();
             lblCount = new Label();
             label3 = new Label();
-            label1 = new Label();
             cbUserType = new ComboBox();
             cbStatus = new ComboBox();
             txtFilterValue = new TextBox();
@@ -176,7 +175,7 @@
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(138, 47);
-            btnClose.TabIndex = 20;
+            btnClose.TabIndex = 2;
             btnClose.Text = "إغلاق";
             btnClose.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnClose.UseVisualStyleBackColor = true;
@@ -204,27 +203,16 @@
             label3.TabIndex = 18;
             label3.Text = "الإجمالي";
             // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(613, 314);
-            label1.Margin = new Padding(4, 0, 4, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(35, 20);
-            label1.TabIndex = 17;
-            label1.Text = "بحث";
-            // 
             // cbUserType
             // 
             cbUserType.DropDownStyle = ComboBoxStyle.DropDownList;
             cbUserType.FormattingEnabled = true;
             cbUserType.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User SearchText", "Is IsActive", "Full SearchText", "Permissions" });
-            cbUserType.Location = new Point(111, 313);
+            cbUserType.Location = new Point(231, 313);
             cbUserType.Margin = new Padding(4, 3, 4, 3);
             cbUserType.Name = "cbUserType";
             cbUserType.Size = new Size(195, 23);
-            cbUserType.TabIndex = 16;
+            cbUserType.TabIndex = 5;
             cbUserType.SelectedIndexChanged += cbUserType_SelectedIndexChanged;
             // 
             // cbStatus
@@ -232,21 +220,21 @@
             cbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cbStatus.FormattingEnabled = true;
             cbStatus.Items.AddRange(new object[] { "All", "Yes", "No" });
-            cbStatus.Location = new Point(365, 313);
+            cbStatus.Location = new Point(485, 313);
             cbStatus.Margin = new Padding(4, 3, 4, 3);
             cbStatus.Name = "cbStatus";
             cbStatus.Size = new Size(195, 23);
-            cbStatus.TabIndex = 15;
+            cbStatus.TabIndex = 4;
             cbStatus.SelectedIndexChanged += cbStatus_SelectedIndexChanged;
             // 
             // txtFilterValue
             // 
-            txtFilterValue.Location = new Point(656, 313);
+            txtFilterValue.Location = new Point(726, 313);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
-            txtFilterValue.PlaceholderText = "الاسم الشخصي أو اسم المستخدم";
+            txtFilterValue.PlaceholderText = "بحث بالاسم الشخصي أو اسم المستخدم";
             txtFilterValue.Size = new Size(262, 23);
-            txtFilterValue.TabIndex = 14;
+            txtFilterValue.TabIndex = 3;
             txtFilterValue.TextChanged += txtFilterValue_TextChanged;
             // 
             // pictureBox1
@@ -266,7 +254,7 @@
             btnAddNewUser.Location = new Point(1114, 261);
             btnAddNewUser.Name = "btnAddNewUser";
             btnAddNewUser.Size = new Size(78, 75);
-            btnAddNewUser.TabIndex = 23;
+            btnAddNewUser.TabIndex = 0;
             btnAddNewUser.UseVisualStyleBackColor = true;
             btnAddNewUser.Click += btnAddUser_Click;
             // 
@@ -276,12 +264,13 @@
             btnRefresh.Location = new Point(1014, 262);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(78, 74);
-            btnRefresh.TabIndex = 24;
+            btnRefresh.TabIndex = 1;
             btnRefresh.UseVisualStyleBackColor = true;
             btnRefresh.Click += btnRefresh_Click;
             // 
             // frmUsersManagement
             // 
+            AcceptButton = btnAddNewUser;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
@@ -294,7 +283,6 @@
             Controls.Add(btnClose);
             Controls.Add(lblCount);
             Controls.Add(label3);
-            Controls.Add(label1);
             Controls.Add(cbUserType);
             Controls.Add(cbStatus);
             Controls.Add(txtFilterValue);
@@ -318,7 +306,6 @@
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Label lblCount;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label1;
         private System.Windows.Forms.ComboBox cbUserType;
         private System.Windows.Forms.ComboBox cbStatus;
         private System.Windows.Forms.TextBox txtFilterValue;

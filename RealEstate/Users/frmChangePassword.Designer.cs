@@ -59,7 +59,7 @@
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(161, 48);
-            btnClose.TabIndex = 69;
+            btnClose.TabIndex = 5;
             btnClose.Text = "إغلاق";
             btnClose.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnClose.UseVisualStyleBackColor = true;
@@ -71,7 +71,7 @@
             btnSave.Margin = new Padding(4, 3, 4, 3);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(161, 48);
-            btnSave.TabIndex = 68;
+            btnSave.TabIndex = 4;
             btnSave.Text = "حفظ";
             btnSave.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnSave.UseVisualStyleBackColor = true;
@@ -97,7 +97,7 @@
             txtConfirmPassword.Name = "txtConfirmPassword";
             txtConfirmPassword.PasswordChar = '*';
             txtConfirmPassword.Size = new Size(301, 23);
-            txtConfirmPassword.TabIndex = 62;
+            txtConfirmPassword.TabIndex = 3;
             txtConfirmPassword.Validating += txtConfirmPassword_Validating;
             // 
             // txtPassword
@@ -107,7 +107,7 @@
             txtPassword.Name = "txtPassword";
             txtPassword.PasswordChar = '*';
             txtPassword.Size = new Size(301, 23);
-            txtPassword.TabIndex = 61;
+            txtPassword.TabIndex = 2;
             txtPassword.Validating += txtPassword_Validating;
             // 
             // label5
@@ -171,7 +171,7 @@
             txtUserName.Margin = new Padding(4, 3, 4, 3);
             txtUserName.Name = "txtUserName";
             txtUserName.Size = new Size(301, 23);
-            txtUserName.TabIndex = 70;
+            txtUserName.TabIndex = 0;
             // 
             // pictureBox2
             // 
@@ -191,7 +191,7 @@
             txtCurrentPassword.Name = "txtCurrentPassword";
             txtCurrentPassword.PasswordChar = '*';
             txtCurrentPassword.Size = new Size(301, 23);
-            txtCurrentPassword.TabIndex = 72;
+            txtCurrentPassword.TabIndex = 1;
             txtCurrentPassword.Validating += txtCurrentPassword_Validating;
             // 
             // label1
@@ -210,7 +210,7 @@
             pictureBox1.Image = Properties.Resources.Password_32;
             pictureBox1.Location = new Point(362, 184);
             pictureBox1.Margin = new Padding(4, 3, 4, 3);
-            pictureBox1.Name = "pbAction";
+            pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(32, 32);
             pictureBox1.SizeMode = PictureBoxSizeMode.AutoSize;
             pictureBox1.TabIndex = 74;
@@ -222,9 +222,11 @@
             // 
             // frmChangePassword
             // 
+            AcceptButton = btnSave;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
+            CancelButton = btnClose;
             ClientSize = new Size(545, 420);
             Controls.Add(txtCurrentPassword);
             Controls.Add(label1);

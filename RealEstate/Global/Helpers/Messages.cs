@@ -8,6 +8,8 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string RestartRequiredCaption = "تأكيد إعادة تشغيل البرنامج";
+        public const string RestartRequired = "هل تريد إغلاق البرنامج الآن لتفعيل الإعدادات الجديدة؟";
         public const string UnitCostAverage = "متوسط تكلفة الوحدة";
         public const string MaterialsMustBeSelected = "يجب اختيار مواد للصرف";
         public const string SelectApartment_Optional = "اختر الشقة (اختياري)";

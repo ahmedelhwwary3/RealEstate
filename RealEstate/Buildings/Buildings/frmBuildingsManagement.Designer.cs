@@ -30,7 +30,6 @@
         {
             components = new System.ComponentModel.Container();
             label2 = new Label();
-            label1 = new Label();
             cbStatus = new ComboBox();
             txtFilterValue = new TextBox();
             pictureBox1 = new PictureBox();
@@ -41,6 +40,7 @@
             panel41 = new Panel();
             dgvBuildings = new DataGridView();
             cmsBuildings = new ContextMenuStrip(components);
+            detailsToolStripMenuItem = new ToolStripMenuItem();
             addBuildingToolStripMenuItem = new ToolStripMenuItem();
             editBuildingToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem1 = new ToolStripSeparator();
@@ -49,7 +49,6 @@
             lblCount = new Label();
             label7 = new Label();
             btnClose = new Button();
-            detailsToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel41.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvBuildings).BeginInit();
@@ -70,37 +69,26 @@
             label2.Tag = "MainTitle";
             label2.Text = "إدارة المباني";
             // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(600, 304);
-            label1.Margin = new Padding(4, 0, 4, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(35, 20);
-            label1.TabIndex = 26;
-            label1.Text = "بحث";
-            // 
             // cbStatus
             // 
             cbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cbStatus.FormattingEnabled = true;
             cbStatus.Items.AddRange(new object[] { "All", "Yes", "No" });
-            cbStatus.Location = new Point(358, 304);
+            cbStatus.Location = new Point(387, 304);
             cbStatus.Margin = new Padding(4, 3, 4, 3);
             cbStatus.Name = "cbStatus";
             cbStatus.Size = new Size(226, 23);
-            cbStatus.TabIndex = 25;
+            cbStatus.TabIndex = 4;
             cbStatus.SelectedIndexChanged += cbStatus_SelectedIndexChanged;
             // 
             // txtFilterValue
             // 
-            txtFilterValue.Location = new Point(641, 304);
+            txtFilterValue.Location = new Point(648, 304);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
-            txtFilterValue.PlaceholderText = "اسم المبني";
+            txtFilterValue.PlaceholderText = "بحث باسم المبني";
             txtFilterValue.Size = new Size(262, 23);
-            txtFilterValue.TabIndex = 24;
+            txtFilterValue.TabIndex = 3;
             txtFilterValue.TextChanged += txtFilterValue_TextChanged;
             // 
             // pictureBox1
@@ -108,7 +96,7 @@
             pictureBox1.Image = Properties.Resources.building256;
             pictureBox1.Location = new Point(487, 6);
             pictureBox1.Margin = new Padding(4, 3, 4, 3);
-            pictureBox1.Name = "pbAction";
+            pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(265, 226);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 23;
@@ -119,11 +107,11 @@
             cbConstructionStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cbConstructionStatus.FormattingEnabled = true;
             cbConstructionStatus.Items.AddRange(new object[] { "All", "Yes", "No" });
-            cbConstructionStatus.Location = new Point(75, 304);
+            cbConstructionStatus.Location = new Point(104, 304);
             cbConstructionStatus.Margin = new Padding(4, 3, 4, 3);
             cbConstructionStatus.Name = "cbConstructionStatus";
             cbConstructionStatus.Size = new Size(226, 23);
-            cbConstructionStatus.TabIndex = 28;
+            cbConstructionStatus.TabIndex = 5;
             cbConstructionStatus.SelectedIndexChanged += cbConstructionStatus_SelectedIndexChanged;
             // 
             // btnExportExcel
@@ -135,7 +123,7 @@
             btnExportExcel.Margin = new Padding(4, 3, 4, 3);
             btnExportExcel.Name = "btnExportExcel";
             btnExportExcel.Size = new Size(71, 64);
-            btnExportExcel.TabIndex = 171;
+            btnExportExcel.TabIndex = 2;
             btnExportExcel.TextAlign = ContentAlignment.MiddleRight;
             btnExportExcel.UseVisualStyleBackColor = true;
             btnExportExcel.Click += btnExportExcel_Click;
@@ -145,9 +133,9 @@
             btnAddExpense.AllowDrop = true;
             btnAddExpense.Image = Properties.Resources.add_new;
             btnAddExpense.Location = new Point(1026, 263);
-            btnAddExpense.Name = "btnAddSaleContract";
+            btnAddExpense.Name = "btnAddExpense";
             btnAddExpense.Size = new Size(71, 64);
-            btnAddExpense.TabIndex = 170;
+            btnAddExpense.TabIndex = 1;
             btnAddExpense.UseVisualStyleBackColor = true;
             btnAddExpense.Click += btnAddExpense_Click;
             // 
@@ -158,7 +146,7 @@
             btnRefresh.Location = new Point(1121, 263);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(71, 64);
-            btnRefresh.TabIndex = 169;
+            btnRefresh.TabIndex = 0;
             btnRefresh.UseVisualStyleBackColor = true;
             btnRefresh.Click += btnRefresh_Click;
             // 
@@ -191,15 +179,24 @@
             // 
             cmsBuildings.Items.AddRange(new ToolStripItem[] { detailsToolStripMenuItem, addBuildingToolStripMenuItem, editBuildingToolStripMenuItem, toolStripMenuItem1, changeStatusToolStripMenuItem, deleteBuildingToolStripMenuItem });
             cmsBuildings.Name = "cmsBuildings";
-            cmsBuildings.Size = new Size(197, 222);
+            cmsBuildings.Size = new Size(163, 200);
             cmsBuildings.Opening += cmsBuildings_Opening;
+            // 
+            // detailsToolStripMenuItem
+            // 
+            detailsToolStripMenuItem.Image = Properties.Resources.details32;
+            detailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            detailsToolStripMenuItem.Name = "detailsToolStripMenuItem";
+            detailsToolStripMenuItem.Size = new Size(162, 38);
+            detailsToolStripMenuItem.Text = "تفاصيل المبنى";
+            detailsToolStripMenuItem.Click += detailsToolStripMenuItem_Click;
             // 
             // addBuildingToolStripMenuItem
             // 
             addBuildingToolStripMenuItem.Image = Properties.Resources.add32_;
             addBuildingToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             addBuildingToolStripMenuItem.Name = "addBuildingToolStripMenuItem";
-            addBuildingToolStripMenuItem.Size = new Size(196, 38);
+            addBuildingToolStripMenuItem.Size = new Size(162, 38);
             addBuildingToolStripMenuItem.Text = "إضافة المبنى";
             addBuildingToolStripMenuItem.Click += addBuildingToolStripMenuItem_Click;
             // 
@@ -208,21 +205,21 @@
             editBuildingToolStripMenuItem.Image = Properties.Resources.edit_32;
             editBuildingToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             editBuildingToolStripMenuItem.Name = "editBuildingToolStripMenuItem";
-            editBuildingToolStripMenuItem.Size = new Size(196, 38);
+            editBuildingToolStripMenuItem.Size = new Size(162, 38);
             editBuildingToolStripMenuItem.Text = "تعديل المبنى";
             editBuildingToolStripMenuItem.Click += editBuildingToolStripMenuItem_Click;
             // 
             // toolStripMenuItem1
             // 
             toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(193, 6);
+            toolStripMenuItem1.Size = new Size(159, 6);
             // 
             // changeStatusToolStripMenuItem
             // 
             changeStatusToolStripMenuItem.Image = Properties.Resources.deactivate;
             changeStatusToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             changeStatusToolStripMenuItem.Name = "changeStatusToolStripMenuItem";
-            changeStatusToolStripMenuItem.Size = new Size(196, 38);
+            changeStatusToolStripMenuItem.Size = new Size(162, 38);
             changeStatusToolStripMenuItem.Text = "تعطيل المبنى";
             changeStatusToolStripMenuItem.Click += changeBuildingStatusToolStripMenuItem_Click;
             // 
@@ -231,7 +228,7 @@
             deleteBuildingToolStripMenuItem.Image = Properties.Resources.delete;
             deleteBuildingToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             deleteBuildingToolStripMenuItem.Name = "deleteBuildingToolStripMenuItem";
-            deleteBuildingToolStripMenuItem.Size = new Size(196, 38);
+            deleteBuildingToolStripMenuItem.Size = new Size(162, 38);
             deleteBuildingToolStripMenuItem.Text = "حذف المبنى";
             deleteBuildingToolStripMenuItem.Click += deleteBuildingToolStripMenuItem_Click;
             // 
@@ -265,24 +262,17 @@
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(133, 54);
-            btnClose.TabIndex = 173;
+            btnClose.TabIndex = 6;
             btnClose.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnClose.UseVisualStyleBackColor = true;
             btnClose.Click += btnClose_Click;
             // 
-            // detailsToolStripMenuItem
-            // 
-            detailsToolStripMenuItem.Image = Properties.Resources.details32;
-            detailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            detailsToolStripMenuItem.Name = "detailsToolStripMenuItem";
-            detailsToolStripMenuItem.Size = new Size(196, 38);
-            detailsToolStripMenuItem.Text = "تفاصيل المبنى";
-            detailsToolStripMenuItem.Click += detailsToolStripMenuItem_Click;
-            // 
             // frmBuildingsManagement
             // 
+            AcceptButton = btnAddExpense;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnClose;
             ClientSize = new Size(1204, 852);
             Controls.Add(lblCount);
             Controls.Add(label7);
@@ -293,7 +283,6 @@
             Controls.Add(btnRefresh);
             Controls.Add(cbConstructionStatus);
             Controls.Add(label2);
-            Controls.Add(label1);
             Controls.Add(cbStatus);
             Controls.Add(txtFilterValue);
             Controls.Add(pictureBox1);
@@ -311,7 +300,6 @@
         #endregion
 
         private Label label2;
-        private Label label1;
         private ComboBox cbStatus;
         private TextBox txtFilterValue;
         private PictureBox pictureBox1;

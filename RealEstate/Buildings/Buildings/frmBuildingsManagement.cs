@@ -6,6 +6,7 @@ using DataAccessLayer.Repositories.Buildings.Enums;
 using DataAccessLayer.Repositories.User.DTOs;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstate.Global.Controls;
+using DataAccessLayer.Repositories.Users.Enums;
 using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
 using SmartPOS_UILayer.Global;
@@ -232,6 +233,7 @@ namespace RealEstate.Buildings
             var cells = dgvBuildings.CurrentRow.Cells;
             bool isActive = (bool)cells[nameof(BuildingItemResponse.IsActive)].Value;
             changeStatusToolStripMenuItem.Text = isActive ? Messages.Deactivate : Messages.Activate;
+            deleteBuildingToolStripMenuItem.Enabled = Session.User.UserType == enUserType.Admin;
         }
 
         private void detailsToolStripMenuItem_Click(object sender, EventArgs e)

@@ -12,6 +12,7 @@ namespace DataAccessLayer.Repositories.User.DTOs
         public bool IsActive { get; set; }
         public enUserType UserType { get; set; } 
         public long UserId { get; set; }
+        public string UserName { get; set; }
 
     }
 }
