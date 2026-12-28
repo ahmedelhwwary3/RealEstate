@@ -46,7 +46,7 @@ public partial class Apartment
 
     public virtual User CreatedByNavigation { get; set; } = null!;
 
-    public virtual ICollection<Expense> Expenses { get; set; } = new List<Expense>();
+    public virtual ICollection<Expense> Expenses { get; set; } = new List<Expense>(); 
 
     public virtual ICollection<ReceiptAllocation> ReceiptAllocations { get; set; } = new List<ReceiptAllocation>();
 

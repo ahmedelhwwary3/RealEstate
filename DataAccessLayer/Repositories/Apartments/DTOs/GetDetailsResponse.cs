@@ -9,8 +9,7 @@ namespace DataAccessLayer.Repositories.Apartments.DTOs
     public class GetDetailsResponse
     {
         public string ApartmentNumber { get; set; }
-        public decimal Area { get; set; }
-        public bool IsActive { get; set; } 
+        public decimal Area { get; set; } 
         public byte RoomsCount { get; set; }
         public byte BathroomsCount { get; set; }
         public enBlockStatus BlockStatus { get; set; } 

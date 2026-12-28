@@ -7,6 +7,6 @@ namespace DataAccessLayer.Enums
 {
     public enum enFormMode
     {
-        Add=1,Edit=2
+        Add=1,Edit=2 
     }
 }

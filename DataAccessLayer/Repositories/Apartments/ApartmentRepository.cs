@@ -16,7 +16,7 @@ namespace RepositoryLayer.Repositories.Apartments
         {
         }
 
-        public bool ExistsByApartmentNumber(string ApartmentNumber, long buildingId)
+        public bool ExistsInBuilidingByApartmentNumber(string ApartmentNumber, long buildingId)
         {
             var exists = Context.Apartments
                 .Where(a => a.ApartmentNumber == ApartmentNumber && a.BuildingId == buildingId)
@@ -60,17 +60,16 @@ namespace RepositoryLayer.Repositories.Apartments
         }
 
         public List<ApartmentItemResponse> SearchApartments(SearchApartmentsRequest request)
-        { 
+        {
             var query = Context.Apartments.Where(a =>
             (request.ApartmentConstructionStatus == null ||
-            a.ConstructionStatus == request.ApartmentConstructionStatus) 
+            a.ConstructionStatus == request.ApartmentConstructionStatus)
             &&
-            (request.BuildingId == null || a.BuildingId == request.BuildingId) 
+            (request.BuildingId == null || a.BuildingId == request.BuildingId)
             &&
-            (string.IsNullOrEmpty(request.Search) 
+            (string.IsNullOrEmpty(request.Search)
             || a.FloorNumber.ToString().Contains(request.Search)
-            || a.ApartmentNumber.Contains(request.Search) ||
-            a.Building.BuildingName.Contains(request.Search))  
+            || a.ApartmentNumber.Contains(request.Search))
             &&
             (request.IsActive == null || a.IsActive == request.IsActive) 
             &&
@@ -96,7 +95,7 @@ namespace RepositoryLayer.Repositories.Apartments
                        IsActive = a.IsActive,
                        ApartmentBlockStatus = a.IsActive == false ? enBlockStatus.Inactive : a.RentalContracts
                                        .Any(r => r.ReturnDate != null) ? enBlockStatus.Rent :
-                                       a.SalesContract != null ? enBlockStatus.Sale : enBlockStatus.None,
+                                       a.SalesContract != null ? enBlockStatus.Sale : enBlockStatus.Active,
                        BuildingId = a.BuildingId,
                        ApartmentFinishingType = a.FinishingType,
                        ApartmentConstructionStatus = a.ConstructionStatus,
@@ -122,16 +121,15 @@ namespace RepositoryLayer.Repositories.Apartments
                 {
                     a.ApartmentNumber,
                     a.BathroomsCount,
-                    a.Area,
-                    a.IsActive,
+                    a.Area, 
                     a.RoomsCount,
                     a.BuildingId,
                     BuildingName = a.Building.BuildingName,
                     a.ConstructionStatus,
                     a.FinishingType,
-                    BlockStatus = a.IsActive ? enBlockStatus.Inactive
+                    BlockStatus = !a.IsActive ? enBlockStatus.Inactive
                                           : a.RentalContracts.Any(r => r.ReturnDate != null) ? enBlockStatus.Rent
-                                          : a.SalesContract != null ? enBlockStatus.Sale : enBlockStatus.None,
+                                          : a.SalesContract != null ? enBlockStatus.Sale : enBlockStatus.Active,
 
                     RentalContracts = a.RentalContracts
                         .Select(c => new ApartmentContractItemResponse
@@ -165,8 +163,7 @@ namespace RepositoryLayer.Repositories.Apartments
             {
                 ApartmentNumber = apartment.ApartmentNumber,
                 BathroomsCount = apartment.BathroomsCount,
-                Area = apartment.Area,
-                IsActive = apartment.IsActive,
+                Area = apartment.Area, 
                 RoomsCount = apartment.RoomsCount,
                 BlockStatus = apartment.BlockStatus, 
                 BuildingId = apartment.BuildingId,

@@ -207,7 +207,7 @@
             // 
             cbUserType.DropDownStyle = ComboBoxStyle.DropDownList;
             cbUserType.FormattingEnabled = true;
-            cbUserType.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User SearchText", "Is IsActive", "Full SearchText", "Permissions" });
+            cbUserType.Items.AddRange(new object[] { "Active", "User ID", "PersonType ID", "User SearchText", "Is IsActive", "Full SearchText", "Permissions" });
             cbUserType.Location = new Point(231, 313);
             cbUserType.Margin = new Padding(4, 3, 4, 3);
             cbUserType.Name = "cbUserType";

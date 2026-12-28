@@ -29,6 +29,7 @@ public class BuildingService : IBuildingService
         var building = new DataAccessLayer.Entities.Building
         {
             Address = request.Address,
+            FloorsCount=request.FloorsCount,
             IsActive = request.IsActive,
             BuildingName = request.BuildingName,
             ConstructionDate = request.ConstructionDate,
@@ -86,7 +87,7 @@ public class BuildingService : IBuildingService
             return new IsSuccessResponse
             {
                 IsSuccess = false,
-                Message = "فشل الحذف.المبنى مرتبط بسجلات بالفعل."
+                Message = "فشل الحذف.المبنى مرتبط بشقق أو سجلات بالفعل."
             };
         }
         return new IsSuccessResponse
@@ -120,7 +121,14 @@ public class BuildingService : IBuildingService
                 Message = "يجب إدخال اسم المبنى و العنوان."
             };
 
-        var building = _repo.Find(request.BuildingId);
+        var building = _repo.GetWithApartments(request.BuildingId);
+        if (building.Apartments.Any(a => a.FloorNumber > request.FloorsCount))
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "لا يمكن تقليل عدد الأدوار لهذا الحد لأنه يوجد شقق بأدوار أعلى."
+            };
+
         building.Address = request.Address;
         building.IsActive = request.IsActive;
         building.BuildingName = request.BuildingName;
@@ -129,6 +137,7 @@ public class BuildingService : IBuildingService
         building.Notes = request.Notes;
         building.CreatedBy = request.UserId;
         building.CreatedAt = DateTime.UtcNow;
+        building.FloorsCount = request.FloorsCount;
 
         int rowsAffected = _repo.SaveChanges();
         return new IsSuccessResponse
@@ -141,5 +150,10 @@ public class BuildingService : IBuildingService
     public GetBuildingDetailsResponse? GetDetails(long Id)
     {
         return _repo.GetDetails(Id);
+    }
+
+    public byte? GetFloorsCount(long buildingId)
+    {
+        return _repo.GetFloorsCount(buildingId); 
     }
 }

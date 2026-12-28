@@ -9,6 +9,46 @@ namespace DataAccessLayer.Repositories.Apartment.Configurations
     {
         public void Configure(EntityTypeBuilder< Entities.Apartment> builder )
         {
+
+            builder.HasOne(e => e.CreatedByNavigation)
+                .WithMany(e => e.ApartmentCreatedByNavigations)
+                .HasForeignKey(e=>e.CreatedBy)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            builder.HasOne(e => e.ModifiedByNavigation)
+            .WithMany(e => e.ApartmentModifiedByNavigations)
+            .HasForeignKey(e => e.ModifiedBy)
+            .OnDelete(DeleteBehavior.SetNull);
+
+            builder.HasOne(e => e.Building)
+            .WithMany(e => e.Apartments)
+            .HasForeignKey(e => e.BuildingId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+            builder.HasMany(e => e.Expenses)
+             .WithOne(e => e.Apartment)
+             .HasForeignKey(e => e.ApartmentId)
+             .OnDelete(DeleteBehavior.SetNull);
+
+            builder.HasMany(e => e.ReceiptAllocations)
+            .WithOne(e => e.Apartment)
+            .HasForeignKey(e => e.ApartmentId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+            builder.HasMany(e => e.MaterialIssues)
+            .WithOne(e => e.Apartment)
+            .HasForeignKey(e => e.ApartmentId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+            builder.HasMany(e => e.RentalContracts)
+            .WithOne(e => e.Apartment)
+            .HasForeignKey(e => e.ApartmentId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+            builder.HasOne(e => e.SalesContract)
+            .WithOne(e => e.Apartment) 
+            .OnDelete(DeleteBehavior.SetNull);
+
             builder.ToTable(tb => tb.HasTrigger("TR_Apartments_ValidateFloorNumber"));
 
             builder.HasIndex(e => new { e.BuildingId, e.ApartmentNumber }, "UQ_Apartments_Building_Number").IsUnique();

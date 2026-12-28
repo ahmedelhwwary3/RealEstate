@@ -7,16 +7,21 @@ using DataAccessLayer.Repositories.Expenses.DTOs;
 using DataAccessLayer.Repositories.ReceiptAllocations.DTOs;
 using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
 using RepositoryLayer.Repositories.Apartments;
+using RepositoryLayer.Repositories.Buildings;
 
 namespace BusinessLayer.Apartment;
 
 public class ApartmentService : IApartmentService
 {
     private readonly IApartmentRepository _repo;
+    private readonly IBuildingRepository _buildingRepo;
 
-    public ApartmentService(IApartmentRepository repo)
+    public ApartmentService(
+        IApartmentRepository repo,
+        IBuildingRepository buildingRepo)
     {
         _repo = repo;
+        _buildingRepo = buildingRepo;
     }
 
     public IsSuccessAddResponse Add(AddApartmentRequest request)
@@ -27,6 +32,16 @@ public class ApartmentService : IApartmentService
                 IsSuccess = false,
                 Message = "بيانات الإدخال غير صحيحة."
             };
+
+        bool isBuildingActive = _buildingRepo.IsActive(request.BuildingId);
+        if (!isBuildingActive)
+        {
+            return new IsSuccessAddResponse
+            {
+                IsSuccess = false,
+                Message = "فشل إضافة الشقة.المبنى المرتبط بها غير نشط."
+            };
+        }
 
         var apartment = new DataAccessLayer.Entities.Apartment
         { 
@@ -104,7 +119,7 @@ public class ApartmentService : IApartmentService
 
     public IsSuccessResponse IsUniqueByApartmentNumber(string apartmentNumber, long buildingId, long? apartmentId = null)
     {
-        if (apartmentId != null)
+        if (apartmentId.HasValue)
         {
             var apartment = _repo.Find(apartmentId.Value);
             if(apartment==null)
@@ -117,11 +132,10 @@ public class ApartmentService : IApartmentService
             if (apartment.ApartmentNumber == apartmentNumber)
                 return new IsSuccessResponse
                 {
-                    IsSuccess = true,
-                    Message = "لا توجد شقة بهذا الرقم."
+                    IsSuccess = true 
                 };
         }
-        bool unique = !_repo.ExistsByApartmentNumber(apartmentNumber, buildingId);
+        bool unique = !_repo.ExistsInBuilidingByApartmentNumber(apartmentNumber, buildingId);
         return new IsSuccessResponse
         {
             IsSuccess = unique,

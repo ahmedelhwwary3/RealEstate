@@ -22,33 +22,33 @@ using System.Windows.Forms;
 namespace RealEstate.Buildings
 {
     public partial class frmBuildingsManagement : frmBase
-    { 
+    {
         private SearchBuildingsRequest _request = new SearchBuildingsRequest();
         public frmBuildingsManagement()
         {
-            InitializeComponent(); 
+            InitializeComponent();
         }
 
         private void frmBuildingsManagement_Load(object sender, EventArgs e)
-        { 
+        {
             SetDefaultComboboxValues();
             SearchBuilding();
         }
 
         private void SearchBuilding()
-        {  
+        {
             var buildings = _buildingService.SearchBuildings(_request);
             dgvBuildings.DataSource = buildings;
-            RefreshCount(); 
+            RefreshCount();
         }
 
         private void RefreshCount() => lblCount.Text = dgvBuildings.Rows.Count.ToString("N0");
 
 
         private void SetDefaultComboboxValues()
-        { 
+        {
             cbStatus.FillComboBox<enActivityStatus>(Messages.AllStatuses);
-            cbConstructionStatus.FillComboBox<enBuildingConstructionStatus>(Messages.AllConstructionStatuses); 
+            cbConstructionStatus.FillComboBox<enBuildingConstructionStatus>(Messages.AllConstructionStatuses);
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)
@@ -69,19 +69,19 @@ namespace RealEstate.Buildings
         }
 
         private void cbStatus_SelectedIndexChanged(object sender, EventArgs e)
-        { 
+        {
             _request.IsActive = cbStatus.MapActivityStatus();
             SearchBuilding();
         }
 
         private void cbConstructionStatus_SelectedIndexChanged(object sender, EventArgs e)
-        { 
+        {
             _request.ConstructionStatus = cbConstructionStatus.MapEnumValue<enBuildingConstructionStatus>();
             SearchBuilding();
         }
 
         private void txtFilterValue_TextChanged(object sender, EventArgs e)
-        { 
+        {
             _request.BuildingName = txtFilterValue.Text.Trim();
             SearchBuilding();
         }
@@ -93,12 +93,14 @@ namespace RealEstate.Buildings
 
         private void dgvReport_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
-            if (dgvBuildings.Columns.Count != 9)
+            if (dgvBuildings.Columns.Count !=10)
                 throw new Exception();
 
             dgvBuildings.Columns[nameof(BuildingItemResponse.BuildingId)].Visible = false;
 
             dgvBuildings.Columns[nameof(BuildingItemResponse.Address)].HeaderText = Messages.Address;
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.FloorsCount)].HeaderText = Messages.FloorsCount;
 
             dgvBuildings.Columns[nameof(BuildingItemResponse.BuildingName)].HeaderText = Messages.BuildingName;
 
@@ -115,27 +117,34 @@ namespace RealEstate.Buildings
             dgvBuildings.Columns[nameof(BuildingItemResponse.ConstructionDate)].HeaderText = Messages.ConstructionDate;
 
 
-            dgvBuildings.Columns[nameof(BuildingItemResponse.Address)].Width = 200;
-
-            dgvBuildings.Columns[nameof(BuildingItemResponse.BuildingName)].Width = 150;
-
-            dgvBuildings.Columns[nameof(BuildingItemResponse.BuildingConstructionStatus)].Width = 120;
-
-            dgvBuildings.Columns[nameof(BuildingItemResponse.IsActive)].Width = 70;
-
-            dgvBuildings.Columns[nameof(BuildingItemResponse.ApartmentsCount)].Width = 100;
-
-            dgvBuildings.Columns[nameof(BuildingItemResponse.MaterialIssuesCount)].Width = 130;
-
-            dgvBuildings.Columns[nameof(BuildingItemResponse.ExpensesAmount)].Width = 130;
-
+            dgvBuildings.Columns[nameof(BuildingItemResponse.FloorsCount)].Width = 80; 
+            dgvBuildings.Columns[nameof(BuildingItemResponse.Address)].Width = 200; 
+            dgvBuildings.Columns[nameof(BuildingItemResponse.BuildingName)].Width = 150; 
+            dgvBuildings.Columns[nameof(BuildingItemResponse.BuildingConstructionStatus)].Width = 120; 
+            dgvBuildings.Columns[nameof(BuildingItemResponse.IsActive)].Width = 70; 
+            dgvBuildings.Columns[nameof(BuildingItemResponse.ApartmentsCount)].Width = 80; 
+            dgvBuildings.Columns[nameof(BuildingItemResponse.MaterialIssuesCount)].Width = 80; 
+            dgvBuildings.Columns[nameof(BuildingItemResponse.ExpensesAmount)].Width = 80; 
             dgvBuildings.Columns[nameof(BuildingItemResponse.ConstructionDate)].Width = 110;
+
+            dgvBuildings.Columns[nameof(BuildingItemResponse.BuildingName)].DisplayIndex = 0;
+            dgvBuildings.Columns[nameof(BuildingItemResponse.Address)].DisplayIndex = 1;
+            dgvBuildings.Columns[nameof(BuildingItemResponse.FloorsCount)].DisplayIndex = 2;
+            dgvBuildings.Columns[nameof(BuildingItemResponse.BuildingConstructionStatus)].DisplayIndex = 3;
+            dgvBuildings.Columns[nameof(BuildingItemResponse.ConstructionDate)].DisplayIndex = 4;
+            dgvBuildings.Columns[nameof(BuildingItemResponse.ApartmentsCount)].DisplayIndex = 5;
+            dgvBuildings.Columns[nameof(BuildingItemResponse.MaterialIssuesCount)].DisplayIndex = 6;
+            dgvBuildings.Columns[nameof(BuildingItemResponse.ExpensesAmount)].DisplayIndex = 7;
+            dgvBuildings.Columns[nameof(BuildingItemResponse.IsActive)].DisplayIndex = 8;
 
             dgvBuildings.SetCountFormat(
                 nameof(BuildingItemResponse.ApartmentsCount),
                 nameof(BuildingItemResponse.MaterialIssuesCount),
-                nameof(BuildingItemResponse.ExpensesAmount));
+                nameof(BuildingItemResponse.ExpensesAmount),
+                nameof(BuildingItemResponse.FloorsCount));
 
+            dgvBuildings.Columns[nameof(BuildingItemResponse.ConstructionDate)].DefaultCellStyle.Format
+            = Global.Helpers.GlobalFormats.DataGridViewDate;
 
             dgvBuildings.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.None;
@@ -240,8 +249,17 @@ namespace RealEstate.Buildings
         {
             var cells = dgvBuildings.CurrentRow.Cells;
             long buildingId = (long)cells[nameof(BuildingItemResponse.BuildingId)].Value;
-            frmBuildingDetails frm = new frmBuildingDetails(buildingId); 
+            frmBuildingDetails frm = new frmBuildingDetails(buildingId);
             frm.ShowDialog();
+        }
+
+        private void addApartmentToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var cells = dgvBuildings.CurrentRow.Cells;
+            long buildingId = (long)cells[nameof(BuildingItemResponse.BuildingId)].Value;
+            frmAddEditApartment frm = new frmAddEditApartment();
+            frm.ShowDialog();
+            frmBuildingsManagement_Load(sender, e);
         }
     }
 }

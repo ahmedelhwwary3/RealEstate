@@ -205,13 +205,16 @@ namespace RealEstate.Buildings
 
             dgvApartments.Columns[nameof(ApartmentItemResponse.IsActive)].Width = 70;
 
-            dgvApartments.Columns[nameof(ApartmentItemResponse.CreatedAt)].Width = 80;
+            dgvApartments.Columns[nameof(ApartmentItemResponse.CreatedAt)].Width = 110;
 
 
             dgvApartments.SetCountFormat(
                 nameof(ApartmentItemResponse.RoomsCount),
                 nameof(ApartmentItemResponse.BathroomsCount),
                 nameof(ApartmentItemResponse.Area));
+
+            dgvApartments.Columns[nameof(ApartmentItemResponse.CreatedAt)].DefaultCellStyle.Format
+                = Global.Helpers.GlobalFormats.DataGridViewDate;
 
             dgvApartments.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.None;

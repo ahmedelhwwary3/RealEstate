@@ -45,7 +45,10 @@
             label5 = new Label();
             txtNotes = new TextBox();
             llAddApartment = new LinkLabel();
+            label6 = new Label();
+            nudFloorsCount = new NumericUpDown();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudFloorsCount).BeginInit();
             SuspendLayout();
             // 
             // lblTitle
@@ -66,7 +69,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(383, 165);
+            label1.Location = new Point(385, 165);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new Size(72, 20);
@@ -81,7 +84,7 @@
             cbConstructionStatus.Margin = new Padding(4, 3, 4, 3);
             cbConstructionStatus.Name = "cbConstructionStatus";
             cbConstructionStatus.Size = new Size(262, 23);
-            cbConstructionStatus.TabIndex = 175;
+            cbConstructionStatus.TabIndex = 2;
             // 
             // txtBuildingName
             // 
@@ -89,7 +92,7 @@
             txtBuildingName.Margin = new Padding(4, 3, 4, 3);
             txtBuildingName.Name = "txtBuildingName";
             txtBuildingName.Size = new Size(262, 23);
-            txtBuildingName.TabIndex = 174;
+            txtBuildingName.TabIndex = 1;
             txtBuildingName.Validating += txtBuildingName_Validating;
             // 
             // label3
@@ -108,13 +111,13 @@
             dtpConstructinDate.Location = new Point(91, 218);
             dtpConstructinDate.Name = "dtpConstructinDate";
             dtpConstructinDate.Size = new Size(262, 23);
-            dtpConstructinDate.TabIndex = 180;
+            dtpConstructinDate.TabIndex = 2;
             // 
             // label4
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(364, 219);
+            label4.Location = new Point(385, 219);
             label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
             label4.Size = new Size(91, 20);
@@ -123,11 +126,11 @@
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(280, 524);
+            btnSave.Location = new Point(280, 557);
             btnSave.Margin = new Padding(4, 3, 4, 3);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(161, 48);
-            btnSave.TabIndex = 182;
+            btnSave.TabIndex = 7;
             btnSave.Text = "حفظ";
             btnSave.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnSave.UseVisualStyleBackColor = true;
@@ -137,11 +140,11 @@
             // 
             btnClose.BackgroundImage = Properties.Resources.Close_32;
             btnClose.BackgroundImageLayout = ImageLayout.Center;
-            btnClose.Location = new Point(87, 524);
+            btnClose.Location = new Point(87, 557);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(161, 48);
-            btnClose.TabIndex = 183;
+            btnClose.TabIndex = 8;
             btnClose.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnClose.UseVisualStyleBackColor = true;
             btnClose.Click += btnClose_Click;
@@ -151,11 +154,11 @@
             chkIsActive.AutoSize = true;
             chkIsActive.Checked = true;
             chkIsActive.CheckState = CheckState.Checked;
-            chkIsActive.Location = new Point(76, 391);
+            chkIsActive.Location = new Point(76, 424);
             chkIsActive.Margin = new Padding(4, 3, 4, 3);
             chkIsActive.Name = "chkIsActive";
             chkIsActive.Size = new Size(50, 19);
-            chkIsActive.TabIndex = 184;
+            chkIsActive.TabIndex = 5;
             chkIsActive.Text = "نشط";
             chkIsActive.UseVisualStyleBackColor = true;
             // 
@@ -167,7 +170,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(395, 270);
+            label2.Location = new Point(395, 303);
             label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
             label2.Size = new Size(52, 20);
@@ -176,19 +179,19 @@
             // 
             // txtAddress
             // 
-            txtAddress.Location = new Point(76, 293);
+            txtAddress.Location = new Point(76, 326);
             txtAddress.Margin = new Padding(4, 3, 4, 3);
             txtAddress.Multiline = true;
             txtAddress.Name = "txtAddress";
             txtAddress.Size = new Size(371, 68);
-            txtAddress.TabIndex = 185;
+            txtAddress.TabIndex = 4;
             txtAddress.Validating += txtAddress_Validating;
             // 
             // label5
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(385, 388);
+            label5.Location = new Point(385, 421);
             label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
             label5.Size = new Size(62, 20);
@@ -197,12 +200,12 @@
             // 
             // txtNotes
             // 
-            txtNotes.Location = new Point(76, 411);
+            txtNotes.Location = new Point(76, 444);
             txtNotes.Margin = new Padding(4, 3, 4, 3);
             txtNotes.Multiline = true;
             txtNotes.Name = "txtNotes";
             txtNotes.Size = new Size(371, 86);
-            txtNotes.TabIndex = 187;
+            txtNotes.TabIndex = 6;
             // 
             // llAddApartment
             // 
@@ -213,16 +216,39 @@
             llAddApartment.Margin = new Padding(4, 0, 4, 0);
             llAddApartment.Name = "llAddApartment";
             llAddApartment.Size = new Size(67, 20);
-            llAddApartment.TabIndex = 189;
+            llAddApartment.TabIndex = 9;
             llAddApartment.TabStop = true;
             llAddApartment.Text = "إضافة شقة";
             llAddApartment.LinkClicked += llAddApartment_LinkClicked;
             // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label6.Location = new Point(385, 261);
+            label6.Margin = new Padding(4, 0, 4, 0);
+            label6.Name = "label6";
+            label6.Size = new Size(78, 20);
+            label6.TabIndex = 215;
+            label6.Text = "عدد الأدوار";
+            // 
+            // nudFloorsCount
+            // 
+            nudFloorsCount.Location = new Point(239, 260);
+            nudFloorsCount.Name = "nudFloorsCount";
+            nudFloorsCount.Size = new Size(114, 23);
+            nudFloorsCount.TabIndex = 3;
+            nudFloorsCount.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            // 
             // frmAddEditBuilding
             // 
+            AcceptButton = btnSave;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(511, 580);
+            CancelButton = btnClose;
+            ClientSize = new Size(511, 612);
+            Controls.Add(label6);
+            Controls.Add(nudFloorsCount);
             Controls.Add(llAddApartment);
             Controls.Add(label5);
             Controls.Add(txtNotes);
@@ -242,6 +268,7 @@
             Text = "frmAddEditBuilding";
             Load += frmAddEditBuilding_Load;
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudFloorsCount).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -263,5 +290,7 @@
         private Label label5;
         private TextBox txtNotes;
         private LinkLabel llAddApartment;
+        private Label label6;
+        private NumericUpDown nudFloorsCount;
     }
 }

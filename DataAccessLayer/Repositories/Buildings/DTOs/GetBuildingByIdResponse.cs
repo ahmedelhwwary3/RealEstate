@@ -14,5 +14,6 @@ namespace DataAccessLayer.Repositories.Buildings.DTOs
         public string Address { get; set; }
         public DateOnly ConstructionDate { get; set; }
         public string? Notes { get; set; }
+        public  byte FloorsCount { get; set; }
     }
 }

@@ -70,7 +70,7 @@
             cbUnits.AllowDrop = true;
             cbUnits.DropDownStyle = ComboBoxStyle.DropDownList;
             cbUnits.FormattingEnabled = true;
-            cbUnits.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User SearchText", "Is IsActive", "Full SearchText", "Permissions" });
+            cbUnits.Items.AddRange(new object[] { "Active", "User ID", "PersonType ID", "User SearchText", "Is IsActive", "Full SearchText", "Permissions" });
             cbUnits.Location = new Point(53, 157);
             cbUnits.Margin = new Padding(4, 3, 4, 3);
             cbUnits.Name = "cbUnits";
@@ -118,7 +118,7 @@
             cbCategories.AllowDrop = true;
             cbCategories.DropDownStyle = ComboBoxStyle.DropDownList;
             cbCategories.FormattingEnabled = true;
-            cbCategories.Items.AddRange(new object[] { "None", "User ID", "PersonType ID", "User SearchText", "Is IsActive", "Full SearchText", "Permissions" });
+            cbCategories.Items.AddRange(new object[] { "Active", "User ID", "PersonType ID", "User SearchText", "Is IsActive", "Full SearchText", "Permissions" });
             cbCategories.Location = new Point(53, 209);
             cbCategories.Margin = new Padding(4, 3, 4, 3);
             cbCategories.Name = "cbCategories";

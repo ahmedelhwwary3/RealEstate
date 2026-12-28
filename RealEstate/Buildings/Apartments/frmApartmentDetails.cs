@@ -51,8 +51,7 @@ namespace RealEstate.Buildings
             lblbathroomsCount.Text = details.BathroomsCount.ToString("N0"); 
             lblBlockStatus.Text = details.BlockStatus.GetDisplayName();
             lblBuildingName.Text = details.BuildingName;
-            lblConstructionStatus.Text = details.ConstructionStatus.GetDisplayName();
-            lblIsActive.Text = details.IsActive ? Messages.Active : Messages.Inactive;
+            lblConstructionStatus.Text = details.ConstructionStatus.GetDisplayName(); 
             lblFinishingType.Text = details.FinishingType.GetDisplayName();
             lblRoomsCount.Text = details.RoomsCount.ToString("N0");
 

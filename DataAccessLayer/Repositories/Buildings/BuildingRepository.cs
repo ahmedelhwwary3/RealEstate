@@ -23,7 +23,8 @@ namespace RepositoryLayer.Repositories.Buildings
                     BuildingName = b.BuildingName,
                     ConstructionStatus = b.ConstructionStatus,
                     ConstructionDate=b.ConstructionDate,
-                    Notes=b.Notes
+                    Notes=b.Notes,
+                    FloorsCount=b.FloorsCount
                 }).SingleOrDefault();
         }
 
@@ -33,7 +34,7 @@ namespace RepositoryLayer.Repositories.Buildings
                    .AsNoTracking()
                    .Where(b =>
                     (request.IsActive == null || b.IsActive == request.IsActive) &&
-                    (string.IsNullOrEmpty(request.BuildingName) || b.BuildingName.Contains(request.BuildingName)) &&
+                    (string.IsNullOrEmpty(request.BuildingName)||b.BuildingName.Contains(request.BuildingName)) &&
                      (request.ConstructionStatus == null || b.ConstructionStatus == request.ConstructionStatus));
 
             return query.Select(b => new BuildingItemResponse
@@ -46,7 +47,8 @@ namespace RepositoryLayer.Repositories.Buildings
                 BuildingId = b.BuildingId,
                 MaterialIssuesCount = b.MaterialIssues.Count(),
                 ExpensesAmount = b.Expenses.Select(e => e.Amount).Sum(),
-                ConstructionDate = b.ConstructionDate
+                ConstructionDate = b.ConstructionDate,
+                FloorsCount=b.FloorsCount
             })
                 .OrderBy(b=>b.ConstructionDate).ThenBy(b=>b.BuildingName)
                 .ToList();
@@ -70,6 +72,7 @@ namespace RepositoryLayer.Repositories.Buildings
             var query = Context.Buildings
                 .AsNoTracking()
                 .Where(b => b.BuildingId == Id);
+
             return query.Select(b => new GetBuildingDetailsResponse
             {
                 Address = b.Address, 
@@ -79,8 +82,7 @@ namespace RepositoryLayer.Repositories.Buildings
                 ConstructionDate = b.ConstructionDate,
                 BuildingName = b.BuildingName,
                 IsActive = b.IsActive,
-                MaterialIssuesCount = b.MaterialIssues.Count(),
-
+                MaterialIssuesCount = b.MaterialIssues.Count(), 
                 FloorsCount = b.FloorsCount,
 
                 Apartments=b.Apartments.Select(a=>new BuildingApartementItemResponse
@@ -92,12 +94,35 @@ namespace RepositoryLayer.Repositories.Buildings
                     BathroomsCount=a.BathroomsCount, 
                     BlockStatus= a.IsActive ? enBlockStatus.Inactive
                                           : a.RentalContracts.Any(r => r.ReturnDate != null) ? enBlockStatus.Rent
-                                          : a.SalesContract != null ? enBlockStatus.Sale : enBlockStatus.None,
+                                          : a.SalesContract != null ? enBlockStatus.Sale : enBlockStatus.Active,
                     ConstructionStatus =a.ConstructionStatus,
                     FinishingType=a.FinishingType,
                     RoomsCount=a.RoomsCount 
                 }).ToList()
             }).SingleOrDefault();
+        }
+
+        public byte? GetFloorsCount(long buildingId)
+        {
+            return Context.Buildings
+                .Where(b => b.BuildingId == buildingId)
+                .Select(b => b.FloorsCount)
+                .SingleOrDefault();
+        }
+
+        public Building? GetWithApartments(long buildingId)
+        {
+            return Context.Buildings
+                .Where(b => b.BuildingId == buildingId)
+                .Include(b => b.Apartments)
+                .SingleOrDefault();
+        }
+
+        public bool IsActive(long buildingId)
+        {
+            return Context.Buildings
+                .Where(b => b.BuildingId == buildingId)
+                .Any(b => b.IsActive);
         }
     }
 }

@@ -66,7 +66,7 @@
             chkIsActive.Margin = new Padding(4, 3, 4, 3);
             chkIsActive.Name = "chkIsActive";
             chkIsActive.Size = new Size(50, 19);
-            chkIsActive.TabIndex = 199;
+            chkIsActive.TabIndex = 8;
             chkIsActive.Text = "نشط";
             chkIsActive.UseVisualStyleBackColor = true;
             // 
@@ -76,7 +76,7 @@
             btnSave.Margin = new Padding(4, 3, 4, 3);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(161, 48);
-            btnSave.TabIndex = 197;
+            btnSave.TabIndex = 10;
             btnSave.Text = "حفظ";
             btnSave.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnSave.UseVisualStyleBackColor = true;
@@ -90,7 +90,7 @@
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(161, 48);
-            btnClose.TabIndex = 198;
+            btnClose.TabIndex = 11;
             btnClose.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnClose.UseVisualStyleBackColor = true;
             btnClose.Click += btnClose_Click;
@@ -140,7 +140,7 @@
             cbConstructionStatus.Margin = new Padding(4, 3, 4, 3);
             cbConstructionStatus.Name = "cbConstructionStatus";
             cbConstructionStatus.Size = new Size(262, 23);
-            cbConstructionStatus.TabIndex = 191;
+            cbConstructionStatus.TabIndex = 2;
             // 
             // errorProvider1
             // 
@@ -153,9 +153,10 @@
             cbBuildings.Items.AddRange(new object[] { "All", "Yes", "No" });
             cbBuildings.Location = new Point(132, 152);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
-            cbBuildings.Name = "cbInvoices";
+            cbBuildings.Name = "cbBuildings";
             cbBuildings.Size = new Size(262, 23);
-            cbBuildings.TabIndex = 205;
+            cbBuildings.TabIndex = 0;
+            cbBuildings.SelectedIndexChanged += cbBuildings_SelectedIndexChanged;
             // 
             // label6
             // 
@@ -174,7 +175,7 @@
             txtApartmentNumber.Margin = new Padding(4, 3, 4, 3);
             txtApartmentNumber.Name = "txtApartmentNumber";
             txtApartmentNumber.Size = new Size(262, 23);
-            txtApartmentNumber.TabIndex = 206;
+            txtApartmentNumber.TabIndex = 1;
             txtApartmentNumber.Validating += txtApartmentNumber_Validating;
             // 
             // label7
@@ -197,7 +198,7 @@
             cbFinishingType.Margin = new Padding(4, 3, 4, 3);
             cbFinishingType.Name = "cbFinishingType";
             cbFinishingType.Size = new Size(262, 23);
-            cbFinishingType.TabIndex = 211;
+            cbFinishingType.TabIndex = 3;
             // 
             // label4
             // 
@@ -226,7 +227,7 @@
             nudFloorNumber.Location = new Point(293, 355);
             nudFloorNumber.Name = "nudFloorNumber";
             nudFloorNumber.Size = new Size(114, 23);
-            nudFloorNumber.TabIndex = 212;
+            nudFloorNumber.TabIndex = 6;
             // 
             // label5
             // 
@@ -244,7 +245,7 @@
             nudRoomsCount.Location = new Point(293, 308);
             nudRoomsCount.Name = "nudRoomsCount";
             nudRoomsCount.Size = new Size(114, 23);
-            nudRoomsCount.TabIndex = 214;
+            nudRoomsCount.TabIndex = 4;
             // 
             // label8
             // 
@@ -262,7 +263,7 @@
             nudBathroomsCount.Location = new Point(69, 308);
             nudBathroomsCount.Name = "nudBathroomsCount";
             nudBathroomsCount.Size = new Size(114, 23);
-            nudBathroomsCount.TabIndex = 216;
+            nudBathroomsCount.TabIndex = 5;
             // 
             // txtNotes
             // 
@@ -271,21 +272,23 @@
             txtNotes.Multiline = true;
             txtNotes.Name = "txtNotes";
             txtNotes.Size = new Size(417, 97);
-            txtNotes.TabIndex = 218;
+            txtNotes.TabIndex = 9;
             // 
             // txtArea
             // 
             txtArea.Location = new Point(69, 355);
             txtArea.Name = "txtArea";
             txtArea.Size = new Size(112, 23);
-            txtArea.TabIndex = 219;
+            txtArea.TabIndex = 7;
             txtArea.KeyPress += txtArea_KeyPress;
             txtArea.Validating += txtArea_Validating;
             // 
             // frmAddEditApartment
             // 
+            AcceptButton = btnSave;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnClose;
             ClientSize = new Size(534, 592);
             Controls.Add(txtArea);
             Controls.Add(txtNotes);

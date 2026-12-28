@@ -8,6 +8,7 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string FloorsCount = "عدد الأدوار";
         public const string RestartRequiredCaption = "تأكيد إعادة تشغيل البرنامج";
         public const string RestartRequired = "هل تريد إغلاق البرنامج الآن لتفعيل الإعدادات الجديدة؟";
         public const string UnitCostAverage = "متوسط تكلفة الوحدة";

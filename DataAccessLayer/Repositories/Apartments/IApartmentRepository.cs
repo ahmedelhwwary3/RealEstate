@@ -12,7 +12,7 @@ namespace RepositoryLayer.Repositories.Apartments
     {
         List<LookupDTO>  GetBuildingApartmentsLookUpItems(long? buildingId=null);
         List<ApartmentItemResponse> SearchApartments(SearchApartmentsRequest request);
-        bool ExistsByApartmentNumber(string ApartmentNumber,long buildingId );
+        bool ExistsInBuilidingByApartmentNumber(string ApartmentNumber,long buildingId );
         GetApartmentByIdResponse? GetApartmentById(long Id);
         GetDetailsResponse? GetDetails(long Id);
         List<LookupDTO> GetAvailableApartmentsLookUpItems(long buildingId);

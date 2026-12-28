@@ -8,6 +8,7 @@ namespace DataAccessLayer.Repositories.Buildings.DTOs
 {
     public class UpdateBuildingRequest
     {
+        public byte FloorsCount { get; set; }
         public long BuildingId { get; set; }
         public string BuildingName { get; set; }
         public enBuildingConstructionStatus ConstructionStatus { get; set; }

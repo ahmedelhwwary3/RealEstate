@@ -27,10 +27,11 @@ namespace RealEstate.Buildings
     public partial class frmAddEditApartment : frmBase
     {
         private enFormMode _mode;
-        private long _apartmentId;
+        private long? _apartmentId=null;
         public frmAddEditApartment()
         {
             InitializeComponent();
+            _mode = enFormMode.Add;
         }
 
         public frmAddEditApartment(long apartmentId)
@@ -51,7 +52,7 @@ namespace RealEstate.Buildings
 
         private void LoadData()
         {
-            var apartment = _apartmentService.GetApartmentById(_apartmentId);
+            var apartment = _apartmentService.GetApartmentById(_apartmentId.Value);
             if (apartment == null)
             {
                 MessageBox.Show(
@@ -67,13 +68,13 @@ namespace RealEstate.Buildings
             chkIsActive.Checked = apartment.IsActive;
             cbBuildings.SelectedValue = apartment.BuildingId;
             cbConstructionStatus.SelectedIndex = cbConstructionStatus.FindString(apartment.ConstructionStatus.GetDisplayName());
-            cbFinishingType.SelectedIndex = cbFinishingType.FindString(apartment.FinishingType.GetDisplayName()); 
+            cbFinishingType.SelectedIndex = cbFinishingType.FindString(apartment.FinishingType.GetDisplayName());
             nudBathroomsCount.Value = apartment.BathroomCounts;
             nudFloorNumber.Value = apartment.FloorNumber;
             nudRoomsCount.Value = apartment.RoomsCount;
             txtNotes.Text = apartment.Notes;
         }
-        private   void SetDefaultValues()
+        private void SetDefaultValues()
         {
             txtArea.Clear();
             nudFloorNumber.Minimum = 0;
@@ -94,9 +95,8 @@ namespace RealEstate.Buildings
             txtApartmentNumber.Clear();
             txtNotes.Clear();
 
-            var buildings = _buildingService.GetBuildingsLookUp();
-            cbBuildings.FillLookUpItems(buildings);
-            cbBuildings.Enabled = buildings.Count > 0;
+            FillBuildingsInCombobox(cbBuildings,false);
+            btnSave.Enabled = cbBuildings.Items.Count > 0;
             cbConstructionStatus.FillComboBox<enApartmentConstructionStatus>();
             cbFinishingType.FillComboBox<enFinishingType>();
         }
@@ -126,7 +126,7 @@ namespace RealEstate.Buildings
                     IsActive = chkIsActive.Checked,
                     BuildingId = cbBuildings.MapLookUpValue().Value,
                     ConstructionStatus = cbConstructionStatus.MapEnumValue<enApartmentConstructionStatus>().Value,
-                    Area = Convert.ToInt64(txtArea.Text.Trim()), 
+                    Area = Convert.ToInt64(txtArea.Text.Trim()),
                     FinishingType = cbFinishingType.MapEnumValue<enFinishingType>().Value,
                     BathroomCounts = Convert.ToByte(nudBathroomsCount.Value),
                     RoomsCount = Convert.ToByte(nudRoomsCount.Value),
@@ -156,7 +156,7 @@ namespace RealEstate.Buildings
 
             var editRequest = new UpdateApartmentRequest
             {
-                ApartmentId = _apartmentId,
+                ApartmentId = _apartmentId.Value,
                 ApartmentNumber = txtApartmentNumber.Text.Trim(),
                 IsActive = chkIsActive.Checked,
                 ConstructionStatus = cbConstructionStatus.MapEnumValue<enApartmentConstructionStatus>().Value,
@@ -188,16 +188,16 @@ namespace RealEstate.Buildings
 
         private void txtApartmentNumber_Validating(object sender, CancelEventArgs e)
         {
-            if (!string.IsNullOrEmpty(txtApartmentNumber.Text.Trim()) )
-            {
-                e.Cancel = false;
-                errorProvider1.SetError(txtApartmentNumber, string.Empty); 
-            }
-            else
+            if ( string.IsNullOrEmpty(txtApartmentNumber.Text.Trim()))
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtApartmentNumber, Messages.RequiredField);
                 return;
+            }
+            else
+            {
+                e.Cancel = false;
+                errorProvider1.SetError(txtApartmentNumber, string.Empty);
             }
 
             long buildingId = cbBuildings.MapLookUpValue().Value;
@@ -217,10 +217,10 @@ namespace RealEstate.Buildings
 
         private void txtArea_Validating(object sender, CancelEventArgs e)
         {
-            if (!string.IsNullOrEmpty(txtArea.Text.Trim())&&Convert.ToInt64(txtArea.Text.Trim()) >0)
+            if (!string.IsNullOrEmpty(txtArea.Text.Trim()) && Convert.ToInt64(txtArea.Text.Trim()) > 0)
             {
                 e.Cancel = false;
-                errorProvider1.SetError(txtArea,string.Empty);
+                errorProvider1.SetError(txtArea, string.Empty);
             }
             else
             {
@@ -232,6 +232,16 @@ namespace RealEstate.Buildings
         private void txtArea_KeyPress(object sender, KeyPressEventArgs e)
         {
             e.Handled = !char.IsDigit(e.KeyChar);
+        }
+
+        private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            long? buildingId = cbBuildings.MapLookUpValue();
+            if (buildingId == null)
+                return;
+
+            byte? floors = _buildingService.GetFloorsCount(buildingId.Value);
+            nudFloorNumber.Maximum = floors.Value;
         }
     }
 }

@@ -59,6 +59,7 @@ namespace RealEstate.Buildings
                 var addRequest = new AddBuildingRequest
                 {
                     Address = txtAddress.Text.Trim(),
+                    FloorsCount = (byte)nudFloorsCount.Value,
                     IsActive = chkIsActive.Checked,
                     BuildingName = txtBuildingName.Text.Trim(),
                     ConstructionDate = DateOnly.FromDateTime(dtpConstructinDate.Value),
@@ -90,6 +91,7 @@ namespace RealEstate.Buildings
             {
                 BuildingId = _buildingId,
                 Address = txtAddress.Text.Trim(),
+                FloorsCount =(byte) nudFloorsCount.Value,
                 IsActive = chkIsActive.Checked,
                 BuildingName = txtBuildingName.Text.Trim(),
                 ConstructionDate = DateOnly.FromDateTime(dtpConstructinDate.Value),
@@ -132,6 +134,7 @@ namespace RealEstate.Buildings
             txtBuildingName.Text = building.BuildingName;
             txtNotes.Text = building?.Notes;
             txtAddress.Text = building.Address;
+            nudFloorsCount.Value =(decimal) building.FloorsCount;
             chkIsActive.Checked = building.IsActive;
             dtpConstructinDate.Value = building.ConstructionDate.ToDateTime(TimeOnly.MinValue);
             cbConstructionStatus.SelectedIndex = cbConstructionStatus.FindString(building.ConstructionStatus.GetDisplayName());
@@ -146,6 +149,8 @@ namespace RealEstate.Buildings
             dtpConstructinDate.MinDate = Convert.ToDateTime(startDate);
             dtpConstructinDate.Value = DateTime.UtcNow;
             dtpConstructinDate.MaxDate = DateTimePicker.MaximumDateTime;
+            nudFloorsCount.Minimum = 0;
+            nudFloorsCount.Maximum = 100;
 
             txtBuildingName.Clear();
             SetTitle();

@@ -13,4 +13,5 @@ public interface IBuildingService
     IsSuccessResponse DeleteById(long Id);
     IsSuccessResponse ChangeActivityStatusById(long Id);
     GetBuildingDetailsResponse? GetDetails(long Id);
+    byte? GetFloorsCount(long buildingId);
 }
