@@ -14,5 +14,6 @@ namespace RepositoryLayer.Repositories.SalesContracts
         GetSaleContractWithInstallmentsResponse? GetContractWithInstallments(long saleContractId);
         long? GetUnpaidCashContractIdByApartmentId(long apartmentId);
         long? GetUnpaidDownPaymentContractIdByApartmentId(long apartmentId);
+        bool HasDueAmount(long saleContractId);
     }
 }

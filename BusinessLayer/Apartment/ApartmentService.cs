@@ -6,6 +6,8 @@ using DataAccessLayer.Repositories.Apartments.DTOs;
 using DataAccessLayer.Repositories.Expenses.DTOs;
 using DataAccessLayer.Repositories.ReceiptAllocations.DTOs;
 using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
+using DataAccessLayer.Repositories.Users;
+using DataAccessLayer.Repositories.Users.Enums;
 using RepositoryLayer.Repositories.Apartments;
 using RepositoryLayer.Repositories.Buildings;
 
@@ -15,13 +17,16 @@ public class ApartmentService : IApartmentService
 {
     private readonly IApartmentRepository _repo;
     private readonly IBuildingRepository _buildingRepo;
+    private readonly IUserRepository _userRepo;
 
     public ApartmentService(
         IApartmentRepository repo,
-        IBuildingRepository buildingRepo)
+        IBuildingRepository buildingRepo,
+        IUserRepository userRepo)
     {
         _repo = repo;
         _buildingRepo = buildingRepo;
+        _userRepo = userRepo;
     }
 
     public IsSuccessAddResponse Add(AddApartmentRequest request)
@@ -86,8 +91,15 @@ public class ApartmentService : IApartmentService
         return new IsSuccessResponse { IsSuccess = true, Message = $"تم {newStatus} الشقة بنجاح." };
     }
 
-    public IsSuccessResponse DeleteById(long Id)
+    public IsSuccessResponse DeleteById(long Id,long userId)
     {
+        bool isAdmin = _userRepo.GetUserType(userId) == enUserType.Admin;
+        if (!isAdmin)
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "فشل الحذف.المستخدم الحالي لا يملك صلاحية الحذف."
+            };
         var building = _repo.Find(Id);
 
         if (building == null)
@@ -208,5 +220,10 @@ public class ApartmentService : IApartmentService
     public GetAllocationTypeResponse? GetAllocationType(long apartmentId)
     {
         return _repo.GetAllocationType(apartmentId);
+    }
+
+    public decimal? GetArea(long apartmentId)
+    {
+        return _repo.GetArea(apartmentId); 
     }
 }

@@ -239,9 +239,7 @@ namespace RepositoryLayer.Repositories.Apartments
                         a.RentalContracts.Any(c =>
                             c.PersonId == personId
                             &&
-                            (
-                                c.DepositSettlementDate==null
-                                ||
+                            ( 
                                 // 4) مبلغ التأمين لم يُسدد بالكامل (الأولوية قبل الأقساط)
                                 c.SecurityDepositAgreed >
                                     (c.ReceiptAllocations
@@ -255,6 +253,9 @@ namespace RepositoryLayer.Repositories.Apartments
                                         (i.ReceiptAllocations
                                             .Where(r => r.AllocationType == enReceiptAllocationType.RentalInstallment)
                                             .Sum(r => (decimal?)r.Amount) ?? 0m))
+                                ||
+
+                                c.DepositSettlementDate == null
                             )
                         )
                     ))
@@ -321,13 +322,35 @@ namespace RepositoryLayer.Repositories.Apartments
                 .Where(a => a.ApartmentId == apartmentId)
                 .Select(a => new
                 {
+                    // 0) كاش: المقدم
+                    CashAmount = a.SalesContract.InstallmentCount == null ? (decimal?)a.SalesContract.ContractPrice -
+                        (a.SalesContract.ReceiptAllocations
+                            .Where(r => r.AllocationType == enReceiptAllocationType.SaleCashPayment)
+                            .Sum(r => (decimal?)r.Amount) ?? 0m) : 0,
+
                     // 1) عقد بيع: المقدم
                     DownPayment = (decimal?)a.SalesContract.DownPayment -
                         (a.SalesContract.ReceiptAllocations
                             .Where(r => r.AllocationType == enReceiptAllocationType.SaleDownPayment)
                             .Sum(r => (decimal?)r.Amount) ?? 0m),
 
-                    // 2) عقد بيع: أقدم قسط مستحق غير مسدد
+                    // 2) عقد إيجار: التأمين
+                    Deposit = a.RentalContracts
+                        .Where(c => c.SecurityDepositAgreed > 0)
+                        .Select(c => new
+                        {
+                            c.StartDate,
+                            Remaining = c.SecurityDepositAgreed -
+                                (c.ReceiptAllocations
+                                    .Where(r => r.AllocationType == enReceiptAllocationType.RentalDeposit)
+                                    .Sum(r => (decimal?)r.Amount) ?? 0m)
+                        })
+                        .Where(c => c.Remaining > 0)
+                        .OrderBy(c => c.StartDate)
+                        .Select(c => (decimal?)c.Remaining)
+                        .FirstOrDefault(),
+
+                    // 3) عقد بيع: أقدم قسط مستحق غير مسدد
                     SaleInstallment = a.SalesContract.SaleInstallments
                         .Where(i => i.DueDate <= today)
                         .Select(i => new
@@ -345,21 +368,6 @@ namespace RepositoryLayer.Repositories.Apartments
                         .Select(i => (decimal?)i.Remaining)
                         .FirstOrDefault(),
 
-                    // 3) عقد إيجار: التأمين
-                    Deposit = a.RentalContracts
-                        .Where(c => c.SecurityDepositAgreed > 0)
-                        .Select(c => new
-                        {
-                            c.StartDate,
-                            Remaining = c.SecurityDepositAgreed -
-                                (c.ReceiptAllocations
-                                    .Where(r => r.AllocationType == enReceiptAllocationType.RentalDeposit)
-                                    .Sum(r => (decimal?)r.Amount) ?? 0m)
-                        })
-                        .Where(c => c.Remaining > 0)
-                        .OrderBy(c => c.StartDate)
-                        .Select(c => (decimal?)c.Remaining)
-                        .FirstOrDefault(),
 
                     // 4) عقد إيجار: أقدم قسط مستحق غير مسدد
                     RentalInstallment = a.RentalContracts
@@ -397,7 +405,12 @@ namespace RepositoryLayer.Repositories.Apartments
                 return null;
 
             // الأولويات بالترتيب (في الذاكرة، من غير أي ريكويست إضافي)
-            return x.DownPayment > 0
+            return x.CashAmount > 0
+                ? new GetAllocationTypeResponse
+                {
+                    AllocationType = enReceiptAllocationType.SaleCashPayment,
+                    RemainingAmount = x.CashAmount!.Value
+                }: x.DownPayment > 0
                 ? new GetAllocationTypeResponse
                 {
                     AllocationType = enReceiptAllocationType.SaleDownPayment,
@@ -429,5 +442,12 @@ namespace RepositoryLayer.Repositories.Apartments
                 }:null;
         }
 
+        public decimal? GetArea(long apartmentId)
+        {
+            return Context.Apartments
+                .Where(a => a.ApartmentId == apartmentId)
+                .Select(a => a.Area)
+                .SingleOrDefault();
+        }
     }
 }

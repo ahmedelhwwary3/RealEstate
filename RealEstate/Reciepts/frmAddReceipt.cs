@@ -149,8 +149,12 @@ namespace RealEstate.Reciepts
         }
 
         private void cbApartments_SelectedIndexChanged(object sender, EventArgs e)
-        { 
-            var allocation = _apartmentService.GetAllocationType(cbApartments.MapLookUpValue().Value); 
+        {
+            long? apartmentId = cbApartments.MapLookUpValue();
+            if (apartmentId == null)
+                return;
+
+            var allocation = _apartmentService.GetAllocationType(apartmentId.Value); 
             if (allocation == null)
             {
                 MessageBox.Show(

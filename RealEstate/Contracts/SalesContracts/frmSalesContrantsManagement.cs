@@ -129,9 +129,9 @@ namespace RealEstate.Contracts
             dgvContracts.Columns[nameof(SaleContractItemResponse.ApartmentId)].Visible = false;
             dgvContracts.Columns[nameof(SaleContractItemResponse.BuildingId)].Visible = false;
             dgvContracts.Columns[nameof(SaleContractItemResponse.PersonId)].Visible = false;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.SaleContractId)].Visible = false;
 
             // Header Text
+            dgvContracts.Columns[nameof(SaleContractItemResponse.SaleContractId)].HeaderText = Messages.SaleContractId;
             dgvContracts.Columns[nameof(SaleContractItemResponse.ApartmentNumber)].HeaderText = Messages.ApartmentNumber;
             dgvContracts.Columns[nameof(SaleContractItemResponse.PersonName)].HeaderText = Messages.CustomerName;
             dgvContracts.Columns[nameof(SaleContractItemResponse.BuildingName)].HeaderText = Messages.BuildingName;
@@ -143,29 +143,31 @@ namespace RealEstate.Contracts
             dgvContracts.Columns[nameof(SaleContractItemResponse.NationalId)].HeaderText = Messages.NationalId;
             dgvContracts.Columns[nameof(SaleContractItemResponse.SalePaymentType)].HeaderText = Messages.SalePaymentType;
 
-            dgvContracts.Columns[nameof(SaleContractItemResponse.ApartmentNumber)].DisplayIndex = 0;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.PersonName)].DisplayIndex = 1;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.BuildingName)].DisplayIndex = 2;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.PersonName)].DisplayIndex = 3;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.NationalId)].DisplayIndex = 4;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.ContractPrice)].DisplayIndex = 5;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.DownPayment)].DisplayIndex = 6;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.PaidAmount)].DisplayIndex = 7;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.RemainingAmount)].DisplayIndex = 8;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.ContractDate)].DisplayIndex = 9;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.SalePaymentType)].DisplayIndex = 10;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.SaleContractId)].DisplayIndex = 0;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.ApartmentNumber)].DisplayIndex = 1;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.PersonName)].DisplayIndex = 2;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.BuildingName)].DisplayIndex = 3;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.PersonName)].DisplayIndex = 4;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.NationalId)].DisplayIndex = 5;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.ContractPrice)].DisplayIndex = 6;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.DownPayment)].DisplayIndex = 7;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.PaidAmount)].DisplayIndex = 8;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.RemainingAmount)].DisplayIndex = 9;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.ContractDate)].DisplayIndex = 10;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.SalePaymentType)].DisplayIndex = 11;
 
 
             // Column Widths
+            dgvContracts.Columns[nameof(SaleContractItemResponse.SaleContractId)].Width = 60;
             dgvContracts.Columns[nameof(SaleContractItemResponse.ApartmentNumber)].Width = 65;
             dgvContracts.Columns[nameof(SaleContractItemResponse.BuildingName)].Width = 110;
             dgvContracts.Columns[nameof(SaleContractItemResponse.PersonName)].Width = 150;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.SalePaymentType)].Width = 90;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.SalePaymentType)].Width = 100;
             dgvContracts.Columns[nameof(SaleContractItemResponse.ContractDate)].Width = 100;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.ContractPrice)].Width = 120;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.DownPayment)].Width = 110;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.RemainingAmount)].Width = 110;
-            dgvContracts.Columns[nameof(SaleContractItemResponse.PaidAmount)].Width = 110;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.ContractPrice)].Width = 90;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.DownPayment)].Width = 90;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.RemainingAmount)].Width = 90;
+            dgvContracts.Columns[nameof(SaleContractItemResponse.PaidAmount)].Width = 90;
 
             // Date Format
             dgvContracts.Columns[nameof(SaleContractItemResponse.ContractDate)]
@@ -173,7 +175,8 @@ namespace RealEstate.Contracts
 
             // Numeric Format
             dgvContracts.SetCountFormat(
-                nameof(SaleContractItemResponse.ContractPrice),
+                nameof(SaleContractItemResponse.ContractPrice), 
+                nameof(SaleContractItemResponse.SaleContractId),
                 nameof(SaleContractItemResponse.RemainingAmount),
                 nameof(SaleContractItemResponse.PaidAmount),
                 nameof(SaleContractItemResponse.DownPayment)
@@ -236,18 +239,17 @@ namespace RealEstate.Contracts
                 return;
             }
 
-            e.Cancel = false; 
-            long remaingAmount = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.RemainingAmount)].Value);
-            addReceiptToolStripMenuItem.Enabled = remaingAmount > 0;
+            e.Cancel = false;
+            long contractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.SaleContractId)].Value); 
+            bool  HasDueAmount = _saleContractService.HasDueAmount(contractId);
+            addReceiptToolStripMenuItem.Enabled = HasDueAmount;
             editToolStripMenuItem.Enabled = Session.User.UserType == enUserType.Admin;
             deleteToolStripMenuItem.Enabled = Session.User.UserType == enUserType.Admin;
         }
 
         private void detailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            long saleContractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.SaleContractId)].Value);
-            long apartmentId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.ApartmentId)].Value);
-            long buildingId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.BuildingId)].Value);
+            long saleContractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.SaleContractId)].Value);  
             frmSaleContractDetails frm = new frmSaleContractDetails(saleContractId);
             frm.ShowDialog();
         }

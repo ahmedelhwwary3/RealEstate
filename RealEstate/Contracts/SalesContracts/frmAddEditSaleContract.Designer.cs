@@ -393,7 +393,7 @@
             cbBuildings.Items.AddRange(new object[] { "Active", "User ID", "PersonType ID", "User SearchText", "Is IsActive", "Full SearchText", "Permissions" });
             cbBuildings.Location = new Point(61, 63);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
-            cbBuildings.Name = "cbInvoices";
+            cbBuildings.Name = "cbBuildings";
             cbBuildings.Size = new Size(286, 23);
             cbBuildings.TabIndex = 197;
             cbBuildings.SelectedIndexChanged += cbBuildings_SelectedIndexChanged;
@@ -483,6 +483,7 @@
             cbApartments.Name = "cbApartments";
             cbApartments.Size = new Size(286, 23);
             cbApartments.TabIndex = 198;
+            cbApartments.SelectedIndexChanged += cbApartments_SelectedIndexChanged;
             cbApartments.Validating += cbApartments_Validating;
             // 
             // label2

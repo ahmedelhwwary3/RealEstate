@@ -53,16 +53,12 @@ namespace RepositoryLayer.Repositories.SalesContracts
                     PersonName = c.Person.FullName,
                     ContractDate = c.ContractDate,
                     SaleContractId = c.SalesContractId,
-                    PaidAmount = c.ReceiptAllocations.Sum(r => r.Amount)
-                    + c.SaleInstallments
-                   .SelectMany(i => i.ReceiptAllocations)
-                   .Sum(a => a.Amount),
-                  
-                        DownPayment = c.DownPayment
-                    })
-            .OrderBy(c => c.ContractDate)
+                    DownPayment = c.DownPayment,
+                    PaidAmount = c.ReceiptAllocations.Sum(r => r.Amount) + c.SaleInstallments.SelectMany(i => i.ReceiptAllocations).Sum(a => a.Amount) 
+                })
+            .OrderBy(c => c.SaleContractId)
             .ThenBy(c => c.BuildingName)
-            .ThenBy(c => c.PersonName)
+            .ThenBy(c => c.ContractDate) 
             .ToList();
         }
 
@@ -88,6 +84,9 @@ namespace RepositoryLayer.Repositories.SalesContracts
         public SalesContract? GetWithRecieptAndInstallments(long Id)
         {
             return Context.SalesContracts
+                .Include(c => c.ReceiptAllocations)
+                .ThenInclude(a => a.Receipt)
+
                 .Include(c => c.SaleInstallments)
                 .ThenInclude(i => i.ReceiptAllocations)
                 .ThenInclude(a=>a.Receipt)
@@ -172,5 +171,28 @@ namespace RepositoryLayer.Repositories.SalesContracts
                .Select(c => c.SalesContractId)
                .SingleOrDefault();
         }
+
+
+        public bool HasDueAmount(long saleContractId)
+        {
+            var today = DateOnly.FromDateTime(DateTime.UtcNow);
+
+            return Context.SalesContracts
+                .Any(c => c.SalesContractId == saleContractId &&
+                (
+                    c.SaleInstallments.Any(i =>
+                        i.DueDate <= today &&
+                        i.ReceiptAllocations.Sum(a => (decimal?)a.Amount) < i.Amount
+                    )
+                    ||
+                    (
+                        c.DownPayment > 0 &&
+                        c.ReceiptAllocations
+                            .Where(a => a.AllocationType == enReceiptAllocationType.SaleDownPayment)
+                            .Sum(a => (decimal?)a.Amount) < c.DownPayment
+                    )
+                ));
+        }
+
     }
 }

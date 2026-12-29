@@ -59,7 +59,7 @@ namespace RealEstate.Contracts
         }
 
         private void SearchInstallments()
-        { 
+        {
             var installments = _saleInstallmentService.SearchInstallmentsBySaleContractId(_searchRequest);
             dgvInstallments.DataSource = installments;
             RefreshCount();
@@ -134,16 +134,16 @@ namespace RealEstate.Contracts
             dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.CustomerName)].HeaderText = Messages.CustomerName;
             dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.CustomerPhone)].HeaderText = Messages.Phone;
 
-            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.InstallmentNumber)].Width = 90;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.InstallmentNumber)].Width = 70;
             dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.DueDate)].Width = 100;
-            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.DueAmount)].Width = 110;
-            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.PaidAmount)].Width = 110;
-            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.RemainingAmount)].Width = 120;
-            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.PaymentStatus)].Width = 140;
-            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.ApartmentNumber)].Width = 100;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.DueAmount)].Width = 90;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.PaidAmount)].Width = 90;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.RemainingAmount)].Width = 90;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.PaymentStatus)].Width = 115;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.ApartmentNumber)].Width = 80;
             dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.BuildingName)].Width = 120;
-            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.CustomerName)].Width = 150;
-            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.CustomerPhone)].Width = 110;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.CustomerName)].Width = 140;
+            dgvInstallments.Columns[nameof(SearchSaleInstallmentItemResponse.CustomerPhone)].Width = 100;
 
             dgvInstallments.SetCountFormat(
                 nameof(SearchSaleInstallmentItemResponse.InstallmentNumber),
@@ -182,6 +182,13 @@ namespace RealEstate.Contracts
             e.Cancel = false;
             var status = (enInstallmentPaymentStatus)dgvInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.PaymentStatus)].Value;
             addReceiptToolStripMenuItem.Enabled = (status == enInstallmentPaymentStatus.Overdue || status == enInstallmentPaymentStatus.PartiallyPaidOverdue);
+        }
+
+        private void contractDetailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            long saleContractId = Convert.ToInt64(dgvInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.SalesContractId)].Value); 
+            frmSaleContractDetails frm = new frmSaleContractDetails(saleContractId);
+            frm.ShowDialog();
         }
     }
 }

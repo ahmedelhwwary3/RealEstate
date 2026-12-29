@@ -84,14 +84,15 @@ namespace RealEstate.Contracts
             dtpContractDate.Value = DateTime.UtcNow;
             lblExpectedHandoverDate.Text = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(1)).ToString();
             txtAreaAtContract.Clear();
-            txtDownPaymentAmount.Clear();
+            txtDownPaymentAmount.Text = 0.ToString();
             txtContractAmount.Clear();
+            txtAreaAtContract.Clear();
             btnSave.Enabled = false;
             txtNotes.Visible = true;
             tpContract.Enabled = _mode == enFormMode.Edit;
-            txtAreaAtContract.Clear();
             lblId.Text = Messages.NotAvailable;
             lblExpectedHandoverDate.Text = Messages.NotAvailable;
+            SetPaymentType();
             SetTitle();
             FillBuildingsInCombobox(cbBuildings, false);
         }
@@ -306,7 +307,11 @@ namespace RealEstate.Contracts
         }
 
         private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
-        { 
+        {
+            if (cbBuildings.SelectedValue == null ||
+                 cbBuildings.SelectedValue == DBNull.Value)
+                return;
+
             var apartments = new List<LookupDTO>();
             apartments = _mode == enFormMode.Add ? _apartmentService.GetAvailableApartmentsLookUpItems(cbBuildings.MapLookUpValue().Value) :
                 _apartmentService.GetBuildingApartmentsLookUpItems(cbBuildings.MapLookUpValue().Value);
@@ -314,16 +319,39 @@ namespace RealEstate.Contracts
         }
 
         private void txtDownPaymentAmount_TextChanged(object sender, EventArgs e)
-        { 
+        {
             if (string.IsNullOrEmpty(txtDownPaymentAmount.Text))
                 return;
 
+            SetPaymentType();
+        }
+
+        private void SetPaymentType()
+        {
             decimal amount = Convert.ToDecimal(txtDownPaymentAmount.Text.Trim());
             _isCash = amount == 0;
             pnlAddInstallmentsData.Enabled = !_isCash;
             enSalePaymentType type = _isCash ? enSalePaymentType.Cash : enSalePaymentType.InstallmentsWithDownpayment;
             lblContractPaymentType.Text = type.GetDisplayName();
         }
-         
+
+        private void cbApartments_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            long? apartmentId = cbApartments.MapLookUpValue();
+            if (apartmentId == null)
+                return;
+
+            decimal? area = _apartmentService.GetArea(apartmentId.Value);
+            if (area == null)
+            {
+                MessageBox.Show(Messages.ApartmentAreaNotFound,
+                    Messages.FailCaption,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return;
+            }
+
+            txtAreaAtContract.Text = area?.ToString("N0");
+        }
     }
 }

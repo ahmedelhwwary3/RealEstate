@@ -4,6 +4,8 @@ using DataAccessLayer.Entities;
 using DataAccessLayer.Enums;
 using DataAccessLayer.Repositories.Buildings.DTOs;
 using DataAccessLayer.Repositories.Reports.DTOs;
+using DataAccessLayer.Repositories.Users;
+using DataAccessLayer.Repositories.Users.Enums;
 using RepositoryLayer.Repositories.Buildings; 
 
 namespace BusinessLayer.Building;
@@ -11,10 +13,12 @@ namespace BusinessLayer.Building;
 public class BuildingService : IBuildingService
 {
     private readonly IBuildingRepository _repo;
+    private readonly IUserRepository _userRepo ;
 
-    public BuildingService(IBuildingRepository repo)
+    public BuildingService(IBuildingRepository repo,IUserRepository userRepo)
     {
         _repo = repo;
+        _userRepo = userRepo;
     }
 
     public IsSuccessAddResponse Add(AddBuildingRequest request)
@@ -66,8 +70,15 @@ public class BuildingService : IBuildingService
         return new IsSuccessResponse { IsSuccess = true, Message = $"تم {newStatus} المبنى بنجاح." };
     }
 
-    public IsSuccessResponse DeleteById(long Id)
+    public IsSuccessResponse DeleteById(long Id,long userId)
     {
+        bool isAdmin = _userRepo.GetUserType(userId) == enUserType.Admin;
+        if (!isAdmin)
+            return new IsSuccessResponse
+            {
+                IsSuccess = false,
+                Message = "فشل الحذف.المستخدم الحالي لا يملك صلاحية الحذف."
+            };
         var building = _repo.Find(Id);
           
         if (building == null)

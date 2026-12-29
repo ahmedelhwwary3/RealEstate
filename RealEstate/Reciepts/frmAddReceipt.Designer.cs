@@ -475,9 +475,9 @@
         private Label label8;
         private Label lblReceiptAllocationType;
         private ErrorProvider errorProvider1;
-        private Label lblNotesTitle;
-        private TextBox txtNotes;
         private Label label3;
         private Label lblReceiptNumber;
+        private Label lblNotesTitle;
+        private TextBox txtNotes;
     }
 }

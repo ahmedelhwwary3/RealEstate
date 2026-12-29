@@ -211,7 +211,7 @@ namespace RealEstate.Buildings
                 MessageBoxIcon.Warning) == DialogResult.No)
                 return;
 
-            var response = _buildingService.DeleteById(buildingId);
+            var response = _buildingService.DeleteById(buildingId,Session.User.UserId);
 
             if (!response.IsSuccess)
             {

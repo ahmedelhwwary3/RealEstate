@@ -13,4 +13,5 @@ public interface ISalesContractService
     IsSuccessResponse Update(UpdateSaleContractRequest request);
     GetContractByIdResponse? GetContractById(long Id);
     GetSaleContractWithInstallmentsResponse? GetContractWithInstallments(long saleContractId);
+    bool  HasDueAmount(long saleContractId);
 }

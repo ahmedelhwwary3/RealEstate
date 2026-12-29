@@ -20,5 +20,6 @@ namespace RepositoryLayer.Repositories.Apartments
         List<LookupDTO> GetUnpaidContractApartmentsLookUpItems(long buildingId,long personId);
 
         GetAllocationTypeResponse? GetAllocationType(long apartmentId);
+        decimal? GetArea(long apartmentId);
     }
 }

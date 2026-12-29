@@ -31,7 +31,7 @@
             panel1 = new Panel();
             lblPaymentType = new Label();
             lblContractDate = new Label();
-            lblApartmentInBuilding = new Label();
+            lblApartment = new Label();
             label13 = new Label();
             label4 = new Label();
             label2 = new Label();
@@ -55,6 +55,8 @@
             btnRefresh = new Button();
             llApartmentDetails = new LinkLabel();
             llBuildingDetails = new LinkLabel();
+            lblBuilding = new Label();
+            label6 = new Label();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvSaleInstallments).BeginInit();
@@ -64,10 +66,10 @@
             // 
             panel1.BackColor = Color.WhiteSmoke;
             panel1.BorderStyle = BorderStyle.FixedSingle;
-            panel1.Controls.Add(lblPaymentType);
+            panel1.Controls.Add(lblBuilding);
+            panel1.Controls.Add(label6);
             panel1.Controls.Add(lblContractDate);
-            panel1.Controls.Add(lblApartmentInBuilding);
-            panel1.Controls.Add(label13);
+            panel1.Controls.Add(lblApartment);
             panel1.Controls.Add(label4);
             panel1.Controls.Add(label2);
             panel1.Controls.Add(lblCustomerName);
@@ -82,9 +84,9 @@
             lblPaymentType.AutoSize = true;
             lblPaymentType.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPaymentType.ForeColor = Color.Green;
-            lblPaymentType.Location = new Point(17, 189);
+            lblPaymentType.Location = new Point(63, 18);
             lblPaymentType.Margin = new Padding(4, 0, 4, 0);
-            lblPaymentType.Name = "lblRentalContractStatus";
+            lblPaymentType.Name = "lblPaymentType";
             lblPaymentType.Size = new Size(70, 20);
             lblPaymentType.TabIndex = 212;
             lblPaymentType.Text = "اسم المبنى";
@@ -94,30 +96,30 @@
             lblContractDate.AutoSize = true;
             lblContractDate.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblContractDate.ForeColor = Color.Green;
-            lblContractDate.Location = new Point(17, 132);
+            lblContractDate.Location = new Point(59, 189);
             lblContractDate.Margin = new Padding(4, 0, 4, 0);
             lblContractDate.Name = "lblContractDate";
             lblContractDate.Size = new Size(70, 20);
             lblContractDate.TabIndex = 211;
             lblContractDate.Text = "اسم المبنى";
             // 
-            // lblApartmentInBuilding
+            // lblApartment
             // 
-            lblApartmentInBuilding.AutoSize = true;
-            lblApartmentInBuilding.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblApartmentInBuilding.ForeColor = Color.Green;
-            lblApartmentInBuilding.Location = new Point(17, 75);
-            lblApartmentInBuilding.Margin = new Padding(4, 0, 4, 0);
-            lblApartmentInBuilding.Name = "lblApartmentInBuilding";
-            lblApartmentInBuilding.Size = new Size(70, 20);
-            lblApartmentInBuilding.TabIndex = 210;
-            lblApartmentInBuilding.Text = "اسم المبنى";
+            lblApartment.AutoSize = true;
+            lblApartment.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblApartment.ForeColor = Color.Green;
+            lblApartment.Location = new Point(59, 75);
+            lblApartment.Margin = new Padding(4, 0, 4, 0);
+            lblApartment.Name = "lblApartment";
+            lblApartment.Size = new Size(70, 20);
+            lblApartment.TabIndex = 210;
+            lblApartment.Text = "اسم المبنى";
             // 
             // label13
             // 
             label13.AutoSize = true;
             label13.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label13.Location = new Point(260, 189);
+            label13.Location = new Point(249, 18);
             label13.Margin = new Padding(4, 0, 4, 0);
             label13.Name = "label13";
             label13.Size = new Size(65, 20);
@@ -128,7 +130,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(249, 132);
+            label4.Location = new Point(249, 189);
             label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
             label4.Size = new Size(76, 20);
@@ -139,19 +141,19 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(233, 75);
+            label2.Location = new Point(283, 75);
             label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
-            label2.Size = new Size(92, 20);
+            label2.Size = new Size(42, 20);
             label2.TabIndex = 189;
-            label2.Text = "الشقة / المبنى";
+            label2.Text = "الشقة";
             // 
             // lblCustomerName
             // 
             lblCustomerName.AutoSize = true;
             lblCustomerName.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblCustomerName.ForeColor = Color.Green;
-            lblCustomerName.Location = new Point(17, 18);
+            lblCustomerName.Location = new Point(59, 18);
             lblCustomerName.Margin = new Padding(4, 0, 4, 0);
             lblCustomerName.Name = "lblCustomerName";
             lblCustomerName.Size = new Size(70, 20);
@@ -199,10 +201,10 @@
             llReciepts.Location = new Point(601, 37);
             llReciepts.Margin = new Padding(4, 0, 4, 0);
             llReciepts.Name = "llReciepts";
-            llReciepts.Size = new Size(82, 20);
-            llReciepts.TabIndex = 219;
+            llReciepts.Size = new Size(92, 20);
+            llReciepts.TabIndex = 0;
             llReciepts.TabStop = true;
-            llReciepts.Text = "إيصالات الدفع";
+            llReciepts.Text = "إيصالات القبض";
             llReciepts.LinkClicked += llReciepts_LinkClicked;
             // 
             // btnClose
@@ -213,7 +215,7 @@
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(161, 48);
-            btnClose.TabIndex = 215;
+            btnClose.TabIndex = 5;
             btnClose.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnClose.UseVisualStyleBackColor = true;
             btnClose.Click += btnClose_Click;
@@ -236,9 +238,11 @@
             // 
             panel2.BackColor = Color.WhiteSmoke;
             panel2.BorderStyle = BorderStyle.FixedSingle;
+            panel2.Controls.Add(lblPaymentType);
             panel2.Controls.Add(lblContractAmount);
             panel2.Controls.Add(lblRemaining);
             panel2.Controls.Add(label9);
+            panel2.Controls.Add(label13);
             panel2.Controls.Add(label10);
             panel2.Controls.Add(lblTotalPaid);
             panel2.Controls.Add(label12);
@@ -252,7 +256,7 @@
             lblContractAmount.AutoSize = true;
             lblContractAmount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblContractAmount.ForeColor = Color.Green;
-            lblContractAmount.Location = new Point(24, 18);
+            lblContractAmount.Location = new Point(63, 75);
             lblContractAmount.Margin = new Padding(4, 0, 4, 0);
             lblContractAmount.Name = "lblContractAmount";
             lblContractAmount.Size = new Size(70, 20);
@@ -264,7 +268,7 @@
             lblRemaining.AutoSize = true;
             lblRemaining.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblRemaining.ForeColor = Color.Red;
-            lblRemaining.Location = new Point(24, 132);
+            lblRemaining.Location = new Point(63, 189);
             lblRemaining.Margin = new Padding(4, 0, 4, 0);
             lblRemaining.Name = "lblRemaining";
             lblRemaining.Size = new Size(70, 20);
@@ -275,7 +279,7 @@
             // 
             label9.AutoSize = true;
             label9.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label9.Location = new Point(238, 132);
+            label9.Location = new Point(233, 189);
             label9.Margin = new Padding(4, 0, 4, 0);
             label9.Name = "label9";
             label9.Size = new Size(81, 20);
@@ -286,7 +290,7 @@
             // 
             label10.AutoSize = true;
             label10.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label10.Location = new Point(222, 75);
+            label10.Location = new Point(217, 132);
             label10.Margin = new Padding(4, 0, 4, 0);
             label10.Name = "label10";
             label10.Size = new Size(97, 20);
@@ -298,7 +302,7 @@
             lblTotalPaid.AutoSize = true;
             lblTotalPaid.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTotalPaid.ForeColor = Color.Green;
-            lblTotalPaid.Location = new Point(24, 75);
+            lblTotalPaid.Location = new Point(63, 132);
             lblTotalPaid.Margin = new Padding(4, 0, 4, 0);
             lblTotalPaid.Name = "lblTotalPaid";
             lblTotalPaid.Size = new Size(70, 20);
@@ -309,7 +313,7 @@
             // 
             label12.AutoSize = true;
             label12.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label12.Location = new Point(253, 18);
+            label12.Location = new Point(248, 75);
             label12.Margin = new Padding(4, 0, 4, 0);
             label12.Name = "label12";
             label12.Size = new Size(66, 20);
@@ -323,7 +327,7 @@
             dgvSaleInstallments.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvSaleInstallments.Location = new Point(15, 396);
             dgvSaleInstallments.Margin = new Padding(4, 3, 4, 3);
-            dgvSaleInstallments.Name = "dgvInstallments";
+            dgvSaleInstallments.Name = "dgvSaleInstallments";
             dgvSaleInstallments.ReadOnly = true;
             dgvSaleInstallments.Size = new Size(739, 339);
             dgvSaleInstallments.TabIndex = 224;
@@ -353,7 +357,7 @@
             btnExportExcel.Margin = new Padding(4, 3, 4, 3);
             btnExportExcel.Name = "btnExportExcel";
             btnExportExcel.Size = new Size(71, 64);
-            btnExportExcel.TabIndex = 227;
+            btnExportExcel.TabIndex = 4;
             btnExportExcel.TextAlign = ContentAlignment.MiddleRight;
             btnExportExcel.UseVisualStyleBackColor = true;
             btnExportExcel.Click += btnExportExcel_Click;
@@ -365,7 +369,7 @@
             btnRefresh.Location = new Point(536, 329);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(71, 64);
-            btnRefresh.TabIndex = 226;
+            btnRefresh.TabIndex = 3;
             btnRefresh.UseVisualStyleBackColor = true;
             btnRefresh.Click += btnRefresh_Click;
             // 
@@ -378,7 +382,7 @@
             llApartmentDetails.Margin = new Padding(4, 0, 4, 0);
             llApartmentDetails.Name = "llApartmentDetails";
             llApartmentDetails.Size = new Size(80, 20);
-            llApartmentDetails.TabIndex = 228;
+            llApartmentDetails.TabIndex = 1;
             llApartmentDetails.TabStop = true;
             llApartmentDetails.Text = "تفاصيل الشقة";
             llApartmentDetails.LinkClicked += llApartmentDetails_LinkClicked;
@@ -392,15 +396,40 @@
             llBuildingDetails.Margin = new Padding(4, 0, 4, 0);
             llBuildingDetails.Name = "llBuildingDetails";
             llBuildingDetails.Size = new Size(81, 20);
-            llBuildingDetails.TabIndex = 229;
+            llBuildingDetails.TabIndex = 2;
             llBuildingDetails.TabStop = true;
             llBuildingDetails.Text = "تفاصيل المبنى";
             llBuildingDetails.LinkClicked += llBuildingDetails_LinkClicked;
             // 
+            // lblBuilding
+            // 
+            lblBuilding.AutoSize = true;
+            lblBuilding.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblBuilding.ForeColor = Color.Green;
+            lblBuilding.Location = new Point(59, 132);
+            lblBuilding.Margin = new Padding(4, 0, 4, 0);
+            lblBuilding.Name = "lblBuilding";
+            lblBuilding.Size = new Size(70, 20);
+            lblBuilding.TabIndex = 213;
+            lblBuilding.Text = "اسم المبنى";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label6.Location = new Point(281, 132);
+            label6.Margin = new Padding(4, 0, 4, 0);
+            label6.Name = "label6";
+            label6.Size = new Size(44, 20);
+            label6.TabIndex = 212;
+            label6.Text = "المبنى";
+            // 
             // frmSaleContractDetails
             // 
+            AcceptButton = btnRefresh;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnClose;
             ClientSize = new Size(765, 795);
             Controls.Add(llBuildingDetails);
             Controls.Add(llApartmentDetails);
@@ -450,12 +479,14 @@
         private Label label12;
         private Label lblPaymentType;
         private Label lblContractDate;
-        private Label lblApartmentInBuilding;
+        private Label lblApartment;
         private DataGridView dgvSaleInstallments;
         private Label lblInstallments;
         private Button btnExportExcel;
         private Button btnRefresh;
         private LinkLabel llApartmentDetails;
         private LinkLabel llBuildingDetails;
+        private Label lblBuilding;
+        private Label label6;
     }
 }

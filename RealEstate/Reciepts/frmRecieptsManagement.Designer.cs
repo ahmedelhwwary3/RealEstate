@@ -41,7 +41,6 @@
             btnClose = new Button();
             lblCount = new Label();
             label3 = new Label();
-            label1 = new Label();
             cbBuildings = new ComboBox();
             cbRecieptType = new ComboBox();
             txtFilterValue = new TextBox();
@@ -62,7 +61,7 @@
             btnRefresh.Location = new Point(1030, 276);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(71, 64);
-            btnRefresh.TabIndex = 36;
+            btnRefresh.TabIndex = 6;
             btnRefresh.UseVisualStyleBackColor = true;
             btnRefresh.Click += btnRefresh_Click;
             // 
@@ -70,9 +69,9 @@
             // 
             btnAddNewReciept.Image = Properties.Resources.add_new;
             btnAddNewReciept.Location = new Point(1119, 276);
-            btnAddNewReciept.Name = "btnAddInvoice";
+            btnAddNewReciept.Name = "btnAddNewReciept";
             btnAddNewReciept.Size = new Size(71, 64);
-            btnAddNewReciept.TabIndex = 35;
+            btnAddNewReciept.TabIndex = 5;
             btnAddNewReciept.UseVisualStyleBackColor = true;
             btnAddNewReciept.Click += btnAddNewReciept_Click;
             // 
@@ -151,7 +150,7 @@
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(138, 47);
-            btnClose.TabIndex = 32;
+            btnClose.TabIndex = 8;
             btnClose.Text = "إغلاق";
             btnClose.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnClose.UseVisualStyleBackColor = true;
@@ -179,27 +178,16 @@
             label3.TabIndex = 30;
             label3.Text = "الإجمالي";
             // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(577, 287);
-            label1.Margin = new Padding(4, 0, 4, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(35, 20);
-            label1.TabIndex = 29;
-            label1.Text = "بحث";
-            // 
             // cbBuildings
             // 
             cbBuildings.DropDownStyle = ComboBoxStyle.DropDownList;
             cbBuildings.FormattingEnabled = true;
             cbBuildings.Items.AddRange(new object[] { "Active", "User ID", "PersonType ID", "User SearchText", "Is IsActive", "Full SearchText", "Permissions" });
-            cbBuildings.Location = new Point(77, 287);
+            cbBuildings.Location = new Point(90, 288);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
-            cbBuildings.Name = "cbInvoices";
-            cbBuildings.Size = new Size(195, 23);
-            cbBuildings.TabIndex = 28;
+            cbBuildings.Name = "cbBuildings";
+            cbBuildings.Size = new Size(214, 23);
+            cbBuildings.TabIndex = 1;
             cbBuildings.SelectedIndexChanged += cbBuildings_SelectedIndexChanged;
             // 
             // cbRecieptType
@@ -207,21 +195,21 @@
             cbRecieptType.DropDownStyle = ComboBoxStyle.DropDownList;
             cbRecieptType.FormattingEnabled = true;
             cbRecieptType.Items.AddRange(new object[] { "All", "Yes", "No" });
-            cbRecieptType.Location = new Point(331, 287);
+            cbRecieptType.Location = new Point(339, 287);
             cbRecieptType.Margin = new Padding(4, 3, 4, 3);
             cbRecieptType.Name = "cbRecieptType";
-            cbRecieptType.Size = new Size(195, 23);
-            cbRecieptType.TabIndex = 27;
+            cbRecieptType.Size = new Size(214, 23);
+            cbRecieptType.TabIndex = 0;
             cbRecieptType.SelectedIndexChanged += cbRecieptType_SelectedIndexChanged;
             // 
             // txtFilterValue
             // 
-            txtFilterValue.Location = new Point(622, 287);
+            txtFilterValue.Location = new Point(577, 287);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
-            txtFilterValue.PlaceholderText = "العميل أو اسمه أو الهاتف أو رقم الإيصال أو الرقم القومي Id";
-            txtFilterValue.Size = new Size(299, 23);
-            txtFilterValue.TabIndex = 26;
+            txtFilterValue.PlaceholderText = " العميل أو اسمه أو الهاتف أو رقم الإيصال أو الرقم القومي Id بحث ب";
+            txtFilterValue.Size = new Size(344, 23);
+            txtFilterValue.TabIndex = 2;
             txtFilterValue.TextChanged += txtFilterValue_TextChanged;
             // 
             // pictureBox1
@@ -244,17 +232,17 @@
             btnExportExcel.Margin = new Padding(4, 3, 4, 3);
             btnExportExcel.Name = "btnExportExcel";
             btnExportExcel.Size = new Size(71, 64);
-            btnExportExcel.TabIndex = 188;
+            btnExportExcel.TabIndex = 7;
             btnExportExcel.TextAlign = ContentAlignment.MiddleRight;
             btnExportExcel.UseVisualStyleBackColor = true;
             btnExportExcel.Click += btnExportExcel_Click;
             // 
             // dtpMax
             // 
-            dtpMax.Location = new Point(117, 317);
+            dtpMax.Location = new Point(90, 317);
             dtpMax.Name = "dtpMax";
             dtpMax.Size = new Size(319, 23);
-            dtpMax.TabIndex = 209;
+            dtpMax.TabIndex = 4;
             dtpMax.ValueChanged += dtpMax_ValueChanged;
             // 
             // label5
@@ -262,7 +250,7 @@
             label5.AllowDrop = true;
             label5.AutoSize = true;
             label5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(444, 317);
+            label5.Location = new Point(417, 317);
             label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
             label5.Size = new Size(67, 20);
@@ -274,7 +262,7 @@
             dtpMin.Location = new Point(531, 317);
             dtpMin.Name = "dtpMin";
             dtpMin.Size = new Size(319, 23);
-            dtpMin.TabIndex = 207;
+            dtpMin.TabIndex = 3;
             dtpMin.ValueChanged += dtpMin_ValueChanged;
             // 
             // label6
@@ -291,8 +279,10 @@
             // 
             // frmRecieptsManagement
             // 
+            AcceptButton = btnAddNewReciept;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnClose;
             ClientSize = new Size(1204, 852);
             Controls.Add(dtpMax);
             Controls.Add(label5);
@@ -306,7 +296,6 @@
             Controls.Add(btnClose);
             Controls.Add(lblCount);
             Controls.Add(label3);
-            Controls.Add(label1);
             Controls.Add(cbBuildings);
             Controls.Add(cbRecieptType);
             Controls.Add(txtFilterValue);
@@ -330,7 +319,6 @@
         private Button btnClose;
         private Label lblCount;
         private Label label3;
-        private Label label1;
         private ComboBox cbBuildings;
         private ComboBox cbRecieptType;
         private TextBox txtFilterValue;

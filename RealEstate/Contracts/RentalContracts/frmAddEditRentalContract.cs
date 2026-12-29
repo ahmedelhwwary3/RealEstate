@@ -194,10 +194,14 @@ namespace RealEstate.Contracts
         }
 
         private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
-        { 
+        {
+            long? buildingId = cbBuildings.MapLookUpValue();
+            if (buildingId == null)
+                return;
+
             var apartments = new List<LookupDTO>();
-            apartments = _mode == enFormMode.Add ? _apartmentService.GetAvailableApartmentsLookUpItems(cbBuildings.MapLookUpValue().Value) :
-                _apartmentService.GetBuildingApartmentsLookUpItems(cbBuildings.MapLookUpValue().Value);
+            apartments = _mode == enFormMode.Add ? _apartmentService.GetAvailableApartmentsLookUpItems(buildingId.Value) :
+                _apartmentService.GetBuildingApartmentsLookUpItems(buildingId.Value);
             cbApartments.FillLookUpItems(apartments);
         }
 
@@ -221,7 +225,7 @@ namespace RealEstate.Contracts
               NumberStyles.AllowThousands, CultureInfo.InvariantCulture, out long rentAmount) || rentAmount <= 0)
             {
                 e.Cancel = true;
-                errorProvider1.SetError(txtRentAmount, Messages.InvalidArea);
+                errorProvider1.SetError(txtRentAmount, Messages.AmountMustBePositive);
             }
             else
             {
@@ -236,7 +240,7 @@ namespace RealEstate.Contracts
               NumberStyles.AllowThousands, CultureInfo.InvariantCulture, out long deposit) || deposit <= 0)
             {
                 e.Cancel = true;
-                errorProvider1.SetError(txtSecurityDeposit, Messages.InvalidArea);
+                errorProvider1.SetError(txtSecurityDeposit, Messages.AmountMustBePositive);
             }
             else
             {

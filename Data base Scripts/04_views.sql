@@ -539,12 +539,14 @@ SELECT
     si.InstallmentNumber,
     si.DueDate,
 
+    -- Installment Amounts
     si.Amount AS DueAmount,
 
     ISNULL(Paid.PaidAmount, 0) AS PaidAmount,
 
     si.Amount - ISNULL(Paid.PaidAmount, 0) AS RemainingAmount,
 
+    -- Payment Status
     CAST(
         CASE
             -- Fully paid
@@ -553,7 +555,7 @@ SELECT
 
             -- Partially paid and overdue
             WHEN ISNULL(Paid.PaidAmount, 0) > 0
-                 AND si.DueDate < CONVERT(DATE, SYSUTCDATETIME())
+                 AND si.DueDate < CONVERT(DATE, SYSDATETIME())
                 THEN 5
 
             -- Partially paid and not overdue
@@ -561,7 +563,7 @@ SELECT
                 THEN 2
 
             -- Unpaid and overdue
-            WHEN si.DueDate < CONVERT(DATE, SYSUTCDATETIME())
+            WHEN si.DueDate < CONVERT(DATE, SYSDATETIME())
                 THEN 4
 
             -- Pending
@@ -569,15 +571,22 @@ SELECT
         END
     AS TINYINT) AS PaymentStatus,
 
+    -- Contract Information
     sc.ContractDate,
     sc.ContractPrice,
 
+    -- Total Contract Payments
+    ContractPaid.ContractPaidAmount,
+
+    -- Apartment Information
     sc.ApartmentId,
     a.ApartmentNumber,
 
+    -- Building Information
     a.BuildingId,
     b.BuildingName,
 
+    -- Customer Information
     sc.PersonId,
     p.FullName AS CustomerName,
     p.Phone AS CustomerPhone
@@ -596,11 +605,23 @@ INNER JOIN dbo.Buildings b
 INNER JOIN dbo.People p
     ON p.PersonId = sc.PersonId
 
+-- Current Installment Payments
 OUTER APPLY
 (
     SELECT
         SUM(ra.Amount) AS PaidAmount
     FROM dbo.ReceiptAllocations ra
     WHERE ra.SaleInstallmentId = si.SaleInstallmentId
-) Paid;
-GO
+      AND ra.AllocationType = 2
+) Paid
+
+-- Total Contract Payments (Down Payment + Installment Payments)
+OUTER APPLY
+(
+    SELECT
+        ISNULL(SUM(ra.Amount), 0) AS ContractPaidAmount
+    FROM dbo.ReceiptAllocations ra
+    WHERE ra.SalesContractId = sc.SalesContractId
+      AND ra.AllocationType IN (1, 3)
+) ContractPaid 
+ 

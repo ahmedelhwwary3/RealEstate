@@ -142,7 +142,12 @@ public class SalesContractService : ISalesContractService
                 };
             }
 
-            _repo.ChangeAutoDetectChangesStatus(false);  
+            _repo.ChangeAutoDetectChangesStatus(false);
+            foreach (var receiptAllocation in contract.ReceiptAllocations)
+            {
+                _receiptAllocationService.Delete(receiptAllocation);
+                _receiptRepo.Delete(receiptAllocation.Receipt);
+            }
             foreach (var installment in contract.SaleInstallments)
             {
                 foreach (var allocation in installment.ReceiptAllocations)
@@ -185,6 +190,11 @@ public class SalesContractService : ISalesContractService
     public GetPeriodResponse? GetPeriod(GetSaleContractsPeriondRequest request)
     {
         return _repo.GetPeriod(request);
+    }
+
+    public bool  HasDueAmount(long saleContractId)
+    {
+        return _repo.HasDueAmount(saleContractId); 
     }
 
     public List<SaleContractItemResponse> SearchSalesContractsInPeriod(SearchSalesContractsRequest request)

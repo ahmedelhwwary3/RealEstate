@@ -70,7 +70,8 @@ namespace RealEstate.Contracts
             _apartmentId = contract.ApartmentId;
             _buildingId = contract.BuildingId;
 
-            lblApartmentInBuilding.Text = contract.ApartmentNumber + "\n" + contract.BuildingName;
+            lblApartment.Text = contract.ApartmentNumber;
+            lblBuilding.Text = contract.BuildingName;
             lblContractAmount.Text = contract.DueAmount.ToString("N0");
             lblContractDate.Text = contract.ContractDate.ToString();
             lblCustomerName.Text = contract.CustomerName;
@@ -84,7 +85,7 @@ namespace RealEstate.Contracts
 
         private void SetDefaultValues()
         {
-            lblApartmentInBuilding.Text = Messages.NotAvailable;
+            lblApartment.Text = Messages.NotAvailable;
             lblContractAmount.Text = Messages.NotAvailable;
             lblContractDate.Text = Messages.NotAvailable;
             lblCustomerName.Text = Messages.NotAvailable;

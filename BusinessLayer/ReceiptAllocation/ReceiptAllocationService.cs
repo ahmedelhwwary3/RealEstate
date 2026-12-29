@@ -4,18 +4,21 @@ using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Repositories.ReceiptAllocations.DTOs;
 using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
+using DataAccessLayer.Repositories.Users;
+using DataAccessLayer.Repositories.Users.Enums;
 using Microsoft.EntityFrameworkCore;
 using RepositoryLayer.Repositories.ReceiptAllocations;
 using RepositoryLayer.Repositories.RentalContracts;
 using RepositoryLayer.Repositories.RentalInstallments;
 using RepositoryLayer.Repositories.SaleInstallments;
 using RepositoryLayer.Repositories.SalesContracts;
+using System.Diagnostics.Contracts;
 
 namespace BusinessLayer.ReceiptAllocation;
 
 public class ReceiptAllocationService : IReceiptAllocationService
 {
-    private readonly IReceiptAllocationRepository _repo;
+    private readonly IReceiptAllocationRepository _repo; 
     private readonly ISalesContractRepository _salesContractRepo;
     private readonly ISaleInstallmentRepository _saleInstallmentRepo;
     private readonly IRentalContractRepository _rentalContractRepo;
@@ -26,13 +29,13 @@ public class ReceiptAllocationService : IReceiptAllocationService
         ISalesContractRepository salesContractRepo,
         ISaleInstallmentRepository saleInstallmentRepo,
         IRentalContractRepository rentalContractRepo,
-        IRentalInstallmentRepository rentalInstallmentRepo)
+        IRentalInstallmentRepository rentalInstallmentRepo )
     {
         _repo = repo;
         _salesContractRepo = salesContractRepo;
         _saleInstallmentRepo = saleInstallmentRepo;
         _rentalContractRepo = rentalContractRepo;
-        _rentalInstallmentRepo = rentalInstallmentRepo;
+        _rentalInstallmentRepo = rentalInstallmentRepo; 
     }
 
     public AddReceiptAllocationResponse Add(AddReceiptAllocationRequest request)
@@ -174,6 +177,7 @@ public class ReceiptAllocationService : IReceiptAllocationService
             ReceiptNumber = receiptNumber
         };
     }
+     
 
     public GetPeriodResponse? GetPeriod(GetReceiptAllocationPeriodRequest request)
     {

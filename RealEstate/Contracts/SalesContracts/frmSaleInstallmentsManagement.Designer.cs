@@ -38,7 +38,6 @@
             btnClose = new Button();
             lblCount = new Label();
             label3 = new Label();
-            label1 = new Label();
             cbBuildings = new ComboBox();
             cbPaymentStatus = new ComboBox();
             txtFilterValue = new TextBox();
@@ -48,6 +47,7 @@
             dtpMin = new DateTimePicker();
             label5 = new Label();
             btnExportExcel = new Button();
+            contractDetailsToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)dgvInstallments).BeginInit();
             cmsSaleContracts.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -59,7 +59,7 @@
             btnRefresh.Location = new Point(1120, 301);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(71, 64);
-            btnRefresh.TabIndex = 36;
+            btnRefresh.TabIndex = 5;
             btnRefresh.UseVisualStyleBackColor = true;
             btnRefresh.Click += btnRefresh_Click;
             // 
@@ -77,7 +77,7 @@
             label2.Tag = "MainTitle";
             label2.Text = "إدارة أقساط البيع";
             // 
-            // dgvSaleInstallments
+            // dgvInstallments
             // 
             dgvInstallments.AllowUserToAddRows = false;
             dgvInstallments.AllowUserToDeleteRows = false;
@@ -94,22 +94,22 @@
             // 
             // cmsSaleContracts
             // 
-            cmsSaleContracts.Items.AddRange(new ToolStripItem[] { toolStripMenuItem2, addReceiptToolStripMenuItem });
+            cmsSaleContracts.Items.AddRange(new ToolStripItem[] { toolStripMenuItem2, addReceiptToolStripMenuItem, contractDetailsToolStripMenuItem });
             cmsSaleContracts.Name = "cmsExpense";
-            cmsSaleContracts.Size = new Size(197, 70);
+            cmsSaleContracts.Size = new Size(197, 108);
             cmsSaleContracts.Opening += cmsSaleContracts_Opening;
             // 
             // toolStripMenuItem2
             // 
             toolStripMenuItem2.Name = "toolStripMenuItem2";
-            toolStripMenuItem2.Size = new Size(193, 6);
+            toolStripMenuItem2.Size = new Size(172, 6);
             // 
             // addReceiptToolStripMenuItem
             // 
             addReceiptToolStripMenuItem.Image = Properties.Resources.payment;
             addReceiptToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             addReceiptToolStripMenuItem.Name = "addReceiptToolStripMenuItem";
-            addReceiptToolStripMenuItem.Size = new Size(196, 38);
+            addReceiptToolStripMenuItem.Size = new Size(175, 38);
             addReceiptToolStripMenuItem.Text = "إضافة إيصال دفع";
             addReceiptToolStripMenuItem.Click += addReceiptToolStripMenuItem_Click;
             // 
@@ -120,7 +120,7 @@
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(138, 47);
-            btnClose.TabIndex = 32;
+            btnClose.TabIndex = 7;
             btnClose.Text = "إغلاق";
             btnClose.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnClose.UseVisualStyleBackColor = true;
@@ -148,27 +148,16 @@
             label3.TabIndex = 30;
             label3.Text = "الإجمالي";
             // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(704, 311);
-            label1.Margin = new Padding(4, 0, 4, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(35, 20);
-            label1.TabIndex = 29;
-            label1.Text = "بحث";
-            // 
             // cbBuildings
             // 
             cbBuildings.DropDownStyle = ComboBoxStyle.DropDownList;
             cbBuildings.FormattingEnabled = true;
             cbBuildings.Items.AddRange(new object[] { "Active", "User ID", "PersonType ID", "User SearchText", "Is IsActive", "Full SearchText", "Permissions" });
-            cbBuildings.Location = new Point(96, 310);
+            cbBuildings.Location = new Point(146, 310);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
-            cbBuildings.Name = "cbInvoices";
+            cbBuildings.Name = "cbBuildings";
             cbBuildings.Size = new Size(240, 23);
-            cbBuildings.TabIndex = 28;
+            cbBuildings.TabIndex = 1;
             cbBuildings.SelectedIndexChanged += cbBuildings_SelectedIndexChanged;
             // 
             // cbPaymentStatus
@@ -176,21 +165,21 @@
             cbPaymentStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cbPaymentStatus.FormattingEnabled = true;
             cbPaymentStatus.Items.AddRange(new object[] { "All", "Yes", "No" });
-            cbPaymentStatus.Location = new Point(389, 310);
+            cbPaymentStatus.Location = new Point(457, 310);
             cbPaymentStatus.Margin = new Padding(4, 3, 4, 3);
             cbPaymentStatus.Name = "cbPaymentStatus";
             cbPaymentStatus.Size = new Size(240, 23);
-            cbPaymentStatus.TabIndex = 27;
+            cbPaymentStatus.TabIndex = 0;
             cbPaymentStatus.SelectedIndexChanged += cbPaymentStatus_SelectedIndexChanged;
             // 
             // txtFilterValue
             // 
-            txtFilterValue.Location = new Point(747, 310);
+            txtFilterValue.Location = new Point(741, 310);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
-            txtFilterValue.PlaceholderText = "أو اسم العميل أو الرقم أو رقم الشقة Id";
+            txtFilterValue.PlaceholderText = "العميل أو اسمه أو رقمه أو رقم الشقة Id بحث ب";
             txtFilterValue.Size = new Size(262, 23);
-            txtFilterValue.TabIndex = 26;
+            txtFilterValue.TabIndex = 2;
             txtFilterValue.TextChanged += txtFilterValue_TextChanged;
             // 
             // pictureBox1
@@ -206,10 +195,10 @@
             // 
             // dtpMax
             // 
-            dtpMax.Location = new Point(146, 342);
+            dtpMax.Location = new Point(146, 341);
             dtpMax.Name = "dtpMax";
             dtpMax.Size = new Size(319, 23);
-            dtpMax.TabIndex = 164;
+            dtpMax.TabIndex = 4;
             dtpMax.ValueChanged += dtpMax_ValueChanged;
             // 
             // label4
@@ -226,10 +215,10 @@
             // 
             // dtpMin
             // 
-            dtpMin.Location = new Point(554, 342);
+            dtpMin.Location = new Point(613, 341);
             dtpMin.Name = "dtpMin";
             dtpMin.Size = new Size(319, 23);
-            dtpMin.TabIndex = 162;
+            dtpMin.TabIndex = 3;
             dtpMin.ValueChanged += dtpMin_ValueChanged;
             // 
             // label5
@@ -237,7 +226,7 @@
             label5.AllowDrop = true;
             label5.AutoSize = true;
             label5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(881, 342);
+            label5.Location = new Point(940, 342);
             label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
             label5.Size = new Size(63, 20);
@@ -253,15 +242,26 @@
             btnExportExcel.Margin = new Padding(4, 3, 4, 3);
             btnExportExcel.Name = "btnExportExcel";
             btnExportExcel.Size = new Size(71, 64);
-            btnExportExcel.TabIndex = 169;
+            btnExportExcel.TabIndex = 6;
             btnExportExcel.TextAlign = ContentAlignment.MiddleRight;
             btnExportExcel.UseVisualStyleBackColor = true;
             btnExportExcel.Click += btnExportExcel_Click;
             // 
+            // contractDetailsToolStripMenuItem
+            // 
+            contractDetailsToolStripMenuItem.Image = Properties.Resources.details32;
+            contractDetailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            contractDetailsToolStripMenuItem.Name = "contractDetailsToolStripMenuItem";
+            contractDetailsToolStripMenuItem.Size = new Size(196, 38);
+            contractDetailsToolStripMenuItem.Text = "تفاصيل العقد";
+            contractDetailsToolStripMenuItem.Click += contractDetailsToolStripMenuItem_Click;
+            // 
             // frmSaleInstallmentsManagement
             // 
+            AcceptButton = btnRefresh;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnClose;
             ClientSize = new Size(1204, 852);
             Controls.Add(btnExportExcel);
             Controls.Add(dtpMax);
@@ -274,7 +274,6 @@
             Controls.Add(btnClose);
             Controls.Add(lblCount);
             Controls.Add(label3);
-            Controls.Add(label1);
             Controls.Add(cbBuildings);
             Controls.Add(cbPaymentStatus);
             Controls.Add(txtFilterValue);
@@ -298,7 +297,6 @@
         private Button btnClose;
         private Label lblCount;
         private Label label3;
-        private Label label1;
         private ComboBox cbBuildings;
         private ComboBox cbPaymentStatus;
         private TextBox txtFilterValue;
@@ -311,5 +309,6 @@
         private ContextMenuStrip cmsSaleContracts;
         private ToolStripSeparator toolStripMenuItem2;
         private ToolStripMenuItem addReceiptToolStripMenuItem;
+        private ToolStripMenuItem contractDetailsToolStripMenuItem;
     }
 }

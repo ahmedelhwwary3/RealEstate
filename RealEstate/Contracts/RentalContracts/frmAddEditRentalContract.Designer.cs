@@ -359,7 +359,7 @@
             // txtSecurityDeposit
             // 
             txtSecurityDeposit.BackColor = SystemColors.Info;
-            txtSecurityDeposit.Location = new Point(165, 217);
+            txtSecurityDeposit.Location = new Point(165, 284);
             txtSecurityDeposit.Name = "txtSecurityDeposit";
             txtSecurityDeposit.Size = new Size(183, 23);
             txtSecurityDeposit.TabIndex = 207;
@@ -381,7 +381,7 @@
             // txtRentAmount
             // 
             txtRentAmount.BackColor = SystemColors.Info;
-            txtRentAmount.Location = new Point(165, 284);
+            txtRentAmount.Location = new Point(165, 217);
             txtRentAmount.Name = "txtRentAmount";
             txtRentAmount.Size = new Size(183, 23);
             txtRentAmount.TabIndex = 206;

@@ -7,6 +7,7 @@ using RealEstate.Buildings;
 using RealEstate.Global.Controls;
 using RealEstate.Global.Extensions;
 using RealEstate.Global.Helpers;
+using SmartPOS_UILayer.Global;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -62,9 +63,9 @@ namespace RealEstate.Reciepts
         {
             var period = _receiptAllocationService.GetPeriod(new GetReceiptAllocationPeriodRequest
             {
-               SearchText= txtFilterValue.Text.Trim(),
-               RecieptAllocationType=cbRecieptType.MapEnumValue<enReceiptAllocationType>(),
-               BuildingId=cbBuildings.MapLookUpValue()
+                SearchText = txtFilterValue.Text.Trim(),
+                RecieptAllocationType = cbRecieptType.MapEnumValue<enReceiptAllocationType>(),
+                BuildingId = cbBuildings.MapLookUpValue()
             });
             return period;
         }
@@ -202,5 +203,6 @@ namespace RealEstate.Reciepts
             _search.MaxDate = DateOnly.FromDateTime(dtpMax.Value);
             SearchReciepts();
         }
+         
     }
 }

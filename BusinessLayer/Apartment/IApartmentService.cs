@@ -13,11 +13,12 @@ public interface IApartmentService
     List<LookupDTO> GetBuildingApartmentsLookUpItems(long? buildingId=null);
     List<ApartmentItemResponse> SearchApartments(SearchApartmentsRequest request);
     IsSuccessResponse ChangeActivityStatusById(long Id);
-    IsSuccessResponse DeleteById(long Id);
+    IsSuccessResponse DeleteById(long Id,long userId);
     GetApartmentByIdResponse? GetApartmentById(long Id);
     IsSuccessAddResponse Add(AddApartmentRequest request);
     IsSuccessResponse Update(UpdateApartmentRequest request);
     IsSuccessResponse IsUniqueByApartmentNumber(string ApartmentNumber,long buildingId,long? _apartmentId=null);
     GetDetailsResponse? GetDetails(long Id);
     GetAllocationTypeResponse? GetAllocationType(long apartmentId);
+    decimal? GetArea(long apartmentId);
 }

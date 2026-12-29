@@ -727,11 +727,9 @@ BEGIN
           OR CAST(SalesContractId AS NVARCHAR(50)) LIKE N'%' + @SearchText + N'%'
         )
 
-    ORDER BY
-        DueDate ASC,
-        BuildingName,
-        ApartmentNumber,
-        InstallmentNumber;
+   ORDER BY
+    SalesContractId DESC,
+    InstallmentNumber ASC;
 END;
 GO
 

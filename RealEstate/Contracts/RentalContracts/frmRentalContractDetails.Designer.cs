@@ -48,15 +48,17 @@
             lblTotalPaid = new Label();
             label12 = new Label();
             panel1 = new Panel();
+            lblBuilidng = new Label();
+            label16 = new Label();
             lblEndDate = new Label();
             label11 = new Label();
             lblStartDate = new Label();
             label8 = new Label();
             lblContractDate = new Label();
             lblRentalContractStatus = new Label();
-            lblApartmentInBuilding = new Label();
+            lblApartmentNumber = new Label();
             label13 = new Label();
-            label2 = new Label();
+            asdsdad = new Label();
             label4 = new Label();
             lblCustomerName = new Label();
             label3 = new Label();
@@ -73,9 +75,9 @@
             lblReturnDate = new Label();
             lblDeliveryDate = new Label();
             label22 = new Label();
-            label23 = new Label();
             label24 = new Label();
             lblActualTerminationDate = new Label();
+            label23 = new Label();
             asdasd = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvRentalInstallments).BeginInit();
             panel2.SuspendLayout();
@@ -175,7 +177,7 @@
             lblDepositRefundedAmount.AutoSize = true;
             lblDepositRefundedAmount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblDepositRefundedAmount.ForeColor = Color.Green;
-            lblDepositRefundedAmount.Location = new Point(19, 192);
+            lblDepositRefundedAmount.Location = new Point(27, 192);
             lblDepositRefundedAmount.Margin = new Padding(4, 0, 4, 0);
             lblDepositRefundedAmount.Name = "lblDepositRefundedAmount";
             lblDepositRefundedAmount.Size = new Size(70, 20);
@@ -198,7 +200,7 @@
             lblDepositAmount.AutoSize = true;
             lblDepositAmount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblDepositAmount.ForeColor = Color.Green;
-            lblDepositAmount.Location = new Point(19, 162);
+            lblDepositAmount.Location = new Point(27, 162);
             lblDepositAmount.Margin = new Padding(4, 0, 4, 0);
             lblDepositAmount.Name = "lblDepositAmount";
             lblDepositAmount.Size = new Size(70, 20);
@@ -210,7 +212,7 @@
             lblDurationMonths.AutoSize = true;
             lblDurationMonths.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblDurationMonths.ForeColor = Color.Green;
-            lblDurationMonths.Location = new Point(19, 12);
+            lblDurationMonths.Location = new Point(27, 12);
             lblDurationMonths.Margin = new Padding(4, 0, 4, 0);
             lblDurationMonths.Name = "lblDurationMonths";
             lblDurationMonths.Size = new Size(70, 20);
@@ -226,7 +228,7 @@
             label7.Name = "label7";
             label7.Size = new Size(80, 20);
             label7.TabIndex = 198;
-            label7.Text = "عدد الأقساط"; 
+            label7.Text = "عدد الأقساط";
             // 
             // label5
             // 
@@ -244,7 +246,7 @@
             lblTotalDueAmount.AutoSize = true;
             lblTotalDueAmount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTotalDueAmount.ForeColor = Color.Green;
-            lblTotalDueAmount.Location = new Point(19, 72);
+            lblTotalDueAmount.Location = new Point(27, 72);
             lblTotalDueAmount.Margin = new Padding(4, 0, 4, 0);
             lblTotalDueAmount.Name = "lblTotalDueAmount";
             lblTotalDueAmount.Size = new Size(70, 20);
@@ -256,7 +258,7 @@
             lblRentAmount.AutoSize = true;
             lblRentAmount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblRentAmount.ForeColor = Color.Green;
-            lblRentAmount.Location = new Point(19, 42);
+            lblRentAmount.Location = new Point(27, 42);
             lblRentAmount.Margin = new Padding(4, 0, 4, 0);
             lblRentAmount.Name = "lblRentAmount";
             lblRentAmount.Size = new Size(70, 20);
@@ -268,7 +270,7 @@
             lblRemaining.AutoSize = true;
             lblRemaining.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblRemaining.ForeColor = Color.Red;
-            lblRemaining.Location = new Point(19, 132);
+            lblRemaining.Location = new Point(27, 132);
             lblRemaining.Margin = new Padding(4, 0, 4, 0);
             lblRemaining.Name = "lblRemaining";
             lblRemaining.Size = new Size(70, 20);
@@ -302,7 +304,7 @@
             lblTotalPaid.AutoSize = true;
             lblTotalPaid.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTotalPaid.ForeColor = Color.Green;
-            lblTotalPaid.Location = new Point(19, 102);
+            lblTotalPaid.Location = new Point(27, 102);
             lblTotalPaid.Margin = new Padding(4, 0, 4, 0);
             lblTotalPaid.Name = "lblTotalPaid";
             lblTotalPaid.Size = new Size(70, 20);
@@ -324,15 +326,17 @@
             // 
             panel1.BackColor = Color.WhiteSmoke;
             panel1.BorderStyle = BorderStyle.FixedSingle;
+            panel1.Controls.Add(lblBuilidng);
+            panel1.Controls.Add(label16);
             panel1.Controls.Add(lblEndDate);
             panel1.Controls.Add(label11);
             panel1.Controls.Add(lblStartDate);
             panel1.Controls.Add(label8);
             panel1.Controls.Add(lblContractDate);
             panel1.Controls.Add(lblRentalContractStatus);
-            panel1.Controls.Add(lblApartmentInBuilding);
+            panel1.Controls.Add(lblApartmentNumber);
             panel1.Controls.Add(label13);
-            panel1.Controls.Add(label2);
+            panel1.Controls.Add(asdsdad);
             panel1.Controls.Add(label4);
             panel1.Controls.Add(lblCustomerName);
             panel1.Controls.Add(label3);
@@ -341,12 +345,35 @@
             panel1.Size = new Size(348, 233);
             panel1.TabIndex = 233;
             // 
+            // lblBuilidng
+            // 
+            lblBuilidng.AutoSize = true;
+            lblBuilidng.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblBuilidng.ForeColor = Color.Green;
+            lblBuilidng.Location = new Point(30, 72);
+            lblBuilidng.Margin = new Padding(4, 0, 4, 0);
+            lblBuilidng.Name = "lblBuilidng";
+            lblBuilidng.Size = new Size(70, 20);
+            lblBuilidng.TabIndex = 218;
+            lblBuilidng.Text = "اسم المبنى";
+            // 
+            // label16
+            // 
+            label16.AutoSize = true;
+            label16.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label16.Location = new Point(286, 72);
+            label16.Margin = new Padding(4, 0, 4, 0);
+            label16.Name = "label16";
+            label16.Size = new Size(44, 20);
+            label16.TabIndex = 217;
+            label16.Text = "المبنى";
+            // 
             // lblEndDate
             // 
             lblEndDate.AutoSize = true;
             lblEndDate.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblEndDate.ForeColor = Color.Green;
-            lblEndDate.Location = new Point(16, 197);
+            lblEndDate.Location = new Point(30, 192);
             lblEndDate.Margin = new Padding(4, 0, 4, 0);
             lblEndDate.Name = "lblEndDate";
             lblEndDate.Size = new Size(70, 20);
@@ -357,7 +384,7 @@
             // 
             label11.AutoSize = true;
             label11.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label11.Location = new Point(219, 197);
+            label11.Location = new Point(219, 192);
             label11.Margin = new Padding(4, 0, 4, 0);
             label11.Name = "label11";
             label11.Size = new Size(111, 20);
@@ -369,7 +396,7 @@
             lblStartDate.AutoSize = true;
             lblStartDate.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblStartDate.ForeColor = Color.Green;
-            lblStartDate.Location = new Point(16, 160);
+            lblStartDate.Location = new Point(30, 162);
             lblStartDate.Margin = new Padding(4, 0, 4, 0);
             lblStartDate.Name = "lblStartDate";
             lblStartDate.Size = new Size(70, 20);
@@ -380,7 +407,7 @@
             // 
             label8.AutoSize = true;
             label8.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label8.Location = new Point(220, 160);
+            label8.Location = new Point(220, 162);
             label8.Margin = new Padding(4, 0, 4, 0);
             label8.Name = "label8";
             label8.Size = new Size(110, 20);
@@ -392,7 +419,7 @@
             lblContractDate.AutoSize = true;
             lblContractDate.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblContractDate.ForeColor = Color.Green;
-            lblContractDate.Location = new Point(16, 123);
+            lblContractDate.Location = new Point(30, 132);
             lblContractDate.Margin = new Padding(4, 0, 4, 0);
             lblContractDate.Name = "lblContractDate";
             lblContractDate.Size = new Size(70, 20);
@@ -404,52 +431,52 @@
             lblRentalContractStatus.AutoSize = true;
             lblRentalContractStatus.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblRentalContractStatus.ForeColor = Color.Green;
-            lblRentalContractStatus.Location = new Point(16, 86);
+            lblRentalContractStatus.Location = new Point(30, 102);
             lblRentalContractStatus.Margin = new Padding(4, 0, 4, 0);
             lblRentalContractStatus.Name = "lblRentalContractStatus";
             lblRentalContractStatus.Size = new Size(70, 20);
             lblRentalContractStatus.TabIndex = 212;
             lblRentalContractStatus.Text = "اسم المبنى";
             // 
-            // lblApartmentInBuilding
+            // lblApartmentNumber
             // 
-            lblApartmentInBuilding.AutoSize = true;
-            lblApartmentInBuilding.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblApartmentInBuilding.ForeColor = Color.Green;
-            lblApartmentInBuilding.Location = new Point(16, 49);
-            lblApartmentInBuilding.Margin = new Padding(4, 0, 4, 0);
-            lblApartmentInBuilding.Name = "lblApartmentInBuilding";
-            lblApartmentInBuilding.Size = new Size(70, 20);
-            lblApartmentInBuilding.TabIndex = 210;
-            lblApartmentInBuilding.Text = "اسم المبنى";
+            lblApartmentNumber.AutoSize = true;
+            lblApartmentNumber.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblApartmentNumber.ForeColor = Color.Green;
+            lblApartmentNumber.Location = new Point(30, 42);
+            lblApartmentNumber.Margin = new Padding(4, 0, 4, 0);
+            lblApartmentNumber.Name = "lblApartmentNumber";
+            lblApartmentNumber.Size = new Size(70, 20);
+            lblApartmentNumber.TabIndex = 210;
+            lblApartmentNumber.Text = "اسم المبنى";
             // 
             // label13
             // 
             label13.AutoSize = true;
             label13.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label13.Location = new Point(262, 86);
+            label13.Location = new Point(262, 102);
             label13.Margin = new Padding(4, 0, 4, 0);
             label13.Name = "label13";
             label13.Size = new Size(68, 20);
             label13.TabIndex = 207;
             label13.Text = "حالة العقد";
             // 
-            // label2
+            // asdsdad
             // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(238, 49);
-            label2.Margin = new Padding(4, 0, 4, 0);
-            label2.Name = "label2";
-            label2.Size = new Size(92, 20);
-            label2.TabIndex = 189;
-            label2.Text = "الشقة / المبنى";
+            asdsdad.AutoSize = true;
+            asdsdad.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            asdsdad.Location = new Point(263, 42);
+            asdsdad.Margin = new Padding(4, 0, 4, 0);
+            asdsdad.Name = "asdsdad";
+            asdsdad.Size = new Size(67, 20);
+            asdsdad.TabIndex = 189;
+            asdsdad.Text = "رقم الشقة";
             // 
             // label4
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(212, 123);
+            label4.Location = new Point(212, 132);
             label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
             label4.Size = new Size(118, 20);
@@ -461,7 +488,7 @@
             lblCustomerName.AutoSize = true;
             lblCustomerName.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblCustomerName.ForeColor = Color.Green;
-            lblCustomerName.Location = new Point(16, 12);
+            lblCustomerName.Location = new Point(30, 12);
             lblCustomerName.Margin = new Padding(4, 0, 4, 0);
             lblCustomerName.Name = "lblCustomerName";
             lblCustomerName.Size = new Size(70, 20);
@@ -647,17 +674,6 @@
             label22.TabIndex = 217;
             label22.Text = "تاريخ الاستلام من العميل";
             // 
-            // label23
-            // 
-            label23.AutoSize = true;
-            label23.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label23.Location = new Point(590, 19);
-            label23.Margin = new Padding(4, 0, 4, 0);
-            label23.Name = "label23";
-            label23.Size = new Size(127, 20);
-            label23.TabIndex = 215;
-            label23.Text = "تاريخ التسليم للعميل";
-            // 
             // label24
             // 
             label24.AutoSize = true;
@@ -680,6 +696,17 @@
             lblActualTerminationDate.Size = new Size(70, 20);
             lblActualTerminationDate.TabIndex = 214;
             lblActualTerminationDate.Text = "اسم المبنى";
+            // 
+            // label23
+            // 
+            label23.AutoSize = true;
+            label23.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label23.Location = new Point(590, 19);
+            label23.Margin = new Padding(4, 0, 4, 0);
+            label23.Name = "label23";
+            label23.Size = new Size(127, 20);
+            label23.TabIndex = 215;
+            label23.Text = "تاريخ التسليم للعميل";
             // 
             // asdasd
             // 
@@ -742,10 +769,10 @@
         private Panel panel1;
         private Label lblRentalContractStatus;
         private Label lblContractDate;
-        private Label lblApartmentInBuilding;
+        private Label lblApartmentNumber;
         private Label label13;
         private Label label4;
-        private Label label2;
+        private Label asdsdad;
         private Label lblCustomerName;
         private Label label3;
         private Label lblCount;
@@ -777,5 +804,7 @@
         private Label label24;
         private Label lblActualTerminationDate;
         private Label asdasd;
+        private Label lblBuilidng;
+        private Label label16;
     }
 }
