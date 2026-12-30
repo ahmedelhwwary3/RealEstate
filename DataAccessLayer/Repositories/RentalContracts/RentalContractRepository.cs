@@ -18,6 +18,7 @@ namespace RepositoryLayer.Repositories.RentalContracts
         public GetRentalContractByIdResponse? GetContractById(long rentalContractId)
         {
             return Context.RentalContracts
+                .AsNoTracking()
                 .Where(c => c.RentalContractId == rentalContractId)
                 .Select(c =>new GetRentalContractByIdResponse
                 {
@@ -40,6 +41,7 @@ namespace RepositoryLayer.Repositories.RentalContracts
         {
             var today = DateOnly.FromDateTime(DateTime.UtcNow);
             return Context.RentalContracts
+                .AsNoTracking()
                 .Where(c => c.RentalContractId == Id)
                 .Select(c => new GetRentalContractActionDataResponse
                 {
@@ -48,8 +50,8 @@ namespace RepositoryLayer.Repositories.RentalContracts
                     ContractDate = c.ContractDate, 
                     ApartmentNumber = c.Apartment.ApartmentNumber,
                     BuildingName = c.Apartment.Building.BuildingName,
-                    Status = c.ReturnDate != null ? enRentalContractStatus.Returned :
-                      c.EndDate <= today ? enRentalContractStatus.Expired :
+                    Status = c.ReturnDate != null ? enRentalContractStatus.ReturnedAndNotDepositSettlement :
+                      c.EndDate <= today ? enRentalContractStatus.ExpiredToReturn :
                       c.ActualTerminationDate != null ? enRentalContractStatus.Terminated :
                       c.DeliveryDate != null ? enRentalContractStatus.Active :
                       enRentalContractStatus.Upcoming
@@ -61,6 +63,7 @@ namespace RepositoryLayer.Repositories.RentalContracts
         {
             var today = DateOnly.FromDateTime(DateTime.UtcNow);
             var query = Context.RentalContracts
+                .AsNoTracking()
                 .Where(c =>
             (request.BuildingId == null || c.Apartment.BuildingId == request.BuildingId) &&
 
@@ -72,8 +75,8 @@ namespace RepositoryLayer.Repositories.RentalContracts
 
             query = request.ContractStatus switch
             {
-                enRentalContractStatus.DepositSettled => query.Where(c => c.DepositSettlementDate != null),
-                enRentalContractStatus.Returned => query.Where(c => c.ReturnDate != null && c.DepositSettlementDate == null),
+                enRentalContractStatus.ReturnedAndDepositSettled => query.Where(c => c.DepositSettlementDate != null),
+                enRentalContractStatus.ReturnedAndNotDepositSettlement => query.Where(c => c.ReturnDate != null && c.DepositSettlementDate == null),
                 enRentalContractStatus.Terminated => query.Where(c => c.ActualTerminationDate != null && c.DepositSettlementDate == null && c.ReturnDate == null),
                 enRentalContractStatus.Active => query.Where(c => c.DeliveryDate != null && c.DepositSettlementDate == null && c.ReturnDate == null && c.ActualTerminationDate == null),
                 enRentalContractStatus.Upcoming => query.Where(c => c.DeliveryDate != null && c.DepositSettlementDate == null && c.ReturnDate == null && c.ActualTerminationDate == null),
@@ -92,20 +95,22 @@ namespace RepositoryLayer.Repositories.RentalContracts
                 StartDate = c.StartDate,
                 EndDate = c.EndDate,
                 SecurityDepositAgreed = c.SecurityDepositAgreed,
+                RefundedDepositAmount=c.DepositRefundedAmount??0,
                 RentAmount = c.RentAmount,
                 MonthlyInstallmentsCount = c.RentalInstallments.Count(),
-                TotalPaidAmount = c.ReceiptAllocations.Sum(r => r.Amount) + c.RentalInstallments.SelectMany(i => i.ReceiptAllocations).Sum(a => a.Amount),
+                TotalPaidAmount =
+                c.RentalInstallments.SelectMany(i=>i.ReceiptAllocations).Sum(r => r.Amount)  ,
 
-                RentalContractStatus = c.DepositSettlementDate != null ? enRentalContractStatus.DepositSettled :
-                c.ReturnDate != null ? enRentalContractStatus.Returned :
-                c.EndDate <= today ? enRentalContractStatus.Expired :
+                RentalContractStatus = 
+                c.DepositSettlementDate != null ? enRentalContractStatus.ReturnedAndDepositSettled :
+                c.ReturnDate != null ? enRentalContractStatus.ReturnedAndNotDepositSettlement :
                 c.ActualTerminationDate != null ? enRentalContractStatus.Terminated :
+                c.EndDate <= today ? enRentalContractStatus.ExpiredToReturn :
                 c.DeliveryDate != null ? enRentalContractStatus.Active :
                 enRentalContractStatus.Upcoming
             })
-            .OrderBy(c => c.StartDate)
-            .ThenBy(c => c.BuildingName)
-            .ThenBy(c => c.PersonName)
+            .OrderBy(c => c.RentalContractId)
+            .ThenBy(c => c.PersonName) 
             .ToList();
         }
 
@@ -113,9 +118,11 @@ namespace RepositoryLayer.Repositories.RentalContracts
         {
             return Context.RentalContracts
                 .Where(c => c.RentalContractId == rentalContractId)
-                .Include(c => c.RentalInstallments)
                 .Include(c => c.ReceiptAllocations)
-                .ThenInclude(c => c.Receipt)
+                .ThenInclude(a=>a.Receipt)
+                .Include(c => c.RentalInstallments)
+                .ThenInclude(c => c.ReceiptAllocations)
+                .ThenInclude(a => a.Receipt)
                 .SingleOrDefault();
         }
 
@@ -124,6 +131,7 @@ namespace RepositoryLayer.Repositories.RentalContracts
             var today = DateOnly.FromDateTime(DateTime.UtcNow);
 
             return Context.RentalContracts
+                .AsNoTracking()
                 .Where(c => c.RentalContractId == rentalContractId)
                 .Select(c => new
                 {
@@ -134,24 +142,22 @@ namespace RepositoryLayer.Repositories.RentalContracts
                         .Sum(a => a.Amount),
 
                     TotalDepositPaid = c.ReceiptAllocations
-                        .Where(a => a.AllocationType == enReceiptAllocationType.RentalDeposit)
+                        .Where(a => a.AllocationType == enReceiptAllocationType.PaidRentalDeposit)
                         .Sum(a => a.Amount)
                 })
                 .Select(x =>
-                    x.Contract.DepositSettlementDate != null ? enRentalContractStatus.DepositSettled
+                    x.Contract.DepositSettlementDate != null ? enRentalContractStatus.ReturnedAndDepositSettled
 
                     : x.Contract.ReturnDate != null
-                        ? enRentalContractStatus.Returned
+                        ? enRentalContractStatus.ReturnedAndNotDepositSettlement
 
                     : x.Contract.ActualTerminationDate != null
                         ? enRentalContractStatus.Terminated
 
-                    : x.Contract.EndDate <= today &&
-                      x.TotalRentPaid < x.Contract.RentAmount * x.Contract.DurationMonths
-                        ? enRentalContractStatus.Expired
+                    : x.Contract.EndDate <= today 
+                        ? enRentalContractStatus.ExpiredToReturn
 
-                    : x.Contract.DeliveryDate != null &&
-                      x.TotalDepositPaid >= x.Contract.SecurityDepositAgreed
+                    : x.Contract.DeliveryDate != null 
                         ? enRentalContractStatus.Active
 
                     : enRentalContractStatus.Upcoming
@@ -164,6 +170,7 @@ namespace RepositoryLayer.Repositories.RentalContracts
             var today = DateOnly.FromDateTime(DateTime.UtcNow);
             return Context.RentalContracts
                 .Where(c => c.RentalContractId == rentalContractId)
+                .AsNoTracking()
                 .Select(c => new GetRentalContractWithInstallmentsResponse
                 {
                     ApartmentId = c.ApartmentId,
@@ -183,12 +190,13 @@ namespace RepositoryLayer.Repositories.RentalContracts
                     StartDate = c.StartDate,
                     EndDate = c.EndDate,
                     CustomerName = c.Person.FullName,
+                    RemaingAmount= c.RentalInstallments.Select(i => i.Amount).Sum()- c.RentalInstallments.SelectMany(i => i.ReceiptAllocations).Select(a => a.Amount).Sum(),
                     TotalDueAmount = c.RentalInstallments.Select(i => i.Amount).Sum(),
                     TotalPaid = c.RentalInstallments.SelectMany(i => i.ReceiptAllocations).Select(a => a.Amount).Sum(),
                     RentAmount = c.RentAmount,
-                    Status = c.DepositSettlementDate != null ? enRentalContractStatus.DepositSettled :
-                         c.ReturnDate != null ? enRentalContractStatus.Returned :
-                         c.EndDate <= today ? enRentalContractStatus.Expired :
+                    Status = c.DepositSettlementDate != null ? enRentalContractStatus.ReturnedAndDepositSettled :
+                         c.ReturnDate != null ? enRentalContractStatus.ReturnedAndNotDepositSettlement :
+                         c.EndDate <= today ? enRentalContractStatus.ExpiredToReturn :
                          c.ActualTerminationDate != null ? enRentalContractStatus.Terminated :
                          c.DeliveryDate != null ? enRentalContractStatus.Active :
                          enRentalContractStatus.Upcoming,
@@ -218,7 +226,9 @@ namespace RepositoryLayer.Repositories.RentalContracts
 
         public GetDepositsSummaryResponse? GetDepositsSummary()
         {
-            return Context.RentalContracts.Select(c =>
+            return Context.RentalContracts
+                .AsNoTracking()
+                .Select(c =>
             new GetDepositsSummaryResponse
             {
                 RentalContractsCount = Context.RentalContracts.Count(),
@@ -245,11 +255,46 @@ namespace RepositoryLayer.Repositories.RentalContracts
         public long? GetUnpaidDepositContractIdByApartmentId(long apartmentId)
         {
             return Context.RentalContracts
+                .AsNoTracking()
                 .Where(c => c.ApartmentId == apartmentId && 
-                c.ReceiptAllocations.Where(a=>a.AllocationType==enReceiptAllocationType.RentalDeposit).Select(a=>a.Amount).Sum()<c.SecurityDepositAgreed)
+                c.ReceiptAllocations.Where(a=>a.AllocationType==enReceiptAllocationType.PaidRentalDeposit).Select(a=>a.Amount).Sum()<c.SecurityDepositAgreed)
                 .OrderBy(c=>c.FirstDueDate)
                 .Select(c => c.RentalContractId)
                 .SingleOrDefault();
+        }
+
+        public bool HasDueAmount(long rentalContractId)
+        {
+            var today = DateOnly.FromDateTime(DateTime.UtcNow);
+
+            return Context.RentalContracts
+                .AsNoTracking()
+                .Any(c => c.RentalContractId == rentalContractId && c.ActualTerminationDate == null &&
+                (
+                    !c.ReceiptAllocations.Any(a =>  a.AllocationType == enReceiptAllocationType.RentalDepositSettlement)
+                    ||
+                    c.RentalInstallments.Any(i =>
+                        i.DueDate <= today &&
+                        i.ReceiptAllocations.Sum(a => (decimal?)a.Amount) < i.Amount)
+                ));
+        }
+
+        public bool HasDepositAnyPayment(long rentalContractId)
+        {
+            return Context.RentalContracts
+                .Where(c => c.RentalContractId == rentalContractId)
+                .Any(c => c.ReceiptAllocations
+                    .Where(a => a.AllocationType == enReceiptAllocationType.PaidRentalDeposit)
+                    .Sum(a => a.Amount) > 0);
+        }
+
+        public decimal GetDepositPaidAmount(long rentalContractId)
+        {
+            return Context.RentalContracts
+                .Where(c => c.RentalContractId == rentalContractId)
+                .SelectMany(c => c.ReceiptAllocations)
+                .Where(a => a.AllocationType == enReceiptAllocationType.PaidRentalDeposit)
+                .Sum(a => a.Amount);
         }
     }
 }

@@ -15,15 +15,15 @@ namespace DataAccessLayer.Repositories.RentalContracts.Enums
         Active =1,
 
         [Display(Name = "منتهي في انتظار التسليم")]
-        Expired =2,
+        ExpiredToReturn =2,
 
         [Display(Name = "منتهي مبكرًا و في انتظار التسليم")]
         Terminated =3,
 
         [Display(Name = "تم التسليم و لم يتم التسوية")]
-        Returned = 4,
+        ReturnedAndNotDepositSettlement = 4,
 
-        [Display(Name = "تمت التسوية")]
-        DepositSettled = 5,
+        [Display(Name = " تم التسليم والتسوية")]
+        ReturnedAndDepositSettled = 5,
     }
 }

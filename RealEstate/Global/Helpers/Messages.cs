@@ -8,6 +8,9 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string RefundedDepositAmount = "المسترد من التأمين";
+        public const string AddDepositSettlementReceipt = "إيصال تسوية تأمين إيجار";
+        public const string AddReceipt = "إضافة إيصال تحصيل";
         public const string ApartmentAreaNotFound = "تعذر العثور على مساحة الشقة.";
         public const string FloorsCount = "عدد الأدوار";
         public const string RestartRequiredCaption = "تأكيد إعادة تشغيل البرنامج";
@@ -102,7 +105,7 @@ namespace RealEstate.Global.Helpers
         public const string ConfirmDeleteSaleContractText =
       "هل أنت متأكد من حذف عقد البيع؟ سيتم حذف جميع الأقساط ووصولات الدفع المرتبطة بهذا العقد، ولا يمكن التراجع عن هذا الإجراء.";
         public const string RemainingAmount = "المتبقي للدفع";
-        public const string PaidAmount = "المبلغ المدفوع";
+        public const string PaidAmount = "إجمالي المدفوع";
         public const string SalePaymentType = "نوع السداد";
         public const string CustomerName = "اسم العميل";
         public const string ContractPrice = "قيمة العقد";

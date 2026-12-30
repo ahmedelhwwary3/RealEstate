@@ -59,7 +59,7 @@ namespace RealEstate.Contracts
             btnSave.Enabled = false;
             tpContract.Enabled = false;
             nudMonthsCount.Minimum = 1; 
-            nudMonthsCount.Value = 1;
+            nudMonthsCount.Value = 12;
             txtContractNotes.Clear();
             txtRentAmount.Clear();
             txtSecurityDeposit.Clear();

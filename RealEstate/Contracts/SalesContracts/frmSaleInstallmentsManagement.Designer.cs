@@ -35,6 +35,7 @@
             cmsSaleContracts = new ContextMenuStrip(components);
             toolStripMenuItem2 = new ToolStripSeparator();
             addReceiptToolStripMenuItem = new ToolStripMenuItem();
+            contractDetailsToolStripMenuItem = new ToolStripMenuItem();
             btnClose = new Button();
             lblCount = new Label();
             label3 = new Label();
@@ -47,7 +48,6 @@
             dtpMin = new DateTimePicker();
             label5 = new Label();
             btnExportExcel = new Button();
-            contractDetailsToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)dgvInstallments).BeginInit();
             cmsSaleContracts.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -96,22 +96,31 @@
             // 
             cmsSaleContracts.Items.AddRange(new ToolStripItem[] { toolStripMenuItem2, addReceiptToolStripMenuItem, contractDetailsToolStripMenuItem });
             cmsSaleContracts.Name = "cmsExpense";
-            cmsSaleContracts.Size = new Size(197, 108);
+            cmsSaleContracts.Size = new Size(230, 108);
             cmsSaleContracts.Opening += cmsSaleContracts_Opening;
             // 
             // toolStripMenuItem2
             // 
             toolStripMenuItem2.Name = "toolStripMenuItem2";
-            toolStripMenuItem2.Size = new Size(172, 6);
+            toolStripMenuItem2.Size = new Size(226, 6);
             // 
             // addReceiptToolStripMenuItem
             // 
             addReceiptToolStripMenuItem.Image = Properties.Resources.payment;
             addReceiptToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            addReceiptToolStripMenuItem.Name = "addReceiptToolStripMenuItem";
-            addReceiptToolStripMenuItem.Size = new Size(175, 38);
-            addReceiptToolStripMenuItem.Text = "إضافة إيصال دفع";
-            addReceiptToolStripMenuItem.Click += addReceiptToolStripMenuItem_Click;
+            addReceiptToolStripMenuItem.Name = "addDueReceiptToolStripMenuItem";
+            addReceiptToolStripMenuItem.Size = new Size(229, 38);
+            addReceiptToolStripMenuItem.Text = "إضافة إيصال الدفع المستحق";
+            addReceiptToolStripMenuItem.Click += addDueReceiptToolStripMenuItem_Click;
+            // 
+            // contractDetailsToolStripMenuItem
+            // 
+            contractDetailsToolStripMenuItem.Image = Properties.Resources.details32;
+            contractDetailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            contractDetailsToolStripMenuItem.Name = "contractDetailsToolStripMenuItem";
+            contractDetailsToolStripMenuItem.Size = new Size(229, 38);
+            contractDetailsToolStripMenuItem.Text = "تفاصيل العقد";
+            contractDetailsToolStripMenuItem.Click += contractDetailsToolStripMenuItem_Click;
             // 
             // btnClose
             // 
@@ -246,15 +255,6 @@
             btnExportExcel.TextAlign = ContentAlignment.MiddleRight;
             btnExportExcel.UseVisualStyleBackColor = true;
             btnExportExcel.Click += btnExportExcel_Click;
-            // 
-            // contractDetailsToolStripMenuItem
-            // 
-            contractDetailsToolStripMenuItem.Image = Properties.Resources.details32;
-            contractDetailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            contractDetailsToolStripMenuItem.Name = "contractDetailsToolStripMenuItem";
-            contractDetailsToolStripMenuItem.Size = new Size(196, 38);
-            contractDetailsToolStripMenuItem.Text = "تفاصيل العقد";
-            contractDetailsToolStripMenuItem.Click += contractDetailsToolStripMenuItem_Click;
             // 
             // frmSaleInstallmentsManagement
             // 

@@ -7,10 +7,12 @@ using DataAccessLayer.Repositories.Users;
 using RepositoryLayer.Repositories.ReceiptAllocations;
 using RepositoryLayer.Repositories.Receipts;
 using RepositoryLayer.Repositories.RentalContracts;
+using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
 using DataAccessLayer.Repositories.Users.Enums;
 using RepositoryLayer.Repositories.RentalInstallments;
 using System.Diagnostics.Contracts;
 using DataAccessLayer.Repositories.RentalContracts.Enums;
+using BusinessLayer.ReceiptAllocation;
 
 namespace BusinessLayer.RentalContract;
 
@@ -19,6 +21,7 @@ public class RentalContractService : IRentalContractService
     private readonly IRentalContractRepository _repo;
     private readonly IRentalInstallmentRepository _rentalInstallmentRepo;
     private readonly IReceiptAllocationRepository  _receiptAllocationRepo ;
+    private readonly IReceiptAllocationService _receiptAllocationService;
     private readonly IReceiptRepository _receiptRepo;
     private readonly IUserRepository _userRepo;
 
@@ -27,12 +30,14 @@ public class RentalContractService : IRentalContractService
         IRentalInstallmentRepository rentalInstallmentRepo,
         IReceiptRepository receiptRepo,
         IReceiptAllocationRepository receiptAllocationRepo,
-        IUserRepository userRepo)
+        IUserRepository userRepo,
+        IReceiptAllocationService receiptAllocationService)
     {
         _repo = repo;
         _rentalInstallmentRepo = rentalInstallmentRepo;
         _receiptRepo = receiptRepo;
         _receiptAllocationRepo = receiptAllocationRepo;
+        _receiptAllocationService = receiptAllocationService;
         _userRepo = userRepo;
     }
 
@@ -231,16 +236,9 @@ public class RentalContractService : IRentalContractService
                 Message = "فشل  تسوية التأمين.العقد غير موجود."
             };
         }
-        if (contract.DepositSettlementDate != null)
-        {
-            return new IsSuccessResponse
-            {
-                IsSuccess = false,
-                Message = "فشل  تسوية التأمين.تم تسوية التأمين بالفعل."
-            };
-        }
+
         contract.DepositSettlementDate = request.DepositSettlementDate;
-        contract.DepositRefundedAmount = request.DepositRefundedAmount;
+        contract.DepositRefundedAmount = request.DepositRefundedAmount;   
         contract.ModifiedBy = request.UserId;
         contract.ModifiedAt = DateTime.UtcNow; 
         int affectedRows = _repo.SaveChanges();
@@ -331,10 +329,15 @@ public class RentalContractService : IRentalContractService
                 };
 
             _repo.ChangeAutoDetectChangesStatus(false);
+            foreach (var allocation in contract.ReceiptAllocations)
+            {
+                _receiptAllocationRepo.Delete(allocation);
+                _receiptRepo.Delete(allocation.Receipt);
+            }
             foreach (var installment in contract.RentalInstallments)
             {
-                foreach (var allocation in contract.ReceiptAllocations)
-                {
+                foreach (var allocation in installment.ReceiptAllocations)
+                { 
                     _receiptAllocationRepo.Delete(allocation);
                     _receiptRepo.Delete(allocation.Receipt);
                 }
@@ -372,5 +375,20 @@ public class RentalContractService : IRentalContractService
     public GetDepositsSummaryResponse? GetDepositsSummary()
     {
         return _repo.GetDepositsSummary();
+    }
+      
+    public bool HasDueAmount(long rentalContractId)
+    {
+        return _repo.HasDueAmount(rentalContractId);
+    }
+
+    public bool HasDepositAnyPayment(long rentalContractId)
+    {
+        return _repo.HasDepositAnyPayment(rentalContractId); 
+    }
+
+    public decimal GetDepositPaidAmount(long rentalContractId)
+    {
+        return _repo.GetDepositPaidAmount(rentalContractId);  
     }
 }

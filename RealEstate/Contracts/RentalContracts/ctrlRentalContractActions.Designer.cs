@@ -33,6 +33,8 @@
             btnClose = new Button();
             btnSave = new Button();
             panel1 = new Panel();
+            lblStatus = new Label();
+            label3 = new Label();
             lblApartmentNumber = new Label();
             label11 = new Label();
             lblBuildingName = new Label();
@@ -49,8 +51,6 @@
             lblDepositRefundedAmount = new Label();
             lblAction = new Label();
             dtpActionDate = new DateTimePicker();
-            lblStatus = new Label();
-            label3 = new Label();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbAction).BeginInit();
@@ -70,6 +70,7 @@
             btnClose.Text = "إغلاق";
             btnClose.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnClose.UseVisualStyleBackColor = true;
+            btnClose.Click += btnClose_Click;
             // 
             // btnSave
             // 
@@ -102,6 +103,27 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(436, 268);
             panel1.TabIndex = 228;
+            // 
+            // lblStatus
+            // 
+            lblStatus.AutoSize = true;
+            lblStatus.Font = new Font("Segoe UI", 12F);
+            lblStatus.ForeColor = Color.Green;
+            lblStatus.Location = new Point(18, 226);
+            lblStatus.Name = "lblStatus";
+            lblStatus.Size = new Size(61, 21);
+            lblStatus.TabIndex = 11;
+            lblStatus.Text = "label10";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI", 12F);
+            label3.Location = new Point(354, 226);
+            label3.Name = "label3";
+            label3.Size = new Size(45, 21);
+            label3.TabIndex = 10;
+            label3.Text = "الحالة";
             // 
             // lblApartmentNumber
             // 
@@ -240,6 +262,7 @@
             txtDepositRefundedAmount.Size = new Size(234, 23);
             txtDepositRefundedAmount.TabIndex = 224;
             txtDepositRefundedAmount.Visible = false;
+            txtDepositRefundedAmount.KeyPress += txtDepositRefundedAmount_KeyPress;
             txtDepositRefundedAmount.Validating += txtDepositRefundedAmount_Validating;
             // 
             // lblDepositRefundedAmount
@@ -273,27 +296,6 @@
             dtpActionDate.Name = "dtpActionDate";
             dtpActionDate.Size = new Size(234, 23);
             dtpActionDate.TabIndex = 223;
-            // 
-            // lblStatus
-            // 
-            lblStatus.AutoSize = true;
-            lblStatus.Font = new Font("Segoe UI", 12F);
-            lblStatus.ForeColor = Color.Green;
-            lblStatus.Location = new Point(18, 226);
-            lblStatus.Name = "lblStatus";
-            lblStatus.Size = new Size(61, 21);
-            lblStatus.TabIndex = 11;
-            lblStatus.Text = "label10";
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 12F);
-            label3.Location = new Point(354, 226);
-            label3.Name = "label3";
-            label3.Size = new Size(45, 21);
-            label3.TabIndex = 10;
-            label3.Text = "الحالة";
             // 
             // ctrlRentalContractActions
             // 

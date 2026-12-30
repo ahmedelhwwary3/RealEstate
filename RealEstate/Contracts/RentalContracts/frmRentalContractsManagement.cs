@@ -53,12 +53,6 @@ namespace RealEstate.Contracts
             ExportHelper.ExportExcel(dgvContracts);
         }
 
-        private void txtFilterValue_TextChanged(object sender, EventArgs e)
-        {
-            _searchRequest.SearchText = txtFilterValue.Text.Trim();
-            SearchRentalContracts();
-        }
-
         private void SearchRentalContracts()
         {
             var contracts = _rentalContractService.SearchRentalContracts(_searchRequest);
@@ -89,16 +83,23 @@ namespace RealEstate.Contracts
         {
             dgvContracts.SetEnumFormatting(e);
         }
+         
+        private void txtFilterValue_TextChanged(object sender, EventArgs e)
+        {
+            _searchRequest.SearchText = txtFilterValue.Text.Trim();
+            SearchRentalContracts();
+        }
 
         private void dgvRentalContracts_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
-            if (dgvContracts.Columns.Count != 14)
+            if (dgvContracts.Columns.Count != 15)
                 throw new Exception();
 
             dgvContracts.Columns[nameof(RentalContractItemResponse.BuildingId)].Visible = false;
             dgvContracts.Columns[nameof(RentalContractItemResponse.ApartmentId)].Visible = false;
 
             dgvContracts.Columns[nameof(RentalContractItemResponse.PersonId)].HeaderText = Messages.PersonId;
+            dgvContracts.Columns[nameof(RentalContractItemResponse.RefundedDepositAmount)].HeaderText = Messages.RefundedDepositAmount;
             dgvContracts.Columns[nameof(RentalContractItemResponse.RentalContractId)].HeaderText = Messages.RentalContractId;
             dgvContracts.Columns[nameof(RentalContractItemResponse.PersonName)].HeaderText = Messages.CustomerName;
             dgvContracts.Columns[nameof(RentalContractItemResponse.BuildingName)].HeaderText = Messages.BuildingName;
@@ -122,20 +123,22 @@ namespace RealEstate.Contracts
             dgvContracts.Columns[nameof(RentalContractItemResponse.RentAmount)].DisplayIndex = 8;
             dgvContracts.Columns[nameof(RentalContractItemResponse.TotalPaidAmount)].DisplayIndex = 9;
             dgvContracts.Columns[nameof(RentalContractItemResponse.SecurityDepositAgreed)].DisplayIndex = 10;
-            dgvContracts.Columns[nameof(RentalContractItemResponse.RentalContractStatus)].DisplayIndex = 11;
+            dgvContracts.Columns[nameof(RentalContractItemResponse.RefundedDepositAmount)].DisplayIndex = 11;
+            dgvContracts.Columns[nameof(RentalContractItemResponse.RentalContractStatus)].DisplayIndex = 12;
 
-            dgvContracts.Columns[nameof(RentalContractItemResponse.PersonName)].Width = 150;
-            dgvContracts.Columns[nameof(RentalContractItemResponse.RentalContractStatus)].Width = 85;
-            dgvContracts.Columns[nameof(RentalContractItemResponse.RentalContractId)].Width = 70;
-            dgvContracts.Columns[nameof(RentalContractItemResponse.PersonId)].Width = 70;
+            dgvContracts.Columns[nameof(RentalContractItemResponse.PersonName)].Width = 130;
+            dgvContracts.Columns[nameof(RentalContractItemResponse.RentalContractStatus)].Width = 150;
+            dgvContracts.Columns[nameof(RentalContractItemResponse.RentalContractId)].Width = 60;
+            dgvContracts.Columns[nameof(RentalContractItemResponse.PersonId)].Width = 60;
             dgvContracts.Columns[nameof(RentalContractItemResponse.BuildingName)].Width = 120;
             dgvContracts.Columns[nameof(RentalContractItemResponse.ApartmentNumber)].Width = 90;
             dgvContracts.Columns[nameof(RentalContractItemResponse.StartDate)].Width = 100;
             dgvContracts.Columns[nameof(RentalContractItemResponse.EndDate)].Width = 100;
-            dgvContracts.Columns[nameof(RentalContractItemResponse.SecurityDepositAgreed)].Width = 80;
-            dgvContracts.Columns[nameof(RentalContractItemResponse.RentAmount)].Width = 80;
-            dgvContracts.Columns[nameof(RentalContractItemResponse.MonthlyInstallmentsCount)].Width = 80;
-            dgvContracts.Columns[nameof(RentalContractItemResponse.TotalPaidAmount)].Width = 90;
+            dgvContracts.Columns[nameof(RentalContractItemResponse.SecurityDepositAgreed)].Width = 70;
+            dgvContracts.Columns[nameof(RentalContractItemResponse.RentAmount)].Width = 70;
+            dgvContracts.Columns[nameof(RentalContractItemResponse.MonthlyInstallmentsCount)].Width = 70;
+            dgvContracts.Columns[nameof(RentalContractItemResponse.TotalPaidAmount)].Width = 70;
+            dgvContracts.Columns[nameof(RentalContractItemResponse.RefundedDepositAmount)].Width = 70;
 
             dgvContracts.SetCountFormat(
                 nameof(RentalContractItemResponse.BuildingId),
@@ -144,7 +147,8 @@ namespace RealEstate.Contracts
                 nameof(RentalContractItemResponse.MonthlyInstallmentsCount),
                 nameof(RentalContractItemResponse.SecurityDepositAgreed),
                 nameof(RentalContractItemResponse.RentAmount),
-                nameof(RentalContractItemResponse.TotalPaidAmount));
+                nameof(RentalContractItemResponse.TotalPaidAmount), 
+                nameof(RentalContractItemResponse.RefundedDepositAmount));
 
             dgvContracts.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.None;
@@ -218,33 +222,32 @@ namespace RealEstate.Contracts
                 e.Cancel = true;
                 return;
             }
-            long contractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.RentalContractId)].Value);
-            decimal totalPaidAmount = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.TotalPaidAmount)].Value);
-            decimal monthlyInstallmentsCount = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.MonthlyInstallmentsCount)].Value);
-            decimal rentAmount = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.RentAmount)].Value);
-            decimal securityDepositAgreed = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.SecurityDepositAgreed)].Value);
 
-            var status = _rentalContractService.GetContractStatus(contractId);
-            bool isAdmin = Session.User.UserType == enUserType.Admin; 
-            bool fullyPaid = totalPaidAmount >= securityDepositAgreed + monthlyInstallmentsCount * rentAmount;
-            bool readyForDeliver = status == enRentalContractStatus.Upcoming &&
-                totalPaidAmount >= securityDepositAgreed;
-
+            long contractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.RentalContractId)].Value); 
+            enRentalContractStatus? status = _rentalContractService.GetContractStatus(contractId);
+            if (status == null)
+            {
+                MessageBox.Show(
+                Messages.NotFoundCaption,
+                Messages.NotFoundCaption,
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
+                return;
+            }
+            bool HasDepositAnyPayment = _rentalContractService.HasDepositAnyPayment(contractId);
+            bool isAdmin = Session.User.UserType == enUserType.Admin;
             editToolStripMenuItem.Enabled = isAdmin;
             deleteToolStripMenuItem.Enabled = isAdmin;
-            terminateToolStripMenuItem.Enabled = isAdmin && status == enRentalContractStatus.Active && !fullyPaid; 
+            terminateToolStripMenuItem.Enabled = status != enRentalContractStatus.ReturnedAndNotDepositSettlement &&
+                status != enRentalContractStatus.ReturnedAndDepositSettled && status != enRentalContractStatus.Terminated;
 
-            returnToolStripMenuItem.Enabled = status == enRentalContractStatus.Terminated ||
-                status == enRentalContractStatus.Active || status == enRentalContractStatus.Expired;
+            returnToolStripMenuItem.Enabled = status == enRentalContractStatus.ExpiredToReturn || status == enRentalContractStatus.Terminated;
+            deliverToolStripMenuItem.Enabled = status == enRentalContractStatus.Upcoming; ;
+            settleDepositToolStripMenuItem.Enabled =
+                (status == enRentalContractStatus.ReturnedAndNotDepositSettlement || status == enRentalContractStatus.Terminated) && HasDepositAnyPayment;
+            changeStatusToolStripMenuItem.Enabled = status != enRentalContractStatus.ReturnedAndDepositSettled;
 
-            deliverToolStripMenuItem.Enabled = readyForDeliver;
-
-            settleDepositToolStripMenuItem.Enabled = status == enRentalContractStatus.Returned;
-
-            changeStatusToolStripMenuItem.Enabled = status != enRentalContractStatus.DepositSettled;
-
-            addReceiptToolStripMenuItem.Enabled = !(status == enRentalContractStatus.Upcoming && readyForDeliver) && 
-                !(status == enRentalContractStatus.DepositSettled) && !fullyPaid;
+            addDueReceiptToolStripMenuItem.Enabled = _rentalContractService.HasDueAmount(contractId);
         }
 
         private void changeStatusToolStripMenuItem_Click(object sender, EventArgs e)
@@ -266,7 +269,7 @@ namespace RealEstate.Contracts
             frmRentalContractsManagement_Load(sender, e);
         }
 
-        private void addReceiptToolStripMenuItem_Click(object sender, EventArgs e)
+        private void addDueReceiptToolStripMenuItem_Click(object sender, EventArgs e)
         {
             long personId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.PersonId)].Value);
             long apartmentId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(RentalContractItemResponse.ApartmentId)].Value);

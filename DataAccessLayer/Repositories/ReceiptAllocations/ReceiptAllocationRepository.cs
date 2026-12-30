@@ -35,6 +35,7 @@ namespace RepositoryLayer.Repositories.ReceiptAllocations
         public enReceiptAllocationType? GetAllocationType(long apartmentId)
         {
             return Context.ReceiptAllocations
+                .AsNoTracking()
                 .Where(a => a.ApartmentId == apartmentId)
                 .Select(a => a.AllocationType)
                 .FirstOrDefault();
@@ -83,15 +84,16 @@ namespace RepositoryLayer.Repositories.ReceiptAllocations
                     ApartmentId = a.ApartmentId,
                     ApartmentNumber = a.Apartment.ApartmentNumber
                 })
-                .OrderByDescending(a => a.ReceiptDate)
-                .ThenBy(a => a.BuildingName)
-                .ThenBy(a => a.FullName)
+                .OrderByDescending(a => a.ApartmentId)
+                .ThenByDescending(a => a.ReceiptAllocationId) 
                 .ToList();
         }
 
         public GetPeriodResponse? GetPeriod(GetReceiptAllocationPeriodRequest request)
         {
-            var query = Context.ReceiptAllocations.Where(a =>
+            var query = Context.ReceiptAllocations
+                .AsNoTracking()
+                .Where(a =>
                     (request.BuildingId == null ||
                      a.Apartment.BuildingId == request.BuildingId)
                     &&

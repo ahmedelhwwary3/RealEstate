@@ -10,6 +10,7 @@ namespace DataAccessLayer.Repositories.RentalContracts.DTOs
         public DateOnly DepositSettlementDate { get; set; }
         public decimal DepositRefundedAmount { get; set; }
         public long UserId { get; set; }
-        public long RentalContractId { get; set; }
+        public long RentalContractId { get; set; } 
+        public long ReceiptAllocationId { get; set; }
     }
 }

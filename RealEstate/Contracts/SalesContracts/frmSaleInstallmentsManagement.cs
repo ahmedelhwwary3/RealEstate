@@ -160,16 +160,7 @@ namespace RealEstate.Contracts
         {
             ExportHelper.ExportExcel(dgvInstallments);
         }
-
-        private void addReceiptToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            long personId = Convert.ToInt64(dgvInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.PersonId)].Value);
-            long apartmentId = Convert.ToInt64(dgvInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.ApartmentId)].Value);
-            long buildingId = Convert.ToInt64(dgvInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.BuildingId)].Value);
-            frmAddReceipt frm = new frmAddReceipt(buildingId, apartmentId, personId);
-            frm.ShowDialog();
-            frmSaleInstallmentsManagement_Load(sender, e);
-        }
+         
 
         private void cmsSaleContracts_Opening(object sender, CancelEventArgs e)
         {
@@ -181,14 +172,26 @@ namespace RealEstate.Contracts
 
             e.Cancel = false;
             var status = (enInstallmentPaymentStatus)dgvInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.PaymentStatus)].Value;
-            addReceiptToolStripMenuItem.Enabled = (status == enInstallmentPaymentStatus.Overdue || status == enInstallmentPaymentStatus.PartiallyPaidOverdue);
+            long contractId = Convert.ToInt64(dgvInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.SalesContractId)].Value);
+            bool HasDueAmount = _saleContractService.HasDueAmount(contractId);
+            addReceiptToolStripMenuItem.Enabled = HasDueAmount;
         }
 
         private void contractDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            long saleContractId = Convert.ToInt64(dgvInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.SalesContractId)].Value); 
+            long saleContractId = Convert.ToInt64(dgvInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.SalesContractId)].Value);
             frmSaleContractDetails frm = new frmSaleContractDetails(saleContractId);
             frm.ShowDialog();
+        }
+
+        private void addDueReceiptToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            long personId = Convert.ToInt64(dgvInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.PersonId)].Value);
+            long apartmentId = Convert.ToInt64(dgvInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.ApartmentId)].Value);
+            long buildingId = Convert.ToInt64(dgvInstallments.CurrentRow.Cells[nameof(SearchSaleInstallmentItemResponse.BuildingId)].Value);
+            frmAddReceipt frm = new frmAddReceipt(buildingId, apartmentId, personId);
+            frm.ShowDialog();
+            frmSaleInstallmentsManagement_Load(sender, e);
         }
     }
 }

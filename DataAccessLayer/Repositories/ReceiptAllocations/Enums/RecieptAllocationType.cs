@@ -12,7 +12,7 @@ namespace DataAccessLayer.Repositories.ReceiptAllocations.Enums
         [Display(Name = "قسط البيع بالتقسيط")] SaleInstallment = 2,
         [Display(Name = "البيع الكاش بدون مقدم")] SaleCashPayment = 3,
         [Display(Name = "قسط إيجار")] RentalInstallment =4,
-        [Display(Name = "تأمين إيجار")] RentalDeposit = 5,
+        [Display(Name = "تأمين إيجار مدفوع")] PaidRentalDeposit = 5,
         [Display(Name = "تسوية تأمين الإيجار")] RentalDepositSettlement = 6, 
     }
 }

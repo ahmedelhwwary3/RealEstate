@@ -32,7 +32,7 @@ namespace DataAccessLayer.Repositories.RentalContracts.DTOs
         public decimal RentAmount { get; set; }
         public decimal TotalPaid { get; set; }
         public enRentalContractStatus Status { get; set; }
-        public decimal RemaingAmount => TotalDueAmount - TotalPaid;
+        public decimal RemaingAmount { get; set; }
         public decimal SecurityDepositAgreed { get; set; }
         public string? Notes { get; set; } 
 

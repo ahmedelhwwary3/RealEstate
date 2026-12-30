@@ -22,7 +22,7 @@ namespace RealEstate.Reciepts
     {
         private long _personId;
         GetAllocationTypeResponse _allocation;
-        private enum enMode {Fast=1,Slow=2 }
+        private enum enMode { Fast = 1, Slow = 2 }
         private enMode _mode;
         private long _buildingId;
         private long _apartmentId;
@@ -30,6 +30,7 @@ namespace RealEstate.Reciepts
         public class DepositSettlementEventArgs : EventArgs
         {
             public decimal Amount { get; set; }
+            public long ReceiptAllocationId { get; set; }
         }
         public event EventHandler<DepositSettlementEventArgs> OnDepositSettled;
         private enum enTabIndex
@@ -43,7 +44,7 @@ namespace RealEstate.Reciepts
             _mode = enMode.Slow;
         }
 
-        public frmAddReceipt(long buildingId,long apartmentId,long personId)
+        public frmAddReceipt(long buildingId, long apartmentId, long personId)
         {
             InitializeComponent();
             _mode = enMode.Fast;
@@ -59,12 +60,12 @@ namespace RealEstate.Reciepts
             tpReceipt.Enabled = false;
             SetDefaultContractValues();
             if (_mode == enMode.Fast)
-            { 
+            {
                 ctrlSearchPerson1.SearchText = _personId.ToString();
                 ctrlSearchPerson1.SearchButton.PerformClick();
-                btnNext.PerformClick(); 
-                cbBuildings.SelectedValue = _buildingId; 
-                cbApartments.SelectedValue = _apartmentId; 
+                btnNext.PerformClick();
+                cbBuildings.SelectedValue = _buildingId;
+                cbApartments.SelectedValue = _apartmentId;
             }
         }
 
@@ -82,7 +83,7 @@ namespace RealEstate.Reciepts
                 AllocationType = _allocation.AllocationType,
                 Amount = amount,
                 Notes = txtNotes.Text.Trim(),
-                ReceiptDate = DateOnly.FromDateTime(dtpReceiptDate.Value) 
+                ReceiptDate = DateOnly.FromDateTime(dtpReceiptDate.Value)
             };
             var addResponse = _receiptAllocationService.Add(addRequest);
             if (!addResponse.IsSuccess)
@@ -96,14 +97,18 @@ namespace RealEstate.Reciepts
 
             if (_allocation.AllocationType == enReceiptAllocationType.RentalDepositSettlement)
             {
-                OnDepositSettled?.Invoke(this, new DepositSettlementEventArgs { Amount=amount});
+                OnDepositSettled?.Invoke(this, new DepositSettlementEventArgs 
+                {
+                    Amount = amount,
+                    ReceiptAllocationId= addResponse.Id 
+                });
             }
 
             MessageBox.Show(addResponse.Message,
             Messages.SuccessCaption,
             MessageBoxButtons.OK,
             MessageBoxIcon.Information);
-            lblReceiptId.Text = addResponse.Id.ToString("N0"); 
+            lblReceiptId.Text = addResponse.Id.ToString("N0");
             lblReceiptNumber.Text = addResponse.ReceiptNumber;
             btnSave.Enabled = false;
             tcContract.Enabled = false;
@@ -142,10 +147,14 @@ namespace RealEstate.Reciepts
         }
 
         private void cbBuildings_SelectedIndexChanged(object sender, EventArgs e)
-        { 
+        {
             //must set dueDate to past for debugging
-            var apartments = _apartmentService.GetBlockedApartmentsLookUpItems(cbBuildings.MapLookUpValue().Value,_personId);
-            cbApartments.FillLookUpItems(apartments); 
+            long? builidingId = cbBuildings.MapLookUpValue();
+            if (builidingId == null)
+                return;
+
+            var apartments = _apartmentService.GetBlockedApartmentsLookUpItems(builidingId.Value, _personId);
+            cbApartments.FillLookUpItems(apartments);
         }
 
         private void cbApartments_SelectedIndexChanged(object sender, EventArgs e)
@@ -154,7 +163,7 @@ namespace RealEstate.Reciepts
             if (apartmentId == null)
                 return;
 
-            var allocation = _apartmentService.GetAllocationType(apartmentId.Value); 
+            var allocation = _apartmentService.GetAllocationType(apartmentId.Value);
             if (allocation == null)
             {
                 MessageBox.Show(
@@ -167,10 +176,11 @@ namespace RealEstate.Reciepts
             }
 
             btnSave.Enabled = true;
-            _allocation = allocation; 
-            lblTitle.Text = _allocation.AllocationType == enReceiptAllocationType.RentalDepositSettlement ? "إيصال تسوية تأمين إيجار" : "إضافة إيصال تحصيل";
+            _allocation = allocation;
+            lblTitle.Text = _allocation.AllocationType == enReceiptAllocationType.RentalDepositSettlement ?
+                Messages.AddDepositSettlementReceipt : Messages.AddReceipt;
             lblReceiptAllocationType.Text = allocation.AllocationType.GetDisplayName();
-            lblRemainingAmount.Text = allocation.RemainingAmount.ToString("N0"); 
+            lblRemainingAmount.Text = allocation.RemainingAmount.ToString("N0");
         }
 
         private void cbApartments_Validating(object sender, CancelEventArgs e)
@@ -192,7 +202,7 @@ namespace RealEstate.Reciepts
             string amountText = txtReceiptAmount.Text.Trim();
             decimal amount;
             bool validAmount = decimal.TryParse(amountText, out amount);
-            if (!validAmount|| string.IsNullOrEmpty(amountText) || amount <= 0)
+            if (!validAmount || string.IsNullOrEmpty(amountText) || amount <= 0)
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtReceiptAmount, Messages.AmountMustBePositive);
@@ -214,6 +224,11 @@ namespace RealEstate.Reciepts
                 e.Cancel = false;
                 errorProvider1.SetError(txtReceiptAmount, string.Empty);
             }
+        }
+
+        private void txtReceiptAmount_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            e.Handled = char.IsDigit(e.KeyChar);
         }
     }
 }

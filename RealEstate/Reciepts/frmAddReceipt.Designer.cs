@@ -351,6 +351,7 @@
             txtReceiptAmount.Name = "txtReceiptAmount";
             txtReceiptAmount.Size = new Size(183, 23);
             txtReceiptAmount.TabIndex = 206;
+            txtReceiptAmount.KeyPress += txtReceiptAmount_KeyPress;
             txtReceiptAmount.Validating += txtReceiptAmount_Validating;
             // 
             // cbApartments

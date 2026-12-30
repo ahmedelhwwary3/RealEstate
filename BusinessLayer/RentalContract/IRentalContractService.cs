@@ -20,4 +20,7 @@ public interface IRentalContractService
     enRentalContractStatus? GetContractStatus(long rentalContractId);
     GetRentalContractWithInstallmentsResponse? GetContractWithInstallments(long rentalContractId);
     GetDepositsSummaryResponse? GetDepositsSummary();
+    bool HasDueAmount(long rentalContractId);
+    bool HasDepositAnyPayment(long rentalContractId);
+    decimal GetDepositPaidAmount(long rentalContractId);
 }

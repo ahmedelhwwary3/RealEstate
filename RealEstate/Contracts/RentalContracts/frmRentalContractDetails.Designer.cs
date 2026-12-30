@@ -176,7 +176,7 @@
             // 
             lblDepositRefundedAmount.AutoSize = true;
             lblDepositRefundedAmount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDepositRefundedAmount.ForeColor = Color.Green;
+            lblDepositRefundedAmount.ForeColor = Color.Red;
             lblDepositRefundedAmount.Location = new Point(27, 192);
             lblDepositRefundedAmount.Margin = new Padding(4, 0, 4, 0);
             lblDepositRefundedAmount.Name = "lblDepositRefundedAmount";

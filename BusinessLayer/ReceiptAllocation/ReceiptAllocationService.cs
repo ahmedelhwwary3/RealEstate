@@ -1,5 +1,6 @@
 ﻿
 
+using Azure.Core;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Entities;
 using DataAccessLayer.Repositories.ReceiptAllocations.DTOs;
@@ -7,6 +8,7 @@ using DataAccessLayer.Repositories.ReceiptAllocations.Enums;
 using DataAccessLayer.Repositories.Users;
 using DataAccessLayer.Repositories.Users.Enums;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using RepositoryLayer.Repositories.ReceiptAllocations;
 using RepositoryLayer.Repositories.RentalContracts;
 using RepositoryLayer.Repositories.RentalInstallments;
@@ -38,6 +40,15 @@ public class ReceiptAllocationService : IReceiptAllocationService
         _rentalInstallmentRepo = rentalInstallmentRepo; 
     }
 
+    public string? GenerateReceiptNumber(DateOnly receiptDate)
+    {
+        var sequence = _repo.GetNextSequence();
+        if (sequence == null)
+            return null;
+
+        return $"REC-{receiptDate.Year}-{sequence:D6}";
+
+    }
     public AddReceiptAllocationResponse Add(AddReceiptAllocationRequest request)
     {
         var allocation = new DataAccessLayer.Entities.ReceiptAllocation
@@ -90,7 +101,7 @@ public class ReceiptAllocationService : IReceiptAllocationService
                     allocation.SaleInstallmentId = saleInstallmentId;
                     break;
                 }
-            case enReceiptAllocationType.RentalDeposit:
+            case enReceiptAllocationType.PaidRentalDeposit:
                 {
                     var rentalContractId = _rentalContractRepo.GetUnpaidDepositContractIdByApartmentId(request.ApartmentId);
                     if (rentalContractId == null)
@@ -148,15 +159,14 @@ public class ReceiptAllocationService : IReceiptAllocationService
                     break;
                 } 
         }
-        var sequence = _repo.GetNextSequence();
-        if (sequence == null)
-            return new AddReceiptAllocationResponse
-            { 
-                IsSuccess = false,
-                Message = "فشل إنشاء رقم الإيصال."
-            };  
 
-        var receiptNumber = $"REC-{request.ReceiptDate.Year}-{sequence:D6}";
+        var receiptNumber = GenerateReceiptNumber(request.ReceiptDate);
+        if (string.IsNullOrEmpty(receiptNumber))
+            return new AddReceiptAllocationResponse
+            {
+                IsSuccess = false,
+                Message = "فشل إضافة إيصال الدفع.فشل توليد رقم الإيصال." 
+            };
         allocation.Receipt = new DataAccessLayer.Entities.Receipt
         {
             CreatedAt = DateTime.UtcNow,

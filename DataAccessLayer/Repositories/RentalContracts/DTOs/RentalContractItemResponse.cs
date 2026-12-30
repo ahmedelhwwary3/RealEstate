@@ -10,7 +10,7 @@ namespace DataAccessLayer.Repositories.RentalContracts.DTOs
     {
         public long PersonId { get; set; }
         public long ApartmentId { get; set; }
-
+        public decimal RefundedDepositAmount { get; set; }
         public string PersonName { get; set; } = string.Empty;
 
         public string BuildingName { get; set; } = string.Empty;

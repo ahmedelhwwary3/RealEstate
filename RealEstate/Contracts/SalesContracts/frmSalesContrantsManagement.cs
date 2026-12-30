@@ -47,21 +47,21 @@ namespace RealEstate.Contracts
         }
 
         private void RefreshSaleContracts()
-        { 
+        {
             var contracts = _saleContractService.SearchSalesContractsInPeriod(_searchRequest);
             dgvContracts.DataSource = contracts;
-            RefreshCount(); 
+            RefreshCount();
         }
 
         private void RefreshCount() => lblCount.Text = dgvContracts.Rows.Count.ToString("N0");
 
         private GetPeriodResponse? GetPeriod()
-        { 
+        {
             var period = _saleContractService.GetPeriod(new GetSaleContractsPeriondRequest
             {
                 BuildingId = cbBuildings.MapLookUpValue(),
                 SearchText = txtFilterValue.Text.Trim()
-            }); 
+            });
             return period;
         }
 
@@ -175,7 +175,7 @@ namespace RealEstate.Contracts
 
             // Numeric Format
             dgvContracts.SetCountFormat(
-                nameof(SaleContractItemResponse.ContractPrice), 
+                nameof(SaleContractItemResponse.ContractPrice),
                 nameof(SaleContractItemResponse.SaleContractId),
                 nameof(SaleContractItemResponse.RemainingAmount),
                 nameof(SaleContractItemResponse.PaidAmount),
@@ -240,8 +240,8 @@ namespace RealEstate.Contracts
             }
 
             e.Cancel = false;
-            long contractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.SaleContractId)].Value); 
-            bool  HasDueAmount = _saleContractService.HasDueAmount(contractId);
+            long contractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.SaleContractId)].Value);
+            bool HasDueAmount = _saleContractService.HasDueAmount(contractId);
             addReceiptToolStripMenuItem.Enabled = HasDueAmount;
             editToolStripMenuItem.Enabled = Session.User.UserType == enUserType.Admin;
             deleteToolStripMenuItem.Enabled = Session.User.UserType == enUserType.Admin;
@@ -249,19 +249,19 @@ namespace RealEstate.Contracts
 
         private void detailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            long saleContractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.SaleContractId)].Value);  
+            long saleContractId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.SaleContractId)].Value);
             frmSaleContractDetails frm = new frmSaleContractDetails(saleContractId);
             frm.ShowDialog();
-        }
+        } 
 
-        private void addReceiptToolStripMenuItem_Click(object sender, EventArgs e)
+        private void addDueReceiptToolStripMenuItem_Click(object sender, EventArgs e)
         {
             long personId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.PersonId)].Value);
             long apartmentId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.ApartmentId)].Value);
             long buildingId = Convert.ToInt64(dgvContracts.CurrentRow.Cells[nameof(SaleContractItemResponse.BuildingId)].Value);
             frmAddReceipt frm = new frmAddReceipt(buildingId, apartmentId, personId);
             frm.ShowDialog();
-            frmSalesContrants_Load(sender,e);
+            frmSalesContrants_Load(sender, e);
         }
     }
 }

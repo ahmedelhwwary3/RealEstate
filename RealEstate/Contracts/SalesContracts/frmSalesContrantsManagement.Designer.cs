@@ -151,7 +151,7 @@
             // 
             cmsSaleContracts.Items.AddRange(new ToolStripItem[] { addToolStripMenuItem, detailsToolStripMenuItem, editToolStripMenuItem, toolStripMenuItem1, deleteToolStripMenuItem, toolStripMenuItem2, addReceiptToolStripMenuItem });
             cmsSaleContracts.Name = "cmsExpense";
-            cmsSaleContracts.Size = new Size(176, 206);
+            cmsSaleContracts.Size = new Size(230, 206);
             cmsSaleContracts.Opening += cmsSaleContracts_Opening;
             // 
             // addToolStripMenuItem
@@ -159,7 +159,7 @@
             addToolStripMenuItem.Image = Properties.Resources.add32_;
             addToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             addToolStripMenuItem.Name = "addToolStripMenuItem";
-            addToolStripMenuItem.Size = new Size(175, 38);
+            addToolStripMenuItem.Size = new Size(229, 38);
             addToolStripMenuItem.Text = "إضافة عقد";
             addToolStripMenuItem.Click += addToolStripMenuItem_Click;
             // 
@@ -168,7 +168,7 @@
             detailsToolStripMenuItem.Image = Properties.Resources.details32;
             detailsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             detailsToolStripMenuItem.Name = "detailsToolStripMenuItem";
-            detailsToolStripMenuItem.Size = new Size(175, 38);
+            detailsToolStripMenuItem.Size = new Size(229, 38);
             detailsToolStripMenuItem.Text = "تفاصيل العقد";
             detailsToolStripMenuItem.Click += detailsToolStripMenuItem_Click;
             // 
@@ -177,37 +177,37 @@
             editToolStripMenuItem.Image = Properties.Resources.edit_32;
             editToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             editToolStripMenuItem.Name = "editToolStripMenuItem";
-            editToolStripMenuItem.Size = new Size(175, 38);
+            editToolStripMenuItem.Size = new Size(229, 38);
             editToolStripMenuItem.Text = "تعديل العقد";
             editToolStripMenuItem.Click += editToolStripMenuItem_Click;
             // 
             // toolStripMenuItem1
             // 
             toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(172, 6);
+            toolStripMenuItem1.Size = new Size(226, 6);
             // 
             // deleteToolStripMenuItem
             // 
             deleteToolStripMenuItem.Image = Properties.Resources.delete;
             deleteToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
-            deleteToolStripMenuItem.Size = new Size(175, 38);
+            deleteToolStripMenuItem.Size = new Size(229, 38);
             deleteToolStripMenuItem.Text = "حذف العقد";
             deleteToolStripMenuItem.Click += deleteToolStripMenuItem_Click;
             // 
             // toolStripMenuItem2
             // 
             toolStripMenuItem2.Name = "toolStripMenuItem2";
-            toolStripMenuItem2.Size = new Size(172, 6);
+            toolStripMenuItem2.Size = new Size(226, 6);
             // 
             // addReceiptToolStripMenuItem
             // 
             addReceiptToolStripMenuItem.Image = Properties.Resources.payment;
             addReceiptToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            addReceiptToolStripMenuItem.Name = "addReceiptToolStripMenuItem";
-            addReceiptToolStripMenuItem.Size = new Size(175, 38);
-            addReceiptToolStripMenuItem.Text = "إضافة إيصال دفع";
-            addReceiptToolStripMenuItem.Click += addReceiptToolStripMenuItem_Click;
+            addReceiptToolStripMenuItem.Name = "addDueReceiptToolStripMenuItem";
+            addReceiptToolStripMenuItem.Size = new Size(229, 38);
+            addReceiptToolStripMenuItem.Text = "إضافة إيصال الدفع المستحق";
+            addReceiptToolStripMenuItem.Click += addDueReceiptToolStripMenuItem_Click;
             // 
             // btnAddSaleContract
             // 

@@ -162,7 +162,7 @@
             // 
             addReceiptToolStripMenuItem.Image = Properties.Resources.payment;
             addReceiptToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            addReceiptToolStripMenuItem.Name = "addReceiptToolStripMenuItem";
+            addReceiptToolStripMenuItem.Name = "addDueReceiptToolStripMenuItem";
             addReceiptToolStripMenuItem.Size = new Size(196, 38);
             addReceiptToolStripMenuItem.Text = "إضافة إيصال دفع";
             addReceiptToolStripMenuItem.Click += addReceiptToolStripMenuItem_Click;

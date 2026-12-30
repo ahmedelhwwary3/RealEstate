@@ -243,7 +243,7 @@ namespace RepositoryLayer.Repositories.Apartments
                                 // 4) مبلغ التأمين لم يُسدد بالكامل (الأولوية قبل الأقساط)
                                 c.SecurityDepositAgreed >
                                     (c.ReceiptAllocations
-                                        .Where(r => r.AllocationType == enReceiptAllocationType.RentalDeposit)
+                                        .Where(r => r.AllocationType == enReceiptAllocationType.PaidRentalDeposit)
                                         .Sum(r => (decimal?)r.Amount) ?? 0m)
                                 ||
                                 // 5) قسط إيجار مستحق بالتاريخ ولم يُسدد بالكامل
@@ -342,7 +342,7 @@ namespace RepositoryLayer.Repositories.Apartments
                             c.StartDate,
                             Remaining = c.SecurityDepositAgreed -
                                 (c.ReceiptAllocations
-                                    .Where(r => r.AllocationType == enReceiptAllocationType.RentalDeposit)
+                                    .Where(r => r.AllocationType == enReceiptAllocationType.PaidRentalDeposit)
                                     .Sum(r => (decimal?)r.Amount) ?? 0m)
                         })
                         .Where(c => c.Remaining > 0)
@@ -388,13 +388,14 @@ namespace RepositoryLayer.Repositories.Apartments
                         .Select(i => (decimal?)i.Remaining)
                         .FirstOrDefault(),
 
-                        DepositSettlement = a.RentalContracts
-                        .Where(c => c.DepositSettlementDate==null)
+                    DepositSettlement = a.RentalContracts
+                        .Where(c => c.DepositSettlementDate == null && c.ReturnDate != null && c.ReceiptAllocations
+                        .Where(a => a.AllocationType == enReceiptAllocationType.PaidRentalDeposit).Sum(a => a.Amount) > 0)
                         .Select(c => new
                         {
                             c.StartDate,
-                            Remaining = c.SecurityDepositAgreed 
-                        }) 
+                            Remaining = c.SecurityDepositAgreed
+                        })
                         .OrderBy(c => c.StartDate)
                         .Select(c => (decimal?)c.Remaining)
                         .FirstOrDefault(),
@@ -410,7 +411,7 @@ namespace RepositoryLayer.Repositories.Apartments
                 {
                     AllocationType = enReceiptAllocationType.SaleCashPayment,
                     RemainingAmount = x.CashAmount!.Value
-                }: x.DownPayment > 0
+                } : x.DownPayment > 0
                 ? new GetAllocationTypeResponse
                 {
                     AllocationType = enReceiptAllocationType.SaleDownPayment,
@@ -425,7 +426,7 @@ namespace RepositoryLayer.Repositories.Apartments
                 : x.Deposit > 0
                 ? new GetAllocationTypeResponse
                 {
-                    AllocationType = enReceiptAllocationType.RentalDeposit,
+                    AllocationType = enReceiptAllocationType.PaidRentalDeposit,
                     RemainingAmount = x.Deposit!.Value
                 }
                 : x.RentalInstallment > 0
@@ -439,7 +440,7 @@ namespace RepositoryLayer.Repositories.Apartments
                 {
                     AllocationType = enReceiptAllocationType.RentalDepositSettlement,
                     RemainingAmount = x.DepositSettlement!.Value
-                }:null;
+                } : null;
         }
 
         public decimal? GetArea(long apartmentId)

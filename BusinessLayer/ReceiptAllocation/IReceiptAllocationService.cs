@@ -9,5 +9,6 @@ public interface IReceiptAllocationService
 {
     List<RecieptItemResponse> SearchReceipts(SearchRecieptRequest request);
     AddReceiptAllocationResponse Add(AddReceiptAllocationRequest request);
-    GetPeriodResponse? GetPeriod(GetReceiptAllocationPeriodRequest request); 
+    GetPeriodResponse? GetPeriod(GetReceiptAllocationPeriodRequest request);
+    string? GenerateReceiptNumber(DateOnly receiptDate);
 }
