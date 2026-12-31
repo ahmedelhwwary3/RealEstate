@@ -12,7 +12,7 @@ namespace DataAccessLayer.Repositories.SupplierPaymentAllocation.DTOs
         public long SupplierPaymentAllocationId { get; set; }
         public long PurchaseInvoiceId { get; set; }
 
-        public decimal Amount { get; set; }
+        public decimal PaidAmount { get; set; }
         public decimal TotalDueAmount { get; set; }
         public decimal RemainingAmount { get; set; }
 

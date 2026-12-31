@@ -75,7 +75,7 @@ namespace RepositoryLayer.Repositories.PurchaseInvoices
             return Context.PurchaseInvoices
                .AsNoTracking()
                .Where(p => p.PurchaseInvoiceId == purchaseInvoiceId && p.PurchaseInvoiceItems.Sum(i => i.LineTotal) > p.SupplierPaymentAllocations.Sum(a => a.Amount))
-               .Select(p => p.PurchaseInvoiceItems.Sum(i => i.LineTotal) - p.SupplierPaymentAllocations.Sum(a => a.Amount))
+               .Select(p => p.PurchaseInvoiceItems.Sum(i => i.LineTotal) - p.SupplierPaymentAllocations.Sum(a => a.Amount)+p.AdditionalCosts-p.DiscountAmount)
                .SingleOrDefault();
         }
 

@@ -199,9 +199,8 @@
             // 
             lblFinalTotalAmount.AllowDrop = true;
             lblFinalTotalAmount.AutoSize = true;
-            lblFinalTotalAmount.BackColor = Color.AntiqueWhite;
+            lblFinalTotalAmount.BackColor = Color.WhiteSmoke;
             lblFinalTotalAmount.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblFinalTotalAmount.ForeColor = Color.Red;
             lblFinalTotalAmount.Location = new Point(39, 24);
             lblFinalTotalAmount.Margin = new Padding(4, 0, 4, 0);
             lblFinalTotalAmount.Name = "lblFinalTotalAmount";
@@ -324,7 +323,7 @@
             dgvInvoiceItems.DefaultCellStyle = dataGridViewCellStyle2;
             dgvInvoiceItems.Location = new Point(23, 258);
             dgvInvoiceItems.Margin = new Padding(4, 3, 4, 3);
-            dgvInvoiceItems.Name = "dgvMaterials";
+            dgvInvoiceItems.Name = "dgvInvoiceItems";
             dgvInvoiceItems.ReadOnly = true;
             dgvInvoiceItems.Size = new Size(749, 332);
             dgvInvoiceItems.TabIndex = 266;

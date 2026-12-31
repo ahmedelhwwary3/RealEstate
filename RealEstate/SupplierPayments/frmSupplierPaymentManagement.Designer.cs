@@ -36,11 +36,12 @@
             dgvPaymentAllocations = new DataGridView();
             contextMenuStrip1 = new ContextMenuStrip(components);
             addPaymentToolStripMenuItem = new ToolStripMenuItem();
+            addInvoiceToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuItem1 = new ToolStripSeparator();
             deletePaymentToolStripMenuItem = new ToolStripMenuItem();
             btnClose = new Button();
             lblCount = new Label();
             label3 = new Label();
-            label1 = new Label();
             txtFilterValue = new TextBox();
             pictureBox1 = new PictureBox();
             dtpMax = new DateTimePicker();
@@ -48,8 +49,6 @@
             dtpMin = new DateTimePicker();
             label6 = new Label();
             cbPaymentStatus = new ComboBox();
-            addInvoiceToolStripMenuItem = new ToolStripMenuItem();
-            toolStripMenuItem1 = new ToolStripSeparator();
             ((System.ComponentModel.ISupportInitialize)dgvPaymentAllocations).BeginInit();
             contextMenuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -64,7 +63,7 @@
             btnExportExcel.Margin = new Padding(4, 3, 4, 3);
             btnExportExcel.Name = "btnExportExcel";
             btnExportExcel.Size = new Size(71, 64);
-            btnExportExcel.TabIndex = 201;
+            btnExportExcel.TabIndex = 6;
             btnExportExcel.TextAlign = ContentAlignment.MiddleRight;
             btnExportExcel.UseVisualStyleBackColor = true;
             btnExportExcel.Click += btnExportExcel_Click;
@@ -75,7 +74,7 @@
             btnRefresh.Location = new Point(1031, 276);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(71, 64);
-            btnRefresh.TabIndex = 200;
+            btnRefresh.TabIndex = 5;
             btnRefresh.UseVisualStyleBackColor = true;
             btnRefresh.Click += btnRefresh_Click;
             // 
@@ -83,9 +82,9 @@
             // 
             btnAddNewReciept.Image = Properties.Resources.add_new;
             btnAddNewReciept.Location = new Point(1120, 276);
-            btnAddNewReciept.Name = "btnAddInvoice";
+            btnAddNewReciept.Name = "btnAddNewReciept";
             btnAddNewReciept.Size = new Size(71, 64);
-            btnAddNewReciept.TabIndex = 199;
+            btnAddNewReciept.TabIndex = 4;
             btnAddNewReciept.UseVisualStyleBackColor = true;
             btnAddNewReciept.Click += btnAddNewReciept_Click;
             // 
@@ -122,7 +121,7 @@
             // 
             contextMenuStrip1.Items.AddRange(new ToolStripItem[] { addPaymentToolStripMenuItem, addInvoiceToolStripMenuItem, toolStripMenuItem1, deletePaymentToolStripMenuItem });
             contextMenuStrip1.Name = "contextMenuStrip1";
-            contextMenuStrip1.Size = new Size(197, 146);
+            contextMenuStrip1.Size = new Size(189, 124);
             contextMenuStrip1.Opening += contextMenuStrip1_Opening;
             // 
             // addPaymentToolStripMenuItem
@@ -130,16 +129,30 @@
             addPaymentToolStripMenuItem.Image = Properties.Resources.add32_;
             addPaymentToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             addPaymentToolStripMenuItem.Name = "addPaymentToolStripMenuItem";
-            addPaymentToolStripMenuItem.Size = new Size(196, 38);
+            addPaymentToolStripMenuItem.Size = new Size(188, 38);
             addPaymentToolStripMenuItem.Text = "إضافة دفعة للفاتورة";
             addPaymentToolStripMenuItem.Click += addPaymentToolStripMenuItem_Click;
+            // 
+            // addInvoiceToolStripMenuItem
+            // 
+            addInvoiceToolStripMenuItem.Image = Properties.Resources.invoice;
+            addInvoiceToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            addInvoiceToolStripMenuItem.Name = "addInvoiceToolStripMenuItem";
+            addInvoiceToolStripMenuItem.Size = new Size(188, 38);
+            addInvoiceToolStripMenuItem.Text = "إضافة فاتورة جديدة";
+            addInvoiceToolStripMenuItem.Click += addInvoiceToolStripMenuItem_Click;
+            // 
+            // toolStripMenuItem1
+            // 
+            toolStripMenuItem1.Name = "toolStripMenuItem1";
+            toolStripMenuItem1.Size = new Size(185, 6);
             // 
             // deletePaymentToolStripMenuItem
             // 
             deletePaymentToolStripMenuItem.Image = Properties.Resources.delete;
             deletePaymentToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             deletePaymentToolStripMenuItem.Name = "deletePaymentToolStripMenuItem";
-            deletePaymentToolStripMenuItem.Size = new Size(196, 38);
+            deletePaymentToolStripMenuItem.Size = new Size(188, 38);
             deletePaymentToolStripMenuItem.Text = "حذف الدفعة";
             deletePaymentToolStripMenuItem.Click += deletePaymentToolStripMenuItem_Click;
             // 
@@ -150,7 +163,7 @@
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(138, 47);
-            btnClose.TabIndex = 196;
+            btnClose.TabIndex = 7;
             btnClose.Text = "إغلاق";
             btnClose.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnClose.UseVisualStyleBackColor = true;
@@ -178,25 +191,14 @@
             label3.TabIndex = 194;
             label3.Text = "الإجمالي";
             // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(573, 319);
-            label1.Margin = new Padding(4, 0, 4, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(35, 20);
-            label1.TabIndex = 193;
-            label1.Text = "بحث";
-            // 
             // txtFilterValue
             // 
-            txtFilterValue.Location = new Point(618, 319);
+            txtFilterValue.Location = new Point(527, 318);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
-            txtFilterValue.PlaceholderText = "المورد أو اسمه أو الهاتف أو رقم الإيصال أو الرقم القومي Id";
-            txtFilterValue.Size = new Size(299, 23);
-            txtFilterValue.TabIndex = 190;
+            txtFilterValue.PlaceholderText = "المورد أو اسمه أو الهاتف أو رقم الفاتورة أو الرقم القومي Id بحث ب";
+            txtFilterValue.Size = new Size(348, 23);
+            txtFilterValue.TabIndex = 1;
             txtFilterValue.TextChanged += txtFilterValue_TextChanged;
             // 
             // pictureBox1
@@ -215,7 +217,7 @@
             dtpMax.Location = new Point(113, 291);
             dtpMax.Name = "dtpMax";
             dtpMax.Size = new Size(319, 23);
-            dtpMax.TabIndex = 205;
+            dtpMax.TabIndex = 3;
             dtpMax.ValueChanged += dtpMax_ValueChanged;
             // 
             // label5
@@ -235,7 +237,7 @@
             dtpMin.Location = new Point(527, 291);
             dtpMin.Name = "dtpMin";
             dtpMin.Size = new Size(319, 23);
-            dtpMin.TabIndex = 203;
+            dtpMin.TabIndex = 2;
             dtpMin.ValueChanged += dtpMin_ValueChanged;
             // 
             // label6
@@ -255,31 +257,19 @@
             cbPaymentStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cbPaymentStatus.FormattingEnabled = true;
             cbPaymentStatus.Items.AddRange(new object[] { "All", "Yes", "No" });
-            cbPaymentStatus.Location = new Point(237, 318);
+            cbPaymentStatus.Location = new Point(113, 318);
             cbPaymentStatus.Margin = new Padding(4, 3, 4, 3);
             cbPaymentStatus.Name = "cbPaymentStatus";
-            cbPaymentStatus.Size = new Size(195, 23);
-            cbPaymentStatus.TabIndex = 206;
+            cbPaymentStatus.Size = new Size(319, 23);
+            cbPaymentStatus.TabIndex = 0;
             cbPaymentStatus.SelectedIndexChanged += cbPaymentStatus_SelectedIndexChanged;
-            // 
-            // addInvoiceToolStripMenuItem
-            // 
-            addInvoiceToolStripMenuItem.Image = Properties.Resources.invoice;
-            addInvoiceToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
-            addInvoiceToolStripMenuItem.Name = "addInvoiceToolStripMenuItem";
-            addInvoiceToolStripMenuItem.Size = new Size(196, 38);
-            addInvoiceToolStripMenuItem.Text = "إضافة فاتورة جديدة";
-            addInvoiceToolStripMenuItem.Click += addInvoiceToolStripMenuItem_Click;
-            // 
-            // toolStripMenuItem1
-            // 
-            toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(193, 6);
             // 
             // frmSupplierPaymentManagement
             // 
+            AcceptButton = btnAddNewReciept;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnClose;
             ClientSize = new Size(1204, 852);
             Controls.Add(cbPaymentStatus);
             Controls.Add(dtpMax);
@@ -294,7 +284,6 @@
             Controls.Add(btnClose);
             Controls.Add(lblCount);
             Controls.Add(label3);
-            Controls.Add(label1);
             Controls.Add(txtFilterValue);
             Controls.Add(pictureBox1);
             Name = "frmSupplierPaymentManagement";
@@ -317,7 +306,6 @@
         private Button btnClose;
         private Label lblCount;
         private Label label3;
-        private Label label1;
         private TextBox txtFilterValue;
         private PictureBox pictureBox1;
         private DateTimePicker dtpMax;

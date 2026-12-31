@@ -168,6 +168,10 @@ namespace RealEstate.Global.Extensions
                 case nameof(ItemResponse.Item_Category):
                     SetEnumText(e, typeof(enItemCategory));
                     break;
+
+                case nameof(AvailableForIssueItemResponse.AvailableItemCategory): 
+                    SetEnumText(e, typeof(enItemCategory));
+                    break; 
             }
 
         }

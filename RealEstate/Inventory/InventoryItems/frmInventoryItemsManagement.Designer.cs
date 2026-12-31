@@ -44,7 +44,6 @@
             btnClose = new Button();
             lblCount = new Label();
             label3 = new Label();
-            label1 = new Label();
             cbCategory = new ComboBox();
             txtFilterValue = new TextBox();
             pictureBox1 = new PictureBox();
@@ -120,7 +119,7 @@
             btnExportExcel.Margin = new Padding(4, 3, 4, 3);
             btnExportExcel.Name = "btnExportExcel";
             btnExportExcel.Size = new Size(71, 64);
-            btnExportExcel.TabIndex = 222;
+            btnExportExcel.TabIndex = 5;
             btnExportExcel.TextAlign = ContentAlignment.MiddleRight;
             btnExportExcel.UseVisualStyleBackColor = true;
             btnExportExcel.Click += btnExportExcel_Click;
@@ -131,7 +130,7 @@
             btnRefresh.Location = new Point(1031, 279);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(71, 64);
-            btnRefresh.TabIndex = 221;
+            btnRefresh.TabIndex = 4;
             btnRefresh.UseVisualStyleBackColor = true;
             btnRefresh.Click += btnRefresh_Click;
             // 
@@ -141,7 +140,7 @@
             btnAddItem.Location = new Point(1120, 279);
             btnAddItem.Name = "btnAddItem";
             btnAddItem.Size = new Size(71, 64);
-            btnAddItem.TabIndex = 220;
+            btnAddItem.TabIndex = 3;
             btnAddItem.UseVisualStyleBackColor = true;
             btnAddItem.Click += btnAddNewReciept_Click;
             // 
@@ -167,7 +166,7 @@
             dgvItems.ContextMenuStrip = cmsItems;
             dgvItems.Location = new Point(13, 349);
             dgvItems.Margin = new Padding(4, 3, 4, 3);
-            dgvItems.Name = "dgvIssuedtems";
+            dgvItems.Name = "dgvItems";
             dgvItems.ReadOnly = true;
             dgvItems.Size = new Size(1178, 439);
             dgvItems.TabIndex = 218;
@@ -209,27 +208,16 @@
             label3.TabIndex = 215;
             label3.Text = "الإجمالي";
             // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(590, 320);
-            label1.Margin = new Padding(4, 0, 4, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(35, 20);
-            label1.TabIndex = 214;
-            label1.Text = "بحث";
-            // 
             // cbCategory
             // 
             cbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
             cbCategory.FormattingEnabled = true;
             cbCategory.Items.AddRange(new object[] { "All", "Yes", "No" });
-            cbCategory.Location = new Point(344, 320);
+            cbCategory.Location = new Point(404, 320);
             cbCategory.Margin = new Padding(4, 3, 4, 3);
             cbCategory.Name = "cbCategory";
             cbCategory.Size = new Size(195, 23);
-            cbCategory.TabIndex = 212;
+            cbCategory.TabIndex = 0;
             cbCategory.SelectedIndexChanged += cbCategory_SelectedIndexChanged;
             // 
             // txtFilterValue
@@ -237,9 +225,9 @@
             txtFilterValue.Location = new Point(635, 320);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
-            txtFilterValue.PlaceholderText = "اسم الصنف";
-            txtFilterValue.Size = new Size(299, 23);
-            txtFilterValue.TabIndex = 211;
+            txtFilterValue.PlaceholderText = "بحث باسم الصنف";
+            txtFilterValue.Size = new Size(280, 23);
+            txtFilterValue.TabIndex = 2;
             txtFilterValue.TextChanged += txtFilterValue_TextChanged;
             // 
             // pictureBox1
@@ -258,17 +246,19 @@
             cbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cbStatus.FormattingEnabled = true;
             cbStatus.Items.AddRange(new object[] { "All", "Yes", "No" });
-            cbStatus.Location = new Point(118, 320);
+            cbStatus.Location = new Point(173, 320);
             cbStatus.Margin = new Padding(4, 3, 4, 3);
             cbStatus.Name = "cbStatus";
             cbStatus.Size = new Size(195, 23);
-            cbStatus.TabIndex = 223;
+            cbStatus.TabIndex = 1;
             cbStatus.SelectedIndexChanged += cbStatus_SelectedIndexChanged;
             // 
-            // frmItemsManagement
+            // frmInventoryItemsManagement
             // 
+            AcceptButton = btnAddItem;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnClose;
             ClientSize = new Size(1204, 852);
             Controls.Add(cbStatus);
             Controls.Add(btnExportExcel);
@@ -279,11 +269,10 @@
             Controls.Add(btnClose);
             Controls.Add(lblCount);
             Controls.Add(label3);
-            Controls.Add(label1);
             Controls.Add(cbCategory);
             Controls.Add(txtFilterValue);
             Controls.Add(pictureBox1);
-            Name = "frmItemsManagement";
+            Name = "frmInventoryItemsManagement";
             Text = "frmItemsManagement";
             Load += frmItemsManagement_Load;
             cmsItems.ResumeLayout(false);
@@ -311,7 +300,6 @@
         private Button btnClose;
         private Label lblCount;
         private Label label3;
-        private Label label1;
         private ComboBox cbBuildings;
         private ComboBox cbCategory;
         private TextBox txtFilterValue;

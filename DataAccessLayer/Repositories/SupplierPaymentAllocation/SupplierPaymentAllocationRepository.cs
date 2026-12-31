@@ -15,11 +15,13 @@ namespace RepositoryLayer.Repositories.SupplierPaymentAllocations
 
         public GetPeriodResponse? GetPeriod(string searchText)
         {
-            var query = Context.SupplierPaymentAllocations.Where(a => string.IsNullOrEmpty(searchText) ||
+            var query = Context.SupplierPaymentAllocations.Where(a =>
+                       string.IsNullOrEmpty(searchText) ||
                        a.SupplierPayment.Person.FullName.Contains(searchText) ||
                        a.SupplierPayment.Person.Phone.Contains(searchText) ||
                        a.SupplierPayment.Person.NationalId.Contains(searchText) ||
-                       a.SupplierPayment.PersonId.ToString().Contains(searchText));
+                       a.SupplierPayment.PersonId.ToString().Contains(searchText) ||
+                       a.PurchaseInvoice.SupplierInvoiceNumber.Contains(searchText));
 
             return query.Select(a => new GetPeriodResponse
             {
@@ -35,7 +37,8 @@ namespace RepositoryLayer.Repositories.SupplierPaymentAllocations
                        a.SupplierPayment.Person.FullName.Contains(request.SearchText) ||
                        a.SupplierPayment.Person.Phone.Contains(request.SearchText) ||
                        a.SupplierPayment.Person.NationalId.Contains(request.SearchText) ||
-                       a.SupplierPayment.PersonId.ToString().Contains(request.SearchText))
+                       a.SupplierPayment.PersonId.ToString().Contains(request.SearchText) ||
+                       a.PurchaseInvoice.SupplierInvoiceNumber.Contains(request.SearchText))
                        &&
                        (request.MinDate == null || a.SupplierPayment.PaymentDate >= request.MinDate)
                        &&
@@ -58,16 +61,15 @@ namespace RepositoryLayer.Repositories.SupplierPaymentAllocations
             {
                 SupplierPaymentAllocationId = a.SupplierPaymentAllocationId,
                 PurchaseInvoiceId = a.PurchaseInvoiceId,
-                Amount = a.Amount,
 
                 PaymentDate = a.SupplierPayment.PaymentDate,
                 PersonId = a.SupplierPayment.PersonId,
                 FullName = a.SupplierPayment.Person.FullName,
                 SupplierInvoiceNumber = a.PurchaseInvoice.SupplierInvoiceNumber,
                 SupplierPaymentId = a.SupplierPaymentId,
-                RemainingAmount = a.PurchaseInvoice.PurchaseInvoiceItems.Sum(i => i.LineTotal) - a.PurchaseInvoice.SupplierPaymentAllocations.Sum(i => i.Amount),
-
-                TotalDueAmount = a.PurchaseInvoice.PurchaseInvoiceItems.Sum(i => i.LineTotal)
+                PaidAmount = a.Amount,
+                RemainingAmount = (a.PurchaseInvoice.PurchaseInvoiceItems.Sum(i => i.LineTotal) + a.PurchaseInvoice.AdditionalCosts - a.PurchaseInvoice.DiscountAmount) - a.Amount,
+                TotalDueAmount = a.PurchaseInvoice.PurchaseInvoiceItems.Sum(i => i.LineTotal)+a.PurchaseInvoice.AdditionalCosts-a.PurchaseInvoice.DiscountAmount
             }).ToList();
         }
     }

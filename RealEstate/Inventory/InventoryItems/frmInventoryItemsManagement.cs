@@ -166,16 +166,16 @@ namespace RealEstate.Inventory
             dgvItems.Columns[nameof(ItemResponse.PurchaseUnitCostMax)].Width = 120;
 
             dgvItems.Columns[nameof(ItemResponse.ItemName)].DisplayIndex = 0;
-            dgvItems.Columns[nameof(ItemResponse.Item_Unit)].DisplayIndex = 1;
-            dgvItems.Columns[nameof(ItemResponse.Item_Category)].DisplayIndex = 2; 
-            dgvItems.Columns[nameof(ItemResponse.IsActive)].DisplayIndex = 3;
-            dgvItems.Columns[nameof(ItemResponse.PurchaseUnitCostAvg)].DisplayIndex = 4;
-            dgvItems.Columns[nameof(ItemResponse.PurchaseUnitCostMin)].DisplayIndex = 5;
-            dgvItems.Columns[nameof(ItemResponse.PurchaseUnitCostMax)].DisplayIndex = 6;
-            dgvItems.Columns[nameof(ItemResponse.MaterialIssuedItemsQuantity)].DisplayIndex = 7;
-            dgvItems.Columns[nameof(ItemResponse.InventoryStockQuantity)].DisplayIndex = 8;
-
-            dgvItems.SetCountFormat( 
+            dgvItems.Columns[nameof(ItemResponse.InventoryStockQuantity)].DisplayIndex = 1;
+            dgvItems.Columns[nameof(ItemResponse.MaterialIssuedItemsQuantity)].DisplayIndex = 2;
+            dgvItems.Columns[nameof(ItemResponse.Item_Unit)].DisplayIndex = 3;
+            dgvItems.Columns[nameof(ItemResponse.Item_Category)].DisplayIndex =4; 
+            dgvItems.Columns[nameof(ItemResponse.PurchaseUnitCostAvg)].DisplayIndex = 5;
+            dgvItems.Columns[nameof(ItemResponse.PurchaseUnitCostMin)].DisplayIndex = 6;
+            dgvItems.Columns[nameof(ItemResponse.PurchaseUnitCostMax)].DisplayIndex = 7;
+            dgvItems.Columns[nameof(ItemResponse.IsActive)].DisplayIndex = 8;
+             
+            dgvItems.SetDecimalFormat(
                 nameof(ItemResponse.InventoryStockQuantity),
                 nameof(ItemResponse.MaterialIssuedItemsQuantity),
                 nameof(ItemResponse.PurchaseUnitCostAvg),

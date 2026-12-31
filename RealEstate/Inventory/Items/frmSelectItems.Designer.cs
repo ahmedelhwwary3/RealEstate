@@ -58,6 +58,7 @@
             dgvSelectedItems.ReadOnly = true;
             dgvSelectedItems.Size = new Size(459, 475);
             dgvSelectedItems.TabIndex = 23;
+            dgvSelectedItems.CellFormatting += dgvSelectedItems_CellFormatting;
             dgvSelectedItems.CellValidating += dgvSelectedItems_CellValidating;
             dgvSelectedItems.CellValueChanged += dgvSelectedItems_CellValueChanged;
             dgvSelectedItems.DataBindingComplete += dgvSelectedItems_DataBindingComplete;
@@ -73,6 +74,7 @@
             dgvAvailableItems.ReadOnly = true;
             dgvAvailableItems.Size = new Size(723, 475);
             dgvAvailableItems.TabIndex = 24;
+            dgvAvailableItems.CellFormatting += dgvAvailableItems_CellFormatting;
             dgvAvailableItems.CellValueChanged += dgvAvailableItems_CellValueChanged;
             dgvAvailableItems.CurrentCellDirtyStateChanged += dgvAvailableItems_CurrentCellDirtyStateChanged;
             dgvAvailableItems.DataBindingComplete += dgvAvailableItems_DataBindingComplete;

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace RepositoryLayer.Repositories.Items
 {
-    public class ItemRepository : Repository<DataAccessLayer.Entities.Item>, IItemRepository
+    public class ItemRepository : Repository< Item>, IItemRepository
     {
         public ItemRepository(RealEstateDbContext context) : base(context)
         {
@@ -28,12 +28,12 @@ namespace RepositoryLayer.Repositories.Items
                 (string.IsNullOrEmpty(request.ItemName) || i.ItemName.Contains(request.ItemName)))
                 .Select(i => new AvailableForPurchaseItemResponse
                 {
-                    Category = i.Category,
+                    AvailableItemCategory = i.Category,
                     Unit = i.Unit,
                     ItemId = i.ItemId,
                     ItemName = i.ItemName
                 })
-                .OrderBy(i=>i.Category)
+                .OrderBy(i=>i.AvailableItemCategory)
                 .ThenBy(i=>i.ItemName)
                 .ToList();
         }
@@ -106,7 +106,7 @@ namespace RepositoryLayer.Repositories.Items
                     (string.IsNullOrEmpty(request.ItemName) || i.Item.ItemName.Contains(request.ItemName)))
               .Select(i => new AvailableForIssueItemResponse
               {
-                  Category = i.Item.Category,
+                  AvailableItemCategory = i.Item.Category,
                   Unit = i.Item.Unit,
                   ItemId = i.ItemId,
                   ItemName = i.Item.ItemName,
@@ -116,10 +116,36 @@ namespace RepositoryLayer.Repositories.Items
               }); 
 
             var result = query
-                .OrderBy(i => i.Category)
+                .OrderBy(i => i.AvailableItemCategory)
                 .ThenBy(i => i.ItemName)
                 .ToList(); ;
             return result;
+        }
+
+        public GetItemDetailsResponse? GetItemDetails(long itemId)
+        {
+            return Context.Items
+                .Where(i => i.ItemId == itemId)
+                .Select(i => new GetItemDetailsResponse
+                {
+                    IsActive = i.IsActive,
+                    ItemName = i.ItemName,
+                    Notes = i.Notes,
+                    IssueCosts = (decimal?)i.MaterialIssueItems.Sum(m => m.Quantity * m.UnitCost)??0m,
+                    PurchaseCosts = (decimal?)i.PurchaseInvoiceItems.Sum(m => m.LineTotal)??0m,
+                    IssueQuantities = (decimal?)i.MaterialIssueItems.Sum(m => m.Quantity)??0m,
+                    PurchaseQuantities = (decimal?)i.PurchaseInvoiceItems.Sum(m => m.Quantity)??0m,
+                    ItemDetailsCategory = i.Category,
+
+                    UnitDetails = new ItemUnitDetails
+                    {
+                        CostAVG = (decimal?)i.PurchaseInvoiceItems.Average(p => p.UnitCost)??0m,
+                        CostMin = (decimal?)i.PurchaseInvoiceItems.Min(p => p.UnitCost) ?? 0m,
+                        CostMax = (decimal?)i.PurchaseInvoiceItems.Max(p => p.UnitCost) ?? 0m,
+                        Type = i.Unit
+                    }
+                })
+                .SingleOrDefault();
         }
     }
 }

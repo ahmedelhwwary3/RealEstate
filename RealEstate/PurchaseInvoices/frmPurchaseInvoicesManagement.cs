@@ -102,8 +102,8 @@ namespace RealEstate.PurchaseInvoices
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.ItemsCount)].DisplayIndex = 2;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.DiscountAmount)].DisplayIndex = 3;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.AdditionalCosts)].DisplayIndex = 4;
-            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.TotalPaid)].DisplayIndex = 5;
-            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.DueAmount)].DisplayIndex = 6;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.DueAmount)].DisplayIndex = 5;
+            dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.TotalPaid)].DisplayIndex = 6;
             dgvPurchaseInvoices.Columns[nameof(PurchaseInvoicesItemResponse.RemainingAmount)].DisplayIndex = 7;
 
             // Column Widths

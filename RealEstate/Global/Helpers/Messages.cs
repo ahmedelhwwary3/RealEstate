@@ -8,6 +8,7 @@ namespace RealEstate.Global.Helpers
 {
     public class Messages
     {
+        public const string ItemNotFound = "الصنف غير موجود.";
         public const string RefundedDepositAmount = "المسترد من التأمين";
         public const string AddDepositSettlementReceipt = "إيصال تسوية تأمين إيجار";
         public const string AddReceipt = "إضافة إيصال تحصيل";
@@ -23,7 +24,7 @@ namespace RealEstate.Global.Helpers
         public const string EditItem = "تعديل صنف";
         public const string SupplierName = "اسم المورد";
         public const string SupplierId = "المورد Id";
-        public const string Total = "الإجمالي";
+        public const string TotalCost = "إجمالي التكلفة";
         public const string PurchaseDate = "تاريخ الشراء";
         public const string InvoiceNumber = "رقم الفاتورة";
         public const string ConfirmDeleteInvoiceWithPaymentsText = "هل أنت متأكد من حذف هذه الفاتورة بمدفوعاتها من النظام؟";
@@ -260,7 +261,7 @@ namespace RealEstate.Global.Helpers
         public const string NotAvailable = "غير متاح";
         public const string AllBuildings = "كل المباني"; 
 
-        public const string AllCategories = "كل أنواع المصروفات";
+        public const string AllCategories = "كل الإصناف";
         public const string ConfirmDeactivateUserText = "هل أنت متأكد من تعطيل هذا المستخدم؟";
         public const string ConfirmDeactivateApartmentText = "هل أنت متأكد من تعطيل هذه الشقة؟";
         public const string ConfirmActivateApartmentText = "هل أنت متأكد من تعطيل هذه الشقة؟";

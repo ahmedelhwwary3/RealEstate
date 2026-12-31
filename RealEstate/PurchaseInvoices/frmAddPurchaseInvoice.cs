@@ -184,7 +184,8 @@ namespace RealEstate.PurchaseInvoices
             if (dgvInvoiceItems.Columns.Count != 5)
                 throw new Exception();
 
-            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.ItemId)].Visible = false; 
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.ItemId)].Visible = false;
+            dgvInvoiceItems.Columns[nameof(SelectedItemRequest.PurchaseItemId)].Visible = false;
 
             dgvInvoiceItems.Columns[nameof(SelectedItemRequest.ItemName)].HeaderText = Messages.ItemName;
             dgvInvoiceItems.Columns[nameof(SelectedItemRequest.Quantity)].HeaderText = Messages.Quantity;

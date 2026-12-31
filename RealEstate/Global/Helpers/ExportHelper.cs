@@ -301,6 +301,9 @@ namespace RealEstate.Global.Helpers
                 nameof(ItemResponse.Item_Unit)
                  => typeof(enItemUnit),
 
+                nameof(AvailableForPurchaseItemResponse.AvailableItemCategory)
+                 => typeof(enItemCategory),
+
                 _ => null
             };
 

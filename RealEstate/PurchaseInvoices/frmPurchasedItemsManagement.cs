@@ -142,7 +142,7 @@ namespace RealEstate.Inventory
             dgvItems.Columns[nameof(PurchasedItemResponse.Unit)].HeaderText = Messages.Unit;
             dgvItems.Columns[nameof(PurchasedItemResponse.Quantity)].HeaderText = Messages.Quantity;
             dgvItems.Columns[nameof(PurchasedItemResponse.UnitCost)].HeaderText = Messages.UnitCost;
-            dgvItems.Columns[nameof(PurchasedItemResponse.LineTotal)].HeaderText = Messages.Total;
+            dgvItems.Columns[nameof(PurchasedItemResponse.LineTotal)].HeaderText = Messages.TotalCost;
             dgvItems.Columns[nameof(PurchasedItemResponse.PurchaseDate)].HeaderText = Messages.PurchaseDate;
             dgvItems.Columns[nameof(PurchasedItemResponse.InvoiceNumber)].HeaderText = Messages.InvoiceNumber;
             dgvItems.Columns[nameof(PurchasedItemResponse.SupplierName)].HeaderText = Messages.SupplierName;

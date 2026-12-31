@@ -75,7 +75,7 @@
             cbUnits.Margin = new Padding(4, 3, 4, 3);
             cbUnits.Name = "cbUnits";
             cbUnits.Size = new Size(286, 23);
-            cbUnits.TabIndex = 154; 
+            cbUnits.TabIndex = 154;
             // 
             // btnSave
             // 
@@ -123,7 +123,7 @@
             cbCategories.Margin = new Padding(4, 3, 4, 3);
             cbCategories.Name = "cbCategories";
             cbCategories.Size = new Size(286, 23);
-            cbCategories.TabIndex = 155; 
+            cbCategories.TabIndex = 155;
             // 
             // btnClose
             // 
@@ -190,8 +190,10 @@
             // 
             // frmAddEditItem
             // 
+            AcceptButton = btnSave;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnClose;
             ClientSize = new Size(470, 495);
             Controls.Add(label6);
             Controls.Add(txtNotes);

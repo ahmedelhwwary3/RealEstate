@@ -111,7 +111,7 @@ namespace RealEstate.Inventory
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.ApartmentId)].Visible = false;
 
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.UnitCost)].HeaderText = Messages.UnitCost;
-            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.TotalCost)].HeaderText = Messages.Total;
+            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.TotalCost)].HeaderText = Messages.TotalCost;
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.Quantity)].HeaderText = Messages.Quantity;
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.IssueDate)].HeaderText = Messages.IssueDate;
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.Notes)].HeaderText = Messages.Notes;

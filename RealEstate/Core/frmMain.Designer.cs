@@ -68,6 +68,7 @@
             itemsToolStripMenuItem = new ToolStripMenuItem();
             addItemToolStripMenuItem = new ToolStripMenuItem();
             materialIssueToolStripMenuItem = new ToolStripMenuItem();
+            addMaterialIssueToolStripMenuItem = new ToolStripMenuItem();
             peopleManagementToolStripMenuItem = new ToolStripMenuItem();
             systemManagementToolStripMenuItem = new ToolStripMenuItem();
             usersToolStripMenuItem1 = new ToolStripMenuItem();
@@ -79,7 +80,6 @@
             تسجيلخروجToolStripMenuItem = new ToolStripMenuItem();
             exitAppoolStripMenuItem = new ToolStripMenuItem();
             pbLogo = new PictureBox();
-            addMaterialIssueToolStripMenuItem = new ToolStripMenuItem();
             msNav.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbLogo).BeginInit();
             SuspendLayout();
@@ -332,8 +332,8 @@
             purchaseInvoicesToolStripMenuItem.Image = Properties.Resources.invoice;
             purchaseInvoicesToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             purchaseInvoicesToolStripMenuItem.Name = "purchaseInvoicesToolStripMenuItem";
-            purchaseInvoicesToolStripMenuItem.Size = new Size(201, 38);
-            purchaseInvoicesToolStripMenuItem.Text = "الفواتير";
+            purchaseInvoicesToolStripMenuItem.Size = new Size(235, 38);
+            purchaseInvoicesToolStripMenuItem.Text = "الفواتير المشتراة";
             purchaseInvoicesToolStripMenuItem.Click += purchaseInvoicesToolStripMenuItem_Click_1;
             // 
             // purchaseItemsToolStripMenuItem
@@ -341,20 +341,20 @@
             purchaseItemsToolStripMenuItem.Image = Properties.Resources.items;
             purchaseItemsToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             purchaseItemsToolStripMenuItem.Name = "purchaseItemsToolStripMenuItem";
-            purchaseItemsToolStripMenuItem.Size = new Size(201, 38);
-            purchaseItemsToolStripMenuItem.Text = "الأصناف";
+            purchaseItemsToolStripMenuItem.Size = new Size(235, 38);
+            purchaseItemsToolStripMenuItem.Text = "الأصناف المشتراة";
             purchaseItemsToolStripMenuItem.Click += purchaseItemsToolStripMenuItem_Click;
             // 
             // toolStripMenuItem8
             // 
             toolStripMenuItem8.Name = "toolStripMenuItem8";
-            toolStripMenuItem8.Size = new Size(198, 6);
+            toolStripMenuItem8.Size = new Size(232, 6);
             // 
             // addInvoiceToolStripMenuItem1
             // 
             addInvoiceToolStripMenuItem1.ImageScaling = ToolStripItemImageScaling.None;
             addInvoiceToolStripMenuItem1.Name = "addInvoiceToolStripMenuItem1";
-            addInvoiceToolStripMenuItem1.Size = new Size(201, 38);
+            addInvoiceToolStripMenuItem1.Size = new Size(235, 38);
             addInvoiceToolStripMenuItem1.Text = "إضافة فاتورة";
             addInvoiceToolStripMenuItem1.Click += addInvoiceToolStripMenuItem1_Click;
             // 
@@ -371,7 +371,7 @@
             // addPaymentToolStripMenuItem
             // 
             addPaymentToolStripMenuItem.Name = "addPaymentToolStripMenuItem";
-            addPaymentToolStripMenuItem.Size = new Size(179, 30);
+            addPaymentToolStripMenuItem.Size = new Size(180, 30);
             addPaymentToolStripMenuItem.Text = "إضافة دفعة";
             addPaymentToolStripMenuItem.Click += addPaymentToolStripMenuItem_Click;
             // 
@@ -407,6 +407,13 @@
             materialIssueToolStripMenuItem.Size = new Size(221, 38);
             materialIssueToolStripMenuItem.Text = "صرف المواد";
             materialIssueToolStripMenuItem.Click += materialIssueToolStripMenuItem_Click;
+            // 
+            // addMaterialIssueToolStripMenuItem
+            // 
+            addMaterialIssueToolStripMenuItem.Name = "addMaterialIssueToolStripMenuItem";
+            addMaterialIssueToolStripMenuItem.Size = new Size(232, 30);
+            addMaterialIssueToolStripMenuItem.Text = "تسجيل عملية صرف";
+            addMaterialIssueToolStripMenuItem.Click += addMaterialIssueToolStripMenuItem_Click;
             // 
             // peopleManagementToolStripMenuItem
             // 
@@ -499,13 +506,6 @@
             pbLogo.SizeMode = PictureBoxSizeMode.StretchImage;
             pbLogo.TabIndex = 27;
             pbLogo.TabStop = false;
-            // 
-            // addMaterialIssueToolStripMenuItem
-            // 
-            addMaterialIssueToolStripMenuItem.Name = "addMaterialIssueToolStripMenuItem";
-            addMaterialIssueToolStripMenuItem.Size = new Size(232, 30);
-            addMaterialIssueToolStripMenuItem.Text = "تسجيل عملية صرف";
-            addMaterialIssueToolStripMenuItem.Click += addMaterialIssueToolStripMenuItem_Click;
             // 
             // frmMain
             // 

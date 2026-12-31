@@ -14,4 +14,5 @@ public interface IItemService
     IsSuccessResponse IsUniqueName(string name,long? itemId=null);
     IsSuccessAddResponse Add(AddItemRequest request);
     IsSuccessResponse Update(UpdateItemRequest request);
+    GetItemDetailsResponse? GetItemDetails(long itemId);
 }

@@ -184,4 +184,9 @@ public class ItemService : IItemService
     {
         return _repo.SearchAvailableForIssueItems(request); 
     }
+
+    public GetItemDetailsResponse? GetItemDetails(long itemId)
+    {
+        return _repo.GetItemDetails(itemId);
+    }
 }

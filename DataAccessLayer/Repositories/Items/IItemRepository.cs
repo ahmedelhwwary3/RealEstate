@@ -12,5 +12,6 @@ namespace RepositoryLayer.Repositories.Items
         List<ItemResponse> SearchItems(SearchItemsRequest request);
         GetItemResonse? GetItemById(long itemId);
         bool ExistsByName(string name);
+        GetItemDetailsResponse? GetItemDetails(long itemId);
     }
 }

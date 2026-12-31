@@ -9,7 +9,7 @@ namespace DataAccessLayer.Repositories.Items.DTOs
 {
     public class AvailableForPurchaseItemResponse
     { 
-        public enItemCategory Category { get; set; }
+        public enItemCategory AvailableItemCategory { get; set; }
         public enItemUnit Unit { get; set; }
         public long ItemId { get; set; }
         public string ItemName { get; set; } 

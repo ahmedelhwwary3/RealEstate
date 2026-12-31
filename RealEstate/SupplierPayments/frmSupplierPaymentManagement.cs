@@ -100,7 +100,7 @@ namespace RealEstate.SupplierPayments
             dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.FullName)].HeaderText = Messages.FullName;
             dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.SupplierInvoiceNumber)].HeaderText = Messages.SupplierInvoiceNumber;
             dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.PaymentDate)].HeaderText = Messages.PaymentDate;
-            dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.Amount)].HeaderText = Messages.PaidAmount;
+            dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.PaidAmount)].HeaderText = Messages.PaidAmount;
             dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.TotalDueAmount)].HeaderText = Messages.TotalInvoiceDueAmount;
             dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.RemainingAmount)].HeaderText = Messages.RemainingAmount;
 
@@ -109,7 +109,7 @@ namespace RealEstate.SupplierPayments
             dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.SupplierPaymentId)].Width = 70;
             dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.FullName)].Width = 120;
             dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.PaymentDate)].Width = 90;
-            dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.Amount)].Width = 110;
+            dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.PaidAmount)].Width = 110;
             dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.RemainingAmount)].Width = 110;
             dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.TotalDueAmount)].Width = 110;
 
@@ -119,11 +119,11 @@ namespace RealEstate.SupplierPayments
             dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.PersonId)].DisplayIndex = 3;
             dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.FullName)].DisplayIndex = 4;
             dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.TotalDueAmount)].DisplayIndex = 5;
-            dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.Amount)].DisplayIndex = 6;
+            dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.PaidAmount)].DisplayIndex = 6;
             dgvPaymentAllocations.Columns[nameof(SupplierPaymentAllocationItemResponse.RemainingAmount)].DisplayIndex = 7;
 
             dgvPaymentAllocations.SetCountFormat(
-                nameof(SupplierPaymentAllocationItemResponse.Amount),
+                nameof(SupplierPaymentAllocationItemResponse.PaidAmount),
                 nameof(SupplierPaymentAllocationItemResponse.PersonId),
                 nameof(SupplierPaymentAllocationItemResponse.TotalDueAmount),
                 nameof(SupplierPaymentAllocationItemResponse.RemainingAmount));
