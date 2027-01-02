@@ -14,7 +14,7 @@ namespace DataAccessLayer.Repositories.MaterialIssueItem.DTOs
         public long UserId { get; set; }
         public string Notes { get; set; }
         public DateOnly IssueDate { get; set; }
-        public long ApartmentId { get; set; }
+        public long? ApartmentId { get; set; }
         public long BuildingId { get; set; } 
     }
 }

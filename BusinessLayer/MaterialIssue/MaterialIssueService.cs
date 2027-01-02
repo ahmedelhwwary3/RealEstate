@@ -24,8 +24,7 @@ public class MaterialIssueService : IMaterialIssueService
     public IsSuccessAddResponse Add(AddMaterialsIssueRequest request)
     {   
         var issue = new DataAccessLayer.Entities.MaterialIssue
-        { 
-            //modifed
+        {  
             CreatedAt = DateTime.UtcNow, 
             ApartmentId=request.ApartmentId,
             BuildingId=request.BuildingId,

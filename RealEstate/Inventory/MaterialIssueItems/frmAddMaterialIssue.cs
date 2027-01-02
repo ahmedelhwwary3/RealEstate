@@ -115,7 +115,10 @@ namespace RealEstate.Inventory
             {
                 UserId = Session.User.UserId,
                 Notes = txtNotes.Text.Trim(),
-                Materials = itemsRequest
+                Materials = itemsRequest,
+                IssueDate = DateOnly.FromDateTime(dtpIssueDate.Value),
+                ApartmentId=cbApartments.MapLookUpValue(),
+                BuildingId = cbBuildings.MapLookUpValue().Value
             };
 
             var addResponse = _materialIssueService.Add(request);

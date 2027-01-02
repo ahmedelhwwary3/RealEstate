@@ -15,8 +15,7 @@ namespace DataAccessLayer.Repositories.MaterialIssue.Configurations
             builder.Property(e => e.CreatedAt)
                 .HasPrecision(0)
                 .HasDefaultValueSql("(sysdatetime())");
-            builder.Property(e => e.IssueDate).HasDefaultValueSql("(CONVERT([date],sysdatetime()))");
-            builder.Property(e => e.ModifiedAt).HasPrecision(0);
+            builder.Property(e => e.IssueDate).HasDefaultValueSql("(CONVERT([date],sysdatetime()))"); 
             builder.Property(e => e.Notes).HasMaxLength(1000);
             builder.Property(e => e.RowVersion)
                 .IsRowVersion()
@@ -31,11 +30,7 @@ namespace DataAccessLayer.Repositories.MaterialIssue.Configurations
                 .HasForeignKey(d => d.CreatedBy)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_MaterialIssues_CreatedBy");
-
-            builder.HasOne(d => d.ModifiedByNavigation).WithMany(p => p.MaterialIssueModifiedByNavigations)
-                .HasForeignKey(d => d.ModifiedBy)
-                .HasConstraintName("FK_MaterialIssues_ModifiedBy");
-
+              
             builder.HasOne(d => d.Apartment).WithMany(p => p.MaterialIssues)
                 .HasPrincipalKey(p => new { p.ApartmentId, p.BuildingId })
                 .HasForeignKey(d => new { d.ApartmentId, d.BuildingId })

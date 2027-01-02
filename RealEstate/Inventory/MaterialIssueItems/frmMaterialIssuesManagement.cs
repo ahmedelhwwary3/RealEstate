@@ -102,7 +102,7 @@ namespace RealEstate.Inventory
 
         private void dgvItems_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
-            if (dgvIssuedtems.Columns.Count != 9)
+            if (dgvIssuedtems.Columns.Count != 12)
                 throw new Exception();
 
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.ItemId)].Visible = false;
@@ -110,27 +110,36 @@ namespace RealEstate.Inventory
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.BuildingId)].Visible = false;
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.ApartmentId)].Visible = false;
 
+            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.ItemName)].HeaderText = Messages.ItemName;
+            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.BuildingName)].HeaderText = Messages.BuildingName;
+            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.ApartmentNumber)].HeaderText = Messages.ApartmentNumber;
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.UnitCost)].HeaderText = Messages.UnitCost;
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.TotalCost)].HeaderText = Messages.TotalCost;
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.Quantity)].HeaderText = Messages.Quantity;
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.IssueDate)].HeaderText = Messages.IssueDate;
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.Notes)].HeaderText = Messages.Notes;
 
-            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.UnitCost)].Width = 110;
+            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.UnitCost)].Width = 110; 
+            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.BuildingName)].Width = 110;
+            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.ApartmentNumber)].Width = 65;
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.TotalCost)].Width = 120;
+            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.ItemName)].Width = 120;
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.Quantity)].Width = 90;
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.BuildingId)].Width = 90;
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.ApartmentId)].Width = 90;
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.IssueDate)].Width = 110;
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.Notes)].Width = 200;
 
-            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.UnitCost)].DisplayIndex = 0;
-            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.Quantity)].DisplayIndex = 1;
-            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.TotalCost)].DisplayIndex = 2;
-            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.BuildingId)].DisplayIndex = 3;
-            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.ApartmentId)].DisplayIndex = 4;
-            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.IssueDate)].DisplayIndex = 5;
-            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.Notes)].DisplayIndex = 6;
+            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.ItemName)].DisplayIndex = 0; 
+            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.BuildingName)].DisplayIndex = 1;
+            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.ApartmentNumber)].DisplayIndex = 2;
+            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.UnitCost)].DisplayIndex = 3;
+            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.Quantity)].DisplayIndex = 4;
+            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.TotalCost)].DisplayIndex = 5;
+            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.BuildingId)].DisplayIndex = 6;
+            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.ApartmentId)].DisplayIndex = 7;
+            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.IssueDate)].DisplayIndex = 8;
+            dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.Notes)].DisplayIndex = 9;
 
             dgvIssuedtems.Columns[nameof(MaterialIssueItemResponse.IssueDate)]
                 .DefaultCellStyle.Format = GlobalFormats.DataGridViewDate;
@@ -165,13 +174,14 @@ namespace RealEstate.Inventory
             {
                 var apatments = _apartmentService.GetBuildingApartmentsLookUpItems(buildingId);
                 cbApartments.FillLookUpItems(apatments, Messages.AllApartments);
+                _search.ApartmentId = cbApartments.MapLookUpValue();
             }
             else
             {
                 cbApartments.DataSource = null;
+                _search.ApartmentId = null;
             }
             _search.BuildingId = buildingId;
-            _search.ApartmentId = cbApartments.MapLookUpValue();
             SearchMaterialIssues();
         }
 

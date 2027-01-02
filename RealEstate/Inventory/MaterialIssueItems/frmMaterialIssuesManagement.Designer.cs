@@ -49,10 +49,8 @@
             label3 = new Label();
             txtFilterValue = new TextBox();
             pictureBox1 = new PictureBox();
-            label4 = new Label();
             cbBuildings = new ComboBox();
             cbApartments = new ComboBox();
-            label1 = new Label();
             cmsItems.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvIssuedtems).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -62,7 +60,7 @@
             // 
             cmsItems.Items.AddRange(new ToolStripItem[] { addInvoiceToolStripMenuItem, addItemToolStripMenuItem, toolStripMenuItem2, itemDetailsToolStripMenuItem, editItemToolStripMenuItem });
             cmsItems.Name = "cmsExpense";
-            cmsItems.Size = new Size(197, 184);
+            cmsItems.Size = new Size(166, 162);
             cmsItems.Opening += cmsItems_Opening;
             // 
             // addInvoiceToolStripMenuItem
@@ -108,10 +106,10 @@
             // 
             // dtpMax
             // 
-            dtpMax.Location = new Point(118, 289);
+            dtpMax.Location = new Point(118, 322);
             dtpMax.Name = "dtpMax";
             dtpMax.Size = new Size(319, 23);
-            dtpMax.TabIndex = 257;
+            dtpMax.TabIndex = 4;
             dtpMax.ValueChanged += dtpMax_ValueChanged;
             // 
             // label5
@@ -119,7 +117,7 @@
             label5.AllowDrop = true;
             label5.AutoSize = true;
             label5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(445, 289);
+            label5.Location = new Point(445, 322);
             label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
             label5.Size = new Size(67, 20);
@@ -128,10 +126,10 @@
             // 
             // dtpMin
             // 
-            dtpMin.Location = new Point(532, 289);
+            dtpMin.Location = new Point(532, 322);
             dtpMin.Name = "dtpMin";
             dtpMin.Size = new Size(319, 23);
-            dtpMin.TabIndex = 255;
+            dtpMin.TabIndex = 3;
             dtpMin.ValueChanged += dtpMin_ValueChanged;
             // 
             // label6
@@ -139,7 +137,7 @@
             label6.AllowDrop = true;
             label6.AutoSize = true;
             label6.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label6.Location = new Point(859, 289);
+            label6.Location = new Point(859, 322);
             label6.Margin = new Padding(4, 0, 4, 0);
             label6.Name = "label6";
             label6.Size = new Size(63, 20);
@@ -151,11 +149,11 @@
             btnExportExcel.BackgroundImage = Properties.Resources.excel64;
             btnExportExcel.BackgroundImageLayout = ImageLayout.Center;
             btnExportExcel.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnExportExcel.Location = new Point(941, 277);
+            btnExportExcel.Location = new Point(941, 282);
             btnExportExcel.Margin = new Padding(4, 3, 4, 3);
             btnExportExcel.Name = "btnExportExcel";
             btnExportExcel.Size = new Size(71, 64);
-            btnExportExcel.TabIndex = 252;
+            btnExportExcel.TabIndex = 7;
             btnExportExcel.TextAlign = ContentAlignment.MiddleRight;
             btnExportExcel.UseVisualStyleBackColor = true;
             btnExportExcel.Click += btnExportExcel_Click;
@@ -163,20 +161,20 @@
             // btnRefresh
             // 
             btnRefresh.Image = Properties.Resources.refresh;
-            btnRefresh.Location = new Point(1030, 277);
+            btnRefresh.Location = new Point(1030, 282);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(71, 64);
-            btnRefresh.TabIndex = 251;
+            btnRefresh.TabIndex = 6;
             btnRefresh.UseVisualStyleBackColor = true;
             btnRefresh.Click += btnRefresh_Click;
             // 
             // btnAdd
             // 
             btnAdd.Image = Properties.Resources.add_new;
-            btnAdd.Location = new Point(1119, 277);
+            btnAdd.Location = new Point(1119, 282);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(71, 64);
-            btnAdd.TabIndex = 250;
+            btnAdd.TabIndex = 5;
             btnAdd.UseVisualStyleBackColor = true;
             btnAdd.Click += btnAdd_Click;
             // 
@@ -200,7 +198,7 @@
             dgvIssuedtems.AllowUserToDeleteRows = false;
             dgvIssuedtems.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvIssuedtems.ContextMenuStrip = cmsItems;
-            dgvIssuedtems.Location = new Point(12, 347);
+            dgvIssuedtems.Location = new Point(12, 352);
             dgvIssuedtems.Margin = new Padding(4, 3, 4, 3);
             dgvIssuedtems.Name = "dgvIssuedtems";
             dgvIssuedtems.ReadOnly = true;
@@ -211,11 +209,11 @@
             // btnClose
             // 
             btnClose.DialogResult = DialogResult.Cancel;
-            btnClose.Location = new Point(1002, 798);
+            btnClose.Location = new Point(1002, 799);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(138, 47);
-            btnClose.TabIndex = 247;
+            btnClose.TabIndex = 8;
             btnClose.Text = "إغلاق";
             btnClose.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnClose.UseVisualStyleBackColor = true;
@@ -245,12 +243,12 @@
             // 
             // txtFilterValue
             // 
-            txtFilterValue.Location = new Point(710, 317);
+            txtFilterValue.Location = new Point(709, 291);
             txtFilterValue.Margin = new Padding(4, 3, 4, 3);
             txtFilterValue.Name = "txtFilterValue";
-            txtFilterValue.PlaceholderText = "بحث برقم الصرف";
+            txtFilterValue.PlaceholderText = "بحث باسم العنصر أو رقم الشقة";
             txtFilterValue.Size = new Size(212, 23);
-            txtFilterValue.TabIndex = 242;
+            txtFilterValue.TabIndex = 2;
             txtFilterValue.TextChanged += txtFilterValue_TextChanged;
             // 
             // pictureBox1
@@ -264,29 +262,17 @@
             pictureBox1.TabIndex = 241;
             pictureBox1.TabStop = false;
             // 
-            // label4
-            // 
-            label4.AllowDrop = true;
-            label4.AutoSize = true;
-            label4.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(631, 318);
-            label4.Margin = new Padding(4, 0, 4, 0);
-            label4.Name = "label4";
-            label4.Size = new Size(51, 20);
-            label4.TabIndex = 259;
-            label4.Text = "العمارة";
-            // 
             // cbBuildings
             // 
             cbBuildings.AllowDrop = true;
             cbBuildings.DropDownStyle = ComboBoxStyle.DropDownList;
             cbBuildings.FormattingEnabled = true;
             cbBuildings.Items.AddRange(new object[] { "Active", "User ID", "PersonType ID", "User SearchText", "Is IsActive", "Full SearchText", "Permissions" });
-            cbBuildings.Location = new Point(375, 317);
+            cbBuildings.Location = new Point(424, 291);
             cbBuildings.Margin = new Padding(4, 3, 4, 3);
             cbBuildings.Name = "cbBuildings";
             cbBuildings.Size = new Size(248, 23);
-            cbBuildings.TabIndex = 258;
+            cbBuildings.TabIndex = 0;
             cbBuildings.SelectedIndexChanged += cbBuildings_SelectedIndexChanged;
             // 
             // cbApartments
@@ -294,34 +280,21 @@
             cbApartments.AllowDrop = true;
             cbApartments.DropDownStyle = ComboBoxStyle.DropDownList;
             cbApartments.FormattingEnabled = true;
-            cbApartments.Location = new Point(13, 317);
+            cbApartments.Location = new Point(118, 291);
             cbApartments.Margin = new Padding(4, 3, 4, 3);
             cbApartments.Name = "cbApartments";
             cbApartments.Size = new Size(269, 23);
-            cbApartments.TabIndex = 260;
+            cbApartments.TabIndex = 1;
             cbApartments.SelectedIndexChanged += cbApartments_SelectedIndexChanged;
-            // 
-            // label1
-            // 
-            label1.AllowDrop = true;
-            label1.AutoSize = true;
-            label1.BackColor = Color.White;
-            label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(290, 318);
-            label1.Margin = new Padding(4, 0, 4, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(42, 20);
-            label1.TabIndex = 261;
-            label1.Text = "الشقة";
             // 
             // frmMaterialIssuesManagement
             // 
+            AcceptButton = btnAdd;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnClose;
             ClientSize = new Size(1204, 852);
             Controls.Add(cbApartments);
-            Controls.Add(label1);
-            Controls.Add(label4);
             Controls.Add(cbBuildings);
             Controls.Add(dtpMax);
             Controls.Add(label5);
@@ -369,9 +342,7 @@
         private Label label3;
         private TextBox txtFilterValue;
         private PictureBox pictureBox1;
-        private Label label4;
         private ComboBox cbBuildings;
         private ComboBox cbApartments;
-        private Label label1;
     }
 }

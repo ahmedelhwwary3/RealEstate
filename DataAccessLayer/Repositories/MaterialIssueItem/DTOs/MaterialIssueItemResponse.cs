@@ -8,6 +8,8 @@ namespace DataAccessLayer.Repositories.MaterialIssueItem.DTOs
 {
     public class MaterialIssueItemResponse
     { 
+        public string BuildingName { get; set; }
+        public string? ApartmentNumber { get; set; }
         public long ItemId { get; set; }
         public decimal UnitCost { get; set; }
         public decimal TotalCost { get; set; }
@@ -17,5 +19,6 @@ namespace DataAccessLayer.Repositories.MaterialIssueItem.DTOs
         public long? ApartmentId { get; set; }
         public DateOnly IssueDate { get; set; }
         public string? Notes { get; set; }
+        public string ItemName { get; set; }
     }
 }

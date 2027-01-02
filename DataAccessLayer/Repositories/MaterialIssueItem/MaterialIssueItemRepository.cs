@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace RepositoryLayer.Repositories.MaterialIssueItems
 {
-    public class MaterialIssueItemRepository : Repository< MaterialIssueItem>, IMaterialIssueItemRepository
+    public class MaterialIssueItemRepository : Repository<MaterialIssueItem>, IMaterialIssueItemRepository
     {
         public MaterialIssueItemRepository(RealEstateDbContext context) : base(context)
         {
@@ -19,7 +19,9 @@ namespace RepositoryLayer.Repositories.MaterialIssueItems
                 .Where(i => (
             (request.BuildingId == null || i.MaterialIssue.BuildingId == request.BuildingId) &&
             (request.ApartmentId == null || i.MaterialIssue.ApartmentId == request.ApartmentId)) &&
-            (string.IsNullOrEmpty(request.SearchText) || i.Item.ItemName.Contains(request.SearchText)))
+            (string.IsNullOrEmpty(request.SearchText) || i.Item.ItemName.Contains(request.SearchText)
+            //|| i.MaterialIssue.Apartment.ApartmentNumber.Contains(request.SearchText)
+            ))
                 .GroupBy(i => 1)
                 .Select(g => new GetPeriodResponse
                 {
@@ -30,9 +32,13 @@ namespace RepositoryLayer.Repositories.MaterialIssueItems
 
         public List<MaterialIssueItemResponse> SearchItems(SearchMaterialIssueItemsRequest request)
         {
-            return Context.MaterialIssueItems
+
+            var query = Context.MaterialIssueItems
                 .Where(i =>
-                    (string.IsNullOrEmpty(request.SearchText) || i.Item.ItemName.Contains(request.SearchText)) &&
+                    (string.IsNullOrEmpty(request.SearchText) || i.Item.ItemName.Contains(request.SearchText)
+                    //||   i.MaterialIssue.Apartment.ApartmentNumber.Contains(request.SearchText)
+                    ) &&
+
                     (request.BuildingId == null || i.MaterialIssue.BuildingId == request.BuildingId) &&
                     (request.ApartmentId == null || i.MaterialIssue.ApartmentId == request.ApartmentId) &&
                     (request.MinDate == null || i.MaterialIssue.IssueDate >= request.MinDate) &&
@@ -46,9 +52,17 @@ namespace RepositoryLayer.Repositories.MaterialIssueItems
                     MaterialIssueId = i.MaterialIssueId,
                     BuildingId = i.MaterialIssue.BuildingId,
                     ApartmentId = i.MaterialIssue.ApartmentId,
+                    ApartmentNumber = i.MaterialIssue.Apartment.ApartmentNumber,
+                    BuildingName = i.MaterialIssue.Building.BuildingName,
                     IssueDate = i.MaterialIssue.IssueDate,
-                    Notes = i.MaterialIssue.Notes 
-                }).ToList();
+                    Notes = i.MaterialIssue.Notes,
+                    ItemName = i.Item.ItemName
+                })
+                .OrderByDescending(i => i.MaterialIssueId)
+                .ThenBy(i => i.ItemName);
+
+            //Console.Write(query.ToQueryString());
+            return query.ToList();
         }
     }
 }
